@@ -601,6 +601,15 @@ details.essays>summary.es-sum:hover{border-color:var(--seal)}
 .pk-form [hidden]{display:none!important}
 .pk-form>label{display:flex;align-items:center;gap:8px;white-space:nowrap;margin:6px 0}
 .pk-form #pkSubj{flex:1;min-width:0}
+
+@media print{
+  #printSheet .pr-subj{width:186mm;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;font-size:12pt;font-weight:700;font-family:"Noto Serif TC",serif;color:#c0393f}
+  #printSheet .comp .pr-subj{color:#222}
+  #printSheet .pr-subj small{font-weight:400;font-size:8.5pt;color:#666}
+  #printSheet .pr-q{width:186mm;margin:1mm auto 2mm;white-space:pre-wrap;font-size:9pt;line-height:4.6mm;color:#222;font-family:"Noto Sans TC",sans-serif;border-bottom:.6px solid #bbb;padding-bottom:1.5mm}
+  #printSheet .pr-meta{width:186mm;margin:1mm auto 0;text-align:right;font-size:7.5pt;color:#888}
+}
+@media print{#printSheet .pr-pass{border:.6px solid #ccc;padding:2mm 3mm;margin-bottom:2mm;font-size:9pt;line-height:4.8mm;background:#fafafa}}
 .ew-full{background:var(--card,#fff)!important;color:var(--accent,#2F6FA8)!important;border:1.5px solid currentColor!important}
 .dydone{border-top:3px solid var(--ok)}.dydone h2{margin-top:0}
 .dyweak{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:var(--r,12px);padding:10px 14px;margin:0 0 14px}
@@ -2997,7 +3006,7 @@ async function open(box, mode) {
         <div class="esheet-foot">第1頁</div>
       </div>
       <div class="row eacts"><button type="button" class="btn primary small" data-echeck>寫好了，對照</button>
-        ${full ? `<button type="button" class="btn small" data-epdf2>匯出 PDF</button>` : '<button type="button" class="btn small" data-etpl>插入格式</button>'}<button type="button" class="btn small ghost" data-eclose>收起</button>
+        ${full ? '' : '<button type="button" class="btn small" data-etpl>插入格式</button>'}<button type="button" class="btn small" data-epdf2>匯出 PDF</button><button type="button" class="btn small ghost" data-eclose>收起</button>
         <span class="muted small">打「民184」「釋字603」都可以，對照時會自動認出來</span></div>
       <div class="echeck" hidden></div></div>`;
   const ta = $('.esheet-ta', box);
@@ -3032,7 +3041,7 @@ async function open(box, mode) {
   ta.oninput = ev => {
     if (!grow()) { if (ev?.isComposing) return; const c = ta.selectionStart; ta.value = good; ta.setSelectionRange(Math.min(c, good.length), Math.min(c, good.length)); grow(); toast(`試卷最多 ${MAX_PAGES} 頁，已經寫滿了`); return; }
     good = ta.value; clearTimeout(saveT); saveT = setTimeout(async () => { put(); await QM.save(rec); }, 600); };
-  if (full) $('[data-epdf2]', box).onclick = () => printSheet(p, e, 'essay', ta.value);
+  $('[data-epdf2]', box).onclick = () => printSheet(p, e, 'essay', ta.value);
   const clk = setInterval(() => { const el = $('[data-clock]', box); if (!el) return clearInterval(clk); const s = (Date.now() - t0) / 1000; el.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; el.classList.toggle('late', s > 300); }, 1000);
   if (!full) $('[data-etpl]', box).onclick = () => { const s = ta.selectionStart; ta.setRangeText((ta.value && !ta.value.endsWith('\n') ? '\n' : '') + TEMPLATE, s, ta.selectionEnd, 'end'); ta.focus(); ta.oninput(); };
   $('[data-eclose]', box).onclick = async () => { clearInterval(clk); ro.disconnect(); put(); if (ta.value.trim()) await QM.save(rec); bar(box, ta.value.trim() ? rec : await getRec(p.id, e.no)); };
@@ -3063,7 +3072,7 @@ async function check(out, p, e, rec, text, full, done) {
     <div class="erate"><b>這次自評：</b>${RATE.map(([k, t]) => `<button type="button" class="btn small" data-er="${k}">${t}</button>`).join('')}</div>
     <p class="muted small">「漏了一些」「想不出來」的會排進複習：到時候先自己想爭點，再翻開這次寫的對照。</p>
     <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button><button type="button" class="btn small" data-epdf>匯出 PDF</button><span class="muted small">PDF 會附上題目，排成申論試卷（一行 18 字）</span></div>`;
-  $('[data-epdf]', out).onclick = () => printSheet(p, e, 'essay', text);
+  $('[data-epdf]', out).onclick = () => printSheet(p, e, 'essay', liveText(out, '.esheet-ta', text));
   $$('[data-er]', out).forEach(b => b.onclick = async () => {
     const r = b.dataset.er;
     rec.attempts = [...(rec.attempts || []), { t: dateStr(), r, text, full: full || undefined }].slice(-10);
@@ -3146,6 +3155,7 @@ async function openComp(box) {
       </div>
       <div class="row eacts"><button type="button" class="btn primary small" data-cdone>寫好了，檢查格式</button>
         ${title ? `<button type="button" class="btn small" data-ctitle>抄題</button>` : ''}
+        <button type="button" class="btn small" data-cpdf>匯出 PDF</button>
         <button type="button" class="btn small ghost" data-eclose>收起</button>
         <span class="muted small">一字一格；按 Enter 換段會自動空兩格</span></div>
       <div class="echeck" hidden></div></div>`;
@@ -3206,6 +3216,7 @@ async function openComp(box) {
     ta.value = lines.join('\n'); const pos = ta.value.indexOf('\n') + 3; ta.setSelectionRange(pos, pos); ta.focus(); ta.dispatchEvent(new Event('input'));
   });
   $('[data-eclose]', box).onclick = async () => { stop(); rec.text = ta.value; if (rec.text.trim()) await QM.save(rec); bar(box, rec.text.trim() ? rec : await getRec(p.id, e.no)); };
+  $('[data-cpdf]', box).onclick = () => printSheet(p, e, 'comp', ta.value);
   $('[data-cdone]', box).onclick = async () => {
     rec.text = ta.value;
     if (!countChars(rec.text)) { toast('先寫一點再檢查'); ta.focus(); return; }
@@ -3247,7 +3258,7 @@ function compCheck(out, p, e, rec, o) {
     ${items.map(([ok, t]) => `<div class="erow ${ok ? 'ok' : 'miss'}">${ok ? '✓' : '？'} ${esc(t)}</div>`).join('')}
     <div class="erow">用時 ${o.mins} 分鐘</div>
     <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button><button type="button" class="btn small" data-epdf>匯出 PDF</button><span class="muted small">PDF 會附上題目，保留作文試卷的格子</span></div>`;
-  $('[data-epdf]', out).onclick = () => printSheet(p, e, 'comp', rec.text);
+  $('[data-epdf]', out).onclick = () => printSheet(p, e, 'comp', liveText(out, '.cgrid-ta', rec.text));
   $('[data-enote]', out).onclick = () => compNote(p, e, rec).catch(err => toast('存成筆記失敗：' + err.message));
 }
 async function compNote(p, e, rec) {
@@ -3318,14 +3329,20 @@ function wrapRows(text, cols, half) {
   }
   return rows;
 }
+/** 匯出時一律用試卷上現在的內容（對照、檢查之後又繼續寫，也會一起匯出） */
+const liveText = (out, sel, fb) => { const ta = out?.closest('.essay-tools')?.querySelector(sel); return ta && ta.value.trim() ? ta.value : fb; };
 const normSubj = s => String(s || '').replace(/[（(].*$/, '').trim();
 function printSheet(p, e, kind, text) {
   text = String(text || '');
   if (!text.trim()) { toast('還沒有寫內容'); return; }
-  // 題目單獨一頁（像真的試題本），之後每一頁都是整張試卷、撐滿 A4：
-  // 作文 13 格，第1頁 22 行（上面有作答說明）、之後 23 行；申論一行 18 字，第1頁 22 行、之後 24 行
-  const comp = kind === 'comp', cols = comp ? 13 : 18;
-  const P1 = comp ? 22 : SL_P1, PN = comp ? 23 : SL_PN;
+  // 第1頁最上面列科目、題目，下面接試卷；題目佔掉的高度從第1頁的行數扣掉，之後每一頁都是整張試卷、撐滿 A4。
+  // 作文 13 格：第1頁最多 22 行、之後 23 行；申論一行 18 字：第1頁最多 22 行、之後 24 行
+  const comp = kind === 'comp', cols = comp ? 13 : 18, rowH = comp ? 11 : 10.5;
+  const qText = (e.passage ? e.passage.trim() + '\n\n' : '') + e.text;
+  const qLines = qText.split('\n').reduce((a, l) => a + Math.max(1, Math.ceil([...l].length / 56)), 0);
+  // 題目太長（作文的短文、閱讀材料常常很長）就把題目單獨放一頁，試卷第1頁維持完整
+  const own = comp ? qLines > 9 : qLines > 30;
+  const P1 = own ? (comp ? 22 : SL_P1) : Math.max(8, (comp ? 22 : SL_P1) - Math.ceil((qLines * 4.6 + (comp ? 10 : 4)) / rowH)), PN = comp ? 23 : SL_PN;
   const rows = wrapRows(text, cols, !comp);
   const pages = [rows.slice(0, P1)]; let k = P1;
   while (k < rows.length && pages.length < MAX_PAGES) { pages.push(rows.slice(k, k + PN)); k += PN; }
@@ -3334,20 +3351,20 @@ function printSheet(p, e, kind, text) {
     ? `<div class="pr-row">${Array.from({ length: cols }, (_, i) => `<span>${esc([...r][i] || '')}</span>`).join('')}</div>`
     : `<div class="pr-line">${esc(r)}</div>`;
   const fillRows = (rs, n) => rs.map(rowHtml).join('') + Array.from({ length: Math.max(0, n - rs.length) }, () => rowHtml('')).join('');
-  const cover = `<section class="pr-page pr-cover"><div class="ps-head"><b>${comp ? '作文' : '申論'}練習</b><span>${esc(label)}・第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}</span><span>${esc(dateStr())}</span></div>
-    <div class="ps-q">${esc(e.text)}</div>
-    <div class="ps-meta">${comp ? `全文 ${countChars(text)} 字` : `共 ${countChars(text)} 字`}・作答 ${pages.length} 頁・白紙六法</div></section>`;
+  const top = `<div class="pr-subj">科目：${esc(normSubj(p.subject))}<small>${esc(label)}・第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}・${esc(dateStr())}</small></div>
+    <div class="pr-q">${e.passage ? `<div class="pr-pass">${esc(e.passage.trim())}</div>` : ''}${esc(e.text)}</div>`;
+  const tail = (n) => n === pages.length - 1 ? `<div class="pr-meta">${comp ? '全文' : '共'} ${countChars(text)} 字・白紙六法</div>` : '';
   const pageHtml = (rs, n) => comp
-    ? `<section class="pr-page comp"><div class="pr-note"><span>作答前務請詳閱作答注意事項及試題說明</span><span>第${n + 1}頁</span></div>
+    ? `${n === 0 && own ? `<section class="pr-page comp">${top}</section>` : ''}<section class="pr-page comp">${n === 0 && !own ? top : ''}<div class="pr-note"><span>作答前務請詳閱作答注意事項及試題說明</span><span>第${n + 1}頁</span></div>
         <div class="pr-sheet"><div class="pr-score">記分欄</div><div class="pr-body">
-        ${n === 0 ? '<div class="pr-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>' : ''}${fillRows(rs, n === 0 ? P1 : PN)}</div></div></section>`
-    : `<section class="pr-page sl">${n === 0 ? `<div class="pr-subj">科目：${esc(normSubj(p.subject))}</div><div class="pr-snote">＊作答前務請詳閱作答注意事項及試題說明</div>` : ''}
+        ${n === 0 ? '<div class="pr-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>' : ''}${fillRows(rs, n === 0 ? P1 : PN)}</div></div>${tail(n)}</section>`
+    : `${n === 0 && own ? `<section class="pr-page sl">${top}</section>` : ''}<section class="pr-page sl">${n === 0 ? (own ? `<div class="pr-subj">科目：${esc(normSubj(p.subject))}</div>` : top) + '<div class="pr-snote">＊作答前務請詳閱作答注意事項及試題說明</div>' : ''}
         <div class="pr-sl"><div class="h">評分</div><div class="h">題號</div><div class="pr-hint">${n === 0 ? '（作答請從本頁第1行開始書寫，並請標明題號，依序作答）' : ''}</div>
         <div class="c"></div><div class="c">${n === 0 ? `<div class="no">${CN(e.no)}、</div>` : ''}</div><div class="ls">${fillRows(rs, n === 0 ? P1 : PN)}</div></div>
-        <div class="pr-foot">第${n + 1}頁</div></section>`;
+        <div class="pr-foot">第${n + 1}頁</div>${tail(n)}</section>`;
   document.getElementById('printSheet')?.remove();
   const wrap = document.createElement('div'); wrap.id = 'printSheet';
-  wrap.innerHTML = cover + pages.map(pageHtml).join('');
+  wrap.innerHTML = pages.map(pageHtml).join('');
   document.body.appendChild(wrap); document.body.classList.add('printing-sheet');
   const done = () => { wrap.remove(); document.body.classList.remove('printing-sheet'); removeEventListener('afterprint', done); };
   addEventListener('afterprint', done);
