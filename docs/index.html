@@ -218,6 +218,8 @@ h2.sec.part{border-left:4px solid var(--accent,#3b5b92);padding-left:8px}
 .psrc{font-size:.72rem;color:var(--sub);white-space:nowrap;margin-left:6px}
 .pdel{border:0;background:none;color:var(--sub);cursor:pointer;font-size:.8rem}
 .pt.q{cursor:pointer}.pt.q:not(.shown) .pmark,.pt.q:not(.shown) .pa{visibility:hidden}
+.pqz{font-size:.75rem;color:var(--red);font-weight:700;letter-spacing:.03em;margin-bottom:2px}.pt.q.shown .pqz{color:var(--sub);font-weight:500}
+.pt.q:not(.shown) .ptodo{display:none}.pt.q .pa .pfix{margin-top:2px}
 .pt.q:not(.shown)::after{content:'點一下看答案';grid-column:1/-1;font-size:.72rem;color:var(--sub)}
 .artpts{list-style:none;padding:0;margin:0}.artpts li{padding:5px 0;border-top:1px dotted var(--line)}
 @media print{.outline h2{color:#000;border-color:#000}.pt{break-inside:avoid}.pt.q:not(.shown)::after{content:''}}
@@ -458,7 +460,28 @@ h1,.ntitle,.sec{font-family:var(--display)}
 .dy-set{margin-top:8px}.dy-set .row{margin-top:6px;gap:10px}.dy-set input[type=date]{margin:0 4px}
 .dy-total{margin:6px 0}.dy-lv{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.dy-sum{margin:6px 0 0}
 .dy-pace{border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:8px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.dy-pace legend{font-weight:700;padding:0 4px}.dy-pace select,.dy-pace input{margin:0 4px}
+.dy-inline{width:3.8em;padding:1px 4px;margin:0 2px;font-size:.95rem;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:6px;background:var(--card)}
 .dy-num{width:4.6em;text-align:center;font-variant-numeric:tabular-nums;padding:4px 6px}.dy-more{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dygate{border-top:3px solid var(--red)}.dygate h2{margin-top:0}
+.dg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}.dg-k{flex:0 0 4em;font-weight:700;padding-top:10px}
+.dg-opt{flex:1 1 220px;display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--card)}
+.dg-opt.sm{flex-basis:150px}.dg-opt:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--card))}
+.dg-opt input[type=radio]{margin-top:4px;flex:none}
+@media (max-width:560px){.dg-row{gap:6px}.dg-k{flex-basis:100%;padding-top:0}.dg-opt{flex-basis:100%}.dg-opt.sm{flex:1 1 40%}.dg-opt.sm:last-child{flex-basis:100%}}.dg-opt span{display:flex;flex-direction:column;gap:2px}.dg-opt small{color:var(--muted,#888);font-size:.8rem;font-weight:400}
+.dg-opt .dy-num{margin:0 2px}
+.dybar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.dy-clock{font-variant-numeric:tabular-nums;font-weight:700}.dy-clock.late{color:#c0392b}
+.dy-submit{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0}
+.dyres{border-top:3px solid var(--seal)}.dyres h2{margin-top:0}
+.hvbox>.hvopen{display:none}.hvcount a{color:inherit}
+.nchoose{display:flex;flex-direction:column;gap:8px;width:100%}.nc-opts{display:flex;flex-wrap:wrap;gap:8px}
+.nc-opt{flex:1 1 220px;text-align:left;display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:inherit;cursor:pointer;font:inherit}
+.nc-opt:hover{border-color:var(--red)}.nc-opt.rec{border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--card))}
+.nc-opt small{color:var(--muted,#888);font-size:.8rem}.nc-rec{font-size:.7rem;font-weight:700;color:#fff;background:var(--red);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:1px}
+.nchoose .nc-cancel{align-self:flex-start}
+.hvfixw{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px 28px}.hvfixw[hidden]{display:none}.hvfixw .hvfix{resize:vertical;min-height:3.2em;font:inherit;line-height:1.6;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit}.hvfixw .hvfix{width:100%}
+.hvhelp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+.ptodo{margin-top:4px;font-size:.85rem;color:var(--muted,#888);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pfixed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.pfixin{flex:1 1 260px;min-width:0}
 .dydone{border-top:3px solid var(--ok)}.dydone h2{margin-top:0}
 .dyweak{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:var(--r,12px);padding:10px 14px;margin:0 0 14px}
 .dyweak summary{cursor:pointer}.dw-law{padding:8px 0;border-top:1px dashed var(--line);margin-top:8px}
@@ -1425,7 +1448,19 @@ async function draw() {
     html += `</section>`;
   }
   $('#pOut').innerHTML = html || '<p class="muted">這個篩選沒有考點</p>';
-  $$('#pOut .pt').forEach(li => li.onclick = e => { if (e.target.closest('.pdel')) return; if (quiz) li.classList.toggle('shown'); });
+  $$('#pOut .pt').forEach(li => li.onclick = e => { if (e.target.closest('.pdel, .ptodo, .pfixed')) return; if (quiz) li.classList.toggle('shown'); });
+  $$('#pOut .pfixbtn').forEach(b => b.onclick = async e => {       // 補寫「待補」的正確說法：帶入原句，改掉錯的幾個字
+    e.stopPropagation();
+    const r = await db.get('points', b.dataset.id); if (!r) return;
+    const w = b.closest('.ptodo');
+    w.outerHTML = `<div class="pfixed"><span class="muted small">把錯的地方改掉：</span><input class="pfixin" value="${esc(r.text)}"><button type="button" class="btn small primary pfixok">存</button><button type="button" class="btn small ghost pfixno">取消</button></div>`;
+    const li = $$('#pOut .pt').find(x => x.querySelector('.pfixin')), inp = li.querySelector('.pfixin');
+    inp.focus();
+    li.querySelector('.pfixno').onclick = ev => { ev.stopPropagation(); draw(); };
+    const ok = async () => { const v = inp.value.trim(); if (!v || v === r.text.trim()) { toast('還沒改到，請把錯的地方改掉'); inp.focus(); return; } r.fix = v; await db.put('points', r); toast('已補上正確說法'); draw(); };
+    li.querySelector('.pfixok').onclick = ev => { ev.stopPropagation(); ok(); };
+    inp.onkeydown = ev => { if (ev.key === 'Enter' && !ev.isComposing) ok(); };
+  });
   $$('#pOut .pdel').forEach(b => b.onclick = e => twoStep(e.target, '確定刪除', async () => {
     if (b.dataset.qn) { const r = await db.get('qmeta', b.dataset.id); if (r) { r.note = ''; r.tags = []; await db.put('qmeta', r); } }
     else await db.del('points', b.dataset.id);
@@ -1435,14 +1470,19 @@ async function draw() {
 function pointLi(p) {
   const src = `<span class="psrc">${esc(p.src?.label || p.label || '')}</span>`;
   const del = `<button type="button" class="pdel no-print" data-id="${esc(p.id)}"${p.kind === 'qnote' ? ' data-qn="1"' : ''} aria-label="刪除">✕</button>`;
+  // 自測模式：每一則先說清楚「要你做什麼」，點開後的答案也寫清楚（對／錯、正確說法、還沒寫的標「待補」）
+  const ask = t => quiz ? `<div class="pqz">${t}</div>` : '';
   if (p.kind === 'qnote') {
-    return `<li class="pt qa${quiz ? ' q' : ''}"><span class="pmark muted">題</span><div class="pbody"><div class="pq pre">${esc(p.q || '')}</div><div class="pa">→ ${esc(p.ans || '')}${p.note ? `<div class="pfix pre">${esc(p.note)}</div>` : ''}</div></div>${src}${del}</li>`;
+    return `<li class="pt qa${quiz ? ' q' : ''}"><span class="pmark muted">題</span><div class="pbody">${ask('題目筆記：先想想這題的重點')}<div class="pq pre">${esc(p.q || '')}</div><div class="pa">→ ${esc(p.ans || '')}${p.note ? `<div class="pfix pre">${esc(p.note)}</div>` : ''}</div></div>${src}${del}</li>`;
   }
   if (p.kind === 'card') {
-    return `<li class="pt qa${quiz ? ' q' : ''}"><span class="pmark muted">問</span><div class="pbody"><div class="pq">${esc(p.text)}</div><div class="pa">→ ${esc(p.answer || '')}${p.fix ? `<div class="pfix">${esc(p.fix)}</div>` : ''}</div></div>${src}${del}</li>`;
+    return `<li class="pt qa${quiz ? ' q' : ''}"><span class="pmark muted">問</span><div class="pbody">${ask('問答：答案是什麼？')}<div class="pq">${esc(p.text)}</div><div class="pa">→ ${esc(p.answer || '')}${p.fix ? `<div class="pfix">${esc(p.fix)}</div>` : ''}</div></div>${src}${del}</li>`;
   }
   const mark = p.truth ? '<b class="ok">✓</b>' : '<b class="no">✗</b>';
-  return `<li class="pt${quiz ? ' q' : ''}"><span class="pmark">${mark}</span><div class="pbody"><div class="pq">${esc(p.text)}</div>${!p.truth && p.fix ? `<div class="pa pfix">→ ${esc(p.fix)}</div>` : ''}</div>${src}${del}</li>`;
+  const verdict = quiz ? `<div class="pa">${p.truth ? '<b class="ok">✓ 這句是對的</b>' : p.fix ? `<b class="no">✗ 這句是錯的</b><div class="pfix">→ 正確說法：${esc(p.fix)}</div>` : '<b class="no">✗ 這句是錯的</b> <span class="muted small">（正確說法還沒寫，標「待補」）</span>'}</div>`
+    : (!p.truth && p.fix ? `<div class="pa pfix">→ ${esc(p.fix)}</div>` : '');
+  const todo = !p.truth && !p.fix ? `<div class="ptodo no-print"><span class="badge gray">待補</span> 還沒寫正確說法 <button type="button" class="btn small pfixbtn" data-id="${esc(p.id)}">補寫</button></div>` : '';
+  return `<li class="pt${quiz ? ' q' : ''}"><span class="pmark">${mark}</span><div class="pbody">${ask('判斷：這句對還是錯？錯的話，正確說法是什麼？')}<div class="pq">${esc(p.text)}</div>${verdict}${todo}</div>${src}${del}</li>`;
 }
 
 __M["points"] = { get classify() { return classify; }, get truths() { return truths; }, get all() { return all; }, get add() { return add; }, get forArticle() { return forArticle; }, get forQuestion() { return forQuestion; }, get mount() { return mount; }, get unmount() { return unmount; } };
@@ -1545,13 +1585,27 @@ function render(box, rec, getQ) {
   const has = rec && (rec.note || rec.tags?.length);
   const view = has ? `<div class="qnote"><div class="qn-tags">${(rec.tags || []).map(t => `<span class="ctag">${esc(t)}</span>`).join('')}</div>${rec.note ? `<div class="qn-text pre">${esc(rec.note)}</div>` : ''}</div>` : '';
   const due = rec?.review ? `<span class="muted small qn-due">${esc(nextText(rec))}</span>` : '';
-  box.innerHTML = `${causes}${view}<div class="row qn-bar"><button type="button" class="btn small qn-edit">${has ? '✎ 編輯題目筆記' : '✎ 題目筆記'}</button>${due}</div>`;
+  box.innerHTML = `${causes}${view}<div class="row qn-bar"><button type="button" class="btn small qn-edit">${has ? '✎ 編輯筆記' : '✎ 做筆記'}</button>${due}</div>`;
   box.querySelectorAll('.cause').forEach(b => b.onclick = async () => {
     const { p, q } = await getQ(box.dataset.pid, +box.dataset.no);
     const r = await ensure(p, q); r.cause = r.cause === b.dataset.c ? '' : b.dataset.c;
     await save(r); render(box, r, getQ);
   });
-  box.querySelector('.qn-edit').onclick = () => edit(box, rec, getQ);
+  box.querySelector('.qn-edit').onclick = () => choose(box, rec, getQ, has);
+}
+/** 「做筆記」：同一題有兩種記法，先問要用哪一種；題目有法條就推薦「收成考點」，沒有就推薦「寫自己的話」 */
+async function choose(box, rec, getQ, has) {
+  const hv = box.closest('.exq')?.querySelector('.hvbox .hvopen');
+  if (!hv || has) return edit(box, rec, getQ);               // 沒有收成功能的地方（例如複習頁），或已經有題目筆記：直接編輯
+  let law = false; try { const { q } = await getQ(box.dataset.pid, +box.dataset.no); law = !!(q.refs || []).length; } catch (e) {}
+  const bar = box.querySelector('.qn-bar');
+  const opt = (k, t, d, rec) => `<button type="button" class="nc-opt${rec ? ' rec' : ''}" data-nc="${k}"><b>${t}${rec ? '<span class="nc-rec">推薦</span>' : ''}</b><small>${d}</small></button>`;
+  bar.innerHTML = `<div class="nchoose"><span class="muted small">要怎麼記這題？</span>
+    <div class="nc-opts">${opt('hv', '把選項收成考點', '選項已經標好對錯，勾選要留下的句子；法科會自動歸到法條底下', law)}${opt('qn', '寫自己的話', '用自己的話寫重點、陷阱，貼觀念標籤；非法科、計算題適合', !law)}</div>
+    <button type="button" class="btn small ghost nc-cancel">取消</button></div>`;
+  bar.querySelector('[data-nc="hv"]').onclick = () => { render(box, rec, getQ); hv.click(); };
+  bar.querySelector('[data-nc="qn"]').onclick = () => edit(box, rec, getQ);
+  bar.querySelector('.nc-cancel').onclick = () => render(box, rec, getQ);
 }
 async function edit(box, rec, getQ) {
   const { p, q } = await getQ(box.dataset.pid, +box.dataset.no);
@@ -1755,6 +1809,8 @@ function status() {
   $('#exSt').innerHTML = `題庫共 ${IDX.papers.length.toLocaleString()} 份試卷・更新於 ${esc(IDX.updated)}・${src}・資料來源：考選部考畢試題`;
 }
 async function draw() {
+  // 每日一練、模擬考、錯題本記在網址上，重新整理或下次打開還是同一頁
+  try { const want = ['daily', 'mock', 'wrong'].includes(view) ? '#exam?view=' + view : '#exam'; if (/^#exam(\?view=\w+)?$/.test(location.hash) && location.hash !== want) history.replaceState(null, '', want); } catch (e) {}
   $('#tList').classList.toggle('primary', view === 'list');
   $('#tWrong').classList.toggle('primary', view === 'wrong');
   $('#tMock').classList.toggle('primary', view === 'mock');
@@ -2084,7 +2140,7 @@ async function bindHarvest(root) {
   boxes.forEach(box => {
     const n = all.filter(x => x.src?.paper === box.dataset.pid && x.src?.no === +box.dataset.no).length;
     const b = box.querySelector('.hvopen');
-    if (n) b.textContent = `✎ 收成筆記（已收 ${n} 個考點）`;
+    if (n && !box.querySelector('.hvcount')) b.insertAdjacentHTML('afterend', ` <span class="muted small hvcount">這題已收 ${n} 個考點・<a href="#points">到考點綱要看</a></span>`);
     b.onclick = () => openHarvest(box);
   });
 }
@@ -2115,23 +2171,25 @@ async function openHarvest(box) {
       const k = 'ABCDE'[i], t = tr[k], def = letters.includes(k);
       return `<div class="hvopt"><label class="hvrow"><input type="checkbox" class="hvchk" data-k="${k}"${def ? ' checked' : ''}>
           <b class="${t ? 'ok' : 'no'}">${t ? '✓' : '✗'}</b><span class="hvtxt">${esc(o)}</span></label>
-        ${t ? '' : `<input class="hvfix" data-k="${k}" placeholder="✗ 這句錯在哪？用自己的話寫出正確說法（必填）"${def ? '' : ' hidden'}>`}</div>`;
+        ${t ? '' : `<div class="hvfixw" data-k="${k}"${def ? '' : ' hidden'}><span class="muted small">把錯的地方改掉，改成正確的說法（通常改幾個字就好；不會改也可以先存，之後再補）</span><textarea class="hvfix" data-k="${k}" rows="2" data-orig="${esc(o)}">${esc(o)}</textarea></div>`}</div>`;
     }).join('');
   }
   box.innerHTML = `<div class="harvest">
     <div class="hv-h"><b>收成筆記</b><span class="muted small">${kind === 'card' ? '這題會存成一張問答卡' : `題目問${kind === 'neg' ? '「錯誤」' : '「正確」'}，各選項已自動標出對錯。勾選要留下的句子，預設是答案那一句。`}</span></div>
-    ${rows}${artSel}${conSel}
+    ${rows}${(() => { const rr = box.closest('.exq')?.querySelector('.refrow'); return rr && rr.querySelector('.lawchip') ? `<div class="hvhelp"><span class="muted small">不確定怎麼改？先看相關條文：</span>${rr.innerHTML.replace(/^\s*相關[^：]*：/, '')}</div>` : ''; })()}${artSel}${conSel}
     <div class="row"><button type="button" class="btn primary small hvsave">存成考點</button><button type="button" class="btn small ghost hvcancel">取消</button><span class="hvmsg small"></span></div></div>`;
   const sel = box.querySelector('.hvsel'), other = box.querySelector('.hvother');
   sel.onchange = () => { other.hidden = sel.value !== '__other'; if (!other.hidden) other.focus(); };
-  const check = () => {                                   // ✗ 且勾選的，一定要寫改正
-    let ok = box.querySelectorAll('.hvchk:checked').length > 0;
+  const fixed = fx => fx && fx.value.trim() && fx.value.trim() !== (fx.dataset.orig || '').trim() ? fx.value.trim() : '';
+  const check = () => {                                   // 不擋存檔：✗ 沒改的會存成「待補」，之後在考點頁補寫
+    const ok = box.querySelectorAll('.hvchk:checked').length > 0;
+    let todo = 0;
     box.querySelectorAll('.hvchk').forEach(c => {
-      const fx = box.querySelector(`.hvfix[data-k="${c.dataset.k}"]`);
-      if (fx && !c.dataset.card) { fx.hidden = !c.checked; if (c.checked && !fx.value.trim()) ok = false; }
+      const w = box.querySelector(`.hvfixw[data-k="${c.dataset.k}"]`), fx = box.querySelector(`.hvfix[data-k="${c.dataset.k}"]`);
+      if (w && !c.dataset.card) { w.hidden = !c.checked; if (c.checked && !fixed(fx)) todo++; }
     });
     box.querySelector('.hvsave').disabled = !ok;
-    box.querySelector('.hvmsg').textContent = ok ? '' : (box.querySelectorAll('.hvchk:checked').length ? '打 ✗ 的句子要先寫出正確說法' : '至少勾一句');
+    box.querySelector('.hvmsg').textContent = !ok ? '至少勾一句' : todo ? `有 ${todo} 句 ✗ 還沒改，會先存成「待補」，之後可以在考點頁補寫` : '';
   };
   box.querySelectorAll('.hvchk, .hvfix').forEach(el => el.addEventListener('input', check));
   check();
@@ -2151,12 +2209,12 @@ async function openHarvest(box) {
     } else {
       box.querySelectorAll('.hvchk:checked').forEach(c => {
         const k = c.dataset.k, fx = box.querySelector(`.hvfix[data-k="${k}"]`);
-        list.push({ kind: 'stmt', text: q.opts['ABCDE'.indexOf(k)], truth: tr[k], fix: fx ? fx.value.trim() : '', artId, lawName, concept, subject, src });
+        list.push({ kind: 'stmt', text: q.opts['ABCDE'.indexOf(k)], truth: tr[k], fix: tr[k] ? '' : fixed(fx), artId, lawName, concept, subject, src });
       });
     }
     await P.add(list);
     toast(`已收進 ${list.length} 個考點`);
-    box.innerHTML = `<button type="button" class="btn small hvopen">✎ 收成筆記</button> <a class="small" href="#points">到考點綱要看 →</a>`;
+    box.innerHTML = `<button type="button" class="btn small hvopen">✎ 收成筆記</button>`;
     bindHarvest(box.parentElement);
   };
 }
@@ -2831,7 +2889,10 @@ function loadHandFont() {                          // 手寫感字形，打開�
   l.href = 'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap';
   document.head.appendChild(l);
 }
-const isComp = (p, e) => /作文|國文/.test(p.subject || '') || /為題|作文一篇|文長|字數|短文/.test(e.text);
+// 國文作文、短文才用稿紙；外國文、英文作文（題目大多是英文）不用，否則英文字母會被轉成全形
+const FOREIGN = /^\s*(外國文|英文|日文|德文|法文|韓文|俄文|西班牙文|葡萄牙文|義大利文|荷蘭文|越南文|泰文|印尼文|阿拉伯文|馬來文|緬甸文|柬埔寨文|土耳其文|波蘭文|捷克文|蒙古文)/;
+const latinHeavy = t => (String(t).match(/[A-Za-z]/g) || []).length > (String(t).match(/[\u4e00-\u9fff]/g) || []).length;
+const isComp = (p, e) => !FOREIGN.test(p.subject || '') && !latinHeavy(e.text) && (/^\s*國文|作文/.test(p.subject || '') || /為題|作文一篇|文長|字數|短文/.test(e.text));
 function compTitle(t) {
   const m = t.match(/以\s*[「『]([^」』]{1,24})[」』]\s*為題/) || t.match(/題目[：:]\s*[「『]?([^」』\n，。；]{1,24})/);
   return m ? m[1].trim() : '';
@@ -3088,6 +3149,7 @@ async function ensureToday(plan) {
   const today = dateStr();
   if (plan.day === today) return false;
   plan.batch = (plan.batch || []).filter(x => !x.k).map(x => ({ key: x.key }));   // 昨天沒做完的帶到今天
+  plan.sess = null;
   plan.day = today;
   await absorbNew(plan);
   if (plan.goal) plan.n = paceN(plan, today);
@@ -3225,16 +3287,24 @@ async function draw() {
   const pctAll = total ? Math.round(did / total * 100) : 0;
   const daysLeft = Math.ceil((total - did) / plan.n);
   const allDone = list.length && list.every(x => x.it.k), roundEnd = plan.pos >= total && allDone;
+  const todo = list.filter(x => !x.it.k);
+  const sess = plan.sess && plan.sess.day === plan.day && !plan.sess.done ? plan.sess : null;
+  const gate = todo.length > 0 && !sess;                     // 今天（或「再來幾題」）還沒開始：先選對答案方式和計時
+  const sheet = sess?.mode === 'sheet';
+  const lastRes = plan.sess && plan.sess.day === plan.day && plan.sess.res ? plan.sess.res : null;
   out.innerHTML = `${tabs()}
-    <div class="card dyhead"><div class="dy-top"><h2>每日一練・${esc(plan.subj)}</h2><span class="muted small">${esc(plan.span || '')}${plan.lvx?.length ? `・不含 ${esc(plan.lvx.join('、'))}` : ''}・每天 ${plan.n} 題${plan.round > 1 ? `・第 ${plan.round} 輪` : ''}</span></div>
+    <div class="card dyhead"><div class="dy-top"><h2>每日一練・${esc(plan.subj)}</h2><span class="muted small">${esc(plan.span || '')}${plan.lvx?.length ? `・不含 ${esc(plan.lvx.join('、'))}` : ''}・每天 <input type="number" id="dyN2" class="dy-num dy-inline" min="1" max="500" value="${plan.n}" inputmode="numeric" title="改每天的題數，打完按 Enter" aria-label="每天幾題"> 題${plan.round > 1 ? `・第 ${plan.round} 輪` : ''}</span></div>
       <div class="dy-bar"><i style="width:${pctAll}%"></i></div>
       <div class="dy-stat"><span>題庫 <b>${fmtN(did)}</b> / ${fmtN(total)} 題（${pctAll}%）</span><span>今天 <b>${doneToday}</b> / ${plan.batch.length} 題${doneToday ? `・答對 ${rightToday}` : ''}</span>${roundEnd ? '' : plan.goal ? `<span class="muted">目標 ${plan.goal.slice(5).replace('-', '/')} 掃完・還有 ${Math.max(0, dayDiff(dateStr(), plan.goal) + 1)} 天</span>` : daysLeft > 0 ? `<span class="muted">照每天 ${plan.n} 題，大約 ${daysLeft} 天做完一輪</span>` : ''}</div>
-      <details class="dy-set"><summary class="muted small">調整</summary><div class="row">
-        <label class="small">每天 <input type="number" id="dyN2" class="dy-num" min="1" max="500" value="${plan.n}" inputmode="numeric"> 題</label>
-        <label class="small">或在<input type="date" id="dyGoal" value="${esc(plan.goal || '')}" min="${dateStr()}">前掃完</label>
+      <details class="dy-set"><summary class="muted small">更多設定</summary><div class="row">
+        <label class="small">改成在<input type="date" id="dyGoal" value="${esc(plan.goal || '')}" min="${dateStr()}">前掃完</label>
         <button type="button" class="btn small ghost" id="dyDel">刪除這科的每日一練</button></div></details></div>
     ${await weakHtml(plan, allDone)}
-    ${list.map((x, i) => `<div class="dyq" data-i="${i}">${EX.qBlock(x.q, x.it.k || undefined, x.it.k ? '' : EX.pendingOf(x.p.id, x.q.no), { pid: x.p.id, src: x.p.source, head: qHead(x.it, i, list.length, x.p) })}</div>`).join('')}
+    ${lastRes ? resHtml(lastRes) : ''}
+    ${gate ? gateHtml(todo.length, !!lastRes) : ''}
+    ${sess && todo.length ? sessBar(sess, list) : ''}
+    ${(gate ? list.filter(x => x.it.k) : list).map(x => { const i = list.indexOf(x); return `<div class="dyq" data-i="${i}">${EX.qBlock(x.q, x.it.k || undefined, x.it.k ? '' : (sheet ? x.it.sel || EX.pendingOf(x.p.id, x.q.no) : EX.pendingOf(x.p.id, x.q.no)), { pid: x.p.id, src: x.p.source, head: qHead(x.it, i, list.length, x.p) })}</div>`; }).join('')}
+    ${sess && sheet && todo.length ? `<div class="score dy-submit">已作答 ${todo.filter(x => x.it.sel).length} / ${todo.length} 題 <button class="btn primary" id="dySubmit2" type="button">交卷，看答案</button></div>` : ''}
     ${roundEnd ? `<div class="card dydone"><h2>第 ${plan.round} 輪做完了 🎉</h2><p>這科歷屆 ${fmtN(total)} 題全部做過一次。${plan.wrong.length ? `這一輪答錯過 ${fmtN(plan.wrong.length)} 題。` : ''}</p>
         <div class="row">${plan.wrong.length ? `<button class="btn primary" id="dyWrong" type="button">第 ${plan.round + 1} 輪只練錯過的 ${fmtN(plan.wrong.length)} 題</button>` : ''}<button class="btn${plan.wrong.length ? '' : ' primary'}" id="dyRound" type="button">全部重新洗牌，再來一輪</button></div></div>`
     : allDone ? `<div class="card dydone"><h2>今天的 ${plan.batch.length} 題做完了</h2><p>答對 ${rightToday} 題（${Math.round(rightToday / plan.batch.length * 100)}%）。${rightToday < plan.batch.length ? '錯的已經收進錯題本，也排進了複習。' : ''}</p>
@@ -3246,7 +3316,7 @@ async function draw() {
   $('#dyN2').onchange = async e => { const n = clampN(e.target.value); if (!n) { e.target.value = plan.n; toast('請打 1～500 之間的數字'); return; } plan.goal = ''; plan.n = n; await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); await save(data); draw(); toast(`改成每天 ${n} 題`); };
   $('#dyN2').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   $('#dyDel').onclick = e => twoStep(e.target, `確定刪除「${plan.subj}」的每日一練？（作答紀錄、錯題本不受影響）`, async () => { data.plans = data.plans.filter(p => p !== plan); plan = data.plans[0] || null; data.cur = plan?.id || ''; await save(data); plan ? draw() : setup(); });
-  const more = async () => { const n = clampN($('#dyMoreN').value); if (!n) { toast('請打 1～500 之間的數字'); $('#dyMoreN').focus(); return; } $('#dyMore').disabled = true; await fill(plan, n); await save(data); draw(); };
+  const more = async () => { const n = clampN($('#dyMoreN').value); if (!n) { toast('請打 1～500 之間的數字'); $('#dyMoreN').focus(); return; } $('#dyMore').disabled = true; await fill(plan, n); plan.sess = null; await save(data); draw(); };
   $('#dyMore')?.addEventListener('click', more);
   $('#dyMoreN')?.addEventListener('keydown', e => { if (e.key === 'Enter') more(); });
   $('#dyRound')?.addEventListener('click', () => newRound(false));
@@ -3254,13 +3324,13 @@ async function draw() {
   $$('.dyq', out).forEach(w => {
     const x = list[+w.dataset.i];
     EX.bindAnswer(w, () => draw(), async (p, q, k) => {
-      await EX.answer(p, q, k);
-      x.it.k = k; x.it.ok = EX.isCorrect(q, k);
-      if (!x.it.ok && !plan.wrong.includes(x.it.key)) plan.wrong.push(x.it.key);
-      const lg = plan.log[plan.day] ??= { n: 0, right: 0 }; lg.n++; lg.right += x.it.ok ? 1 : 0;
+      if (sheet && !x.it.k) { x.it.sel = k; await save(data); return; }      // 整卷：先記下選的，交卷才對答案
+      await grade(x, k);
+      if (sess && !plan.batch.some(it => !it.k)) { sess.done = true; sess.res = { mode: 'each', n: sess.n, right: plan.batch.filter(it => it.ok && it.s === sess.id).length, used: usedMin(sess) }; }
       await save(data);
     });
   });
+  bindGate(); bindSess(sess, list);
 }
 async function newRound(onlyWrong) {
   const keys = onlyWrong ? plan.wrong.slice() : plan.order.slice();
@@ -3269,6 +3339,90 @@ async function newRound(onlyWrong) {
   toast(onlyWrong ? `第 ${plan.round} 輪：只練錯過的 ${fmtN(keys.length)} 題` : `第 ${plan.round} 輪：重新洗牌`);
 }
 
+
+/* ---------- 對答案方式（逐題／整卷）與計時 ---------- */
+// 每次開始做（今天的第一批，或按「再來幾題」之後），先選一次；上次的選擇會記住當預設。
+// plan.sess：{ id, day, mode:'each'|'sheet', timer:'off'|'up'|'limit', limit:分鐘, start, n, done, res }
+const usedMin = s => Math.max(1, Math.round((Date.now() - s.start) / 60000));
+const fmtClock = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+async function grade(x, k) {
+  await EX.answer(x.p, x.q, k);
+  x.it.k = k; x.it.ok = EX.isCorrect(x.q, k); x.it.s = plan.sess?.id; delete x.it.sel;
+  if (!x.it.ok && !plan.wrong.includes(x.it.key)) plan.wrong.push(x.it.key);
+  const lg = plan.log[plan.day] ??= { n: 0, right: 0 }; lg.n++; lg.right += x.it.ok ? 1 : 0;
+}
+function gateHtml(n, after) {
+  const mode = plan.mode || 'each', timer = plan.timer || 'off', lim = plan.limit || Math.max(1, Math.ceil(n * 1.2));
+  return `<div class="card dygate"><h2>${after ? `還有 ${n} 題沒寫，要繼續做嗎？` : `準備開始：${n} 題`}</h2>
+    <div class="dg-row"><span class="dg-k">對答案</span>
+      <label class="dg-opt"><input type="radio" name="dgMode" value="each"${mode === 'each' ? ' checked' : ''}><span><b>逐題</b><small>做一題、看一題答案，邊做邊訂正</small></span></label>
+      <label class="dg-opt"><input type="radio" name="dgMode" value="sheet"${mode === 'sheet' ? ' checked' : ''}><span><b>整卷</b><small>全部做完按「交卷」，才一起對答案，像真的考試</small></span></label></div>
+    <div class="dg-row"><span class="dg-k">計時</span>
+      <label class="dg-opt sm"><input type="radio" name="dgTimer" value="off"${timer === 'off' ? ' checked' : ''}><span><b>不計時</b></span></label>
+      <label class="dg-opt sm"><input type="radio" name="dgTimer" value="up"${timer === 'up' ? ' checked' : ''}><span><b>計時</b><small>看自己用了多久</small></span></label>
+      <label class="dg-opt sm"><input type="radio" name="dgTimer" value="limit"${timer === 'limit' ? ' checked' : ''}><span><b>限時 <input type="number" id="dgLim" class="dy-num" min="1" max="600" value="${lim}" inputmode="numeric"> 分鐘</b><small>預設每題 1.2 分鐘；整卷時間到會自動交卷</small></span></label></div>
+    <button class="btn primary" id="dgGo" type="button">開始作答</button></div>`;
+}
+function bindGate() {
+  const go = $('#dgGo', out); if (!go) return;
+  $('#dgLim', out)?.addEventListener('focus', () => { $('input[name=dgTimer][value=limit]', out).checked = true; });
+  go.onclick = async () => {
+    const mode = $('input[name=dgMode]:checked', out)?.value || 'each', timer = $('input[name=dgTimer]:checked', out)?.value || 'off';
+    let limit = 0;
+    if (timer === 'limit') { limit = Math.round(+$('#dgLim', out).value); if (!(limit > 0 && limit <= 600)) { toast('限時請打 1～600 分鐘'); $('#dgLim', out).focus(); return; } plan.limit = limit; }
+    plan.mode = mode; plan.timer = timer;
+    const n = plan.batch.filter(it => !it.k).length;
+    plan.sess = { id: 's' + Date.now().toString(36), day: plan.day, mode, timer, limit, start: Date.now(), n, done: false };
+    await save(data); window.scrollTo({ top: out.getBoundingClientRect().top + scrollY - 10 }); draw();
+  };
+}
+function sessBar(sess, list) {
+  const todo = list.filter(x => !x.it.k), sel = todo.filter(x => x.it.sel).length;
+  return `<div class="mockbar sticky dybar"><b>${sess.mode === 'sheet' ? '整卷作答' : '逐題作答'}</b>
+    <span class="muted small">${sess.mode === 'sheet' ? `已作答 ${sel} / ${todo.length} 題・交卷才對答案` : `還有 ${todo.length} 題`}</span>
+    ${sess.timer !== 'off' ? '<span id="dyClock" class="dy-clock">…</span>' : ''}
+    ${sess.mode === 'sheet' ? '<button class="btn small primary" id="dySubmit" type="button">交卷</button>' : ''}
+    <button class="btn small ghost" id="dyRestart" type="button" title="重新選對答案方式和計時">換方式</button></div>`;
+}
+let tickT = null, confirmAt = 0;
+function bindSess(sess, list) {
+  clearInterval(tickT);
+  if (!sess) return;
+  const submit = async auto => {
+    const todo = list.filter(x => !x.it.k), left = todo.filter(x => !x.it.sel).length;
+    if (!auto && left && Date.now() - confirmAt > 4000) { confirmAt = Date.now(); toast(`還有 ${left} 題沒寫，再按一次「交卷」就交出去（沒寫的留到下次）`); return; }
+    clearInterval(tickT);
+    let right = 0, n = 0;
+    for (const x of todo) if (x.it.sel) { await grade(x, x.it.sel); n++; right += x.it.ok ? 1 : 0; }
+    sess.done = true; sess.res = { mode: 'sheet', n, right, skipped: todo.length - n, used: usedMin(sess), limit: sess.limit, auto: !!auto };
+    await save(data); window.scrollTo({ top: out.getBoundingClientRect().top + scrollY - 10 }); draw();
+    if (auto) toast('時間到，已經自動交卷');
+  };
+  $('#dySubmit', out)?.addEventListener('click', () => submit(false));
+  $('#dySubmit2', out)?.addEventListener('click', () => submit(false));
+  $('#dyRestart', out)?.addEventListener('click', e => twoStep(e.target, '重新選對答案的方式和計時？（已經對過答案的題目不受影響）', async () => { plan.batch.forEach(it => delete it.sel); plan.sess = null; await save(data); draw(); }));
+  if (sess.timer === 'off') return;
+  let warned = false;
+  const upd = () => {
+    const el = $('#dyClock', out); if (!el || !out.isConnected) { clearInterval(tickT); return; }
+    const used = (Date.now() - sess.start) / 1000, left = sess.limit * 60 - used;
+    if (sess.timer === 'limit') {
+      el.textContent = left > 0 ? `剩 ${fmtClock(left)}` : `超時 ${fmtClock(-left)}`;
+      el.classList.toggle('late', left < 300);
+      if (left <= 0) {
+        if (sess.mode === 'sheet') { clearInterval(tickT); submit(true); return; }
+        if (!warned) { warned = true; toast('時間到了！可以繼續做完，看看超時多少'); }
+      }
+    } else el.textContent = `已用 ${fmtClock(used)}`;
+  };
+  upd(); tickT = setInterval(upd, 1000);
+}
+function resHtml(r) {
+  const pct = r.n ? Math.round(r.right / r.n * 100) : 0;
+  return `<div class="card dyres"><h2>${r.mode === 'sheet' ? '整卷成績' : '這一回的成績'}</h2>
+    <div class="mr-big"><b>${r.right}</b> / ${r.n} 題（${pct}%）</div>
+    <p class="muted small">用了 ${r.used} 分鐘${r.limit ? `（限時 ${r.limit} 分鐘${r.auto ? '，時間到自動交卷' : ''}）` : ''}。${r.skipped ? `沒寫的 ${r.skipped} 題留到下一次。` : ''}${r.right < r.n ? '答錯的已經收進錯題本，也排進了複習；下面每一題都看得到正確答案。' : ''}</p></div>`;
+}
 /* ---------- 首頁卡片 ---------- */
 async function homeCard(box) {
   const d = await load();
