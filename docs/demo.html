@@ -1830,8 +1830,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.9 封測版・2026-12-01 18:00';
+window.LIUFA_VERSION = '0.9.1 封測版・2026-12-01 20:30';
 window.LIUFA_LOG = [
+  ['12/01 晚上', ['大法官解釋補齊：釋字第 1～813 號全文、爭點、理由書都能查']],
   ['12/01 下午', ['新增郵局題庫（中華郵政職階人員甄試 111～115 年，16 份、810 題）：可作答、每日一練、題組附原文，國文短文寫作可以用作文紙練；郵政三法、洗錢防制法的條文會標出考過幾次',
              '郵局的題目大多沒寫條號，由題目內容比對推定是哪一條']],
   ['12/01', ['作文・申論練習：從考古題隨機抽題，用國考試卷格式寫（寫爭點／練整題／作文）',
@@ -2638,7 +2639,7 @@ function index() {
 }
 async function one(n) {
   const k = 'jyi:' + n, b = await base();
-  if (b) try { const r = await tfetch(b + `t/${n}.json`); if (r.ok) { const d = await r.json(); db.setSetting(k, d); return d; } } catch (e) {}
+  if (b) try { const r = await tfetch(b + `c/${Math.floor((n - 1) / 50)}.json`); if (r.ok) { const d = (await r.json())[n]; if (d) { db.setSetting(k, d); return d; } } } catch (e) {}
   return db.getSetting(k, null);
 }
 /** 考過幾題：{n, inf, items:[{pid, no, inf}]}（新的在前） */
@@ -2691,7 +2692,7 @@ async function mountPage(box, n) {
     ${r2.length ? `<details class="refrow"><summary>理由書另外提到的條文（${r2.length}）</summary>${r2.map(lawChip).join('')}</details>` : ''}
     <div class="row jyi-nav">${n > 1 ? `<button type="button" class="btn small" data-jn="${n - 1}">◀ 釋字${n - 1}</button>` : ''}${n < MAX ? `<button type="button" class="btn small" data-jn="${n + 1}">釋字${n + 1} ▶</button>` : ''}
       <a class="small" href="${esc(d?.url || OFFICIAL(n))}" target="_blank" rel="noopener">憲法法庭網站原文 ↗</a></div>
-    <p class="muted small">資料來源：憲法法庭網站（司法院），依司法院網站資料開放宣告使用。</p></article>`;
+    <p class="muted small">資料來源：司法院大法官解釋原文（依著作權法第 9 條不受著作權保護），文字取自維基文庫轉錄並經整理；正式內容以憲法法庭網站為準。</p></article>`;
   $$('[data-jn]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '釋字' + b.dataset.jn })));
   mountFreq($('#jyiFreq', box), n).catch(() => {});
 }
