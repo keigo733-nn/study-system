@@ -21,12 +21,20 @@ class JyiInferer:
         from sklearn.feature_extraction.text import TfidfVectorizer
         idx = json.load(open(os.path.join(jyi_dir, 'index.json'), encoding='utf-8'))
         self.nos, docs = [], []
+        chunks = {}
         for it in idx['items']:
-            f = os.path.join(jyi_dir, 't', f"{it['no']}.json")
-            try:
-                d = json.load(open(f, encoding='utf-8'))
-            except (OSError, ValueError):
-                continue
+            k = (it['no'] - 1) // 50          # 網站上的資料：c/<k>.json，每 50 號一包
+            if k not in chunks:
+                try:
+                    chunks[k] = json.load(open(os.path.join(jyi_dir, 'c', f'{k}.json'), encoding='utf-8'))
+                except (OSError, ValueError):
+                    chunks[k] = {}
+            d = chunks[k].get(str(it['no']))
+            if d is None:                      # 舊格式：t/<號次>.json
+                try:
+                    d = json.load(open(os.path.join(jyi_dir, 't', f"{it['no']}.json"), encoding='utf-8'))
+                except (OSError, ValueError):
+                    continue
             t = re.sub(r'\s+', '', (d.get('issue', '') + d.get('issue', '') + d.get('text', '')))   # 爭點加重
             if len(t) > 10:
                 self.nos.append(it['no']); docs.append(t)

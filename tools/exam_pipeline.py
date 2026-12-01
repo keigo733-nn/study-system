@@ -235,8 +235,8 @@ def write_artfreq(out_dir, paper_ids):
                     explicit.setdefault((arr[i], arr[i + 1]), []).append(int(n))
             out['jyi_inf'], out['jyi_check'] = infer_jyi_freq(paper_ids, load, JYI_DIR, explicit)
             print('推定大法官解釋：', sum(len(v) // 2 for v in out['jyi_inf'].values()), '題；驗證', out['jyi_check'])
-        except ImportError:
-            pass
+        except Exception as e:   # 推定失敗不要拖垮整個題庫更新
+            print('推定大法官解釋略過：', e)
     # 推定：題目沒寫條號，但題幹＋正確答案跟某一條的文字很像（見 infer_articles.py）
     try:
         from infer_articles import infer_freq
