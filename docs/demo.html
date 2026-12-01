@@ -450,6 +450,24 @@ h1,.ntitle,.sec{font-family:var(--display)}
 .btn.primary,.btn.primary:hover,.segb.on,.cause.on,.nav-n,.gsteps li.next .gnum{color:var(--on-accent)}
 .gsteps li.done .gnum{background:var(--ok);color:var(--on-accent)}
 .cd-n,.countdown .big{color:var(--seal)}
+
+/* 每日一練 */
+.dtabs{margin-bottom:10px}
+.dyhead .dy-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.dyhead h2{margin:0}
+.dy-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 8px}.dy-bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+.dy-stat{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem}.dy-stat b{color:var(--red);font-size:1.1rem}
+.dy-set{margin-top:8px}.dy-set .row{margin-top:6px;gap:10px}.dy-set input[type=date]{margin:0 4px}
+.dy-total{margin:6px 0}.dy-lv{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.dy-sum{margin:6px 0 0}
+.dy-pace{border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:8px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.dy-pace legend{font-weight:700;padding:0 4px}.dy-pace select,.dy-pace input{margin:0 4px}
+.dydone{border-top:3px solid var(--ok)}.dydone h2{margin-top:0}
+.dyweak{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:var(--r,12px);padding:10px 14px;margin:0 0 14px}
+.dyweak summary{cursor:pointer}.dw-law{padding:8px 0;border-top:1px dashed var(--line);margin-top:8px}
+.dw-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.dw-map{margin-left:auto;font-size:.85rem;color:var(--red)}
+.dw-arts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dylist li{display:flex;justify-content:space-between;gap:8px}
+/* 首頁多一點白紙書房的溫度：卡片標題前的印章橘短線、今天格子用印章色，不影響讀題和法條頁 */
+body[data-page=home] #view .card>h2::before{content:"";display:inline-block;width:4px;height:.95em;border-radius:2px;background:var(--seal);margin-right:9px;vertical-align:-.1em}
+body[data-page=home] #view .card{border-top:3px solid color-mix(in srgb,var(--seal) 22%,var(--line))}
 .card.alert{border-color:var(--seal);background:var(--seal-soft)}
 input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)}
 /* 風格挑選 */
@@ -625,6 +643,90 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .jyi-list li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
 .jyi-i{flex:1 1 100%;font-size:.86rem;color:var(--sub,#666)}
 .jyi-guess:empty{display:none}.jyi-guess{margin-left:6px}
+
+/* 模擬考 */
+.mockhub .mform{display:grid;gap:10px;max-width:640px}
+.mockhub label{display:grid;gap:4px;font-size:.9rem}
+.mockhub label.chk{display:flex;gap:6px;align-items:center}
+.mockhub .row{display:flex;flex-wrap:wrap;gap:10px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.mchips .chip.on{background:var(--red,#c2362a);color:#fff;border-color:transparent}
+.mockbar.sticky{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+#mkClock{font-variant-numeric:tabular-nums;font-weight:700}#mkClock.late{color:var(--red,#c2362a)}
+.mstat{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 6px;font-size:.9rem}.mstat b{font-size:1.1rem}.mstat .up{color:#3a8a4a}.mstat .down{color:var(--red,#c2362a)}
+.mtrend{width:100%;height:auto;max-height:170px;margin:4px 0 8px}
+.mtrend .tg{stroke:var(--line,#ddd);stroke-width:1}.mtrend .tl{font-size:11px;fill:var(--sub,#888)}
+.mtrend .tline{fill:none;stroke:var(--red,#c2362a);stroke-width:2.5;stroke-linejoin:round}.mtrend .tdot{fill:var(--red,#c2362a)}.mtrend .tv{font-size:13px;font-weight:700;fill:var(--red,#c2362a)}
+.mtable{width:100%;border-collapse:collapse;font-size:.88rem}.mtable th,.mtable td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+@media (max-width:600px){.mtable th:last-child,.mtable td:last-child{display:none}}
+
+/* 申論：寫爭點（申論試卷紙） */
+.essay-tools{margin-top:8px}.ebar{gap:8px;align-items:center;flex-wrap:wrap}
+.esheet{margin-top:8px}
+.esheet-paper{--lh:32px;background:light-dark(#fffdf7,#1f1d19);color:light-dark(#222,#e8e4da);border:1px solid light-dark(#cfc6b4,#4a463e);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08);position:relative;padding:0 0 10px}
+.esheet-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:8px 14px 8px 52px;border-bottom:2px solid light-dark(#b9ad96,#5d574c);font-size:.9rem}
+.esheet-head b{letter-spacing:.3em}
+.eclock{font-variant-numeric:tabular-nums;font-weight:700}.eclock.late{color:var(--red,#c2362a)}
+.esheet-ta,.esheet-ro{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:transparent;color:inherit;font:16px/var(--lh) "Noto Serif TC","Songti TC","PMingLiU",serif;
+  padding:0 14px 0 52px;min-height:calc(var(--lh)*10);white-space:pre-wrap;
+  background-image:linear-gradient(90deg,transparent 40px,light-dark(rgba(194,54,42,.45),rgba(214,110,100,.4)) 40px,light-dark(rgba(194,54,42,.45),rgba(214,110,100,.4)) 41px,transparent 41px),
+    repeating-linear-gradient(transparent 0,transparent calc(var(--lh) - 1px),light-dark(#d8cfbd,#3d3a34) calc(var(--lh) - 1px),light-dark(#d8cfbd,#3d3a34) var(--lh));
+  background-attachment:local}
+.esheet-ta::placeholder{color:light-dark(#b8ae9c,#6b665c);opacity:1}
+.esheet-ro{min-height:0;padding-bottom:4px}
+.esheet-ta,.esheet-ro{font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif!important;font-size:17px!important}
+.ccount.late{color:#c0392b;font-weight:700}
+.cpaper{--cell:28px;--cols:13;--gl:light-dark(#5a4f40,#8a8172)}
+.cgrid{padding:0}
+.cgrid-ta{display:block;width:calc(var(--cell) * var(--cols));max-width:100%;box-sizing:content-box;border:0;outline:0;resize:none;margin:0;
+  padding:0 0 0 calc(var(--cell) * .11);background-color:transparent;color:inherit;
+  font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif;font-size:calc(var(--cell) * .78);letter-spacing:calc(var(--cell) * .22);
+  line-height:var(--cell);word-break:break-all;line-break:anywhere;overflow-wrap:anywhere;white-space:pre-wrap;overflow:hidden;
+  background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);
+  background-size:var(--cell) var(--cell);background-position:-1px -1px;
+  margin-left:calc(var(--cell) * -.11)}
+.cgrid{overflow:hidden}
+
+.cgrid{overflow:visible!important}
+.cpage span{right:auto!important;left:-40px;width:26px;top:4px!important;background:none!important;writing-mode:vertical-rl;text-align:center;letter-spacing:.1em;padding:0!important;font-size:.62rem!important}
+@media (max-width:520px){.cpage span{left:-28px;width:20px}}
+.cpage span{text-orientation:upright;white-space:nowrap;height:5em;line-height:1}
+@media (max-width:520px){.cpage span{left:-25px!important}}
+
+.cgrid{position:relative}
+.cgrid-ta{background-image:linear-gradient(to bottom,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,transparent 3px,light-dark(#fff,#1e1d1b) 3px),linear-gradient(to right,var(--gl) 1px,transparent 1px)!important;
+  background-size:100% var(--cell),100% 6px,var(--cell) 100%!important;background-position:0 -1px,0 0,-1px 0!important}
+.cpage{position:absolute;left:0;right:0;height:0;border-top:3px double var(--gl);pointer-events:none}
+.cpage span{position:absolute;right:0;top:-1.6em;font-size:.65rem;padding:0 4px;background:light-dark(#fff,#1e1d1b);color:light-dark(#3a342b,#b9b2a4)}
+
+.esheet-paper.real{max-width:640px;margin-inline:auto}
+.esheet>.esheet-head{max-width:640px;margin-inline:auto}
+.esheet-paper.real .esheet-ta{font-size:var(--efs,17px)!important;letter-spacing:0}
+
+.esheet-score{justify-content:flex-start!important;align-items:center!important}
+.esheet-ta:focus,.esheet-ta:focus-visible,.cgrid-ta:focus,.cgrid-ta:focus-visible{outline:0!important;box-shadow:none!important;border-color:transparent}
+.esheet-lines:focus-within{border-color:light-dark(#2f6f57,#7fc3a2)}
+@media (max-width:520px){.esheet-paper .esheet-hint{height:auto!important;min-height:var(--lh);line-height:1.45!important;white-space:normal!important;padding:6px 8px;font-size:.66rem}}
+
+.esheet>.esheet-head{border:0;padding:4px 2px 6px}
+.esheet-paper.real{--lh:34px;background:light-dark(#fff,#1e1d1b);border:0;border-radius:2px;box-shadow:0 1px 8px rgba(0,0,0,.12);padding:10px 16px 12px}
+.esheet-note{font-size:.72rem;letter-spacing:.08em;color:light-dark(#3a342b,#b9b2a4);padding:0 0 6px 56px;font-family:"Noto Serif TC","Songti TC",serif}
+.esheet-body{display:flex;gap:14px;align-items:stretch}
+.esheet-score{flex:0 0 26px;border:1.5px solid light-dark(#5a4f40,#8a8172);writing-mode:vertical-rl;text-orientation:upright;font-size:.7rem;letter-spacing:.25em;padding:8px 0;display:flex;align-items:flex-start;justify-content:center;color:light-dark(#3a342b,#b9b2a4);font-family:"Noto Serif TC","Songti TC",serif}
+.esheet-lines{flex:1;min-width:0;border:1.5px solid light-dark(#5a4f40,#8a8172)}
+.esheet-hint{height:var(--lh);line-height:var(--lh);border-bottom:1px solid light-dark(#5a4f40,#8a8172);font-size:.72rem;padding:0 10px;color:light-dark(#3a342b,#b9b2a4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Serif TC","Songti TC",serif}
+.esheet-paper.real .esheet-ta{padding:0 10px;min-height:calc(var(--lh)*21);
+  background-image:repeating-linear-gradient(transparent 0,transparent calc(var(--lh) - 1px),light-dark(#5a4f40,#8a8172) calc(var(--lh) - 1px),light-dark(#5a4f40,#8a8172) var(--lh));background-attachment:local;line-height:var(--lh)}
+.esheet-foot{text-align:center;font-size:.75rem;padding-top:8px;color:light-dark(#3a342b,#b9b2a4);font-family:"Noto Serif TC","Songti TC",serif}
+@media (max-width:520px){.esheet-paper.real{padding:8px 8px 10px}.esheet-body{gap:8px}.esheet-score{flex-basis:20px}.esheet-note{padding-left:28px}}
+
+.eacts{gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.echeck{border-left:3px solid var(--red,#c2362a);background:var(--bg);border-radius:6px;padding:8px 12px;margin-top:6px}
+.echeck h4{margin:0 0 4px}.erow{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.erow.ok{color:#3a8a4a}.erow.miss{color:#b26a00}
+.erate{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.rv-prev{margin-top:8px}
+@media print{.essay-tools{display:none}}
 </style>
 </head>
 <body>
@@ -1669,13 +1771,17 @@ async function mount(v, param) {
   if (param && typeof param === 'object') {
     if (param.subject) { Object.assign(F, { q: param.subject, mine: false, year: '', level: '', cls: '' }); view = 'list'; }
     if (param.view === 'wrong') view = 'wrong';
+    if (param.view === 'mock') view = 'mock';
+    if (param.view === 'daily') view = 'daily';
     if (param.paper) { view = 'paper'; paper = { id: param.paper }; }
   }
   v.innerHTML = `<header class="page-h"><h1>考古題</h1>
-      <div class="row"><button class="btn small" id="tList" type="button">試卷</button><button class="btn small" id="tWrong" type="button">錯題本</button></div></header>
+      <div class="row"><button class="btn small" id="tList" type="button">試卷</button><button class="btn small" id="tDaily" type="button">每日一練</button><button class="btn small" id="tWrong" type="button">錯題本</button><button class="btn small" id="tMock" type="button">模擬考</button></div></header>
     <p class="muted small" id="exSt">載入題庫…</p><div id="exOut"></div>`;
   $('#tList').onclick = () => { view = 'list'; draw(); };
   $('#tWrong').onclick = () => { view = 'wrong'; draw(); };
+  $('#tMock').onclick = () => { view = 'mock'; draw(); };
+  $('#tDaily').onclick = () => { view = 'daily'; draw(); };
   try { await loadIndex(); } catch (e) { $('#exSt').innerHTML = `${esc(e.message)}。<a href="#settings">到設定頁填題庫網址</a>`; return; }
   status();
   if (view === 'paper' && paper) openPaper(paper.id); else draw();
@@ -1687,6 +1793,10 @@ function status() {
 async function draw() {
   $('#tList').classList.toggle('primary', view === 'list');
   $('#tWrong').classList.toggle('primary', view === 'wrong');
+  $('#tMock').classList.toggle('primary', view === 'mock');
+  $('#tDaily').classList.toggle('primary', view === 'daily');
+  if (view === 'mock') return __M['mock'].hub($('#exOut'));
+  if (view === 'daily') return __M['daily'].hub($('#exOut'));
   if (view === 'list') return drawList();
   if (view === 'wrong') return drawWrong();
 }
@@ -1880,7 +1990,9 @@ async function submitMock() {
   for (const q of qs) { const k = mock.ans[q.no] || pending[q.no]; if (k) await answer(paper, q, k); }
   const res = { used, limit: mock.limit, rows: [] }, by = {};
   for (const q of qs) { const n = P?.of[q.no] || '全部', k = mock.ans[q.no] || pending[q.no]; const x = by[n] ??= { n, all: 0, done: 0, right: 0, pts: 0, max: 0 }; x.all++; x.max += q.pts || 0; if (k) { x.done++; if (isCorrect(q, k)) { x.right++; x.pts += q.pts || 0; } } }
-  res.rows = Object.values(by); clearInterval(tick.t); mock = null; pending = {}; lastMock = res; drawPaper(); window.scrollTo({ top: 0 });
+  res.rows = Object.values(by);
+  { const T = res.rows.reduce((a, x) => ({ all: a.all + x.all, right: a.right + x.right, pts: a.pts + x.pts, max: a.max + x.max }), { all: 0, right: 0, pts: 0, max: 0 });
+    __M['mock']?.record({ kind: 'paper', title: `${paper.year} ${paper.level || ''} ${(paper.subject || '').replace(/[（(].*$/, '')}`.replace(/\s+/g, ' '), subj: (paper.subject || '').replace(/[（(].*$/, '').replace(/\s/g, ''), ...T, used: res.used, limit: res.limit }); } clearInterval(tick.t); mock = null; pending = {}; lastMock = res; drawPaper(); window.scrollTo({ top: 0 });
 }
 let lastMock = null;
 function mockReport() {
@@ -1902,7 +2014,7 @@ function drawPaper() {
     ${P ? `<div class="mixbar"><div class="small">這份是混合科目：${P.parts.map(([n, qs]) => `${esc(n)} 第 ${range(qs)} 題`).join('、')}。<span class="muted">分段依題目內容自動判斷，交界處可能差一兩題。</span></div>
       <div class="mixchips">${[...(P.eng ? [['law', '只做法科（去掉英文）']] : []), ...P.parts.map(([n, qs]) => [n, `只做${n}（${qs.length}）`]), ['all', `全部 ${paper.mcq.length} 題`]].map(([k, t]) => `<button type="button" class="chip${(mixPart === k || (k === 'law' && !P.eng && false)) || (k === 'all' && !P.eng && mixPart === 'law') ? ' on' : ''}" data-mix="${esc(k)}"${inMock ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div></div>` : ''}
     </div>${inMock ? '' : mockReport()}`;
-  if (paper.essays.length && !inMock) html += `<details class="essays"${paper.mcq.length ? '' : ' open'}><summary><h2 class="sec">申論題 ${paper.essays.length} 題</h2><span class="muted small">${paper.mcq.length ? '刷選擇題時先收起來，要寫再點開' : ''}</span></summary>` + paper.essays.map(e => `<div class="exq">${e.passage ? `<details class="passage" open><summary>共同引文</summary><div class="pre">${esc(e.passage)}</div></details>` : ''}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${e.broken ? `<div class="fignote">這題有部分文字是圖片，系統讀不到${paper.source ? `，<a href="${esc(paper.source)}" target="_blank" rel="noopener">開啟原始試卷 PDF ↗</a>` : ''}</div>` : ''}${chips(e.refs)}</div>`).join('') + '</details>';
+  if (paper.essays.length && !inMock) html += `<details class="essays"${paper.mcq.length ? '' : ' open'}><summary><h2 class="sec">申論題 ${paper.essays.length} 題</h2><span class="muted small">${paper.mcq.length ? '刷選擇題時先收起來，要寫再點開' : ''}</span></summary>` + paper.essays.map(e => `<div class="exq">${e.passage ? `<details class="passage" open><summary>共同引文</summary><div class="pre">${esc(e.passage)}</div></details>` : ''}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${e.broken ? `<div class="fignote">這題有部分文字是圖片，系統讀不到${paper.source ? `，<a href="${esc(paper.source)}" target="_blank" rel="noopener">開啟原始試卷 PDF ↗</a>` : ''}</div>` : ''}${chips(e.refs)}${__M['essay'] ? __M['essay'].block(paper.id, e.no) : ''}</div>`).join('') + '</details>';
   let last = null, lastPassage = null;
   let lastPart = null;
   const pk = q => inMock ? undefined : picks[q.no], cur = q => inMock ? (mock.ans[q.no] || pending[q.no] || '') : (pending[q.no] || '');
@@ -1947,6 +2059,7 @@ const getQ = async (pid, no) => { const p = pid === paper?.id ? paper : await lo
 /** onPick(p, q, letters)：預設是一般作答（記錄、錯題本、排複習）；複習頁會換成自己的 */
 function bindAnswer(root, redraw, onPick = answer) {
   bindHarvest(root);
+  __M['essay']?.bind(root).catch(() => {});
   __M['jyi']?.fillGuesses(root).catch(() => {});
   QM.bind(root, getQ);
   $$('.opt:not(:disabled)', root).forEach(b => b.onclick = async () => {
@@ -2084,7 +2197,7 @@ async function openHarvest(box) {
   };
 }
 
-__M["exam"] = { get bankUrl() { return bankUrl; }, get tfetch() { return tfetch; }, get loadPaper() { return loadPaper; }, get isCorrect() { return isCorrect; }, get mount() { return mount; }, get qBlock() { return qBlock; }, get bankIndex() { return bankIndex; }, get pendingOf() { return pendingOf; }, get bindAnswer() { return bindAnswer; }, get classPicker() { return classPicker; }, get classSubjects() { return classSubjects; } };
+__M["exam"] = { get answer() { return answer; }, get bankUrl() { return bankUrl; }, get tfetch() { return tfetch; }, get loadPaper() { return loadPaper; }, get isCorrect() { return isCorrect; }, get mount() { return mount; }, get qBlock() { return qBlock; }, get bankIndex() { return bankIndex; }, get pendingOf() { return pendingOf; }, get bindAnswer() { return bindAnswer; }, get classPicker() { return classPicker; }, get classSubjects() { return classSubjects; } };
 })();
 /* ===== freq.js ===== */
 (() => {
@@ -2195,7 +2308,7 @@ function practice(box, items, meta) {
       const head = `<div class="rv-src">${esc(p.year)} ${esc(p.level || '')} ${esc(p.subject.replace(/[（(].*$/, ''))}</div>`;
       if (x.no < 0) {
         const e = p.essays.find(e => e.no === -x.no); if (!e) continue;
-        html.push(`<div class="exq">${head}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div><div class="muted small">申論題：自己先擬答，再對照筆記或教科書。</div></div>`);
+        html.push(`<div class="exq">${head}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${__M['essay'] ? __M['essay'].block(p.id, e.no) : '<div class="muted small">申論題：自己先擬答，再對照筆記或教科書。</div>'}</div>`);
         continue;
       }
       const q = p.mcq.find(q => q.no === x.no); if (!q) continue;
@@ -2203,6 +2316,7 @@ function practice(box, items, meta) {
       html.push(`<div class="frq" data-pid="${esc(p.id)}" data-no="${q.no}">` + qBlock(q, rec?.picks?.[q.no], pendingOf(p.id, q.no), { pid: p.id, src: p.source, head, passageOpen: true }) + `</div>`);
     }
     out.insertAdjacentHTML('beforeend', html.join(''));
+    __M['essay']?.bind(out).catch(() => {});
     if (shown < c.n) out.insertAdjacentHTML('beforeend', `<button type="button" class="btn wide" id="frMore">再載入 ${Math.min(STEP, c.n - shown)} 題（${shown}/${c.n}）</button>`);
     $('#frMore', box) && ($('#frMore', box).onclick = more);
     bindAll();
@@ -2260,7 +2374,7 @@ function find(text) {
 const chip = n => `<span class="lawchip jyichip" data-q="釋字${n}" data-jyi="${n}">釋字${n}</span>`;
 /** 已經 esc 過的題目文字：把「釋字第603號」這類字樣變成可點的標籤 */
 function linkify(html) {
-  return html.replace(new RegExp(`(?:司法院)?(?:大法官)?(?:會議)?(?:釋字|解釋字)\\s*(?:第\\s*)?${LIST}\\s*號(?:解釋)?`, 'g'), m => {
+  return html.replace(new RegExp(`(?:司法院)?(?:大法官)?(?:會議)?(?:釋字|解釋字)\\s*(?:第\\s*)?(?:${LIST}\\s*號(?:解釋)?|${NUM}(?![0-9０-９零〇○一二三四五六七八九十百]))`, 'g'), m => {
     const ns = find(m); return ns.length ? `<span class="lawchip jyilink" data-q="釋字${ns[0]}" data-jyi="${ns[0]}">${m}</span>` : m;
   });
 }
@@ -2393,6 +2507,815 @@ async function fillGuesses(root) {
 }
 
 __M["jyi"] = { find, chip, linkify, index, one, count, mountPage, mountForArticle, popHTML, fillGuesses };
+})();
+/* ===== mock.js ===== */
+(() => {
+// 模擬考：自己組卷（從歷屆考古題抽題）、計時作答、交卷批改、歷次紀錄與進步曲線
+const db = __M["db"];
+const { $, $$, esc, toast, twoStep } = __M["util"];
+const EX = __M["exam"];
+const { settings } = __M["settings"];
+
+const KEY = 'mockHist';
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => (s || '').replace(/[（(].*$/, '').replace(/\s/g, '');
+const pct = r => r.max ? r.pts / r.max : (r.all ? r.right / r.all : 0);
+const fmtDate = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
+const letters = q => (q.ans || '').replace(/[^A-E]/g, '');
+
+/* ---------- 紀錄 ---------- */
+async function history() { return (await db.getSetting(KEY, [])) || []; }
+/** 存一次成績：{kind:'paper'|'custom', title, subj, right, all, pts, max, used, limit} */
+async function record(r) {
+  const h = await history();
+  h.push({ t: Date.now(), ...r });
+  await db.setSetting(KEY, h.slice(-300));
+  dispatchEvent(new Event('mockchange'));
+}
+function trendSVG(rows) {
+  if (rows.length < 2) return '';
+  const W = 600, H = 150, L = 34, R = 14, T = 14, B = 26, n = rows.length;
+  const x = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)), y = v => T + (1 - v) * (H - T - B);
+  const pts = rows.map((r, i) => [x(i), y(pct(r))]);
+  const grid = [0, .25, .5, .75, 1].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="tg"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="tl">${v * 100}%</text>`).join('');
+  const lbl = rows.map((r, i) => (i === 0 || i === n - 1 || n <= 8) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="tl">${fmtDate(r.t)}</text>` : '').join('');
+  return `<svg class="mtrend" viewBox="0 0 ${W} ${H}" role="img" aria-label="模擬考成績趨勢">${grid}
+    <polyline points="${pts.map(p => p.join(',')).join(' ')}" class="tline"/>
+    ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" class="tdot"><title>${fmtDate(rows[i].t)} ${esc(rows[i].title)}：${Math.round(pct(rows[i]) * 100)}%</title></circle>`).join('')}
+    <text x="${pts[n - 1][0]}" y="${pts[n - 1][1] - 9}" text-anchor="end" class="tv">${Math.round(pct(rows[n - 1]) * 100)}%</text>${lbl}</svg>`;
+}
+const scoreText = r => r.max ? `${+r.pts.toFixed(1)} / ${+r.max.toFixed(1)} 分` : `${r.right} / ${r.all} 題`;
+let histFilter = '';
+async function drawHistory(box) {
+  const h = await history();
+  if (!box.isConnected) return;
+  if (!h.length) { box.innerHTML = `<h2>模擬考紀錄</h2><p class="muted small">還沒有紀錄。整份試卷的「▶ 模擬考」和這裡自己組的模擬考，交卷後都會記在這裡，累積幾次就看得到進步曲線。</p>`; return; }
+  const subs = [...new Set(h.map(r => r.subj).filter(Boolean))];
+  const rows = h.filter(r => !histFilter || r.subj === histFilter);
+  const best = rows.reduce((a, r) => Math.max(a, pct(r)), 0), last = rows[rows.length - 1];
+  const first5 = rows.slice(0, 5), last5 = rows.slice(-5), avg = a => a.reduce((s, r) => s + pct(r), 0) / a.length;
+  const delta = rows.length >= 6 ? Math.round((avg(last5) - avg(first5)) * 100) : null;
+  box.innerHTML = `<h2>模擬考紀錄 <small class="muted">（${h.length} 次）</small></h2>
+    ${subs.length > 1 ? `<div class="mchips"><button type="button" class="chip${histFilter ? '' : ' on'}" data-hs="">全部</button>${subs.map(s => `<button type="button" class="chip${s === histFilter ? ' on' : ''}" data-hs="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
+    <div class="mstat"><span>最近一次 <b>${Math.round(pct(last) * 100)}%</b></span><span>最好 <b>${Math.round(best * 100)}%</b></span>${delta !== null ? `<span>最近 5 次比最早 5 次 <b class="${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '＋' : ''}${delta}%</b></span>` : ''}</div>
+    ${trendSVG(rows.slice(-30))}
+    <table class="mtable"><thead><tr><th>日期</th><th>考什麼</th><th>成績</th><th>用時</th></tr></thead><tbody>
+    ${rows.slice(-30).reverse().map(r => `<tr><td>${fmtDate(r.t)}</td><td>${esc(r.title)}</td><td><b>${Math.round(pct(r) * 100)}%</b> <span class="muted small">${scoreText(r)}</span></td><td>${r.used} 分${r.limit ? `／${r.limit}` : ''}</td></tr>`).join('')}</tbody></table>`;
+  $$('[data-hs]', box).forEach(b => b.onclick = () => { histFilter = b.dataset.hs; drawHistory(box); });
+}
+
+/* ---------- 組卷 ---------- */
+async function hub(out) {
+  const s = await settings();
+  const subs = s.subjects || [];
+  out.innerHTML = `<div class="card mockhub"><h2>自己組一份模擬考</h2>
+      <p class="muted small">從歷屆考古題隨機抽題，計時作答，交卷才一起批改。答錯的會收進錯題本，也會排進複習。</p>
+      <div class="mform">
+        <label>科目<input id="mkSubj" placeholder="例如：行政法、民法、經濟學" value="${esc(subs[0] || '')}" list="mkSubs"><datalist id="mkSubs">${subs.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
+        ${subs.length ? `<div class="mchips">${subs.map(x => `<button type="button" class="chip" data-sub="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+        <div class="row">
+          <label>題數<select id="mkN">${[20, 25, 40, 50, 80].map(n => `<option${n === 50 ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+          <label>年度<select id="mkY"><option value="3">近 3 年</option><option value="5" selected>近 5 年</option><option value="10">近 10 年</option><option value="99">全部</option></select></label>
+          <label>時間<select id="mkT"><option value="auto" selected>依題數（每題 1.2 分鐘）</option><option value="0">不計時</option>${[30, 60, 90, 120].map(m => `<option value="${m}">限時 ${m} 分鐘</option>`).join('')}</select></label>
+        </div>
+        ${s.examLevel ? `<label class="chk"><input type="checkbox" id="mkLv" checked> 只出 ${esc(s.examLevel)} 的考題</label>` : ''}
+        <label class="chk"><input type="checkbox" id="mkFresh"> 只出我還沒做過的題目</label>
+        <button class="btn primary" id="mkGo" type="button">開始模擬考</button><span class="muted small" id="mkSt"></span>
+      </div></div>
+    <div class="card mt" id="mkHist"></div>`;
+  $$('[data-sub]', out).forEach(b => b.onclick = () => { $('#mkSubj').value = b.dataset.sub; });
+  $('#mkGo').onclick = () => build(out).catch(e => { $('#mkSt').textContent = '組卷失敗：' + e.message; });
+  drawHistory($('#mkHist'));
+}
+async function build(out) {
+  const st = $('#mkSt'), kw = norm($('#mkSubj').value.trim()), N = +$('#mkN').value, yrs = +$('#mkY').value;
+  if (!kw) { st.textContent = '先填科目'; $('#mkSubj').focus(); return; }
+  const s = await settings(), lv = $('#mkLv')?.checked ? s.examLevel : '', fresh = $('#mkFresh').checked;
+  const idx = await EX.bankIndex();
+  const top = Math.max(...idx.exams.map(e => e[1]));
+  const lvOf = r => r[7] && idx.levels ? r[7].map(i => idx.levels[i]) : [idx.exams[r[1]][3]];
+  const pool = idx.papers.filter(r => r[3] > 0 && idx.exams[r[1]][1] > top - yrs && (!lv || lvOf(r).includes(lv)));
+  // 科目完全同名優先（「行政法」不混到「行政法概要」「行政法研究」）；找不到才用包含
+  let cands = pool.filter(r => norm(r[2]) === kw); if (!cands.length) cands = pool.filter(r => norm(r[2]).includes(kw));
+  if (!cands.length) { st.textContent = `題庫裡找不到「${kw}」${lv ? `（${lv}）` : ''}的選擇題試卷。試試看換個寫法，或取消「只出${lv}的考題」。`; return; }
+  const done = new Set();
+  if (fresh) for (const r of await db.all('answers')) for (const no of Object.keys(r.picks || {})) done.add(r.paper + ':' + no);
+  shuffle(cands);
+  const want = Math.min(12, cands.length), pools = [];
+  let loaded = 0, total = 0;
+  $('#mkGo').disabled = true;
+  for (const r of cands) {
+    if (pools.length >= want && total >= N * 2) break;
+    if (loaded >= 20) break;
+    st.textContent = `正在挑題目…（${++loaded} 份試卷）`;
+    let p; try { p = await EX.loadPaper(r[0]); } catch (e) { continue; }
+    const qs = p.mcq.filter(q => !q.passage && !q.broken && !q.fig && letters(q) && !done.has(p.id + ':' + q.no));
+    if (qs.length) { pools.push({ p, qs: shuffle(qs) }); total += qs.length; }
+  }
+  $('#mkGo').disabled = false;
+  if (!total) { st.textContent = '找到的試卷都載入不到（可能離線），或題目都做過了。'; return; }
+  const items = [];
+  for (let k = 0; items.length < N && pools.some(x => x.qs.length); k = (k + 1) % pools.length) {   // 輪流從每份試卷拿，題目比較分散
+    const x = pools[k]; if (x.qs.length) items.push({ p: x.p, q: x.qs.pop() });
+  }
+  const t = $('#mkT').value, limit = t === 'auto' ? Math.max(10, Math.round(items.length * 1.2 / 5) * 5) : +t;
+  run(out, { title: `${kw} ${items.length} 題`, subj: kw, items, limit, start: Date.now(), ans: {} });
+}
+
+/* ---------- 作答 ---------- */
+let cur = null;
+const keyOf = it => it.p.id + ':' + it.q.no;
+function run(out, m) {
+  cur = m;
+  window.scrollTo({ top: 0 });
+  const draw = () => {
+    if (cur !== m) return;
+    const n = m.items.filter(it => m.ans[keyOf(it)]).length;
+    out.innerHTML = `<div class="mockbar sticky"><b>模擬考：${esc(m.title)}</b><span id="mkClock">…</span><span class="muted small">已作答 ${n}/${m.items.length}・作答時不顯示對錯</span>
+        <button class="btn small primary" id="mkEnd" type="button">交卷</button><button class="btn small ghost" id="mkQuit" type="button">放棄</button></div>
+      ${m.items.map((it, i) => qWrap(it, i, m.items.length, m.ans[keyOf(it)] || EX.pendingOf(it.p.id, it.q.no))).join('')}
+      <div class="score">已作答 ${n}/${m.items.length} 題 <button class="btn small primary" id="mkEnd2" type="button">交卷</button></div>`;
+    const end = () => { const left = m.items.length - m.items.filter(it => m.ans[keyOf(it)]).length; if (left && !confirmLeft(left)) return; submit(out, m); };
+    $('#mkEnd').onclick = end; $('#mkEnd2').onclick = end;
+    $('#mkQuit').onclick = e => twoStep(e.target, '放棄這次模擬考？', () => { cur = null; clearInterval(tick.t); hub(out); });
+    EX.bindAnswer(out, () => { const y = scrollY; draw(); window.scrollTo(0, y); }, async (p, q, k) => { m.ans[p.id + ':' + q.no] = k; });
+    tick(m, out);
+  };
+  draw();
+}
+let confirmed = 0;
+function confirmLeft(left) {                     // 不能用 confirm()：同一顆按鈕按兩次才交卷
+  if (Date.now() - confirmed < 4000) return true;
+  confirmed = Date.now(); toast(`還有 ${left} 題沒寫，再按一次「交卷」就交出去`); return false;
+}
+const qWrap = (it, i, n, sel) => EX.qBlock(it.q, undefined, sel || '', { pid: it.p.id, src: it.p.source, head: `<div class="rv-src">第 ${i + 1} / ${n} 題</div>` });
+function tick(m, out) {
+  clearInterval(tick.t);
+  const f = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const upd = () => {
+    const el = $('#mkClock'); if (cur !== m || !el) { clearInterval(tick.t); return; }
+    const used = (Date.now() - m.start) / 1000, left = m.limit * 60 - used;
+    el.textContent = m.limit ? `剩 ${f(Math.max(0, left))}` : `已用 ${f(used)}`;
+    el.classList.toggle('late', !!m.limit && left < 300);
+    if (m.limit && left <= 0) { clearInterval(tick.t); toast('時間到，自動交卷'); submit(out, m); }
+  };
+  upd(); tick.t = setInterval(upd, 1000);
+}
+async function submit(out, m) {
+  if (cur !== m) return;
+  cur = null; clearInterval(tick.t);
+  out.innerHTML = '<p class="muted">批改中…</p>';
+  const used = Math.round((Date.now() - m.start) / 60000), by = {};
+  let right = 0;
+  for (const it of m.items) {
+    const k = m.ans[keyOf(it)] || EX.pendingOf(it.p.id, it.q.no), ok = !!k && EX.isCorrect(it.q, k);
+    if (k) await EX.answer(it.p, it.q, k);          // 記進作答紀錄、錯題本、複習排程
+    it.k = k; it.ok = ok; right += ok;
+    const n = norm(it.p.subject); const x = by[n] ??= { n, all: 0, right: 0 }; x.all++; x.right += ok;
+  }
+  const r = { kind: 'custom', title: m.title, subj: m.subj, right, all: m.items.length, pts: 0, max: 0, used, limit: m.limit };
+  await record(r);
+  const bad = m.items.filter(it => !it.ok), rows = Object.values(by);
+  out.innerHTML = `<div class="card mockres"><h2>模擬考成績</h2><div class="mr-big"><b>${right}</b> / ${m.items.length} 題（${Math.round(right / m.items.length * 100)}%）</div>
+      <p class="muted small">用了 ${used} 分鐘${m.limit ? `（限時 ${m.limit} 分鐘）` : ''}。答錯 ${bad.filter(x => x.k).length} 題、沒寫 ${bad.filter(x => !x.k).length} 題，錯的已經收進錯題本，也排進了複習。</p>
+      ${rows.length > 1 ? `<table class="ptable"><tbody>${rows.map(x => `<tr><td>${esc(x.n)}</td><td>答對 ${x.right} / ${x.all} 題</td><td>${Math.round(x.right / x.all * 100)}%</td></tr>`).join('')}</tbody></table>` : ''}
+      <div class="row"><button class="btn primary" id="mkAgain" type="button">再組一份</button><a class="btn" href="#review">去複習</a></div></div>
+    <div class="card mt" id="mkHist"></div>
+    ${bad.length ? `<h2 class="sec">答錯和沒寫的 ${bad.length} 題</h2>` + bad.map((it, i) => `<div class="mkres-q">` + EX.qBlock(it.q, it.k || undefined, '', { pid: it.p.id, src: it.p.source,
+      head: `<div class="rv-src">${esc(it.p.year)} ${esc(it.p.level || '')} ${esc(norm(it.p.subject))} 第 ${it.q.no} 題${it.k ? '' : ' <span class="badge gray">沒寫</span>'}</div>` }) + `</div>`).join('') : '<p class="muted">全部答對 🎉</p>'}`;
+  $('#mkAgain').onclick = () => hub(out);
+  drawHistory($('#mkHist'));
+  // 每題分開綁：答錯的可以寫題目筆記、收成筆記、選錯因；沒寫的可以直接作答看答案
+  $$('.mkres-q', out).forEach((w, i) => {
+    const it = bad[i], head = w.querySelector('.rv-src')?.outerHTML || '';
+    const bind = () => EX.bindAnswer(w, () => {
+      w.innerHTML = EX.qBlock(it.q, it.k || undefined, EX.pendingOf(it.p.id, it.q.no), { pid: it.p.id, src: it.p.source, head }); bind();
+    }, async (p, q, k) => { await EX.answer(p, q, k); it.k = k; });
+    bind();
+  });
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- 首頁卡片 ---------- */
+async function homeCard(box) {
+  const h = await history();
+  if (!box?.isConnected) return;
+  const last = h.slice(-3).reverse();
+  box.innerHTML = `<h2>模擬考</h2>${last.length ? `<ul class="hlist">${last.map(r => `<li><span>${esc(r.title)}</span><span><b>${Math.round(pct(r) * 100)}%</b> <span class="muted small">${fmtDate(r.t)}</span></span></li>`).join('')}</ul>${trendSVG(h.slice(-12))}`
+    : '<p class="muted">從考古題隨機抽題、計時作答，練習考場的節奏。成績會記下來，看得到自己有沒有進步。</p>'}
+    <a class="btn${last.length ? '' : ' primary'} small" href="#exam?view=mock">組一份模擬考</a>`;
+}
+
+__M["mock"] = { hub, record, history, homeCard };
+})();
+/* ===== essay.js ===== */
+(() => {
+// 申論題「寫爭點」：在像申論試卷的紙上寫擬答架構（爭點、依據、結論），對照題目提到的條文和釋字，自評後排進複習，可存成筆記
+// 資料存在 qmeta（key＝試卷id:-題號，負號代表申論題，跟 artfreq 的寫法一樣）
+const db = __M["db"];
+const { $, $$, esc, toast, uid, dateStr, addDays } = __M["util"];
+const QM = __M["qmeta"];
+const AC = __M["activity"];
+const L = __M["laws"];
+const EX = __M["exam"];
+
+const TEMPLATE = '一、爭點：\n　　依據：\n　　結論：\n二、爭點：\n　　依據：\n　　結論：';
+const RATE = [['ok', '寫得出來'], ['part', '漏了一些'], ['none', '想不出來']];
+const RATE_NAME = Object.fromEntries(RATE);
+const CN = n => '一二三四五六七八九十'[n - 1] || n;
+const keyOf = (pid, no) => QM.key(pid, -no);
+const getRec = (pid, no) => QM.get(pid, -no);
+async function ensure(p, e) {
+  return (await getRec(p.id, e.no)) || { k: keyOf(p.id, e.no), kind: 'essay', paper: p.id, no: -e.no, subject: QM.subjOf(p.subject),
+    label: `${p.year} ${p.level || ''} ${(p.subject || '').replace(/[（(].*$/, '')} 申論第${CN(e.no)}題`.replace(/\s+/g, ' '),
+    q: e.text.length > 400 ? e.text.slice(0, 400) + '…' : e.text, text: '', attempts: [], review: null, created: Date.now() };
+}
+function schedule(rec, ok) {                      // 跟選擇題同一套間隔：想得起來就往後延，想不起來從明天開始
+  const today = dateStr();
+  if (ok) {
+    const step = rec.review ? rec.review.step + 1 : 1;
+    rec.review = step >= QM.STEPS.length ? { ...(rec.review || {}), step, done: true, last: today }
+      : { ...(rec.review || {}), step, due: addDays(today, QM.STEPS[step]), last: today };
+  } else rec.review = { step: 0, due: addDays(today, QM.STEPS[0]), last: today, lapses: (rec.review?.lapses || 0) + 1 };
+}
+
+/* ---------- 找出擬答裡寫到的條文、釋字 ---------- */
+const lawAliases = law => { const e = L.INDEX?.laws.find(x => x.n === law); return [...new Set([law, law.replace(/^中華民國/, ''), e ? L.shortName(e) : ''].filter(Boolean))]; };
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function wroteArt(text, law, art) {
+  const a = art.replace('-', '(?:之|-)');
+  return lawAliases(law).some(al => new RegExp(`${reEsc(al)}\\s*(?:第\\s*)?${a}(?![0-9])`).test(text) || new RegExp(`${reEsc(al)}\\s*§\\s*${a}(?![0-9])`).test(text));
+}
+/** 擬答裡「民184」「行程102」這類寫法 → 查得到的條文 */
+async function userArts(text) {
+  const out = [], seen = new Set();
+  for (const m of text.matchAll(/([一-鿿]{1,10}?)\s*(?:第\s*)?(\d+(?:-\d+)?)\s*條?/g)) {
+    const q = m[1] + m[2]; if (seen.has(q)) continue; seen.add(q);
+    try { const r = await L.lookup(q); if (r?.a) out.push({ q, law: r.law.n, art: r.a.no, label: L.chipLabel(r) }); } catch (e) {}
+  }
+  return out;
+}
+
+/* ---------- 申論題下方的按鈕列 ---------- */
+const block = (pid, no) => `<div class="essay-tools" data-pid="${esc(pid)}" data-no="${no}"></div>`;
+async function bind(root) {
+  for (const box of $$('.essay-tools', root)) {
+    if (box.dataset.bound) continue; box.dataset.bound = 1;
+    try { const { p, e } = await getPE(box); if (e && isComp(p, e)) box.dataset.comp = 1; } catch (err) {}
+    bar(box, await getRec(box.dataset.pid, +box.dataset.no));
+  }
+}
+function bar(box, rec) {
+  if (box.dataset.comp) {
+    const l = rec?.attempts?.length ? rec.attempts[rec.attempts.length - 1] : null;
+    box.innerHTML = `<div class="row ebar"><button type="button" class="btn small" data-ew>✎ 用稿紙寫</button>
+      <span class="muted small">${l ? `上次 ${l.t.slice(5).replace('-', '/')} 寫了 ${l.n} 字・${l.m} 分鐘` : rec?.text ? '有寫到一半的稿子' : '練格式：抄題、分段空兩格、控制字數'}</span></div>`;
+    $('[data-ew]', box).onclick = () => openComp(box);
+    return;
+  }
+  const last = rec?.attempts?.length ? rec.attempts[rec.attempts.length - 1] : null;
+  box.innerHTML = `<div class="row ebar"><button type="button" class="btn small" data-ew>✎ 寫爭點</button>
+    ${last ? `<span class="muted small">上次 ${last.t.slice(5).replace('-', '/')} 寫過・自評「${RATE_NAME[last.r] || '未評'}」${rec.review && !rec.review.done ? `・${esc(QM.nextText(rec))}` : ''}</span>` : '<span class="muted small">五分鐘列出爭點、依據、結論就好，不用寫成完整文章</span>'}</div>`;
+  $('[data-ew]', box).onclick = () => open(box);
+}
+async function getPE(box) {
+  const p = await EX.loadPaper(box.dataset.pid), e = p.essays.find(x => x.no === +box.dataset.no);
+  return { p, e };
+}
+
+/* ---------- 申論試卷紙 ---------- */
+async function open(box) {
+  const { p, e } = await getPE(box); if (!e) return;
+  loadHandFont();
+  const rec = await ensure(p, e);
+  const t0 = Date.now();
+  box.innerHTML = `<div class="esheet">
+      <div class="esheet-head"><b>申論試卷</b><span>第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}</span><span class="eclock" data-clock>0:00</span><span class="muted">建議 5 分鐘</span></div>
+      <div class="esheet-paper real">
+        <div class="esheet-note">作答前務請詳閱作答注意事項及試題說明</div>
+        <div class="esheet-body"><div class="esheet-score">記分欄</div>
+          <div class="esheet-lines"><div class="esheet-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>
+            <textarea class="esheet-ta" spellcheck="false" placeholder="${TEMPLATE}" aria-label="擬答架構">${esc(rec.text || '')}</textarea></div></div>
+        <div class="esheet-foot">第1頁</div>
+      </div>
+      <div class="row eacts"><button type="button" class="btn primary small" data-echeck>寫好了，對照</button>
+        <button type="button" class="btn small" data-etpl>插入格式</button><button type="button" class="btn small ghost" data-eclose>收起</button>
+        <span class="muted small">打「民184」「釋字603」都可以，對照時會自動認出來</span></div>
+      <div class="echeck" hidden></div></div>`;
+  const ta = $('.esheet-ta', box);
+  const paper = $('.esheet-paper', box);
+  let lh = 34;
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.ceil(Math.max(ta.scrollHeight, 21 * lh) / lh) * lh + 'px'; };
+  const layout = () => {                           // 跟真的申論試卷一樣，一行大約 15 個字
+    const w = ta.clientWidth - 20; if (w <= 0) return;
+    const fs = Math.max(15, Math.min(40, Math.floor(w / 15.2)));
+    lh = Math.round(fs * 1.75);
+    paper.style.setProperty('--lh', lh + 'px'); paper.style.setProperty('--efs', fs + 'px');
+    grow();
+  };
+  const ro = new ResizeObserver(layout); ro.observe(paper);
+  layout(); ta.focus();
+  let saveT = null;
+  ta.oninput = () => { grow(); clearTimeout(saveT); saveT = setTimeout(async () => { rec.text = ta.value; await QM.save(rec); }, 600); };
+  const clk = setInterval(() => { const el = $('[data-clock]', box); if (!el) return clearInterval(clk); const s = (Date.now() - t0) / 1000; el.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; el.classList.toggle('late', s > 300); }, 1000);
+  $('[data-etpl]', box).onclick = () => { const s = ta.selectionStart; ta.setRangeText((ta.value && !ta.value.endsWith('\n') ? '\n' : '') + TEMPLATE, s, ta.selectionEnd, 'end'); ta.focus(); ta.oninput(); };
+  $('[data-eclose]', box).onclick = async () => { clearInterval(clk); ro.disconnect(); rec.text = ta.value; if (rec.text.trim()) await QM.save(rec); bar(box, rec.text.trim() ? rec : await getRec(p.id, e.no)); };
+  $('[data-echeck]', box).onclick = async () => {
+    rec.text = ta.value; await QM.save(rec);
+    if (!rec.text.trim()) { toast('先寫一點爭點再對照'); ta.focus(); return; }
+    check($('.echeck', box), p, e, rec, () => { clearInterval(clk); bar(box, rec); });
+  };
+}
+async function check(out, p, e, rec, done) {
+  out.hidden = false; out.innerHTML = '<p class="muted small">對照中…</p>';
+  await L.loadIndex().catch(() => {});
+  const J = __M['jyi'], text = rec.text;
+  const sysArts = (e.refs || []).filter(r => r.art), sysJ = J ? J.find(e.text) : [];
+  const mineJ = J ? J.find(text) : [], mineA = await userArts(text);
+  const hitA = sysArts.filter(r => wroteArt(text, r.law, r.art)), missA = sysArts.filter(r => !hitA.includes(r));
+  const hitJ = sysJ.filter(n => mineJ.includes(n)), missJ = sysJ.filter(n => !mineJ.includes(n));
+  const extraA = mineA.filter(x => !sysArts.some(r => r.law === x.law && r.art === x.art)), extraJ = mineJ.filter(n => !sysJ.includes(n));
+  const aChip = r => `<span class="lawchip" data-q="${esc(r.q)}">${esc(r.label || (r.law.replace(/^中華民國/, '') + '§' + r.art))}</span>`;
+  const jChip = n => J.chip(n);
+  const has = sysArts.length || sysJ.length;
+  out.innerHTML = `<h4>對照</h4>
+    ${has ? `<p class="muted small">下面是系統從<b>題目文字</b>抓到的條文和釋字，<b>不是標準答案</b>：題目沒寫出來的爭點，還是要靠你自己判斷、翻書檢查。</p>
+      ${hitA.length || hitJ.length ? `<div class="erow ok">✓ 你有寫到：${hitA.map(aChip).join('')}${hitJ.map(jChip).join('')}</div>` : ''}
+      ${missA.length || missJ.length ? `<div class="erow miss">？ 題目提到、你沒寫到：${missA.map(aChip).join('')}${missJ.map(jChip).join('')}</div>` : ''}`
+      : '<p class="muted small">這題題目沒有寫出條號或釋字，系統沒辦法幫你對照。請翻筆記或教科書，檢查爭點有沒有抓對。</p>'}
+    ${extraA.length || extraJ.length ? `<div class="erow">你另外寫到：${extraA.map(aChip).join('')}${extraJ.map(jChip).join('')}</div>` : ''}
+    <div class="erate"><b>這次自評：</b>${RATE.map(([k, t]) => `<button type="button" class="btn small" data-er="${k}">${t}</button>`).join('')}</div>
+    <p class="muted small">「漏了一些」「想不出來」的會排進複習：到時候先自己想爭點，再翻開這次寫的對照。</p>
+    <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button></div>`;
+  $$('[data-er]', out).forEach(b => b.onclick = async () => {
+    const r = b.dataset.er;
+    rec.attempts = [...(rec.attempts || []), { t: dateStr(), r, text: rec.text }].slice(-10);
+    schedule(rec, r === 'ok');
+    if (r === 'ok' && (rec.attempts.length === 1)) rec.review = null;      // 第一次就寫得出來：不用排複習
+    await QM.save(rec); AC.qnoted();
+    toast(r === 'ok' ? '很好！' : `已排進複習：${QM.nextText(rec)}`);
+    $$('[data-er]', out).forEach(x => x.classList.toggle('primary', x === b));
+  });
+  $('[data-enote]', out).onclick = () => toNote(p, e, rec).catch(err => toast('存成筆記失敗：' + err.message));
+}
+
+/* ---------- 作文：稿紙 ---------- */
+const HAND_FONT = '"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif';
+function loadHandFont() {                          // 手寫感字形，打開試卷時才載入；沒網路就用系統楷體
+  if (document.getElementById('handFont')) return;
+  const l = document.createElement('link'); l.id = 'handFont'; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap';
+  document.head.appendChild(l);
+}
+const isComp = (p, e) => /作文|國文/.test(p.subject || '') || /為題|作文一篇|文長|字數|短文/.test(e.text);
+function compTitle(t) {
+  const m = t.match(/以\s*[「『]([^」』]{1,24})[」』]\s*為題/) || t.match(/題目[：:]\s*[「『]?([^」』\n，。；]{1,24})/);
+  return m ? m[1].trim() : '';
+}
+function compLimit(t) {
+  const m = t.match(/(?:文長|字數)?(?:不(?:得)?超過|以內|限)\s*([0-9０-９]+)\s*字/) || t.match(/([0-9０-９]+)\s*字以內/);
+  return m ? +m[1].replace(/[０-９]/g, d => '０１２３４５６７８９'.indexOf(d)) : 0;
+}
+// 半形字元在格子裡會歪掉，一律轉全形（長度不變，游標位置不用調）
+const toFull = s => s.replace(/[!-~]/g, c => String.fromCharCode(c.charCodeAt(0) + 0xFEE0)).replace(/ /g, '　');
+const countChars = s => s.replace(/[\s　]/g, '').length;
+const fmtClock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+async function openComp(box) {
+  const { p, e } = await getPE(box); if (!e) return;
+  loadHandFont();
+  const rec = await ensure(p, e); rec.comp = 1;
+  if (rec.label) rec.label = rec.label.replace('申論', '作文');
+  const title = compTitle(e.text), limit = compLimit(e.text);
+  const t0 = Date.now();
+  box.innerHTML = `<div class="esheet csheet">
+      <div class="esheet-head"><b>作文試卷</b><span>第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}</span><span class="eclock" data-clock>0:00</span><span class="ccount" data-count>0 字</span></div>
+      <div class="esheet-paper real cpaper">
+        <div class="esheet-note">作答前務請詳閱作答注意事項及試題說明</div>
+        <div class="esheet-body"><div class="esheet-score">記分欄</div>
+          <div class="esheet-lines"><div class="esheet-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>
+            <div class="cgrid"><textarea class="cgrid-ta" spellcheck="false" aria-label="作文稿紙">${esc(rec.text || '')}</textarea></div></div></div>
+        <div class="esheet-foot">第1頁</div>
+      </div>
+      <div class="row eacts"><button type="button" class="btn primary small" data-cdone>寫好了，檢查格式</button>
+        ${title ? `<button type="button" class="btn small" data-ctitle>抄題</button>` : ''}
+        <button type="button" class="btn small ghost" data-eclose>收起</button>
+        <span class="muted small">一字一格；按 Enter 換段會自動空兩格</span></div>
+      <div class="echeck" hidden></div></div>`;
+  const ta = $('.cgrid-ta', box), grid = $('.cgrid', box), paper = $('.cpaper', box);
+  let cols = 20;
+  const layout = () => {                           // 依寬度決定一行幾格，字跟格子對齊
+    const w = grid.clientWidth; if (!w) return;
+    cols = 13;                                     // 跟國考作文試卷一樣，一行 13 格
+    const cell = Math.floor(w / cols * 100) / 100;
+    paper.style.setProperty('--cell', cell + 'px'); paper.style.setProperty('--cols', cols);
+    grow();
+  };
+  const grow = () => {
+    const cell = parseFloat(getComputedStyle(paper).getPropertyValue('--cell')) || 28;
+    const minRows = limit ? Math.max(8, Math.ceil(limit / cols) + 2) : 22;
+    ta.style.height = 'auto';
+    const rows = Math.max(Math.ceil(ta.scrollHeight / cell), minRows);
+    ta.style.height = rows * cell + 'px';
+    const PR = 22, pages = Math.ceil(rows / PR);   // 一頁 22 行，寫超過就標出第幾頁
+    $$('.cpage', grid).forEach(x => x.remove());
+    for (let k = 1; k < pages; k++) grid.insertAdjacentHTML('beforeend', `<div class="cpage" style="top:${k * PR * cell}px"><span>第${k + 1}頁</span></div>`);
+  };
+  const count = () => {
+    const n = countChars(ta.value.split('\n').filter((l, i) => !(i === 0 && title && l.trim() === title)).join('\n'));
+    const el = $('[data-count]', box); if (!el) return n;
+    el.textContent = limit ? `${n} / ${limit} 字` : `${n} 字`; el.classList.toggle('late', !!limit && n > limit);
+    return n;
+  };
+  const ro = new ResizeObserver(layout); ro.observe(grid);
+  document.fonts?.ready.then(layout);
+  layout(); count(); ta.focus();
+  let saveT = null;
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => { rec.text = ta.value; await QM.save(rec); }, 600); };
+  ta.addEventListener('input', ev => {
+    if (!ev.isComposing && /[!-~ ]/.test(ta.value)) { const s = ta.selectionStart, en = ta.selectionEnd; ta.value = toFull(ta.value); ta.setSelectionRange(s, en); }
+    grow(); count(); save();
+  });
+  ta.addEventListener('compositionend', () => ta.dispatchEvent(new Event('input')));
+  ta.addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter' || ev.isComposing || ev.shiftKey) return;
+    ev.preventDefault(); ta.setRangeText('\n　　', ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input'));
+  });
+  const clk = setInterval(() => { const el = $('[data-clock]', box); if (!el) return clearInterval(clk); el.textContent = fmtClock((Date.now() - t0) / 1000); }, 1000);
+  const stop = () => { clearInterval(clk); ro.disconnect(); };
+  $('[data-ctitle]', box)?.addEventListener('click', () => {
+    const pad = '　'.repeat(Math.max(0, Math.floor((cols - title.length) / 2)));
+    const lines = ta.value.split('\n');
+    if (lines[0].trim() === title) lines[0] = pad + title; else lines.unshift(pad + title);
+    if (lines.length === 1 || !lines[1].startsWith('　　')) lines.splice(1, lines.length > 1 && !lines[1].trim() ? 1 : 0, '　　');
+    ta.value = lines.join('\n'); const pos = ta.value.indexOf('\n') + 3; ta.setSelectionRange(pos, pos); ta.focus(); ta.dispatchEvent(new Event('input'));
+  });
+  $('[data-eclose]', box).onclick = async () => { stop(); rec.text = ta.value; if (rec.text.trim()) await QM.save(rec); bar(box, rec.text.trim() ? rec : await getRec(p.id, e.no)); };
+  $('[data-cdone]', box).onclick = async () => {
+    rec.text = ta.value;
+    if (!countChars(rec.text)) { toast('先寫一點再檢查'); ta.focus(); return; }
+    const mins = Math.round((Date.now() - t0) / 60000);
+    const n = count();
+    rec.attempts = [...(rec.attempts || []), { t: dateStr(), n, m: mins, text: rec.text }].slice(-10);
+    await QM.save(rec); AC.qnoted();
+    compCheck($('.echeck', box), p, e, rec, { title, limit, cols, n, mins });
+  };
+}
+function compCheck(out, p, e, rec, o) {
+  const lines = rec.text.split('\n');
+  const first = lines.find(l => l.trim()) || '';
+  const items = [];
+  if (o.title) {
+    const has = first.trim() === o.title, lead = (first.match(/^　*/) || [''])[0].length;
+    items.push([has, has ? '有抄題目' : `第一行沒有寫題目「${o.title}」`]);
+    if (has) items.push([lead >= 2, lead >= 2 ? '題目寫在第一行中間' : '題目最好寫在第一行中間，前面空幾格']);
+  }
+  const body = lines.slice(o.title && first.trim() === o.title ? lines.indexOf(first) + 1 : 0).filter(l => l.trim());
+  const noIndent = body.filter(l => !l.startsWith('　　')).length;
+  items.push([!noIndent, noIndent ? `有 ${noIndent} 段開頭沒有空兩格` : `分成 ${body.length} 段，每段開頭都有空兩格`]);
+  const oneLine = body.filter(l => countChars(l) <= o.cols).length;
+  if (body.length > 1 && oneLine >= body.length / 2) items.push([false, '一半以上的段落不到一行，段落可以寫得更完整']);
+  if (o.limit) items.push([o.n <= o.limit, o.n <= o.limit ? `${o.n} 字，沒有超過 ${o.limit} 字` : `${o.n} 字，超過題目限制的 ${o.limit} 字`]);
+  else items.push([true, `全文 ${o.n} 字`]);
+  out.hidden = false;
+  out.innerHTML = `<h4>格式檢查</h4>
+    <p class="muted small">系統只能檢查格式和字數，內容寫得好不好，要自己對照範文或請人看。</p>
+    ${items.map(([ok, t]) => `<div class="erow ${ok ? 'ok' : 'miss'}">${ok ? '✓' : '？'} ${esc(t)}</div>`).join('')}
+    <div class="erow">用時 ${o.mins} 分鐘</div>
+    <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button></div>`;
+  $('[data-enote]', out).onclick = () => compNote(p, e, rec).catch(err => toast('存成筆記失敗：' + err.message));
+}
+async function compNote(p, e, rec) {
+  const paras = rec.text.split('\n').filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('');
+  const n = { id: uid(), title: `作文｜${rec.label}`, subject: rec.subject, tags: ['作文'],
+    html: `<blockquote>${esc(e.text)}</blockquote><h3>我的作文（${countChars(rec.text)} 字）</h3>${paras}`, summary: '', created: Date.now(), updated: Date.now() };
+  await db.put('notes', n); toast('已存成筆記'); dispatchEvent(new CustomEvent('opennote', { detail: n.id }));
+}
+
+/* ---------- 存成筆記 ---------- */
+async function toNote(p, e, rec) {
+  const ED = __M['editor'];
+  const lines = rec.text.split('\n');
+  const html = [];
+  for (const ln of lines) {
+    let h = esc(ln);
+    for (const a of await userArts(ln)) {
+      const r = await L.lookup(a.q); if (!r?.a) continue;
+      h = h.replace(esc(a.q), ED.makeChip(r, a.q).outerHTML);
+    }
+    if (__M['jyi']) h = __M['jyi'].linkify(h);
+    html.push(`<p>${h || '<br>'}</p>`);
+  }
+  const n = { id: uid(), title: `擬答｜${rec.label}`, subject: rec.subject, tags: ['擬答'],
+    html: `<blockquote>${esc(e.text)}</blockquote><h3>我的擬答架構</h3>${html.join('')}`,
+    summary: '', created: Date.now(), updated: Date.now() };
+  await db.put('notes', n);
+  toast('已存成筆記');
+  dispatchEvent(new CustomEvent('opennote', { detail: n.id }));
+}
+
+/* ---------- 複習頁 ---------- */
+function reviewBlock(x) {
+  const r = x.r, last = r.attempts?.[r.attempts.length - 1];
+  return `<div class="exq essay-rv" data-k="${esc(r.k)}"><div class="rv-src">${esc(r.label)} <span class="badge gray">申論</span></div>
+    <div class="pre"><b class="qn">${CN(x.e.no)}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(x.e.text)) : esc(x.e.text)}</div>
+    ${x.done ? `<p class="small">✓ 已複習・${esc(QM.nextText(r))}</p>` : `<p class="muted small">先在心裡（或紙上）列出爭點、要用的條文和結論，再翻開上次寫的對照。</p>
+    <button type="button" class="btn small" data-reveal>翻開我上次寫的</button>
+    <div class="rv-prev" hidden><div class="esheet-paper ro"><div class="esheet-head"><b>上次的擬答</b><span>${esc(last?.t || '')}</span></div><div class="esheet-ro">${esc(last?.text || r.text || '（上次沒有存到內容）')}</div></div>
+      <div class="erate"><b>這次想得起來嗎？</b><button type="button" class="btn small" data-rr="1">想得起來</button><button type="button" class="btn small" data-rr="0">漏了不少</button></div></div>`}</div>`;
+}
+function bindReview(root, onDone) {
+  for (const w of $$('.essay-rv', root)) {
+    $('[data-reveal]', w)?.addEventListener('click', ev => { ev.target.remove(); $('.rv-prev', w).hidden = false; });
+    $$('[data-rr]', w).forEach(b => b.onclick = async () => {
+      const k = w.dataset.k, i = k.lastIndexOf(':'), rec = await QM.get(k.slice(0, i), +k.slice(i + 1)); if (!rec) return;
+      const ok = b.dataset.rr === '1';
+      schedule(rec, ok); await QM.save(rec); AC.reviewed(ok);
+      toast(ok ? '想得起來，往後延' : '明天再練一次');
+      onDone(k);
+    });
+  }
+}
+
+__M["essay"] = { block, bind, reviewBlock, bindReview };
+})();
+/* ===== daily.js ===== */
+(() => {
+// 每日一練（循序練習）：選一科，把歷屆選擇題全部洗牌排成一條固定的順序，每天往下做 N 題。
+// 做過的不會重複出現；做完一輪可以重新洗牌，或只練錯過的。答錯的照樣收進錯題本、排進複習。
+// 每一科一份計畫，存在設定 'daily'：{ plans: [{ id, subj, lv, yrs, n, order:[pid:no], pos, round, papers:[pid], day, batch:[{key,k,ok}], wrong:[key], log:{日期:{n,right}} }] }
+const db = __M["db"];
+const { $, $$, esc, toast, twoStep, dateStr } = __M["util"];
+const EX = __M["exam"];
+const { settings } = __M["settings"];
+
+const KEY = 'daily';
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => (s || '').replace(/[（(].*$/, '').replace(/\s/g, '');
+const letters = q => (q.ans || '').replace(/[^A-E]/g, '');
+const usable = q => q && !q.passage && !q.broken && !q.fig && letters(q);
+const split = k => { const i = k.lastIndexOf(':'); return [k.slice(0, i), +k.slice(i + 1)]; };
+const fmtN = n => n.toLocaleString();
+const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const addD = (d, n) => { const t = new Date(Date.parse(d) + n * 864e5); return t.toISOString().slice(0, 10); };
+const remaining = p => Math.max(0, p.order.length - p.pos + (p.batch || []).filter(x => !x.k).length);
+/** 有設「幾號前掃完」：依剩下的題數和天數，算今天要做幾題（跳過幾天也會自動補回來） */
+function paceN(p, today) { if (!p.goal) return p.n; const left = Math.max(1, dayDiff(today, p.goal) + 1); return Math.max(5, Math.min(200, Math.ceil(remaining(p) / left))); }
+
+async function load() { const d = (await db.getSetting(KEY, null)) || {}; return { plans: Array.isArray(d.plans) ? d.plans : [], cur: d.cur || '' }; }
+async function save(d) { await db.setSetting(KEY, d); dispatchEvent(new Event('dailychange')); }
+
+/** 題庫裡符合這份計畫的選擇題試卷。
+    科目名稱要「完全一樣」才算同一科：考選部的科目名稱本身就分了等級——
+    「法學大意」是初考／五等／佐級、「行政法概要」是普考／四等／員級、「行政法」是高考／三等，
+    所以同名的不管是初考、地特、身障、原民還是其他特考，程度和命題範圍都一樣，全部收進來；
+    「行政法」不會混到「行政法概要」「行政法研究」「憲法與行政法」。完全同名的找不到，才退回「包含這幾個字」。
+    plan.lvx：使用者取消勾選的考試等級（例如不要升官等的題目）。 */
+async function candidates(plan) {
+  const idx = await EX.bankIndex();
+  const top = Math.max(...idx.exams.map(e => e[1]));
+  const base = idx.papers.filter(r => r[3] > 0 && idx.exams[r[1]][1] > top - plan.yrs);
+  let rows = base.filter(r => norm(r[2]) === plan.subj);
+  if (!rows.length) rows = base.filter(r => norm(r[2]).includes(plan.subj));
+  const lvx = new Set(plan.lvx || []);
+  return rows.filter(r => !lvx.size || levelsOf(idx, r).some(l => !lvx.has(l)));
+}
+const levelsOf = (idx, r) => r[7] && r[7].length && idx.levels ? r[7].map(i => idx.levels[i]) : [idx.exams[r[1]][3]];
+/** 這科的試卷來自哪些考試等級：[[等級, 份數, 題數]]，給設定畫面勾選 */
+async function levelBreakdown(subj, yrs) {
+  const idx = await EX.bankIndex();
+  const rows = await candidates({ subj, yrs, lvx: [] }), m = new Map();
+  for (const r of rows) { const l = levelsOf(idx, r)[0]; const x = m.get(l) || [l, 0, 0]; x[1]++; x[2] += r[3]; m.set(l, x); }
+  return [...m.values()].sort((a, b) => b[1] - a[1]);
+}
+const keysOf = rows => rows.flatMap(r => Array.from({ length: r[3] }, (_, i) => r[0] + ':' + (i + 1)));
+
+async function create({ subj, n, yrs, lvx, goal }) {
+  const plan = { id: 'd' + Date.now().toString(36), subj, n, yrs, lvx: lvx || [], goal: goal || '', pos: 0, round: 1, day: '', batch: [], wrong: [], log: {}, created: Date.now() };
+  const rows = await candidates(plan);
+  if (!rows.length) throw new Error(`題庫裡找不到「${subj}」的選擇題試卷`);
+  plan.papers = rows.map(r => r[0]);
+  plan.order = shuffle(keysOf(rows));
+  const years = rows.map(r => +r[0].slice(0, 3)).filter(Boolean);
+  plan.span = years.length ? `${Math.min(...years)}～${Math.max(...years)} 年` : '';
+  return plan;
+}
+/** 題庫更新後多出來的新試卷：把題目隨機插進還沒做到的部分 */
+async function absorbNew(plan) {
+  let rows; try { rows = await candidates(plan); } catch (e) { return 0; }
+  const have = new Set(plan.papers), add = rows.filter(r => !have.has(r[0]));
+  if (!add.length) return 0;
+  for (const k of shuffle(keysOf(add))) plan.order.splice(plan.pos + Math.floor(Math.random() * (plan.order.length - plan.pos + 1)), 0, k);
+  plan.papers.push(...add.map(r => r[0]));
+  return add.length;
+}
+/** 從順序裡往下拿題目，跳過題組、缺圖、沒有答案的題目，直到今天還沒做的有 want 題 */
+async function fill(plan, want) {
+  let guard = 0;
+  while (plan.batch.filter(x => !x.k).length < want && plan.pos < plan.order.length && guard++ < want * 6) {
+    const key = plan.order[plan.pos++], [pid, no] = split(key);
+    let p; try { p = await EX.loadPaper(pid); } catch (e) { continue; }
+    if (usable(p.mcq.find(q => q.no === no))) plan.batch.push({ key });
+  }
+}
+async function ensureToday(plan) {
+  const today = dateStr();
+  if (plan.day === today) return false;
+  plan.batch = (plan.batch || []).filter(x => !x.k).map(x => ({ key: x.key }));   // 昨天沒做完的帶到今天
+  plan.day = today;
+  await absorbNew(plan);
+  if (plan.goal) plan.n = paceN(plan, today);
+  await fill(plan, plan.n);
+  return true;
+}
+
+
+/* ---------- 弱點：答錯的題目對應到哪些法條 ---------- */
+// 用考古題「題目 → 法條」的對照（artfreq，明文寫出條號的＋文字推定的），把這一輪答錯的題目歸到法條上，
+// 錯越多次的條文排越前面；每部法規可以直接打開「缺漏地圖」，看整章哪裡最該補。
+async function weakHtml(p, open) {
+  const keys = p.wrong || [];
+  if (keys.length < 3) return keys.length ? `<p class="muted small">再多做一些，答錯累積到 3 題以上，這裡就會整理出你最不熟的法條。</p>` : '';
+  let rev; try { rev = await __M['freq'].reverse(); } catch (e) { return ''; }
+  const laws = new Map(); let mapped = 0;
+  for (const k of keys) {
+    const refs = rev[k]; if (!refs?.length) continue;
+    mapped++;
+    const seen = new Set();
+    for (const [law, art] of refs) {
+      if (seen.has(law + art)) continue; seen.add(law + art);
+      const L = laws.get(law) || { law, n: 0, arts: new Map() }; L.n++; L.arts.set(art, (L.arts.get(art) || 0) + 1); laws.set(law, L);
+    }
+  }
+  const top = [...laws.values()].sort((a, b) => b.n - a.n).slice(0, 5);
+  if (!top.length) return `<p class="muted small">這一輪答錯的 ${keys.length} 題，題目裡都沒有寫出條號，系統還對不到法條。</p>`;
+  const short = l => l.replace(/^中華民國/, '');
+  return `<details class="dyweak"${open ? ' open' : ''}><summary><b>這一輪的弱點</b> <span class="muted small">答錯 ${keys.length} 題，其中 ${mapped} 題對得到法條</span></summary>
+    ${top.map(L => `<div class="dw-law"><div class="dw-h"><b>${esc(short(L.law))}</b> <span class="muted small">錯 ${L.n} 題</span>
+        <a class="dw-map" href="#laws?q=${encodeURIComponent('gap:' + L.law)}">看缺漏地圖 →</a></div>
+      <div class="dw-arts">${[...L.arts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([a, n]) => `<span class="lawchip" data-q="${esc(L.law + a)}">§${esc(a)}${n > 1 ? ` ×${n}` : ''}</span>`).join('')}</div></div>`).join('')}
+    <p class="muted small">「缺漏地圖」把整部法規按章節上色：顏色越深，代表常考、但你錯過或還沒碰過的越多。同一章錯好幾條，就是該回頭整章讀的地方。</p></details>`;
+}
+/* ---------- 畫面 ---------- */
+let data = null, plan = null, out = null;
+async function hub(box) {
+  out = box; data = await load();
+  plan = data.plans.find(p => p.id === data.cur) || data.plans[0] || null;
+  if (!plan) return setup();
+  out.innerHTML = '<p class="muted">準備今天的題目…</p>';
+  try { if (await ensureToday(plan)) await save(data); } catch (e) { out.innerHTML = `<p class="muted">載入失敗：${esc(e.message)}（可能離線）</p>`; return; }
+  draw();
+}
+function tabs() {
+  return `<div class="mchips dtabs">${data.plans.map(p => `<button type="button" class="chip${p === plan ? ' on' : ''}" data-dp="${p.id}">${esc(p.subj)}</button>`).join('')}<button type="button" class="chip" data-dnew>＋ 再加一科</button></div>`;
+}
+async function setup(again) {
+  const s = await settings(), subs = s.subjects || [];
+  const examLeft = s.examDate ? dayDiff(dateStr(), s.examDate) : 0;
+  out.innerHTML = `${data.plans.length ? tabs() : ''}<div class="card mockhub"><h2>每日一練</h2>
+    <p class="muted small">選一科，系統把這科歷屆考古題的選擇題全部洗牌，排成一條固定的順序。每天往下做幾題，做過的不會再出現，可以一路看到「整個題庫做了幾成」。答完馬上看答案；答錯的會收進錯題本，也會排進複習。</p>
+    <div class="mform">
+      <label>科目<input id="dySubj" placeholder="例如：法學大意、行政法、民法" value="${esc(again ? '' : subs[0] || '')}" list="dySubs"><datalist id="dySubs">${subs.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
+      ${subs.length ? `<div class="mchips">${subs.map(x => `<button type="button" class="chip" data-sub="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+      <label>年度<select id="dyY"><option value="99" selected>全部年度</option><option value="15">近 15 年</option><option value="10">近 10 年</option><option value="5">近 5 年</option></select></label>
+      <div class="dy-total" id="dyTotal"></div>
+      <fieldset class="dy-pace"><legend>多久掃完？</legend>
+        <label class="chk"><input type="radio" name="dyPace" value="n" checked> 每天 <select id="dyN">${[10, 15, 20, 30, 40, 50, 80, 100].map(n => `<option value="${n}"${n === 20 ? ' selected' : ''}>${n}</option>`).join('')}</select> 題 <span class="muted small" data-pv="n"></span></label>
+        <label class="chk"><input type="radio" name="dyPace" value="days"> <input type="number" id="dyDays" min="7" max="730" value="60" style="width:5.5em"> 天內掃完 <span class="muted small" data-pv="days"></span></label>
+        ${examLeft > 7 ? `<label class="chk"><input type="radio" name="dyPace" value="exam"> 考前一週掃完（${esc(s.examName || '考試')}還有 ${examLeft} 天） <span class="muted small" data-pv="exam"></span></label>` : ''}
+        <p class="muted small">選「幾天內掃完」，中間有幾天沒做，之後每天的題數會自動調高，還是能準時掃完。</p>
+      </fieldset>
+      <button class="btn primary" id="dyGo" type="button">開始每日一練</button>${data.plans.length ? ' <button class="btn ghost" id="dyBack" type="button">取消</button>' : ''}<span class="muted small" id="dySt"></span>
+    </div></div>`;
+  // 打好科目就先算出這科有幾題，三種步調各要幾天／每天幾題也跟著算
+  let total = 0, tm = null;
+  const pace = () => {
+    const mode = ($('input[name=dyPace]:checked', out) || {}).value || 'n';
+    const days = mode === 'days' ? Math.max(1, +$('#dyDays').value || 60) : mode === 'exam' ? examLeft - 7 : 0;
+    const n = mode === 'n' ? +$('#dyN').value : Math.max(5, Math.ceil(total / Math.max(1, days)));
+    const goal = mode === 'n' ? '' : addD(dateStr(), days - 1);
+    return { mode, n, days, goal };
+  };
+  const showPace = () => {
+    $$('[data-pv]', out).forEach(e => e.textContent = '');
+    if (!total) return;
+    const p = pace(), el = $(`[data-pv="${p.mode}"]`, out); if (!el) return;
+    el.textContent = p.mode === 'n' ? `→ 大約 ${Math.ceil(total / p.n)} 天掃完一輪` : `→ 每天大約 ${p.n} 題，${p.goal.slice(5).replace('-', '/')} 掃完`;
+  };
+  const count = async () => {
+    const subj = norm($('#dySubj').value.trim()), el = $('#dyTotal');
+    if (!subj) { total = 0; el.innerHTML = ''; el.dataset.subj = ''; return showPace(); }
+    const yrs = +$('#dyY').value;
+    if (el.dataset.subj !== subj + '|' + yrs) {            // 換了科目或年度：重新列出等級（全部勾選）
+      el.dataset.subj = subj + '|' + yrs;
+      const br = await levelBreakdown(subj, yrs).catch(() => []);
+      el.innerHTML = br.length ? `<div class="dy-lv"><span class="muted small">題目來源（同名科目的各種考試都算，程度一樣）：</span>${br.map(([l, n]) => `<label class="chk"><input type="checkbox" data-lv="${esc(l)}" checked> ${esc(l)} <span class="muted small">${n} 份</span></label>`).join('')}</div><p class="dy-sum"></p>`
+        : `<span class="muted">題庫裡找不到「${esc(subj)}」的選擇題試卷</span>`;
+    }
+    const rows = await candidates({ subj, yrs, lvx: lvx() }).catch(() => []);
+    total = rows.reduce((a, r) => a + r[3], 0);
+    const ys = rows.map(r => +r[0].slice(0, 3)).filter(Boolean), sum = $('.dy-sum', el);
+    if (sum) sum.innerHTML = rows.length ? `「${esc(subj)}」共 <b>${fmtN(total)}</b> 題選擇題（${Math.min(...ys)}～${Math.max(...ys)} 年，${rows.length} 份試卷）` : '<span class="muted">至少要勾一個</span>';
+    showPace();
+  };
+  const lvx = () => $$('[data-lv]', out).filter(c => !c.checked).map(c => c.dataset.lv);
+  const recount = () => { clearTimeout(tm); tm = setTimeout(count, 250); };
+  $('#dySubj').addEventListener('input', recount); $('#dyY').onchange = recount; $('#dyTotal').addEventListener('change', recount);
+  out.querySelector('.dy-pace').addEventListener('input', showPace); out.querySelector('.dy-pace').addEventListener('change', showPace);
+  $$('[data-sub]', out).forEach(b => b.onclick = () => { $('#dySubj').value = b.dataset.sub; count(); });
+  count();
+  bindTabs();
+  $('#dyBack')?.addEventListener('click', () => draw());
+  $('#dyGo').onclick = async () => {
+    const subj = norm($('#dySubj').value.trim()), st = $('#dySt');
+    if (!subj) { st.textContent = '先填科目'; $('#dySubj').focus(); return; }
+    if (data.plans.some(p => p.subj === subj)) { st.textContent = `「${subj}」已經有每日一練了`; return; }
+    if (!total) { st.textContent = '沒有可以做的題目'; return; }
+    $('#dyGo').disabled = true; st.textContent = '整理題目中…';
+    try {
+      const pc = pace();
+      const p = await create({ subj, n: pc.n, yrs: +$('#dyY').value, lvx: lvx(), goal: pc.goal });
+      data.plans.push(p); data.cur = p.id; plan = p;
+      await ensureToday(plan); await save(data); draw();
+      toast(`${subj}：共 ${fmtN(p.order.length)} 題，每天 ${p.n} 題${p.goal ? `，${p.goal.slice(5).replace('-', '/')} 前掃完` : ''}`);
+    } catch (e) { st.textContent = e.message; $('#dyGo').disabled = false; }
+  };
+}
+function bindTabs() {
+  $$('[data-dp]', out).forEach(b => b.onclick = async () => { plan = data.plans.find(p => p.id === b.dataset.dp); data.cur = plan.id; out.innerHTML = '<p class="muted">準備今天的題目…</p>'; await ensureToday(plan); await save(data); draw(); });
+  $('[data-dnew]', out)?.addEventListener('click', () => setup(true));
+}
+const qHead = (it, i, n, p) => `<div class="rv-src">今天第 ${i + 1} / ${n} 題・<span class="muted">${esc(p.year)} ${esc(p.level || '')} ${esc(norm(p.subject))} 第 ${split(it.key)[1]} 題</span></div>`;
+async function draw() {
+  if (!out?.isConnected) return;
+  const y = scrollY;
+  const items = await Promise.all(plan.batch.map(async it => { const [pid, no] = split(it.key); try { const p = await EX.loadPaper(pid); return { it, p, q: p.mcq.find(q => q.no === no) }; } catch (e) { return null; } }));
+  const list = items.filter(x => x && x.q);
+  const doneToday = plan.batch.filter(x => x.k).length, rightToday = plan.batch.filter(x => x.ok).length;
+  const total = plan.order.length, did = Math.min(plan.pos, total) - plan.batch.filter(x => !x.k).length;
+  const pctAll = total ? Math.round(did / total * 100) : 0;
+  const daysLeft = Math.ceil((total - did) / plan.n);
+  const allDone = list.length && list.every(x => x.it.k), roundEnd = plan.pos >= total && allDone;
+  out.innerHTML = `${tabs()}
+    <div class="card dyhead"><div class="dy-top"><h2>每日一練・${esc(plan.subj)}</h2><span class="muted small">${esc(plan.span || '')}${plan.lvx?.length ? `・不含 ${esc(plan.lvx.join('、'))}` : ''}・每天 ${plan.n} 題${plan.round > 1 ? `・第 ${plan.round} 輪` : ''}</span></div>
+      <div class="dy-bar"><i style="width:${pctAll}%"></i></div>
+      <div class="dy-stat"><span>題庫 <b>${fmtN(did)}</b> / ${fmtN(total)} 題（${pctAll}%）</span><span>今天 <b>${doneToday}</b> / ${plan.batch.length} 題${doneToday ? `・答對 ${rightToday}` : ''}</span>${roundEnd ? '' : plan.goal ? `<span class="muted">目標 ${plan.goal.slice(5).replace('-', '/')} 掃完・還有 ${Math.max(0, dayDiff(dateStr(), plan.goal) + 1)} 天</span>` : daysLeft > 0 ? `<span class="muted">照每天 ${plan.n} 題，大約 ${daysLeft} 天做完一輪</span>` : ''}</div>
+      <details class="dy-set"><summary class="muted small">調整</summary><div class="row">
+        <label class="small">每天<select id="dyN2">${[...new Set([10, 15, 20, 30, 40, 50, 80, 100, plan.n])].sort((a, b) => a - b).map(n => `<option value="${n}"${n === plan.n ? ' selected' : ''}>${n} 題</option>`).join('')}</select></label>
+        <label class="small">或在<input type="date" id="dyGoal" value="${esc(plan.goal || '')}" min="${dateStr()}">前掃完</label>
+        <button type="button" class="btn small ghost" id="dyDel">刪除這科的每日一練</button></div></details></div>
+    ${await weakHtml(plan, allDone)}
+    ${list.map((x, i) => `<div class="dyq" data-i="${i}">${EX.qBlock(x.q, x.it.k || undefined, x.it.k ? '' : EX.pendingOf(x.p.id, x.q.no), { pid: x.p.id, src: x.p.source, head: qHead(x.it, i, list.length, x.p) })}</div>`).join('')}
+    ${roundEnd ? `<div class="card dydone"><h2>第 ${plan.round} 輪做完了 🎉</h2><p>這科歷屆 ${fmtN(total)} 題全部做過一次。${plan.wrong.length ? `這一輪答錯過 ${fmtN(plan.wrong.length)} 題。` : ''}</p>
+        <div class="row">${plan.wrong.length ? `<button class="btn primary" id="dyWrong" type="button">第 ${plan.round + 1} 輪只練錯過的 ${fmtN(plan.wrong.length)} 題</button>` : ''}<button class="btn${plan.wrong.length ? '' : ' primary'}" id="dyRound" type="button">全部重新洗牌，再來一輪</button></div></div>`
+    : allDone ? `<div class="card dydone"><h2>今天的 ${plan.batch.length} 題做完了</h2><p>答對 ${rightToday} 題（${Math.round(rightToday / plan.batch.length * 100)}%）。${rightToday < plan.batch.length ? '錯的已經收進錯題本，也排進了複習。' : ''}</p>
+        <div class="row"><button class="btn" id="dyMore" type="button">再來 ${plan.n} 題</button>${rightToday < plan.batch.length ? '<a class="btn" href="#review">去複習</a>' : ''}</div></div>`
+    : list.length ? '' : '<p class="muted">這科沒有可以做的題目了。</p>'}`;
+  window.scrollTo(0, y);
+  bindTabs();
+  $('#dyGoal').onchange = async e => { const v = e.target.value; plan.goal = v && v >= dateStr() ? v : ''; if (plan.goal) { plan.n = paceN(plan, dateStr()); await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); } await save(data); draw(); toast(plan.goal ? `改成 ${plan.goal.slice(5).replace('-', '/')} 前掃完，每天約 ${plan.n} 題` : '取消目標日期'); };
+  $('#dyN2').onchange = async e => { plan.goal = ''; plan.n = +e.target.value; await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); await save(data); draw(); };
+  $('#dyDel').onclick = e => twoStep(e.target, `確定刪除「${plan.subj}」的每日一練？（作答紀錄、錯題本不受影響）`, async () => { data.plans = data.plans.filter(p => p !== plan); plan = data.plans[0] || null; data.cur = plan?.id || ''; await save(data); plan ? draw() : setup(); });
+  $('#dyMore')?.addEventListener('click', async () => { $('#dyMore').disabled = true; await fill(plan, plan.n); await save(data); draw(); });
+  $('#dyRound')?.addEventListener('click', () => newRound(false));
+  $('#dyWrong')?.addEventListener('click', () => newRound(true));
+  $$('.dyq', out).forEach(w => {
+    const x = list[+w.dataset.i];
+    EX.bindAnswer(w, () => draw(), async (p, q, k) => {
+      await EX.answer(p, q, k);
+      x.it.k = k; x.it.ok = EX.isCorrect(q, k);
+      if (!x.it.ok && !plan.wrong.includes(x.it.key)) plan.wrong.push(x.it.key);
+      const lg = plan.log[plan.day] ??= { n: 0, right: 0 }; lg.n++; lg.right += x.it.ok ? 1 : 0;
+      await save(data);
+    });
+  });
+}
+async function newRound(onlyWrong) {
+  const keys = onlyWrong ? plan.wrong.slice() : plan.order.slice();
+  plan.order = shuffle(keys); plan.pos = 0; plan.round++; plan.wrong = []; plan.batch = []; plan.day = '';
+  await ensureToday(plan); await save(data); window.scrollTo({ top: 0 }); draw();
+  toast(onlyWrong ? `第 ${plan.round} 輪：只練錯過的 ${fmtN(keys.length)} 題` : `第 ${plan.round} 輪：重新洗牌`);
+}
+
+/* ---------- 首頁卡片 ---------- */
+async function homeCard(box) {
+  const d = await load();
+  if (!box?.isConnected) return;
+  const today = dateStr();
+  if (!d.plans.length) {
+    box.innerHTML = `<h2>每日一練</h2><p class="muted">選一科，把歷屆考古題洗牌，每天往下做 20 題，做過的不重複，看得到整個題庫做了幾成。</p><a class="btn primary small" href="#exam?view=daily">開始每日一練</a>`;
+    return;
+  }
+  box.innerHTML = `<h2>每日一練</h2><ul class="hlist dylist">${d.plans.map(p => {
+    const isToday = p.day === today, done = isToday ? p.batch.filter(x => x.k).length : 0, n = isToday ? p.batch.length : p.n;
+    const did = Math.min(p.pos, p.order.length) - (isToday ? p.batch.filter(x => !x.k).length : (p.batch || []).filter(x => !x.k).length);
+    const pc = p.order.length ? Math.round(did / p.order.length * 100) : 0;
+    return `<li><span><b>${esc(p.subj)}</b> <span class="muted small">題庫 ${pc}%${(p.wrong || []).length >= 3 ? `・錯 ${p.wrong.length} 題` : ''}</span></span><span>${done >= n && isToday ? '✓ 今天做完' : `今天 <b>${done}</b> / ${n}`}</span></li>`;
+  }).join('')}</ul>
+    <a class="btn small primary" href="#exam?view=daily">${d.plans.some(p => p.day !== today || p.batch.some(x => !x.k)) ? '開始今天的題目' : '再做一些'}</a>`;
+}
+
+__M["daily"] = { hub, homeCard };
 })();
 /* ===== editor.js ===== */
 (() => {
@@ -3054,7 +3977,9 @@ async function mount(view) {
       </ol>
       <p class="muted small">工具負責找資料、排時間；理解和記憶要靠你自己動手寫。看懂不等於記得，寫下來、隔幾天再考自己一次，才會真的留在腦子裡。</p></details></section>
     <div class="home-grid">
+      <section class="card" id="hDaily"></section>
       <section class="card" id="hReview"></section>
+      <section class="card" id="hMock"></section>
       <section class="card" id="hNotes"></section>
       <section class="card" id="hAmend" hidden></section>
       <section class="card" id="hHot" hidden></section>
@@ -3088,6 +4013,8 @@ async function mount(view) {
       mount(view);
     };
   }
+  __M['mock']?.homeCard($('#hMock')).catch(() => {});
+  __M['daily']?.homeCard($('#hDaily')).catch(() => {});
   drawReview(); drawNotes(); drawAmend(); drawHot(s); drawStrip(); drawSafety(view);
 }
 
@@ -3566,7 +4493,8 @@ async function mount(view, param) {
   if (L.isEmbedded()) $('[data-pack]').closest('section').remove();
   stat(); recent(); amHot();
   const q = param ? decodeURIComponent(param) : lastQ;
-  if (q) run(q);
+  if (q && q.startsWith('gap:')) { tocMode = 'gap'; run(q.slice(4)); }      // 每日一練的「看缺漏地圖」
+  else if (q) run(q);
 }
 async function stat() {
   try { await L.loadIndex(); $('#lStat').textContent = `${L.INDEX.laws.filter(l => !l.x).length} 部法規・資料日期 ${L.INDEX.updated.split(' ')[0]}・${L.isEmbedded() ? (L.INDEX._remote ? '已自動更新到最新版' : '全部法規已內建，離線可用') : `本機已存 ${(await L.cachedLawCodes()).length} 部`}${L.INDEX._offline ? '・離線中' : ''}`; } catch (e) { $('#lStat').textContent = '無法載入法規目錄'; }
@@ -3801,7 +4729,11 @@ async function load() {
   items = [];
   for (const k of session) {
     const r = await QM.get(...splitKey(k)); if (!r) continue;
-    try { const p = await loadPaper(r.paper); const q = p.mcq.find(x => x.no === r.no); if (q) items.push({ r, p, q }); }
+    try {
+      const p = await loadPaper(r.paper);
+      if (r.no < 0) { const e = p.essays.find(x => x.no === -r.no); if (e) items.push({ r, p, e }); continue; }   // 申論題（寫爭點）
+      const q = p.mcq.find(x => x.no === r.no); if (q) items.push({ r, p, q });
+    }
     catch (e) { items.push({ r, err: e.message }); }
   }
 }
@@ -3826,6 +4758,7 @@ async function draw() {
   }
   out.innerHTML = `<p class="muted small">先自己作答，不要看筆記。答完會顯示你之前寫的筆記和下次複習時間。</p>` + items.map(x => {
     if (x.err) return `<div class="exq"><div class="muted">${esc(x.r.label)}：${esc(x.err)}</div></div>`;
+    if (x.e) return __M['essay'].reviewBlock({ ...x, done: !!picks[x.r.k] });
     const head = `<div class="rv-src">${esc(x.r.label)}${x.r.tags?.length ? ' ' + x.r.tags.map(t => `<span class="ctag">${esc(t)}</span>`).join('') : ''}</div>`;
     return qBlock(x.q, picks[x.r.k], pendingOf(x.p.id, x.q.no), { pid: x.p.id, src: x.p.source, head, passageOpen: true });
   }).join('') + (left ? '' : `<div class="card done-card"><b>今天的複習完成了。</b> <span class="muted">明天再來，系統會把該複習的題目排好。</span></div>`);
@@ -3836,6 +4769,7 @@ async function draw() {
     toast(ok ? '答對了，往後延' : '答錯了，明天再考一次');
     dispatchEvent(new Event('qmetachange'));
   });
+  __M['essay']?.bindReview(out, k => { picks[k] = 'done'; dispatchEvent(new Event('qmetachange')); draw(); });
 }
 
 async function drawCauses() {
