@@ -483,6 +483,125 @@ h1,.ntitle,.sec{font-family:var(--display)}
 .hvhelp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
 .ptodo{margin-top:4px;font-size:.85rem;color:var(--muted,#888);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pfixed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.pfixin{flex:1 1 260px;min-width:0}
+details.essays>summary.es-sum{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:6px 0 12px;border:1px solid var(--line);border-left:5px solid var(--seal);border-radius:0 12px 12px 0;background:var(--card);flex-wrap:wrap}
+details.essays>summary.es-sum h2::before{content:none!important}details.essays>summary.es-sum h2{margin:0;font-size:1.15rem}
+.es-ic{font-size:1.6rem;line-height:1;color:var(--seal)}.es-t{flex:1 1 240px;display:flex;flex-direction:column;gap:2px;min-width:0}.es-d{font-size:.86rem;color:var(--sub)}
+.es-btn{flex:none;font-weight:700;font-size:.92rem;color:#fff;background:var(--seal);border-radius:99px;padding:7px 16px}
+.es-close{display:none}details.essays[open]>summary .es-open{display:none}details.essays[open]>summary .es-close{display:inline}details.essays[open]>summary .es-btn{background:transparent;color:var(--sub);border:1px solid var(--line)}
+details.essays>summary.es-sum:hover{border-color:var(--seal)}
+.ew-go{display:inline-flex;align-items:baseline;gap:8px;font-size:.98rem;padding:8px 16px}.ew-go small{font-size:.75rem;font-weight:500;opacity:.85}
+@media (max-width:520px){.es-btn{width:100%;text-align:center}}
+
+#printSheet{display:none}
+@media print{
+  body.printing-sheet>*:not(#printSheet){display:none!important}
+  html:has(body.printing-sheet),body.printing-sheet{background:#fff!important;color-scheme:light}
+  body.printing-sheet #printSheet{display:block;color:#111}
+  #printSheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printSheet .pr-page{break-after:page;page-break-after:always}
+  #printSheet .pr-page:last-child{break-after:auto;page-break-after:auto}
+  #printSheet .ps-head{display:flex;justify-content:space-between;gap:12px;border-bottom:1.2px solid #333;padding-bottom:1.5mm;margin-bottom:2mm;font-size:10.5pt;font-family:"Noto Sans TC",sans-serif}
+  #printSheet .ps-q{white-space:pre-wrap;font-size:10pt;line-height:5.4mm;margin-bottom:3mm;color:#222;font-family:"Noto Sans TC",sans-serif}
+  #printSheet .pr-sheet{display:flex;gap:3mm;justify-content:center}
+  #printSheet .pr-score{width:6mm;border:1.2px solid #5a4f40;writing-mode:vertical-rl;text-orientation:upright;font-size:8pt;letter-spacing:.25em;padding-top:2mm;color:#3a342b;font-family:"Noto Serif TC",serif}
+  #printSheet .pr-body{border:1.2px solid #5a4f40;width:155mm}
+  #printSheet .comp .pr-body{width:auto}
+  #printSheet .pr-hint{font-size:8pt;padding:1.5mm 3mm;border-bottom:1px solid #5a4f40;color:#3a342b;font-family:"Noto Serif TC",serif}
+  #printSheet .pr-line{height:11mm;line-height:11mm;border-bottom:.8px solid #5a4f40;padding:0 2.5mm;font-size:7.4mm;white-space:pre;overflow:hidden;font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif}
+  #printSheet .pr-line:last-child{border-bottom:0}
+  #printSheet .pr-row{display:flex;border-bottom:.8px solid #5a4f40}
+  #printSheet .pr-row:last-child{border-bottom:0}
+  #printSheet .pr-row span{width:10mm;height:10mm;line-height:10mm;text-align:center;font-size:6.6mm;border-right:.6px dashed #8a8172;font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif}
+  #printSheet .pr-row span:last-child{border-right:0}
+  #printSheet .pr-foot{text-align:center;font-size:8.5pt;margin-top:2mm;color:#555;font-family:"Noto Serif TC",serif}
+  
+}
+
+.esheet-paper.real.slp{--sr:light-dark(#c0393f,#e08a8a);--sl:light-dark(#efb7b7,#6e3a3a);max-width:480px}
+.slp .sl-subj{font-size:.8rem;font-weight:700;color:var(--sr);padding:0 0 2px;font-family:"Noto Serif TC","Songti TC",serif}
+.slp .esheet-note{padding-left:0;color:var(--sr)}
+.slp .sl-body{display:grid;grid-template-columns:22px 22px minmax(0,1fr);gap:0;border:1.5px solid var(--sr)}
+.slp .sl-h{display:flex;align-items:center;justify-content:center;font-size:.58rem;line-height:1.15;color:var(--sr);border-right:1px solid var(--sr);border-bottom:1px solid var(--sr);padding:2px 0;font-family:"Noto Serif TC","Songti TC",serif;text-align:center}
+.slp .sl-c{border-right:1px solid var(--sr)}
+.slp .esheet-hint{border-bottom:1px solid var(--sr);color:var(--sr)}
+.slp .sl-ta{min-width:0}
+.esheet-paper.real.slp .esheet-ta{background-image:repeating-linear-gradient(transparent 0,transparent calc(var(--lh) - 1px),var(--sl) calc(var(--lh) - 1px),var(--sl) var(--lh))}
+.slp .esheet-foot{color:var(--sr)}
+@media print{
+  #printSheet .pr-sl{display:grid;grid-template-columns:7mm 7mm 160mm;justify-content:center;border:1.2px solid #c0393f;width:max-content;margin:0 auto}
+  #printSheet .pr-sl .h{font-size:7pt;color:#c0393f;border-right:.8px solid #c0393f;border-bottom:.8px solid #c0393f;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif}
+  #printSheet .pr-sl .c{border-right:.8px solid #c0393f}
+  #printSheet .pr-sl .pr-hint{border-bottom:.8px solid #c0393f;color:#c0393f;min-height:6mm}
+  #printSheet .pr-sl .pr-line{height:10.5mm;line-height:10.5mm;font-size:7.2mm;border-bottom:.7px solid #efb7b7}
+  #printSheet .pr-sl .pr-line:last-child{border-bottom:0}
+  #printSheet .pr-page:not(.comp) .pr-foot{color:#c0393f}
+}
+
+@media print{#printSheet .pr-note{display:flex;justify-content:space-between;width:143mm;margin:0 auto 1.5mm;font-size:8.5pt;color:#3a342b;font-family:"Noto Serif TC",serif}#printSheet .comp .pr-foot{text-align:right;width:143mm;margin:1.5mm auto 0}}
+.climit{margin:0 0 8px;padding:6px 10px;border-radius:6px;background:light-dark(#fff4e0,#3a2e1c);color:light-dark(#8a4b00,#f2c27a);font-size:.85rem;border:1px solid light-dark(#f0c27a,#6b4f22)}
+.climit b{margin:0 3px}
+.ccount.near{color:#c77700;font-weight:700}
+.slp .sl-body{grid-template-columns:22px 26px minmax(0,1fr)}
+.slp .sl-no{display:block;text-align:center;height:var(--lh);line-height:var(--lh);font-size:var(--efs);font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif}
+@media print{#printSheet .pr-sl{grid-template-columns:7mm 9mm 160mm}#printSheet .pr-sl .no{height:10.5mm;line-height:10.5mm;text-align:center;font-size:6.4mm;font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif}}
+.slp .sl-body{position:relative;grid-template-columns:22px calc(var(--efs,18px) * 2 + 8px) minmax(0,1fr)}
+.esheet-paper.real.slp{max-width:500px}
+.esheet-paper.real.slp .esheet-ta{min-height:calc(var(--lh) * 22)}
+.slp .sl-no{text-align:left;padding-left:4px;white-space:nowrap}
+.slpage{position:absolute;left:0;right:0;height:0;border-top:2.5px solid var(--sr);pointer-events:none}
+.slpage span{position:absolute;left:3px;top:4px;white-space:nowrap;height:4em;line-height:1;writing-mode:vertical-rl;text-orientation:upright;font-size:.58rem;letter-spacing:.1em;color:var(--sr);background:light-dark(#fff,#1e1d1b);font-family:"Noto Serif TC","Songti TC",serif}
+@media print{
+  #printSheet .pr-sl{grid-template-columns:7mm 15mm 150mm}
+  #printSheet .pr-sl .no{text-align:left;padding-left:1mm;white-space:nowrap}
+  #printSheet .pr-sl .pr-line{height:9.4mm;line-height:9.4mm;font-size:7mm}
+  #printSheet .pr-sl .pr-hint{min-height:5mm;font-size:7.5pt;padding:1mm 3mm}
+  #printSheet .pr-subj{width:172mm;margin:0 auto;color:#c0393f;font-weight:700;font-size:10.5pt;font-family:"Noto Serif TC",serif;display:flex;justify-content:space-between;align-items:baseline}
+  #printSheet .pr-subj small{font-weight:400;color:#555;font-size:8.5pt}
+  #printSheet .pr-snote{width:172mm;margin:0 auto 1.5mm;color:#c0393f;font-size:8pt;font-family:"Noto Serif TC",serif}
+  #printSheet .pr-page:not(.comp) .ps-q{width:172mm;margin:0 auto 2mm;font-size:8.5pt;line-height:4.4mm}
+}
+
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  #printSheet .pr-page{width:190mm;margin:0 auto;overflow:hidden}
+  #printSheet .pr-cover .ps-head{font-size:12pt}
+  #printSheet .pr-cover .ps-q{font-size:12pt;line-height:7mm;margin:4mm 0}
+  #printSheet .pr-cover .ps-meta{font-size:9pt;color:#666;border-top:.8px solid #bbb;padding-top:2mm}
+  #printSheet .pr-note{width:186mm;font-size:9pt;margin:0 auto 2mm}
+  #printSheet .pr-sheet{gap:3mm}
+  #printSheet .pr-score{width:8mm;font-size:9pt}
+  #printSheet .comp .pr-body{width:auto}
+  #printSheet .pr-hint{font-size:9pt;padding:2mm 3mm}
+  #printSheet .pr-row span{width:13.4mm;height:11mm;line-height:11mm;font-size:7.6mm}
+  #printSheet .pr-sl{grid-template-columns:8mm 17mm 161mm}
+  #printSheet .pr-sl .h{font-size:8pt}
+  #printSheet .pr-sl .pr-hint{min-height:7mm;font-size:9pt;padding:1.5mm 3mm;box-sizing:border-box}
+  #printSheet .pr-sl .pr-line{height:10.5mm;line-height:10.5mm;font-size:7.6mm;padding:0 2mm}
+  #printSheet .pr-sl .no{height:10.5mm;line-height:10.5mm;font-size:7mm}
+  #printSheet .pr-subj{width:186mm;font-size:12pt}
+  #printSheet .pr-snote{width:186mm;font-size:9pt}
+  #printSheet .sl .pr-foot{font-size:10pt;margin-top:2mm}
+}
+.eh-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.eh-item{border:1px solid var(--line,#dde3ea);border-radius:10px;padding:10px 12px;background:var(--card,#fff)}
+.eh-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.eh-l{flex:1;min-width:0}
+.eh-tag{font-size:.72rem;padding:1px 7px;border-radius:99px;background:light-dark(#fde7e4,#4a2a26);color:light-dark(#b0392f,#f2a59b);font-weight:700}
+.eh-tag.comp{background:light-dark(#e4eefb,#22324a);color:light-dark(#2F6FA8,#9EC5E8)}
+.eh-q{margin:4px 0 6px}
+.eh-act{gap:6px;flex-wrap:wrap;align-items:center}
+.eh-text{white-space:pre-wrap;margin-top:8px;padding:10px 12px;border-left:3px solid var(--line,#dde3ea);background:light-dark(#fafbfc,#1f2124);font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;font-size:1.02rem;line-height:1.8;max-height:420px;overflow:auto}
+.pk-kind{gap:6px;margin:6px 0 4px}
+.pk-form{margin-top:6px}
+.pk-q{margin-top:12px;padding:12px 14px;border:1px solid var(--line,#dde3ea);border-left:4px solid var(--accent,#2F6FA8);border-radius:10px;background:var(--card,#fff)}
+.pk-t{white-space:pre-wrap;margin:6px 0 10px;line-height:1.75;max-height:320px;overflow:auto}
+.pk-q .row{gap:8px;flex-wrap:wrap}
+.pkcard + div .ehub, [data-ehwrap] .ehub{margin-top:14px}
+#tEssay{font-weight:700}
+.pk-form [hidden]{display:none!important}
+.pk-form>label{display:flex;align-items:center;gap:8px;white-space:nowrap;margin:6px 0}
+.pk-form #pkSubj{flex:1;min-width:0}
+.ew-full{background:var(--card,#fff)!important;color:var(--accent,#2F6FA8)!important;border:1.5px solid currentColor!important}
 .dydone{border-top:3px solid var(--ok)}.dydone h2{margin-top:0}
 .dyweak{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:var(--r,12px);padding:10px 14px;margin:0 0 14px}
 .dyweak summary{cursor:pointer}.dw-law{padding:8px 0;border-top:1px dashed var(--line);margin-top:8px}
@@ -703,15 +822,17 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .cpaper{--cell:28px;--cols:13;--gl:light-dark(#5a4f40,#8a8172)}
 .cgrid{padding:0}
 .cgrid-ta{display:block;width:calc(var(--cell) * var(--cols));max-width:100%;box-sizing:content-box;border:0;outline:0;resize:none;margin:0;
-  padding:0 0 0 calc(var(--cell) * .11);background-color:transparent;color:inherit;
-  font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif;font-size:calc(var(--cell) * .78);letter-spacing:calc(var(--cell) * .22);
+  padding:0 0 0 calc(var(--cell) * .15);background-color:transparent;color:inherit;
+  font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif;font-size:calc(var(--cell) * .7);letter-spacing:calc(var(--cell) * .3);
   line-height:var(--cell);word-break:break-all;line-break:anywhere;overflow-wrap:anywhere;white-space:pre-wrap;overflow:hidden;
   background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);
   background-size:var(--cell) var(--cell);background-position:-1px -1px;
-  margin-left:calc(var(--cell) * -.11)}
+  margin-left:calc(var(--cell) * -.15)}
 .cgrid{overflow:hidden}
 
 .cgrid{overflow:visible!important}
+.cpage span{left:-37px!important;width:18px!important;height:auto!important;line-height:1.25!important;letter-spacing:.15em!important;font-size:.66rem!important;padding:4px 0!important;background:light-dark(#fff,#1e1d1b)!important;border-radius:3px}
+@media (max-width:520px){.cpage span{left:-27px!important;width:16px!important;font-size:.6rem!important}}
 .cpage span{right:auto!important;left:-40px;width:26px;top:4px!important;background:none!important;writing-mode:vertical-rl;text-align:center;letter-spacing:.1em;padding:0!important;font-size:.62rem!important}
 @media (max-width:520px){.cpage span{left:-28px;width:20px}}
 .cpage span{text-orientation:upright;white-space:nowrap;height:5em;line-height:1}
@@ -723,8 +844,8 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .cpage{position:absolute;left:0;right:0;height:0;border-top:3px double var(--gl);pointer-events:none}
 .cpage span{position:absolute;right:0;top:-1.6em;font-size:.65rem;padding:0 4px;background:light-dark(#fff,#1e1d1b);color:light-dark(#3a342b,#b9b2a4)}
 
-.esheet-paper.real{max-width:640px;margin-inline:auto}
-.esheet>.esheet-head{max-width:640px;margin-inline:auto}
+.esheet-paper.real{max-width:430px;margin-inline:auto}
+.esheet>.esheet-head{max-width:430px;margin-inline:auto}
 .esheet-paper.real .esheet-ta{font-size:var(--efs,17px)!important;letter-spacing:0}
 
 .esheet-score{justify-content:flex-start!important;align-items:center!important}
@@ -756,7 +877,7 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 <body>
 <div class="shell">
   <nav class="side no-print" aria-label="主選單">
-    <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" class="logo-bg"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" class="logo-paper"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" class="logo-line"/></svg><span class="brand-t">白紙六法<small>白紙書房</small></span></div>
+    <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" class="logo-bg"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" class="logo-paper"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" class="logo-line"/></svg><span class="brand-t">白紙六法</span></div>
     <a class="nav-a" data-page="home" href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7 M5 10v10h5v-6h4v6h5V10"/></svg><span>今天</span></a>
     <a class="nav-a" data-page="notes" href="#notes"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>筆記</span></a>
     <a class="nav-a" data-page="laws" href="#laws"><svg viewBox="0 0 24 24"><path d="M12 3v18 M5 7h14 M5 7l-3 7a3 3 0 0 0 6 0z M19 7l-3 7a3 3 0 0 0 6 0z M8 21h8"/></svg><span>法條</span></a>
@@ -1294,7 +1415,7 @@ async function mount(view) {
   </section>` : ''}
   <section class="card">
     <h2>風格</h2>
-    <p class="muted small">從白紙書房挑出最適合長時間讀條文的幾套風格。「自動切換」是白天（6～18 點）晨光自習室、晚上夜讀館。電腦版左下角也可以切換風格、調整頁面寬度。</p>
+    <p class="muted small">白紙系列共用的風格，挑出最適合長時間讀條文的幾套。「自動切換」是白天（6～18 點）晨光自習室、晚上夜讀館。電腦版左下角也可以切換風格、調整頁面寬度。</p>
     ${window.__skinPicker ? window.__skinPicker() : ''}
   </section>
   <section class="card">
@@ -1828,15 +1949,17 @@ async function mount(v, param) {
     if (param.view === 'wrong') view = 'wrong';
     if (param.view === 'mock') view = 'mock';
     if (param.view === 'daily') view = 'daily';
+    if (param.view === 'essays') view = 'essays';
     if (param.paper) { view = 'paper'; paper = { id: param.paper }; }
   }
   v.innerHTML = `<header class="page-h"><h1>考古題</h1>
-      <div class="row"><button class="btn small" id="tList" type="button">試卷</button><button class="btn small" id="tDaily" type="button">每日一練</button><button class="btn small" id="tWrong" type="button">錯題本</button><button class="btn small" id="tMock" type="button">模擬考</button></div></header>
+      <div class="row"><button class="btn small" id="tList" type="button">試卷</button><button class="btn small" id="tDaily" type="button">每日一練</button><button class="btn small" id="tWrong" type="button">錯題本</button><button class="btn small" id="tMock" type="button">模擬考</button><button class="btn small" id="tEssay" type="button">✎ 作文・申論</button></div></header>
     <p class="muted small" id="exSt">載入題庫…</p><div id="exOut"></div>`;
   $('#tList').onclick = () => { view = 'list'; draw(); };
   $('#tWrong').onclick = () => { view = 'wrong'; draw(); };
   $('#tMock').onclick = () => { view = 'mock'; draw(); };
   $('#tDaily').onclick = () => { view = 'daily'; draw(); };
+  $('#tEssay').onclick = () => { view = 'essays'; draw(); };
   try { await loadIndex(); } catch (e) { $('#exSt').innerHTML = `${esc(e.message)}。<a href="#settings">到設定頁填題庫網址</a>`; return; }
   status();
   if (view === 'paper' && paper) openPaper(paper.id); else draw();
@@ -1847,11 +1970,13 @@ function status() {
 }
 async function draw() {
   // 每日一練、模擬考、錯題本記在網址上，重新整理或下次打開還是同一頁
-  try { const want = ['daily', 'mock', 'wrong'].includes(view) ? '#exam?view=' + view : '#exam'; if (/^#exam(\?view=\w+)?$/.test(location.hash) && location.hash !== want) history.replaceState(null, '', want); } catch (e) {}
+  try { const want = ['daily', 'mock', 'wrong', 'essays'].includes(view) ? '#exam?view=' + view : '#exam'; if (/^#exam(\?view=\w+)?$/.test(location.hash) && location.hash !== want) history.replaceState(null, '', want); } catch (e) {}
   $('#tList').classList.toggle('primary', view === 'list');
   $('#tWrong').classList.toggle('primary', view === 'wrong');
   $('#tMock').classList.toggle('primary', view === 'mock');
   $('#tDaily').classList.toggle('primary', view === 'daily');
+  $('#tEssay').classList.toggle('primary', view === 'essays');
+  if (view === 'essays') return __M['essay'].hub($('#exOut'));
   if (view === 'mock') return __M['mock'].hub($('#exOut'));
   if (view === 'daily') return __M['daily'].hub($('#exOut'));
   if (view === 'list') return drawList();
@@ -2071,7 +2196,8 @@ function drawPaper() {
     ${P ? `<div class="mixbar"><div class="small">這份是混合科目：${P.parts.map(([n, qs]) => `${esc(n)} 第 ${range(qs)} 題`).join('、')}。<span class="muted">分段依題目內容自動判斷，交界處可能差一兩題。</span></div>
       <div class="mixchips">${[...(P.eng ? [['law', '只做法科（去掉英文）']] : []), ...P.parts.map(([n, qs]) => [n, `只做${n}（${qs.length}）`]), ['all', `全部 ${paper.mcq.length} 題`]].map(([k, t]) => `<button type="button" class="chip${(mixPart === k || (k === 'law' && !P.eng && false)) || (k === 'all' && !P.eng && mixPart === 'law') ? ' on' : ''}" data-mix="${esc(k)}"${inMock ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div></div>` : ''}
     </div>${inMock ? '' : mockReport()}`;
-  if (paper.essays.length && !inMock) html += `<details class="essays"${paper.mcq.length ? '' : ' open'}><summary><h2 class="sec">申論題 ${paper.essays.length} 題</h2><span class="muted small">${paper.mcq.length ? '刷選擇題時先收起來，要寫再點開' : ''}</span></summary>` + paper.essays.map(e => `<div class="exq">${e.passage ? `<details class="passage" open><summary>共同引文</summary><div class="pre">${esc(e.passage)}</div></details>` : ''}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${e.broken ? `<div class="fignote">這題有部分文字是圖片，系統讀不到${paper.source ? `，<a href="${esc(paper.source)}" target="_blank" rel="noopener">開啟原始試卷 PDF ↗</a>` : ''}</div>` : ''}${chips(e.refs)}${__M['essay'] ? __M['essay'].block(paper.id, e.no) : ''}</div>`).join('') + '</details>';
+  if (paper.essays.length && !inMock) html += (() => { const comp = /^\s*國文|作文/.test(paper.subject || '') || paper.essays.some(e => /為題|作文一篇|文長|字數/.test(e.text)); const n = paper.essays.length;
+      return `<details class="essays"${paper.mcq.length ? '' : ' open'}><summary class="es-sum${comp ? ' comp' : ''}"><span class="es-ic" aria-hidden="true">✍</span><span class="es-t"><h2 class="sec">${comp ? '作文' : '申論題'} ${n} 題</h2><span class="es-d">${comp ? '用國考作文試卷格式寫：抄題、分段空兩格、控制字數，一次練到' : '用國考申論試卷列出爭點、依據、結論，五分鐘練一題答題架構'}</span></span><span class="es-btn"><span class="es-open">展開來寫 ▾</span><span class="es-close">收起 ▴</span></span></summary>`; })() + paper.essays.map(e => `<div class="exq">${e.passage ? `<details class="passage" open><summary>共同引文</summary><div class="pre">${esc(e.passage)}</div></details>` : ''}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${e.broken ? `<div class="fignote">這題有部分文字是圖片，系統讀不到${paper.source ? `，<a href="${esc(paper.source)}" target="_blank" rel="noopener">開啟原始試卷 PDF ↗</a>` : ''}</div>` : ''}${chips(e.refs)}${__M['essay'] ? __M['essay'].block(paper.id, e.no) : ''}</div>`).join('') + '</details>';
   let last = null, lastPassage = null;
   let lastPart = null;
   const pk = q => inMock ? undefined : picks[q.no], cur = q => inMock ? (mock.ans[q.no] || pending[q.no] || '') : (pending[q.no] || '');
@@ -2778,6 +2904,7 @@ const AC = __M["activity"];
 const L = __M["laws"];
 const EX = __M["exam"];
 
+const SL_P1 = 22, SL_PN = 24, MAX_PAGES = 8;   // 試卷最多 8 頁               // 申論練習紙：第1頁 22 行，第2頁起 24 行
 const TEMPLATE = '一、爭點：\n　　依據：\n　　結論：\n二、爭點：\n　　依據：\n　　結論：';
 const RATE = [['ok', '寫得出來'], ['part', '漏了一些'], ['none', '想不出來']];
 const RATE_NAME = Object.fromEntries(RATE);
@@ -2822,19 +2949,29 @@ async function bind(root) {
     if (box.dataset.bound) continue; box.dataset.bound = 1;
     try { const { p, e } = await getPE(box); if (e && isComp(p, e)) box.dataset.comp = 1; } catch (err) {}
     bar(box, await getRec(box.dataset.pid, +box.dataset.no));
+    let jump = ''; try { jump = sessionStorage.getItem('essayJump') || ''; } catch (err) {}
+    const [jp, jm] = jump.split('|');
+    if (jp && jp === box.dataset.pid + ':' + box.dataset.no) {
+      try { sessionStorage.removeItem('essayJump'); } catch (err) {}
+      const d = box.closest('details'); if (d) d.open = true;
+      if (jm) $(jm === 'full' ? '[data-efull]' : '[data-ew]', box)?.click();
+      setTimeout(() => box.scrollIntoView({ block: 'start', behavior: 'smooth' }), 250);
+    }
   }
 }
 function bar(box, rec) {
   if (box.dataset.comp) {
     const l = rec?.attempts?.length ? rec.attempts[rec.attempts.length - 1] : null;
-    box.innerHTML = `<div class="row ebar"><button type="button" class="btn small" data-ew>✎ 用稿紙寫</button>
+    box.innerHTML = `<div class="row ebar"><button type="button" class="btn primary ew-go" data-ew>✎ 用稿紙寫<small>國考作文試卷</small></button>
       <span class="muted small">${l ? `上次 ${l.t.slice(5).replace('-', '/')} 寫了 ${l.n} 字・${l.m} 分鐘` : rec?.text ? '有寫到一半的稿子' : '練格式：抄題、分段空兩格、控制字數'}</span></div>`;
     $('[data-ew]', box).onclick = () => openComp(box);
     return;
   }
   const last = rec?.attempts?.length ? rec.attempts[rec.attempts.length - 1] : null;
-  box.innerHTML = `<div class="row ebar"><button type="button" class="btn small" data-ew>✎ 寫爭點</button>
-    ${last ? `<span class="muted small">上次 ${last.t.slice(5).replace('-', '/')} 寫過・自評「${RATE_NAME[last.r] || '未評'}」${rec.review && !rec.review.done ? `・${esc(QM.nextText(rec))}` : ''}</span>` : '<span class="muted small">五分鐘列出爭點、依據、結論就好，不用寫成完整文章</span>'}</div>`;
+  const fl = rec?.fullAt ? `・整題 ${rec.fullAt.slice(5).replace('-', '/')} 寫了 ${countChars(rec.full || '')} 字` : '';
+  box.innerHTML = `<div class="row ebar"><button type="button" class="btn primary ew-go" data-ew>✎ 寫爭點<small>5 分鐘列架構</small></button><button type="button" class="btn primary ew-go ew-full" data-efull>✎ 練整題<small>國考申論試卷・寫完整答案</small></button>
+    ${last || fl ? `<span class="muted small">${last ? `上次 ${last.t.slice(5).replace('-', '/')} 寫過爭點・自評「${RATE_NAME[last.r] || '未評'}」${rec.review && !rec.review.done ? `・${esc(QM.nextText(rec))}` : ''}` : ''}${fl}</span>` : '<span class="muted small">先列爭點、依據、結論；有時間再用試卷寫完整答案</span>'}</div>`;
+  $('[data-efull]', box).onclick = () => open(box, 'full');
   $('[data-ew]', box).onclick = () => open(box);
 }
 async function getPE(box) {
@@ -2843,52 +2980,72 @@ async function getPE(box) {
 }
 
 /* ---------- 申論試卷紙 ---------- */
-async function open(box) {
+async function open(box, mode) {
   const { p, e } = await getPE(box); if (!e) return;
+  const full = mode === 'full', sug = full ? Math.max(15, Math.round((e.score || 25) * 1.2)) : 5;
   loadHandFont();
   const rec = await ensure(p, e);
   const t0 = Date.now();
   box.innerHTML = `<div class="esheet">
-      <div class="esheet-head"><b>申論試卷</b><span>第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}</span><span class="eclock" data-clock>0:00</span><span class="muted">建議 5 分鐘</span></div>
-      <div class="esheet-paper real">
-        <div class="esheet-note">作答前務請詳閱作答注意事項及試題說明</div>
-        <div class="esheet-body"><div class="esheet-score">記分欄</div>
-          <div class="esheet-lines"><div class="esheet-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>
-            <textarea class="esheet-ta" spellcheck="false" placeholder="${TEMPLATE}" aria-label="擬答架構">${esc(rec.text || '')}</textarea></div></div>
+      <div class="esheet-head"><b>申論試卷</b><span>第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}</span><span class="eclock" data-clock>0:00</span><span class="muted">${full ? '練整題・' : '寫爭點・'}建議 ${sug} 分鐘</span></div>
+      <div class="esheet-paper real slp">
+        <div class="sl-subj">科目：${esc(normSubj(p.subject))}</div>
+        <div class="esheet-note">＊作答前務請詳閱作答注意事項及試題說明</div>
+        <div class="esheet-body sl-body"><div class="sl-h">評分</div><div class="sl-h">題號</div><div class="esheet-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>
+          <div class="sl-c"></div><div class="sl-c">${full ? `<span class="sl-no">${CN(e.no)}、</span>` : ''}</div><div class="sl-ta">
+            <textarea class="esheet-ta" spellcheck="false" placeholder="${full ? `（題號「${CN(e.no)}、」已經寫在左邊的題號欄，這裡直接寫答案，可以用（一）（二）分段）` : TEMPLATE}" aria-label="${full ? '完整答案' : '擬答架構'}">${esc((full ? rec.full : rec.text) || '')}</textarea></div></div>
         <div class="esheet-foot">第1頁</div>
       </div>
       <div class="row eacts"><button type="button" class="btn primary small" data-echeck>寫好了，對照</button>
-        <button type="button" class="btn small" data-etpl>插入格式</button><button type="button" class="btn small ghost" data-eclose>收起</button>
+        ${full ? `<button type="button" class="btn small" data-epdf2>匯出 PDF</button>` : '<button type="button" class="btn small" data-etpl>插入格式</button>'}<button type="button" class="btn small ghost" data-eclose>收起</button>
         <span class="muted small">打「民184」「釋字603」都可以，對照時會自動認出來</span></div>
       <div class="echeck" hidden></div></div>`;
   const ta = $('.esheet-ta', box);
   const paper = $('.esheet-paper', box);
   let lh = 34;
-  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.ceil(Math.max(ta.scrollHeight, 21 * lh) / lh) * lh + 'px'; };
-  const layout = () => {                           // 跟真的申論試卷一樣，一行大約 15 個字
-    const w = ta.clientWidth - 20; if (w <= 0) return;
-    const fs = Math.max(15, Math.min(40, Math.floor(w / 15.2)));
-    lh = Math.round(fs * 1.75);
+  // 跟申論練習紙一樣：第1頁 22 行（上面有作答說明那一列），第2頁起每頁 24 行
+  const slBody = $('.sl-body', box), P1 = SL_P1, PN = SL_PN;
+  const grow = () => {
+    ta.style.height = 'auto';
+    const used = Math.ceil(ta.scrollHeight / lh);
+    if (used > P1 + (MAX_PAGES - 1) * PN) return false;
+    const total = used <= P1 ? P1 : P1 + Math.ceil((used - P1) / PN) * PN, pages = 1 + (total - P1) / PN;
+    ta.style.height = total * lh + 'px';
+    slBody.querySelectorAll('.slpage').forEach(x => x.remove());
+    const top0 = ta.getBoundingClientRect().top - slBody.getBoundingClientRect().top;
+    for (let k = 1; k < pages; k++) slBody.insertAdjacentHTML('beforeend', `<div class="slpage" style="top:${top0 + (P1 + (k - 1) * PN) * lh}px"><span>第${k + 1}頁</span></div>`);
+    const foot = paper.querySelector('.esheet-foot'); if (foot) foot.textContent = pages > 1 ? `第 1～${pages} 頁（共 ${pages} 頁）` : '第1頁';
+    return true;
+  };
+  const layout = () => {                           // 一行大約 18 個字；題號欄要放得下「一、」
+    const bw = slBody.clientWidth - 4; if (bw <= 0) return;
+    const fs = Math.max(13, Math.min(20, Math.floor((bw - 22 - 8 - 20) / (18.3 + 2))));
+    lh = Math.round(fs * 1.7);
     paper.style.setProperty('--lh', lh + 'px'); paper.style.setProperty('--efs', fs + 'px');
     grow();
   };
   const ro = new ResizeObserver(layout); ro.observe(paper);
   layout(); ta.focus();
   let saveT = null;
-  ta.oninput = () => { grow(); clearTimeout(saveT); saveT = setTimeout(async () => { rec.text = ta.value; await QM.save(rec); }, 600); };
+  const put = () => { if (full) { rec.full = ta.value; rec.fullAt = dateStr(); } else rec.text = ta.value; };
+  let good = ta.value;
+  ta.oninput = ev => {
+    if (!grow()) { if (ev?.isComposing) return; const c = ta.selectionStart; ta.value = good; ta.setSelectionRange(Math.min(c, good.length), Math.min(c, good.length)); grow(); toast(`試卷最多 ${MAX_PAGES} 頁，已經寫滿了`); return; }
+    good = ta.value; clearTimeout(saveT); saveT = setTimeout(async () => { put(); await QM.save(rec); }, 600); };
+  if (full) $('[data-epdf2]', box).onclick = () => printSheet(p, e, 'essay', ta.value);
   const clk = setInterval(() => { const el = $('[data-clock]', box); if (!el) return clearInterval(clk); const s = (Date.now() - t0) / 1000; el.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; el.classList.toggle('late', s > 300); }, 1000);
-  $('[data-etpl]', box).onclick = () => { const s = ta.selectionStart; ta.setRangeText((ta.value && !ta.value.endsWith('\n') ? '\n' : '') + TEMPLATE, s, ta.selectionEnd, 'end'); ta.focus(); ta.oninput(); };
-  $('[data-eclose]', box).onclick = async () => { clearInterval(clk); ro.disconnect(); rec.text = ta.value; if (rec.text.trim()) await QM.save(rec); bar(box, rec.text.trim() ? rec : await getRec(p.id, e.no)); };
+  if (!full) $('[data-etpl]', box).onclick = () => { const s = ta.selectionStart; ta.setRangeText((ta.value && !ta.value.endsWith('\n') ? '\n' : '') + TEMPLATE, s, ta.selectionEnd, 'end'); ta.focus(); ta.oninput(); };
+  $('[data-eclose]', box).onclick = async () => { clearInterval(clk); ro.disconnect(); put(); if (ta.value.trim()) await QM.save(rec); bar(box, ta.value.trim() ? rec : await getRec(p.id, e.no)); };
   $('[data-echeck]', box).onclick = async () => {
-    rec.text = ta.value; await QM.save(rec);
-    if (!rec.text.trim()) { toast('先寫一點爭點再對照'); ta.focus(); return; }
-    check($('.echeck', box), p, e, rec, () => { clearInterval(clk); bar(box, rec); });
+    put(); await QM.save(rec);
+    if (!ta.value.trim()) { toast(full ? '先寫一點再對照' : '先寫一點爭點再對照'); ta.focus(); return; }
+    check($('.echeck', box), p, e, rec, ta.value, full, () => { clearInterval(clk); bar(box, rec); });
   };
 }
-async function check(out, p, e, rec, done) {
+async function check(out, p, e, rec, text, full, done) {
   out.hidden = false; out.innerHTML = '<p class="muted small">對照中…</p>';
   await L.loadIndex().catch(() => {});
-  const J = __M['jyi'], text = rec.text;
+  const J = __M['jyi'];
   const sysArts = (e.refs || []).filter(r => r.art), sysJ = J ? J.find(e.text) : [];
   const mineJ = J ? J.find(text) : [], mineA = await userArts(text);
   const hitA = sysArts.filter(r => wroteArt(text, r.law, r.art)), missA = sysArts.filter(r => !hitA.includes(r));
@@ -2905,17 +3062,18 @@ async function check(out, p, e, rec, done) {
     ${extraA.length || extraJ.length ? `<div class="erow">你另外寫到：${extraA.map(aChip).join('')}${extraJ.map(jChip).join('')}</div>` : ''}
     <div class="erate"><b>這次自評：</b>${RATE.map(([k, t]) => `<button type="button" class="btn small" data-er="${k}">${t}</button>`).join('')}</div>
     <p class="muted small">「漏了一些」「想不出來」的會排進複習：到時候先自己想爭點，再翻開這次寫的對照。</p>
-    <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button></div>`;
+    <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button><button type="button" class="btn small" data-epdf>匯出 PDF</button><span class="muted small">PDF 會附上題目，排成申論試卷（一行 18 字）</span></div>`;
+  $('[data-epdf]', out).onclick = () => printSheet(p, e, 'essay', text);
   $$('[data-er]', out).forEach(b => b.onclick = async () => {
     const r = b.dataset.er;
-    rec.attempts = [...(rec.attempts || []), { t: dateStr(), r, text: rec.text }].slice(-10);
+    rec.attempts = [...(rec.attempts || []), { t: dateStr(), r, text, full: full || undefined }].slice(-10);
     schedule(rec, r === 'ok');
     if (r === 'ok' && (rec.attempts.length === 1)) rec.review = null;      // 第一次就寫得出來：不用排複習
     await QM.save(rec); AC.qnoted();
     toast(r === 'ok' ? '很好！' : `已排進複習：${QM.nextText(rec)}`);
     $$('[data-er]', out).forEach(x => x.classList.toggle('primary', x === b));
   });
-  $('[data-enote]', out).onclick = () => toNote(p, e, rec).catch(err => toast('存成筆記失敗：' + err.message));
+  $('[data-enote]', out).onclick = () => toNote(p, e, rec, text, full).catch(err => toast('存成筆記失敗：' + err.message));
 }
 
 /* ---------- 作文：稿紙 ---------- */
@@ -2934,10 +3092,36 @@ function compTitle(t) {
   const m = t.match(/以\s*[「『]([^」』]{1,24})[」』]\s*為題/) || t.match(/題目[：:]\s*[「『]?([^」』\n，。；]{1,24})/);
   return m ? m[1].trim() : '';
 }
-function compLimit(t) {
-  const m = t.match(/(?:文長|字數)?(?:不(?:得)?超過|以內|限)\s*([0-9０-９]+)\s*字/) || t.match(/([0-9０-９]+)\s*字以內/);
-  return m ? +m[1].replace(/[０-９]/g, d => '０１２３４５６７８９'.indexOf(d)) : 0;
+// 字數規定：「文長不超過250字」「限三百字以內」「200～300字」「約500字」「以二百五十字為限」都抓得到
+const CNUM = '零一二三四五六七八九';
+function numOf(x) {
+  x = String(x).replace(/[０-９]/g, d => '０１２３４５６７８９'.indexOf(d)).replace(/[,，]/g, '');
+  if (/^\d+$/.test(x)) return +x;
+  x = x.replace(/兩/g, '二').replace(/〇/g, '零');
+  let n = 0, cur = 0;
+  for (const c of x) {
+    const d = CNUM.indexOf(c);
+    if (d >= 0) cur = d;
+    else if (c === '千') { n += (cur || 1) * 1000; cur = 0; }
+    else if (c === '百') { n += (cur || 1) * 100; cur = 0; }
+    else if (c === '十') { n += (cur || 1) * 10; cur = 0; }
+  }
+  return n + cur;
 }
+function compRule(t) {
+  const s = String(t || '').replace(/\s+/g, ''), N = '([0-9０-９,，]+|[零〇一二兩三四五六七八九十百千]+)';
+  let m = s.match(new RegExp(N + '字?[至到~～－\\-—]' + N + '字'));
+  if (m) { const a = numOf(m[1]), b = numOf(m[2]); if (a && b > a) return { min: a, max: b }; }
+  m = s.match(new RegExp('(?:不(?:得|可|要)?(?:超過|逾|多於)|限(?:於|定)?|最多|上限|以下|以內|在)' + N + '字')) || s.match(new RegExp(N + '字(?:以內|以下|為限|之內|內)'));
+  if (m) { const v = numOf(m[1]); if (v >= 20) return { max: v }; }
+  m = s.match(new RegExp('(?:至少|不少於|不得少於|以上)' + N + '字')) || s.match(new RegExp(N + '字以上'));
+  if (m) { const v = numOf(m[1]); if (v >= 20) return { min: v }; }
+  m = s.match(new RegExp('約' + N + '字')) || s.match(new RegExp(N + '字(?:左右|上下)'));
+  if (m) { const v = numOf(m[1]); if (v >= 20) return { about: v }; }
+  return null;
+}
+const ruleText = r => !r ? '' : r.min && r.max ? `${r.min}～${r.max} 字` : r.max ? `不超過 ${r.max} 字` : r.min ? `至少 ${r.min} 字` : `約 ${r.about} 字`;
+function compLimit(t) { const r = compRule(t); return r ? (r.max || (r.about ? Math.round(r.about * 1.1) : 0)) : 0; }
 // 半形字元在格子裡會歪掉，一律轉全形（長度不變，游標位置不用調）
 const toFull = s => s.replace(/[!-~]/g, c => String.fromCharCode(c.charCodeAt(0) + 0xFEE0)).replace(/ /g, '　');
 const countChars = s => s.replace(/[\s　]/g, '').length;
@@ -2948,11 +3132,12 @@ async function openComp(box) {
   loadHandFont();
   const rec = await ensure(p, e); rec.comp = 1;
   if (rec.label) rec.label = rec.label.replace('申論', '作文');
-  const title = compTitle(e.text), limit = compLimit(e.text);
+  const title = compTitle(e.text), limit = compLimit(e.text), rule = compRule(e.text);
   const t0 = Date.now();
   box.innerHTML = `<div class="esheet csheet">
       <div class="esheet-head"><b>作文試卷</b><span>第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}</span><span class="eclock" data-clock>0:00</span><span class="ccount" data-count>0 字</span></div>
       <div class="esheet-paper real cpaper">
+        ${rule ? `<div class="climit">⚠ 注意字數：題目規定<b>${ruleText(rule)}</b>${rule.max ? '，超過會被扣分' : rule.min ? '，寫不夠會被扣分' : ''}。標點符號也算一格</div>` : ''}
         <div class="esheet-note">作答前務請詳閱作答注意事項及試題說明</div>
         <div class="esheet-body"><div class="esheet-score">記分欄</div>
           <div class="esheet-lines"><div class="esheet-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>
@@ -2978,15 +3163,21 @@ async function openComp(box) {
     const minRows = limit ? Math.max(8, Math.ceil(limit / cols) + 2) : 22;
     ta.style.height = 'auto';
     const rows = Math.max(Math.ceil(ta.scrollHeight / cell), minRows);
+    if (rows > 22 * MAX_PAGES) return false;
     ta.style.height = rows * cell + 'px';
     const PR = 22, pages = Math.ceil(rows / PR);   // 一頁 22 行，寫超過就標出第幾頁
     $$('.cpage', grid).forEach(x => x.remove());
     for (let k = 1; k < pages; k++) grid.insertAdjacentHTML('beforeend', `<div class="cpage" style="top:${k * PR * cell}px"><span>第${k + 1}頁</span></div>`);
+    const foot = paper.querySelector('.esheet-foot'); if (foot) foot.textContent = pages > 1 ? `第 1～${pages} 頁（共 ${pages} 頁）` : '第1頁';
+    return true;
   };
   const count = () => {
     const n = countChars(ta.value.split('\n').filter((l, i) => !(i === 0 && title && l.trim() === title)).join('\n'));
     const el = $('[data-count]', box); if (!el) return n;
-    el.textContent = limit ? `${n} / ${limit} 字` : `${n} 字`; el.classList.toggle('late', !!limit && n > limit);
+    const max = rule?.max, min = rule?.min;
+    const over = max && n > max, near = max && !over && n >= max * .9, few = min && n < min;
+    el.textContent = max ? `${n} / ${max} 字${over ? `・超過 ${n - max} 字` : near ? `・剩 ${max - n} 字` : ''}` : min ? `${n} 字（至少 ${min}）` : rule?.about ? `${n} 字（約 ${rule.about}）` : `${n} 字`;
+    el.classList.toggle('late', !!over); el.classList.toggle('near', !!near || (!!few && n > 0));
     return n;
   };
   const ro = new ResizeObserver(layout); ro.observe(grid);
@@ -2996,8 +3187,10 @@ async function openComp(box) {
   const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => { rec.text = ta.value; await QM.save(rec); }, 600); };
   ta.addEventListener('input', ev => {
     if (!ev.isComposing && /[!-~ ]/.test(ta.value)) { const s = ta.selectionStart, en = ta.selectionEnd; ta.value = toFull(ta.value); ta.setSelectionRange(s, en); }
-    grow(); count(); save();
+    if (!grow()) { if (ev.isComposing) return; const c = ta.selectionStart; ta.value = good; ta.setSelectionRange(Math.min(c, good.length), Math.min(c, good.length)); grow(); toast(`試卷最多 ${MAX_PAGES} 頁，已經寫滿了`); }
+    good = ta.value; count(); save();
   });
+  let good = ta.value;
   ta.addEventListener('compositionend', () => ta.dispatchEvent(new Event('input')));
   ta.addEventListener('keydown', ev => {
     if (ev.key !== 'Enter' || ev.isComposing || ev.shiftKey) return;
@@ -3020,31 +3213,41 @@ async function openComp(box) {
     const n = count();
     rec.attempts = [...(rec.attempts || []), { t: dateStr(), n, m: mins, text: rec.text }].slice(-10);
     await QM.save(rec); AC.qnoted();
-    compCheck($('.echeck', box), p, e, rec, { title, limit, cols, n, mins });
+    compCheck($('.echeck', box), p, e, rec, { title, limit, rule, cols, n, mins });
   };
 }
 function compCheck(out, p, e, rec, o) {
   const lines = rec.text.split('\n');
-  const first = lines.find(l => l.trim()) || '';
+  // 第一行如果是題號（例如「一、作文」「二、」），不算在題目、段落的檢查裡
+  const isNo = l => /^\s*[（(]?[一二三四五六七八九十]+[、.．)）]/.test(l) && countChars(l) <= 12;
+  const filled = lines.filter(l => l.trim());
+  const noLine = filled.length && isNo(filled[0]) ? filled[0] : '';
+  const first = (noLine ? filled[1] : filled[0]) || '';
   const items = [];
+  if (noLine) items.push([true, `「${noLine.trim()}」當作題號，不算在段落裡`]);
   if (o.title) {
     const has = first.trim() === o.title, lead = (first.match(/^　*/) || [''])[0].length;
     items.push([has, has ? '有抄題目' : `第一行沒有寫題目「${o.title}」`]);
     if (has) items.push([lead >= 2, lead >= 2 ? '題目寫在第一行中間' : '題目最好寫在第一行中間，前面空幾格']);
   }
-  const body = lines.slice(o.title && first.trim() === o.title ? lines.indexOf(first) + 1 : 0).filter(l => l.trim());
+  const body = filled.filter(l => l !== noLine).filter((l, i) => !(i === 0 && o.title && l.trim() === o.title));
   const noIndent = body.filter(l => !l.startsWith('　　')).length;
-  items.push([!noIndent, noIndent ? `有 ${noIndent} 段開頭沒有空兩格` : `分成 ${body.length} 段，每段開頭都有空兩格`]);
+  items.push([!noIndent, noIndent ? `有 ${noIndent} 段開頭沒有空兩格（如果是題號或抄題的那一行，可以忽略）` : `分成 ${body.length} 段，每段開頭都有空兩格`]);
   const oneLine = body.filter(l => countChars(l) <= o.cols).length;
   if (body.length > 1 && oneLine >= body.length / 2) items.push([false, '一半以上的段落不到一行，段落可以寫得更完整']);
-  if (o.limit) items.push([o.n <= o.limit, o.n <= o.limit ? `${o.n} 字，沒有超過 ${o.limit} 字` : `${o.n} 字，超過題目限制的 ${o.limit} 字`]);
+  const r = o.rule;
+  if (r?.max && o.n > r.max) items.push([false, `${o.n} 字，超過題目規定的 ${r.max} 字（多了 ${o.n - r.max} 字），正式考試會被扣分`]);
+  else if (r?.min && o.n < r.min) items.push([false, `${o.n} 字，比題目要求的至少 ${r.min} 字少了 ${r.min - o.n} 字`]);
+  else if (r?.about && Math.abs(o.n - r.about) > r.about * .2) items.push([false, `${o.n} 字，題目建議約 ${r.about} 字，差得有點多`]);
+  else if (r) items.push([true, `${o.n} 字，符合題目規定（${ruleText(r)}）`]);
   else items.push([true, `全文 ${o.n} 字`]);
   out.hidden = false;
   out.innerHTML = `<h4>格式檢查</h4>
     <p class="muted small">系統只能檢查格式和字數，內容寫得好不好，要自己對照範文或請人看。</p>
     ${items.map(([ok, t]) => `<div class="erow ${ok ? 'ok' : 'miss'}">${ok ? '✓' : '？'} ${esc(t)}</div>`).join('')}
     <div class="erow">用時 ${o.mins} 分鐘</div>
-    <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button></div>`;
+    <div class="row"><button type="button" class="btn small" data-enote>存成筆記</button><button type="button" class="btn small" data-epdf>匯出 PDF</button><span class="muted small">PDF 會附上題目，保留作文試卷的格子</span></div>`;
+  $('[data-epdf]', out).onclick = () => printSheet(p, e, 'comp', rec.text);
   $('[data-enote]', out).onclick = () => compNote(p, e, rec).catch(err => toast('存成筆記失敗：' + err.message));
 }
 async function compNote(p, e, rec) {
@@ -3055,9 +3258,9 @@ async function compNote(p, e, rec) {
 }
 
 /* ---------- 存成筆記 ---------- */
-async function toNote(p, e, rec) {
+async function toNote(p, e, rec, text = rec.text, full) {
   const ED = __M['editor'];
-  const lines = rec.text.split('\n');
+  const lines = text.split('\n');
   const html = [];
   for (const ln of lines) {
     let h = esc(ln);
@@ -3099,7 +3302,179 @@ function bindReview(root, onDone) {
   }
 }
 
-__M["essay"] = { block, bind, reviewBlock, bindReview };
+
+/* ---------- 匯出 PDF：重新排成 A4 試卷（附題目），在列印視窗選「另存為 PDF」 ---------- */
+// 每頁各自排好（作文 13 格×22 行、申論一行 18 字，第1頁 22 行、之後每頁 24 行），換頁不會切到格子。
+function wrapRows(text, cols, half) {
+  const rows = [];
+  for (const line of String(text).replace(/\s+$/, '').split('\n')) {
+    let cur = '', w = 0;
+    for (const ch of line) {
+      const cw = half && /[\x20-\x7e]/.test(ch) ? .5 : 1;
+      if (w + cw > cols + 1e-9) { rows.push(cur); cur = ''; w = 0; }
+      cur += ch; w += cw;
+    }
+    rows.push(cur);
+  }
+  return rows;
+}
+const normSubj = s => String(s || '').replace(/[（(].*$/, '').trim();
+function printSheet(p, e, kind, text) {
+  text = String(text || '');
+  if (!text.trim()) { toast('還沒有寫內容'); return; }
+  // 題目單獨一頁（像真的試題本），之後每一頁都是整張試卷、撐滿 A4：
+  // 作文 13 格，第1頁 22 行（上面有作答說明）、之後 23 行；申論一行 18 字，第1頁 22 行、之後 24 行
+  const comp = kind === 'comp', cols = comp ? 13 : 18;
+  const P1 = comp ? 22 : SL_P1, PN = comp ? 23 : SL_PN;
+  const rows = wrapRows(text, cols, !comp);
+  const pages = [rows.slice(0, P1)]; let k = P1;
+  while (k < rows.length && pages.length < MAX_PAGES) { pages.push(rows.slice(k, k + PN)); k += PN; }
+  const label = `${p.year || ''} ${p.level || ''} ${normSubj(p.subject)}`.replace(/\s+/g, ' ').trim();
+  const rowHtml = r => comp
+    ? `<div class="pr-row">${Array.from({ length: cols }, (_, i) => `<span>${esc([...r][i] || '')}</span>`).join('')}</div>`
+    : `<div class="pr-line">${esc(r)}</div>`;
+  const fillRows = (rs, n) => rs.map(rowHtml).join('') + Array.from({ length: Math.max(0, n - rs.length) }, () => rowHtml('')).join('');
+  const cover = `<section class="pr-page pr-cover"><div class="ps-head"><b>${comp ? '作文' : '申論'}練習</b><span>${esc(label)}・第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}</span><span>${esc(dateStr())}</span></div>
+    <div class="ps-q">${esc(e.text)}</div>
+    <div class="ps-meta">${comp ? `全文 ${countChars(text)} 字` : `共 ${countChars(text)} 字`}・作答 ${pages.length} 頁・白紙六法</div></section>`;
+  const pageHtml = (rs, n) => comp
+    ? `<section class="pr-page comp"><div class="pr-note"><span>作答前務請詳閱作答注意事項及試題說明</span><span>第${n + 1}頁</span></div>
+        <div class="pr-sheet"><div class="pr-score">記分欄</div><div class="pr-body">
+        ${n === 0 ? '<div class="pr-hint">（作答請從本頁第1行開始書寫，並請標明題號，依序作答）</div>' : ''}${fillRows(rs, n === 0 ? P1 : PN)}</div></div></section>`
+    : `<section class="pr-page sl">${n === 0 ? `<div class="pr-subj">科目：${esc(normSubj(p.subject))}</div><div class="pr-snote">＊作答前務請詳閱作答注意事項及試題說明</div>` : ''}
+        <div class="pr-sl"><div class="h">評分</div><div class="h">題號</div><div class="pr-hint">${n === 0 ? '（作答請從本頁第1行開始書寫，並請標明題號，依序作答）' : ''}</div>
+        <div class="c"></div><div class="c">${n === 0 ? `<div class="no">${CN(e.no)}、</div>` : ''}</div><div class="ls">${fillRows(rs, n === 0 ? P1 : PN)}</div></div>
+        <div class="pr-foot">第${n + 1}頁</div></section>`;
+  document.getElementById('printSheet')?.remove();
+  const wrap = document.createElement('div'); wrap.id = 'printSheet';
+  wrap.innerHTML = cover + pages.map(pageHtml).join('');
+  document.body.appendChild(wrap); document.body.classList.add('printing-sheet');
+  const done = () => { wrap.remove(); document.body.classList.remove('printing-sheet'); removeEventListener('afterprint', done); };
+  addEventListener('afterprint', done);
+  toast('列印視窗：紙張 A4、縮放 100%（預設），再選「另存為 PDF」');
+  setTimeout(() => { try { window.print(); } catch (err) { done(); } }, 300);
+}
+
+/* ---------- 我的作答：寫過的作文、申論集中在這裡，可以回到原題、看內容、匯出 PDF ---------- */
+let hubF = 'all', pk = { kind: 'essay', subj: '', yrs: 99 };
+const nrm = x => String(x || '').replace(/[（(].*$/, '').replace(/\s/g, '');
+/** 題庫裡可以抽的試卷：申論＝這一科（名稱完全一樣，找不到才用包含）；作文＝國文 */
+async function pickRows(o) {
+  const idx = await EX.bankIndex(), top = Math.max(...idx.exams.map(e => e[1]));
+  const base = idx.papers.filter(r => r[4] > 0 && idx.exams[r[1]][1] > top - o.yrs && !FOREIGN.test(r[2]));
+  if (o.kind === 'comp') return base.filter(r => /^國文/.test(nrm(r[2])));
+  const subj = nrm(o.subj); if (!subj) return [];
+  const exact = base.filter(r => nrm(r[2]) === subj);
+  return exact.length ? exact : base.filter(r => nrm(r[2]).includes(subj));
+}
+async function drawPick(card) {
+  const o = pk, rows = await pickRows(o).catch(() => []);
+  const n = rows.reduce((a, r) => a + r[4], 0), st = $('[data-pkn]', card);
+  st.innerHTML = o.kind === 'comp' ? `題庫裡有 ${rows.length.toLocaleString()} 份國文試卷可以抽作文、短文題` : !o.subj.trim() ? '輸入科目，或點下面的科目' : rows.length ? `「${esc(o.subj)}」有 ${n.toLocaleString()} 題申論（${rows.length} 份試卷）` : `題庫裡找不到「${esc(o.subj)}」的申論題`;
+  $('[data-pkgo]', card).disabled = !rows.length;
+  return rows;
+}
+async function randomOne(card) {
+  const rows = await pickRows(pk), res = $('[data-pkres]', card);
+  if (!rows.length) return;
+  const done = new Set((await QM.all()).filter(r => r.kind === 'essay').map(r => r.paper + ':' + (-r.no)));
+  res.innerHTML = '<p class="muted small">抽題中…</p>';
+  for (let t = 0; t < 8; t++) {
+    const r = rows[Math.floor(Math.random() * rows.length)];
+    let p; try { p = await EX.loadPaper(r[0]); } catch (err) { continue; }
+    let es = (p.essays || []).filter(e => pk.kind === 'comp' ? isComp(p, e) : !isComp(p, e));
+    const fresh = es.filter(e => !done.has(p.id + ':' + e.no)); if (fresh.length) es = fresh;
+    if (!es.length) continue;
+    const e = es[Math.floor(Math.random() * es.length)], comp = pk.kind === 'comp';
+    const lab = `${p.year || ''} ${p.level || ''} ${nrm(p.subject)}・第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}`.replace(/\s+/g, ' ');
+    res.innerHTML = `<div class="pk-q"><div class="small muted">${esc(lab)}${done.has(p.id + ':' + e.no) ? '・寫過' : ''}</div>
+      <div class="pk-t">${esc(e.text)}</div>
+      <div class="row">${comp ? '<button type="button" class="btn primary" data-pkw="ew">✎ 展開來寫</button>'
+        : '<button type="button" class="btn primary" data-pkw="ew">✎ 寫爭點<small>5 分鐘</small></button><button type="button" class="btn primary ew-full" data-pkw="full">✎ 練整題</button>'}
+      <button type="button" class="btn" data-pkagain>換一題</button></div></div>`;
+    $$('[data-pkw]', res).forEach(b => b.onclick = () => {
+      try { sessionStorage.setItem('essayJump', p.id + ':' + e.no + '|' + b.dataset.pkw); } catch (err) {}
+      location.hash = '#exam?paper=' + encodeURIComponent(p.id);
+    });
+    $('[data-pkagain]', res).onclick = () => randomOne(card);
+    return;
+  }
+  res.innerHTML = '<p class="muted small">這次沒抽到，再按一次試試。</p>';
+}
+async function hub(out) {
+  const subs = ((await __M['settings'].settings()).subjects || []);
+  out.innerHTML = `<div class="card pkcard"><h2>作文・申論練習</h2>
+    <p class="muted small">從歷屆考古題隨機抽一題，用國考試卷的格式寫；寫完可以對照題目提到的條文、存成筆記、匯出 PDF。</p>
+    <div class="row pk-kind"><button type="button" class="btn small" data-pkk="essay">申論題</button><button type="button" class="btn small" data-pkk="comp">作文・短文</button></div>
+    <div class="mform pk-form">
+      <label data-pksubj>科目<input id="pkSubj" placeholder="例如：行政法、民法、政治學" list="pkSubs" value="${esc(pk.subj || '')}"><datalist id="pkSubs">${subs.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
+      ${subs.length ? `<div class="mchips" data-pkchips>${subs.map(x => `<button type="button" class="chip" data-pks="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+      <label>年度<select id="pkY"><option value="99">全部年度</option><option value="10">近 10 年</option><option value="5">近 5 年</option></select></label>
+      <div class="row"><button type="button" class="btn primary" data-pkgo>🎲 隨機抽一題</button><span class="muted small" data-pkn></span></div>
+    </div><div data-pkres></div></div>
+    <div data-ehwrap></div>`;
+  const card = $('.pkcard', out);
+  $('#pkY', card).value = String(pk.yrs);
+  const sync = () => {
+    $$('[data-pkk]', card).forEach(b => b.classList.toggle('primary', b.dataset.pkk === pk.kind));
+    $('[data-pksubj]', card).hidden = pk.kind === 'comp'; const ch = $('[data-pkchips]', card); if (ch) ch.hidden = pk.kind === 'comp';
+    $('[data-pkres]', card).innerHTML = ''; drawPick(card);
+  };
+  $$('[data-pkk]', card).forEach(b => b.onclick = () => { pk.kind = b.dataset.pkk; sync(); });
+  $$('[data-pks]', card).forEach(b => b.onclick = () => { pk.subj = $('#pkSubj', card).value = b.dataset.pks; sync(); });
+  let tm; $('#pkSubj', card).oninput = ev => { pk.subj = ev.target.value; clearTimeout(tm); tm = setTimeout(() => drawPick(card), 300); };
+  $('#pkY', card).onchange = ev => { pk.yrs = +ev.target.value; drawPick(card); };
+  $('[data-pkgo]', card).onclick = () => randomOne(card);
+  sync();
+  return mine($('[data-ehwrap]', out));
+}
+async function mine(out) {
+  const recs = (await QM.all()).filter(r => r.kind === 'essay' && ((r.text || '').trim() || (r.full || '').trim()))
+    .sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0));
+  const nComp = recs.filter(r => r.comp).length, nEs = recs.length - nComp;
+  const list = recs.filter(r => hubF === 'all' || (hubF === 'comp' ? r.comp : !r.comp));
+  const day = r => { const d = new Date(r.updated || r.created || Date.now()); return `${d.getMonth() + 1}/${d.getDate()}`; };
+  const item = r => {
+    const no = -r.no, last = (r.attempts || []).slice(-1)[0];
+    const parts = r.comp ? [['text', `作文 ${countChars(r.text)} 字`]]
+      : [r.text?.trim() ? ['text', `寫爭點 ${countChars(r.text)} 字`] : null, r.full?.trim() ? ['full', `練整題 ${countChars(r.full)} 字`] : null].filter(Boolean);
+    return `<li class="eh-item" data-pid="${esc(r.paper)}" data-no="${no}">
+      <div class="eh-top"><span class="eh-tag${r.comp ? ' comp' : ''}">${r.comp ? '作文' : '申論'}</span><b class="eh-l">${esc(r.label || '')}</b><span class="muted small">${day(r)}</span></div>
+      <div class="muted small eh-q">${esc((r.q || '').slice(0, 90))}${(r.q || '').length > 90 ? '…' : ''}</div>
+      <div class="row eh-act">${parts.map(([f, t]) => `<button type="button" class="btn small" data-ehview="${f}">看「${t}」</button>`).join('')}
+        ${parts.map(([f, t]) => `<button type="button" class="btn small" data-ehpdf="${f}">${parts.length > 1 ? (f === 'full' ? '整題' : '爭點') : ''}匯出 PDF</button>`).join('')}
+        <button type="button" class="btn small primary" data-ehgo>回到題目再寫</button>
+        ${last ? `<span class="muted small">自評「${RATE_NAME[last.r] || '未評'}」</span>` : ''}</div>
+      <div class="eh-text" hidden></div></li>`;
+  };
+  out.innerHTML = `<div class="card ehub"><h2>我寫過的</h2>
+    <p class="muted small">寫過的作文和申論都在這裡（${nComp} 篇作文・${nEs} 題申論）。只存在這台裝置，記得到設定頁備份。</p>
+    ${recs.length ? `<div class="row eh-f">${[['all', `全部 ${recs.length}`], ['comp', `作文 ${nComp}`], ['essay', `申論 ${nEs}`]].map(([k, t]) => `<button type="button" class="btn small${hubF === k ? ' primary' : ''}" data-ehf="${k}">${t}</button>`).join('')}</div>
+      <ul class="eh-list">${list.map(item).join('') || '<li class="muted pad">這一類還沒有寫過。</li>'}</ul>`
+    : `<p class="muted pad">還沒有寫過作文或申論。用上面的「隨機抽一題」，或打開有申論題的考古題按「✎ 寫爭點」「✎ 練整題」「展開來寫」，寫過的都會記在這裡。</p>`}</div>`;
+  $$('[data-ehf]', out).forEach(b => b.onclick = () => { hubF = b.dataset.ehf; mine(out); });
+  const recOf = li => recs.find(r => r.paper === li.dataset.pid && -r.no === +li.dataset.no);
+  $$('[data-ehview]', out).forEach(b => b.onclick = () => {
+    const li = b.closest('.eh-item'), r = recOf(li), box = $('.eh-text', li), f = b.dataset.ehview;
+    if (!box.hidden && box.dataset.f === f) { box.hidden = true; return; }
+    box.dataset.f = f; box.textContent = r[f] || ''; box.hidden = false;
+  });
+  $$('[data-ehpdf]', out).forEach(b => b.onclick = async () => {
+    const li = b.closest('.eh-item'), r = recOf(li);
+    b.disabled = true;
+    try { const p = await EX.loadPaper(r.paper), e = p.essays.find(x => x.no === -r.no); if (!e) throw new Error('找不到原題');
+      printSheet(p, e, r.comp ? 'comp' : 'essay', r[b.dataset.ehpdf]); }
+    catch (err) { toast('載入原題失敗：' + (err.message || err)); }
+    b.disabled = false;
+  });
+  $$('[data-ehgo]', out).forEach(b => b.onclick = () => {
+    const li = b.closest('.eh-item');
+    try { sessionStorage.setItem('essayJump', li.dataset.pid + ':' + li.dataset.no); } catch (err) {}
+    location.hash = '#exam?paper=' + encodeURIComponent(li.dataset.pid);
+  });
+}
+
+__M["essay"] = { block, bind, reviewBlock, bindReview, hub };
 })();
 /* ===== daily.js ===== */
 (() => {
