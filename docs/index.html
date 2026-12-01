@@ -787,6 +787,7 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .jyi-rel{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 .jyi-rel h3{margin:0 0 4px}
 .jyi-list{list-style:none;padding:0;margin:4px 0}
+.fbshot{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.fbshots{display:flex;gap:8px;width:100%}.fbsh{position:relative}.fbsh img{width:84px;height:84px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}.fbsh button{position:absolute;top:-6px;right:-6px;background:var(--bg,#fff);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;line-height:18px;text-align:center;padding:0}
 .jyi-list li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
 .jyi-i{flex:1 1 100%;font-size:.86rem;color:var(--sub,#666)}
 .jyi-guess:empty{display:none}.jyi-guess{margin-left:6px}
@@ -1384,6 +1385,8 @@ async function mount(view) {
     <div class="form"><label class="wide">遇到的問題<textarea id="fbBug" rows="3" placeholder="例如：法條頁的目錄點了沒反應"></textarea></label>
       <label class="wide">想要的新功能<textarea id="fbIdea" rows="3" placeholder="例如：希望可以只練某一章的題目"></textarea></label>
       <label class="wide">你的 email（選填，想收到回覆再留）<input id="fbEmail" type="email"></label></div>
+    <div class="fbshot"><label class="btn small">📷 加入截圖<input type="file" id="fbFile" accept="image/*" multiple hidden></label>
+      <span class="small muted">選填，最多 3 張，會先縮小再送出。截圖只有館長看得到，處理完就刪除；拍之前留意畫面上有沒有不想給別人看的資料。</span><div id="fbShots" class="fbshots"></div></div>
     <div class="row"><button class="btn primary" id="fbSend" type="button">送出</button><span class="small muted" id="fbMsg"></span></div>
   </section>` : ''}
   <section class="card">
@@ -1417,15 +1420,35 @@ async function mount(view) {
       + (db.persistent ? kept : '⚠️ 這個瀏覽器無法永久儲存，關掉頁面資料就會消失。');
   };
   info();
+  let fbShots = [];
+  const drawShots = () => { const box = $('#fbShots'); if (!box) return;
+    box.innerHTML = fbShots.map((d, i) => `<div class="fbsh"><img src="${d}" alt="截圖 ${i + 1}"><button type="button" class="linkbtn" data-rm="${i}" aria-label="移除截圖 ${i + 1}">×</button></div>`).join('');
+    box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { fbShots.splice(+b.dataset.rm, 1); drawShots(); }); };
+  $('#fbFile') && ($('#fbFile').onchange = async e => {
+    const files = [...e.target.files]; e.target.value = '';
+    for (const f of files) {
+      if (fbShots.length >= 3) { toast('最多 3 張截圖'); break; }
+      if (!f.type.startsWith('image/')) { toast('只能放圖片'); continue; }
+      try { fbShots.push(await window.__report.shrink(f)); } catch (err) { toast('這張圖片讀不出來，換一張試試'); }
+    }
+    drawShots();
+  });
   $('#fbSend') && ($('#fbSend').onclick = async () => {
     const bug = $('#fbBug').value.trim(), idea = $('#fbIdea').value.trim(), email = $('#fbEmail').value.trim(), msg = $('#fbMsg');
     if (!bug && !idea) { msg.textContent = '請至少填寫「遇到的問題」或「想要的新功能」其中一項'; return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'email 格式好像不對；不想留可以空白'; return; }
-    $('#fbSend').disabled = true; msg.textContent = '送出中…';
+    $('#fbSend').disabled = true; msg.textContent = fbShots.length ? '上傳截圖中…' : '送出中…';
     try {
+      let shotLine = '', shotFail = false;
+      if (fbShots.length) {
+        try { await window.__report.shots({ bug, idea, email }, fbShots); shotLine = `【截圖】${fbShots.length} 張（到白紙書房「我的 → 館長收件匣」查看）`; }
+        catch (e) { shotFail = true; shotLine = `【截圖】${fbShots.length} 張，但上傳失敗（${e.message || e}）`; }
+      }
+      msg.textContent = '送出中…';
       await window.__report.send(`白紙六法回報：${bug ? '問題' : ''}${bug && idea ? '＋' : ''}${idea ? '建議' : ''}`,
-        [bug && `【遇到的問題】\n${bug}`, idea && `【想要的新功能】\n${idea}`, `【聯絡信箱】${email || '未提供'}`, `【裝置】${navigator.userAgent.slice(0, 160)}（${innerWidth}x${innerHeight}）`], email);
-      $('#fbBug').value = ''; $('#fbIdea').value = ''; msg.textContent = '收到了，謝謝你！館長會收到你的回報。';
+        [bug && `【遇到的問題】\n${bug}`, idea && `【想要的新功能】\n${idea}`, `【聯絡信箱】${email || '未提供'}`, shotLine, `【裝置】${navigator.userAgent.slice(0, 160)}（${innerWidth}x${innerHeight}）`], email);
+      $('#fbBug').value = ''; $('#fbIdea').value = ''; fbShots = []; drawShots();
+      msg.textContent = shotFail ? '文字已經送出了，但截圖沒傳上去，可以晚點再試一次。' : '收到了，謝謝你！館長會收到你的回報。';
     } catch (e) { msg.textContent = e.message; }
     $('#fbSend').disabled = false;
   });
@@ -1793,8 +1816,10 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.9.1 封測版・2026-12-01 20:30';
+window.LIUFA_VERSION = '0.9.3 封測版・2026-12-02';
 window.LIUFA_LOG = [
+  ['12/02', ['新增憲法法庭判決（憲判字，111～115 年共 59 號）：主文、理由、考過幾題；法條頁搜尋「憲判字」看目錄，題目裡的憲判字可以點']],
+  ['12/01 深夜', ['回報與建議可以附截圖（最多 3 張）']],
   ['12/01 晚上', ['大法官解釋補齊：釋字第 1～813 號全文、爭點、理由書都能查']],
   ['12/01 下午', ['新增郵局題庫（中華郵政職階人員甄試 111～115 年，16 份、810 題）：可作答、每日一練、題組附原文，國文短文寫作可以用作文紙練；郵政三法、洗錢防制法的條文會標出考過幾次',
              '郵局的題目大多沒寫條號，由題目內容比對推定是哪一條']],
@@ -1814,7 +1839,46 @@ async function sendReport(subject, lines, email) {
   if (!r.ok) throw new Error('沒有送出成功，請檢查網路後再試一次');
   rptCount();
 }
-window.__report = { enabled: () => !!WEB3FORMS_KEY, send: sendReport };
+/* 截圖：跟白紙書房共用同一個 Firebase 資料庫，存在 feedback／feedbackImages，館長在書房的「館長收件匣」看 */
+const FB_CONFIG = { apiKey: 'AIzaSyB1LsbiaculA_vJQhet-wvXD5UNKfeMsxE', authDomain: 'baizhi-shufang.firebaseapp.com', projectId: 'baizhi-shufang', appId: '1:588185513582:web:3c7e49d153b2fcbf59807f' };
+let fbConn = null;
+function fbConnect() {                               // 有截圖才連線，平常不載入 Firebase
+  return fbConn ??= (async () => {
+    const base = 'https://www.gstatic.com/firebasejs/10.12.2';
+    const [{ initializeApp }, { getAuth, signInAnonymously }, fs] = await Promise.all([
+      import(base + '/firebase-app.js'), import(base + '/firebase-auth.js'), import(base + '/firebase-firestore.js')]);
+    const app = initializeApp(FB_CONFIG, 'liufa'), uid = (await signInAnonymously(getAuth(app))).user.uid;
+    return { fs, db: fs.getFirestore(app), uid };
+  })().catch(e => { fbConn = null; throw e; });
+}
+async function shrinkImage(file) {                   // 縮成 300KB 左右的 JPEG：跟書房共用免費資料庫（1 GiB），省著用
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    for (const [max, q] of [[1280, .7], [1100, .6], [900, .55], [700, .5]]) {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = c.toDataURL('image/jpeg', q); if (d.length < 400000) return d;
+    }
+    throw new Error('big');
+  } finally { URL.revokeObjectURL(url); }
+}
+async function sendShots(f, imgs) {
+  const { fs, db, uid } = await fbConnect(), day = Math.floor(Date.now() / 864e5);
+  const rec = { bug: f.bug || '', idea: f.idea || '', email: f.email || '', member: 'liufa', name: '白紙六法' + (window.DEMO ? '（示範版）' : ''),
+    skin: '白紙六法', ver: window.LIUFA_VERSION || '', shots: imgs.length,
+    device: navigator.userAgent.slice(0, 200), screen: `${innerWidth}x${innerHeight}` };
+  let id = null;
+  for (let n = 0; n < 5 && !id; n++) {                // 文件 ID＝登入碼_日數_序號（書房的規則：每人每天最多 5 則）
+    const tryId = `${uid}_${day}_${n}`;
+    try { await fs.setDoc(fs.doc(db, 'feedback', tryId), { ...rec, uid, at: fs.serverTimestamp() }); id = tryId; } catch (e) {}
+  }
+  if (!id) throw new Error('今天的截圖回報已達上限或被擋下');
+  await Promise.all(imgs.slice(0, 3).map((data, i) => fs.setDoc(fs.doc(db, 'feedbackImages', `${id}_${i}`), { fid: id, i, data, at: fs.serverTimestamp() })));
+  return id;
+}
+window.__report = { enabled: () => !!WEB3FORMS_KEY, send: sendReport, shrink: shrinkImage, shots: sendShots };
 const RPT_TYPES = ['題目文字有誤或缺字', '答案有誤', '選項不完整或錯位', '法條標錯', '其他'];
 // 考古題：連線題庫（GitHub Pages）＋本機快取；篩選、作答、錯題本
 const db = __M["db"];
@@ -2110,7 +2174,7 @@ async function openPaper(id) {
 }
 function chips(refs, q, pid) {
   const law = (refs || []).map(r => `<span class="lawchip" data-q="${esc(r.q)}"${r.art ? '' : ` data-law="${esc(r.law)}"`}>${esc(r.art ? r.law + '§' + r.art : r.law)}</span>`);
-  const J = __M['jyi'], js = q && J ? J.find(q.q + ' ' + (q.opts || []).join(' ')).map(J.chip) : [];
+  const J = __M['jyi'], qt = q ? q.q + ' ' + (q.opts || []).join(' ') : '', js = q && J ? J.find(qt).map(J.chip).concat(J.findXp(qt).map(J.xpChip)) : [];
   const guess = q && J && !js.length ? `<span class="jyi-guess" data-k="${esc((pid || paper?.id || '') + ':' + q.no)}"></span>` : '';
   return law.length || js.length ? `<div class="refrow">相關${js.length ? (law.length ? '法條／解釋' : '解釋') : '法條'}：${law.concat(js).join('')}${guess}</div>` : guess ? `<div class="refrow">${guess}</div>` : '';
 }
@@ -2545,7 +2609,7 @@ __M["freq"] = { get load() { return load; }, get of() { return of; }, get hasInf
 /* ===== jyi.js ===== */
 (() => {
 // 大法官解釋（釋字）：題目裡的釋字變成標籤；釋字頁（爭點、解釋文、理由書、考過幾題、練習）；條文頁的「相關大法官解釋」
-// 資料：題庫網站的 jyi/（tools/build_jyi.py 從憲法法庭網站整理），考過幾題：artfreq.json 的 jyi（明文）、jyi_inf（推定）
+// 資料：題庫網站的 jyi/（c/*.json、index.json：tools/build_jyi_wiki.py；xp.json 憲判字：tools/build_xp_wiki.py），考過幾題：artfreq.json 的 jyi（明文）、jyi_inf（推定）、xp（憲判字）
 const db = __M["db"];
 const { $, $$, esc } = __M["util"];
 const { bankUrl, tfetch, bankIndex } = __M["exam"];
@@ -2579,11 +2643,20 @@ function find(text) {
   return [...out].sort((a, b) => a - b);
 }
 const chip = n => `<span class="lawchip jyichip" data-q="釋字${n}" data-jyi="${n}">釋字${n}</span>`;
+/* 憲法法庭判決（111 年起）：「111年憲判字第1號」→ 鍵值 "111-1"（跟 tools/jyi_refs.py 的 find_xp 同一套） */
+const XP_RX = /([0-9０-９]{3})\s*年(?:度)?\s*憲判字\s*第\s*([0-9０-９]+|[零〇一二三四五六七八九十]+)\s*號(?:判決)?/g;
+function findXp(text) {
+  const out = [];
+  for (const m of (text || '').matchAll(XP_RX)) { const y = cn2int(m[1]), n = cn2int(m[2]); const k = `${y}-${n}`; if (y >= 111 && n && !out.includes(k)) out.push(k); }
+  return out;
+}
+const xpName = k => { const [y, n] = k.split('-'); return `${y}年憲判字第${n}號`; };
+const xpChip = k => { const [y, n] = k.split('-'); return `<span class="lawchip jyichip" data-q="${xpName(k)}" data-xp="${k}">${y}憲判${n}</span>`; };
 /** 已經 esc 過的題目文字：把「釋字第603號」這類字樣變成可點的標籤 */
 function linkify(html) {
   return html.replace(new RegExp(`(?:司法院)?(?:大法官)?(?:會議)?(?:釋字|解釋字)\\s*(?:第\\s*)?(?:${LIST}\\s*號(?:解釋)?|${NUM}(?![0-9０-９零〇○一二三四五六七八九十百]))`, 'g'), m => {
     const ns = find(m); return ns.length ? `<span class="lawchip jyilink" data-q="釋字${ns[0]}" data-jyi="${ns[0]}">${m}</span>` : m;
-  });
+  }).replace(XP_RX, m => { const k = findXp(m)[0]; return k ? `<span class="lawchip jyilink" data-q="${xpName(k)}" data-xp="${k}">${m}</span>` : m; });
 }
 
 /* ---------- 資料 ---------- */
@@ -2604,6 +2677,24 @@ async function one(n) {
   const k = 'jyi:' + n, b = await base();
   if (b) try { const r = await tfetch(b + `c/${Math.floor((n - 1) / 50)}.json`); if (r.ok) { const d = (await r.json())[n]; if (d) { db.setSetting(k, d); return d; } } } catch (e) {}
   return db.getSetting(k, null);
+}
+let XP = null, xpP = null;
+function xpData() {                                   // jyi/xp.json：憲判字全部放在一個檔
+  if (XP) return Promise.resolve(XP);
+  return xpP ??= (async () => {
+    let d = null; const b = await base();
+    if (b) try { const r = await tfetch(b + 'xp.json', { cache: 'no-cache' }); if (r.ok) { d = await r.json(); db.setSetting('xpData', d); } } catch (e) {}
+    d ??= await db.getSetting('xpData', null);
+    if (!d) { xpP = null; return null; }
+    d.keys = Object.keys(d.items);
+    return (XP = d);
+  })();
+}
+async function xpCount(k) {
+  const f = await FQ.load().catch(() => null), items = [], arr = f?.xp?.[k];
+  for (let i = 0; arr && i < arr.length; i += 2) items.push({ pid: f.ids[arr[i]], no: arr[i + 1], inf: false });
+  items.sort((a, b) => b.pid.localeCompare(a.pid) || a.no - b.no);
+  return { n: items.length, inf: 0, items };
 }
 /** 考過幾題：{n, inf, items:[{pid, no, inf}]}（新的在前） */
 async function count(n) {
@@ -2654,42 +2745,89 @@ async function mountPage(box, n) {
     ${r1.length ? `<div class="refrow">解釋文審查／援引的條文：${r1.map(lawChip).join('')}</div>` : ''}
     ${r2.length ? `<details class="refrow"><summary>理由書另外提到的條文（${r2.length}）</summary>${r2.map(lawChip).join('')}</details>` : ''}
     <div class="row jyi-nav">${n > 1 ? `<button type="button" class="btn small" data-jn="${n - 1}">◀ 釋字${n - 1}</button>` : ''}${n < MAX ? `<button type="button" class="btn small" data-jn="${n + 1}">釋字${n + 1} ▶</button>` : ''}
-      <a class="small" href="${esc(d?.url || OFFICIAL(n))}" target="_blank" rel="noopener">憲法法庭網站原文 ↗</a></div>
+      <a class="small" href="${esc(d?.url || OFFICIAL(n))}" target="_blank" rel="noopener">憲法法庭網站原文 ↗</a><a class="small" href="https://zh.wikisource.org/wiki/${encodeURIComponent('司法院釋字第' + n + '號解釋')}" target="_blank" rel="noopener">維基文庫 ↗</a></div>
     <p class="muted small">資料來源：司法院大法官解釋原文（依著作權法第 9 條不受著作權保護），文字取自維基文庫轉錄並經整理；正式內容以憲法法庭網站為準。</p></article>`;
   $$('[data-jn]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '釋字' + b.dataset.jn })));
-  mountFreq($('#jyiFreq', box), n).catch(() => {});
+  mountFreq($('#jyiFreq', box), count(n)).catch(() => {});
 }
-async function mountFreq(box, n) {
-  const c = await count(n);
+async function mountFreq(box, cP, isXp) {
+  const c = await cP;
   if (!box?.isConnected) return;
-  if (!c.n) { box.innerHTML = `<p class="muted small">題庫裡還沒有找到考這一號的題目。（計算題目寫出號次的，以及「依司法院憲法解釋」這類題目、內容跟這號解釋很像的）</p>`; return; }
+  if (!c.n) { box.innerHTML = `<p class="muted small">題庫裡還沒有找到考這一號的題目。${isXp ? '（計算題目寫出「○年憲判字第○號」的）' : '（計算題目寫出號次的，以及「依司法院憲法解釋」這類題目、內容跟這號解釋很像的）'}</p>`; return; }
   const idx = await bankIndex().catch(() => null);
   const meta = pid => { const r = idx?.papers.find(x => x[0] === pid); if (!r) return pid; const e = idx.exams[r[1]]; return `${e[1]} ${r[7] && idx.levels ? r[7].map(i => idx.levels[i]).join('、') : e[3]} ${r[2].replace(/[（(].*$/, '')}`; };
   const years = [...new Set(c.items.map(x => +x.pid.slice(0, 3)).filter(Boolean))].sort((a, b) => b - a);
   const s = FQ.stateOf(c.items.filter(x => x.no > 0), await FQ.myState());
   box.innerHTML = `<div class="freq-h"><b class="freq-n">考過 ${c.n} 題</b><span class="muted small">${years.length ? '考的年度：' + years.slice(0, 12).join('、') + (years.length > 12 ? '…' : '') : ''}</span></div>
     <p class="fq-me small">${s.done ? `你做過其中 <b>${s.done}</b> 題${s.wrong ? `，<b class="no">錯 ${s.wrong} 題</b>` : '，目前都答對'}` : '<b>你還沒做過這一號的題目</b>'}</p>
-    <p class="muted small fq-note">明文 ${c.n - c.inf} 題（題目寫出號次）${c.inf ? `＋推定 ${c.inf} 題（題目只說「依司法院憲法解釋」，內容跟這號解釋很像）` : ''}。</p>
+    <p class="muted small fq-note">${isXp ? '題目寫出這號判決的題數' : ''}${isXp ? '' : `明文 ${c.n - c.inf} 題（題目寫出號次）`}${c.inf ? `＋推定 ${c.inf} 題（題目只說「依司法院憲法解釋」，內容跟這號解釋很像）` : ''}。</p>
     <ul class="freq-l">${c.items.slice(0, 30).map(x => `<li>${esc(meta(x.pid))} <span class="muted">${x.no < 0 ? `申論第${'一二三四五六七八九十'[-x.no - 1] || -x.no}題` : `第${x.no}題`}</span>${x.inf ? ' <span class="badge gray">推定</span>' : ''}</li>`).join('')}${c.n > 30 ? `<li class="muted">…共 ${c.n} 題</li>` : ''}</ul>
     <button type="button" class="btn primary small" id="jyGo">練習這 ${c.n} 題</button>`;
   $('#jyGo', box).onclick = e => { e.target.remove(); $('.freq-l', box).hidden = true; FQ.practice(box, c.items, meta); };
 }
 
+/* ---------- 憲判字頁（法條頁輸入「111年憲判字第1號」「111憲判1」或點標籤）、憲判字目錄（輸入「憲判字」） ---------- */
+const XP_HOME = 'https://cons.judicial.gov.tw/';
+async function mountXp(box, k) {
+  box.innerHTML = '<p class="muted">載入判決…</p>';
+  const d = await xpData(); if (!box.isConnected) return;
+  const x = d?.items[k], [y, n] = k.split('-');
+  if (!x) {
+    box.innerHTML = `<div class="card"><b>${esc(xpName(k))}</b><p class="muted">${d ? '這一號判決還沒收錄（可能是最新的判決，資料還沒更新）。' : '憲法法庭判決資料目前載入不到（可能離線）。'}</p>
+      <a class="btn small" href="${XP_HOME}" target="_blank" rel="noopener">到憲法法庭網站查 ↗</a> <button type="button" class="btn small" data-xpl>看全部憲判字</button></div>`;
+    $('[data-xpl]', box).onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '憲判字' }));
+    return;
+  }
+  const i = d.keys.indexOf(k), prev = d.keys[i - 1], next = d.keys[i + 1];
+  box.innerHTML = `<article class="card lawcard jyicard">
+    <div class="crumb"><button type="button" class="linkbtn" data-xpl>憲法法庭判決</button></div>
+    <div class="art-head"><span class="law">${y}年憲判字</span><span class="no">第 ${n} 號</span><span class="muted small">${esc(rocDate(x.date))}</span></div>
+    ${x.name ? `<div class="jyi-issue"><b>案名</b>${esc(x.name)}</div>` : ''}
+    <div id="jyiFreq" class="freq"></div>
+    <h3 class="jyi-h">主文</h3><div class="lawtext jyitext">${paras(x.main)}</div>
+    ${x.reason ? `<details class="jyi-reason"><summary>理由（${x.reason.replace(/\s/g, '').length.toLocaleString()} 字）</summary><div class="lawtext jyitext">${paras(x.reason)}</div></details>` : ''}
+    ${x.r?.length ? `<div class="refrow">主文審查／援引的條文：${x.r.map(lawChip).join('')}</div>` : ''}
+    ${x.r2?.length ? `<details class="refrow"><summary>理由另外提到的條文（${x.r2.length}）</summary>${x.r2.map(lawChip).join('')}</details>` : ''}
+    <div class="row jyi-nav">${prev ? `<button type="button" class="btn small" data-xk="${prev}">◀ ${prev.replace('-', '憲判')}</button>` : ''}${next ? `<button type="button" class="btn small" data-xk="${next}">${next.replace('-', '憲判')} ▶</button>` : ''}
+      <a class="small" href="${XP_HOME}" target="_blank" rel="noopener">憲法法庭網站 ↗</a><a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">維基文庫 ↗</a></div>
+    <p class="muted small">資料來源：憲法法庭判決原文（依著作權法第 9 條不受著作權保護），文字取自維基文庫轉錄並經整理，只收主文和理由，意見書請看原文；正式內容以憲法法庭網站為準。</p></article>`;
+  $$('[data-xk]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: xpName(b.dataset.xk) })));
+  $('[data-xpl]', box).onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '憲判字' }));
+  mountFreq($('#jyiFreq', box), xpCount(k), true).catch(() => {});
+}
+async function mountXpList(box) {
+  box.innerHTML = '<p class="muted">載入判決目錄…</p>';
+  const [d, f] = await Promise.all([xpData(), FQ.load().catch(() => null)]); if (!box.isConnected) return;
+  if (!d) { box.innerHTML = '<div class="card"><p class="muted">憲法法庭判決資料目前載入不到（可能離線）。</p></div>'; return; }
+  const ys = [...new Set(d.keys.map(k => k.split('-')[0]))].reverse();
+  box.innerHTML = `<article class="card lawcard"><div class="crumb">憲法法庭判決</div>
+    <p class="muted small">111 年 1 月憲法訴訟新制上路後，大法官改用「憲法法庭判決」（憲判字）取代過去的「釋字」。共 ${d.count} 號，點一下看主文、理由和考過的題目。</p>
+    ${ys.map(y => `<h3 class="jyi-h">${y} 年</h3><ul class="jyi-list">${d.keys.filter(k => k.startsWith(y + '-')).reverse().map(k => { const x = d.items[k], c = (f?.xp?.[k]?.length || 0) / 2;
+      return `<li><button type="button" class="linkbtn strong" data-xk="${k}">第 ${x.n} 號</button>${c ? `<span class="fq-c">考 ${c} 題</span>` : ''}<span class="jyi-i">${esc(x.name || '')}</span></li>`; }).join('')}</ul>`).join('')}
+    <p class="muted small">資料來源：維基文庫轉錄之憲法法庭判決原文；最新判決可能還沒收錄。</p></article>`;
+  $$('[data-xk]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: xpName(b.dataset.xk) })));
+}
+
 /* ---------- 條文頁：相關大法官解釋（解釋文審查／援引這一條的；憲法條文也列理由書提到的） ---------- */
 async function mountForArticle(box, law, no) {
-  const ix = await index(); if (!box?.isConnected || !ix) return;
+  const [ix, xd] = await Promise.all([index(), xpData().catch(() => null)]); if (!box?.isConnected || (!ix && !xd)) return;
   const key = law.n + '|' + no, cons = /憲法/.test(law.n);
-  const main = ix.items.filter(x => x.r.includes(key)), more = cons ? ix.items.filter(x => !x.r.includes(key) && x.r2.includes(key)) : [];
-  if (!main.length && !more.length) return;
+  const main = (ix?.items || []).filter(x => x.r.includes(key)), more = ix && cons ? ix.items.filter(x => !x.r.includes(key) && x.r2.includes(key)) : [];
+  const xps = xd ? xd.keys.filter(k => xd.items[k].r?.includes(key)).reverse() : [];
+  if (!main.length && !more.length && !xps.length) return;
   const h = await heatAll();
   const sort = a => a.sort((x, y) => (h[y.no] || 0) - (h[x.no] || 0) || y.no - x.no);
   const row = x => `<li><button type="button" class="linkbtn strong" data-jq="${x.no}">釋字第 ${x.no} 號</button>${h[x.no] ? `<span class="fq-c">考 ${h[x.no]} 題</span>` : ''}<span class="jyi-i">${esc(x.i || '')}</span></li>`;
   const list = (a, lim) => `<ul class="jyi-list">${a.slice(0, lim).map(row).join('')}</ul>${a.length > lim ? `<button type="button" class="linkbtn small" data-all>顯示全部 ${a.length} 號</button>` : ''}`;
   sort(main); sort(more);
-  box.innerHTML = `<div class="jyi-rel"><h3>相關大法官解釋 <small class="muted">（${main.length + more.length} 號，依考試熱度排列）</small></h3>
+  const fx = xps.length ? await FQ.load().catch(() => null) : null;
+  const xrow = k => { const x = xd.items[k], c = (fx?.xp?.[k]?.length || 0) / 2; return `<li><button type="button" class="linkbtn strong" data-xk="${k}">${esc(xpName(k))}</button>${c ? `<span class="fq-c">考 ${c} 題</span>` : ''}<span class="jyi-i">${esc(x.name || '')}</span></li>`; };
+  box.innerHTML = `<div class="jyi-rel"><h3>相關大法官解釋 <small class="muted">（${main.length + more.length + xps.length} 號${main.length + more.length ? '，依考試熱度排列' : ''}）</small></h3>
     ${main.length ? `<p class="muted small">解釋文直接審查或援引這一條：</p>${list(main, 8)}` : ''}
-    ${more.length ? `<details${main.length ? '' : ' open'}><summary class="muted small">理由書提到這一條（${more.length} 號）</summary>${list(more, 12)}</details>` : ''}</div>`;
+    ${more.length ? `<details${main.length ? '' : ' open'}><summary class="muted small">理由書提到這一條（${more.length} 號）</summary>${list(more, 12)}</details>` : ''}
+    ${xps.length ? `<p class="muted small">憲法法庭判決（111 年起）主文審查或援引這一條：</p><ul class="jyi-list">${xps.map(xrow).join('')}</ul>` : ''}</div>`;
   const bind = () => {
+    $$('[data-xk]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: xpName(b.dataset.xk) })));
     $$('[data-jq]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '釋字' + b.dataset.jq })));
     $$('[data-all]', box).forEach(b => b.onclick = () => { const ul = b.previousElementSibling, inMore = !!b.closest('details'); ul.outerHTML = list(inMore ? more : main, 9999); b.remove(); bind(); });
   };
@@ -2697,7 +2835,15 @@ async function mountForArticle(box, law, no) {
 }
 
 /* ---------- 浮出預覽（滑過標籤） ---------- */
+async function popXp(k) {
+  const [d, c] = await Promise.all([xpData(), xpCount(k)]), x = d?.items[k];
+  const text = x?.main ? (x.main.length > 260 ? x.main.slice(0, 260) + '…' : x.main) : '';
+  return `<div class="pop-h"><b>${esc(xpName(k))}</b> <span class="muted small">${esc(rocDate(x?.date))}</span>${c.n ? ` <span class="fq-c">考過 ${c.n} 題</span>` : ''}</div>
+    ${x?.name ? `<div class="jyi-issue small"><b>案名</b>${esc(x.name)}</div>` : ''}${text ? `<div class="lawtext small">${esc(text)}</div>` : ''}
+    ${!x ? '<div class="pop-err">這號判決還沒收錄，點一下看說明</div>' : '<div class="muted small">點一下看主文、理由和考過的題目</div>'}`;
+}
 async function popHTML(n) {
+  if (typeof n === 'string' && n.includes('-')) return popXp(n);
   const [ix, c] = await Promise.all([index(), count(n)]);
   const it = ix?.by.get(n), d = it ? await one(n) : null;
   const text = d?.text ? (d.text.length > 260 ? d.text.slice(0, 260) + '…' : d.text) : '';
@@ -2713,7 +2859,7 @@ async function fillGuesses(root) {
   for (const b of boxes) { const n = m[b.dataset.k]; if (n) b.innerHTML = `這題可能在考 ${chip(n)} <span class="badge gray">推定</span>`; }
 }
 
-__M["jyi"] = { find, chip, linkify, index, one, count, mountPage, mountForArticle, popHTML, fillGuesses };
+__M["jyi"] = { find, chip, linkify, index, one, count, mountPage, mountForArticle, popHTML, fillGuesses, findXp, xpChip, xpData, mountXp, mountXpList };
 })();
 /* ===== mock.js ===== */
 (() => {
@@ -4052,8 +4198,8 @@ function installChipHandlers() {
     const chip = e.target.closest?.('.lawchip'); if (!chip) return;
     clearTimeout(hoverT);
     hoverT = setTimeout(async () => {
-      if (chip.dataset.jyi && __M['jyi']) {
-        const h = await __M['jyi'].popHTML(+chip.dataset.jyi).catch(() => '');
+      if ((chip.dataset.jyi || chip.dataset.xp) && __M['jyi']) {
+        const h = await __M['jyi'].popHTML(chip.dataset.xp || +chip.dataset.jyi).catch(() => '');
         if (popState || !h) return;
         POP().innerHTML = h; placePop(chip.getBoundingClientRect()); return;
       }
@@ -5109,6 +5255,9 @@ async function run(raw) {
   const out = $('#lout');
   const jm = raw.match(/^(?:司法院)?(?:大法官)?(?:釋字|解釋)\s*(?:第\s*)?([0-9０-９]+|[零〇○一二三四五六七八九十百]+)\s*號?(?:解釋)?$/);
   if (jm && __M['jyi']) { const n = __M['jyi'].find('釋字第' + jm[1] + '號')[0]; if (n) { out.scrollIntoView?.({ block: 'nearest' }); return __M['jyi'].mountPage(out, n); } }
+  if (__M['jyi'] && /^(?:憲判字?|憲法法庭判決)$/.test(raw)) return __M['jyi'].mountXpList(out);
+  const xm = raw.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(/^(?:憲法法庭)?\s*(\d{3})\s*(?:年度?)?\s*憲判(?:字)?\s*(?:第)?\s*(\d+)\s*(?:號)?\s*(?:判決)?$/);
+  if (xm && __M['jyi']) { out.scrollIntoView?.({ block: 'nearest' }); return __M['jyi'].mountXp(out, `${+xm[1]}-${+xm[2]}`); }
   out.innerHTML = '<p class="muted">載入中…</p>';
   let r; try { r = await L.lookup(raw); } catch (e) { out.innerHTML = '<div class="card err">載入失敗，請確認網路。</div>'; return; }
   if (r.cands) {
