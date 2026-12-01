@@ -458,6 +458,7 @@ h1,.ntitle,.sec{font-family:var(--display)}
 .dy-set{margin-top:8px}.dy-set .row{margin-top:6px;gap:10px}.dy-set input[type=date]{margin:0 4px}
 .dy-total{margin:6px 0}.dy-lv{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.dy-sum{margin:6px 0 0}
 .dy-pace{border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:8px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.dy-pace legend{font-weight:700;padding:0 4px}.dy-pace select,.dy-pace input{margin:0 4px}
+.dy-num{width:4.6em;text-align:center;font-variant-numeric:tabular-nums;padding:4px 6px}.dy-more{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .dydone{border-top:3px solid var(--ok)}.dydone h2{margin-top:0}
 .dyweak{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:var(--r,12px);padding:10px 14px;margin:0 0 14px}
 .dyweak summary{cursor:pointer}.dw-law{padding:8px 0;border-top:1px dashed var(--line);margin-top:8px}
@@ -3023,7 +3024,9 @@ const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const addD = (d, n) => { const t = new Date(Date.parse(d) + n * 864e5); return t.toISOString().slice(0, 10); };
 const remaining = p => Math.max(0, p.order.length - p.pos + (p.batch || []).filter(x => !x.k).length);
 /** 有設「幾號前掃完」：依剩下的題數和天數，算今天要做幾題（跳過幾天也會自動補回來） */
-function paceN(p, today) { if (!p.goal) return p.n; const left = Math.max(1, dayDiff(today, p.goal) + 1); return Math.max(5, Math.min(200, Math.ceil(remaining(p) / left))); }
+/** 考生自己打的題數：1～500，打錯或空白回傳 0 */
+const clampN = v => { const n = Math.round(+String(v).replace(/[０-９]/g, d => '０１２３４５６７８９'.indexOf(d))); return n > 0 ? Math.min(500, n) : 0; };
+function paceN(p, today) { if (!p.goal) return p.n; const left = Math.max(1, dayDiff(today, p.goal) + 1); return Math.max(1, Math.min(500, Math.ceil(remaining(p) / left))); }
 
 async function load() { const d = (await db.getSetting(KEY, null)) || {}; return { plans: Array.isArray(d.plans) ? d.plans : [], cur: d.cur || '' }; }
 async function save(d) { await db.setSetting(KEY, d); dispatchEvent(new Event('dailychange')); }
@@ -3143,7 +3146,7 @@ async function setup(again) {
       <label>年度<select id="dyY"><option value="99" selected>全部年度</option><option value="15">近 15 年</option><option value="10">近 10 年</option><option value="5">近 5 年</option></select></label>
       <div class="dy-total" id="dyTotal"></div>
       <fieldset class="dy-pace"><legend>多久掃完？</legend>
-        <label class="chk"><input type="radio" name="dyPace" value="n" checked> 每天 <select id="dyN">${[10, 15, 20, 30, 40, 50, 80, 100].map(n => `<option value="${n}"${n === 20 ? ' selected' : ''}>${n}</option>`).join('')}</select> 題 <span class="muted small" data-pv="n"></span></label>
+        <label class="chk"><input type="radio" name="dyPace" value="n" checked> 每天 <input type="number" id="dyN" class="dy-num" min="1" max="500" value="20" inputmode="numeric"> 題 <span class="muted small" data-pv="n"></span></label>
         <label class="chk"><input type="radio" name="dyPace" value="days"> <input type="number" id="dyDays" min="7" max="730" value="60" style="width:5.5em"> 天內掃完 <span class="muted small" data-pv="days"></span></label>
         ${examLeft > 7 ? `<label class="chk"><input type="radio" name="dyPace" value="exam"> 考前一週掃完（${esc(s.examName || '考試')}還有 ${examLeft} 天） <span class="muted small" data-pv="exam"></span></label>` : ''}
         <p class="muted small">選「幾天內掃完」，中間有幾天沒做，之後每天的題數會自動調高，還是能準時掃完。</p>
@@ -3155,7 +3158,7 @@ async function setup(again) {
   const pace = () => {
     const mode = ($('input[name=dyPace]:checked', out) || {}).value || 'n';
     const days = mode === 'days' ? Math.max(1, +$('#dyDays').value || 60) : mode === 'exam' ? examLeft - 7 : 0;
-    const n = mode === 'n' ? +$('#dyN').value : Math.max(5, Math.ceil(total / Math.max(1, days)));
+    const n = mode === 'n' ? (clampN($('#dyN').value) || 20) : Math.max(1, Math.min(500, Math.ceil(total / Math.max(1, days))));
     const goal = mode === 'n' ? '' : addD(dateStr(), days - 1);
     return { mode, n, days, goal };
   };
@@ -3184,6 +3187,8 @@ async function setup(again) {
   const lvx = () => $$('[data-lv]', out).filter(c => !c.checked).map(c => c.dataset.lv);
   const recount = () => { clearTimeout(tm); tm = setTimeout(count, 250); };
   $('#dySubj').addEventListener('input', recount); $('#dyY').onchange = recount; $('#dyTotal').addEventListener('change', recount);
+  $('#dyN').addEventListener('focus', () => { $('input[name=dyPace][value=n]', out).checked = true; showPace(); });
+  $('#dyDays').addEventListener('focus', () => { $('input[name=dyPace][value=days]', out).checked = true; showPace(); });
   out.querySelector('.dy-pace').addEventListener('input', showPace); out.querySelector('.dy-pace').addEventListener('change', showPace);
   $$('[data-sub]', out).forEach(b => b.onclick = () => { $('#dySubj').value = b.dataset.sub; count(); });
   count();
@@ -3194,6 +3199,7 @@ async function setup(again) {
     if (!subj) { st.textContent = '先填科目'; $('#dySubj').focus(); return; }
     if (data.plans.some(p => p.subj === subj)) { st.textContent = `「${subj}」已經有每日一練了`; return; }
     if (!total) { st.textContent = '沒有可以做的題目'; return; }
+    if (pace().mode === 'n' && !clampN($('#dyN').value)) { st.textContent = '每天題數請打 1～500 之間的數字'; $('#dyN').focus(); return; }
     $('#dyGo').disabled = true; st.textContent = '整理題目中…';
     try {
       const pc = pace();
@@ -3224,7 +3230,7 @@ async function draw() {
       <div class="dy-bar"><i style="width:${pctAll}%"></i></div>
       <div class="dy-stat"><span>題庫 <b>${fmtN(did)}</b> / ${fmtN(total)} 題（${pctAll}%）</span><span>今天 <b>${doneToday}</b> / ${plan.batch.length} 題${doneToday ? `・答對 ${rightToday}` : ''}</span>${roundEnd ? '' : plan.goal ? `<span class="muted">目標 ${plan.goal.slice(5).replace('-', '/')} 掃完・還有 ${Math.max(0, dayDiff(dateStr(), plan.goal) + 1)} 天</span>` : daysLeft > 0 ? `<span class="muted">照每天 ${plan.n} 題，大約 ${daysLeft} 天做完一輪</span>` : ''}</div>
       <details class="dy-set"><summary class="muted small">調整</summary><div class="row">
-        <label class="small">每天<select id="dyN2">${[...new Set([10, 15, 20, 30, 40, 50, 80, 100, plan.n])].sort((a, b) => a - b).map(n => `<option value="${n}"${n === plan.n ? ' selected' : ''}>${n} 題</option>`).join('')}</select></label>
+        <label class="small">每天 <input type="number" id="dyN2" class="dy-num" min="1" max="500" value="${plan.n}" inputmode="numeric"> 題</label>
         <label class="small">或在<input type="date" id="dyGoal" value="${esc(plan.goal || '')}" min="${dateStr()}">前掃完</label>
         <button type="button" class="btn small ghost" id="dyDel">刪除這科的每日一練</button></div></details></div>
     ${await weakHtml(plan, allDone)}
@@ -3232,14 +3238,17 @@ async function draw() {
     ${roundEnd ? `<div class="card dydone"><h2>第 ${plan.round} 輪做完了 🎉</h2><p>這科歷屆 ${fmtN(total)} 題全部做過一次。${plan.wrong.length ? `這一輪答錯過 ${fmtN(plan.wrong.length)} 題。` : ''}</p>
         <div class="row">${plan.wrong.length ? `<button class="btn primary" id="dyWrong" type="button">第 ${plan.round + 1} 輪只練錯過的 ${fmtN(plan.wrong.length)} 題</button>` : ''}<button class="btn${plan.wrong.length ? '' : ' primary'}" id="dyRound" type="button">全部重新洗牌，再來一輪</button></div></div>`
     : allDone ? `<div class="card dydone"><h2>今天的 ${plan.batch.length} 題做完了</h2><p>答對 ${rightToday} 題（${Math.round(rightToday / plan.batch.length * 100)}%）。${rightToday < plan.batch.length ? '錯的已經收進錯題本，也排進了複習。' : ''}</p>
-        <div class="row"><button class="btn" id="dyMore" type="button">再來 ${plan.n} 題</button>${rightToday < plan.batch.length ? '<a class="btn" href="#review">去複習</a>' : ''}</div></div>`
+        <div class="row"><span class="dy-more">再來 <input type="number" id="dyMoreN" class="dy-num" min="1" max="500" value="${plan.n}" inputmode="numeric"> 題 <button class="btn" id="dyMore" type="button">開始</button></span>${rightToday < plan.batch.length ? '<a class="btn" href="#review">去複習</a>' : ''}</div></div>`
     : list.length ? '' : '<p class="muted">這科沒有可以做的題目了。</p>'}`;
   window.scrollTo(0, y);
   bindTabs();
   $('#dyGoal').onchange = async e => { const v = e.target.value; plan.goal = v && v >= dateStr() ? v : ''; if (plan.goal) { plan.n = paceN(plan, dateStr()); await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); } await save(data); draw(); toast(plan.goal ? `改成 ${plan.goal.slice(5).replace('-', '/')} 前掃完，每天約 ${plan.n} 題` : '取消目標日期'); };
-  $('#dyN2').onchange = async e => { plan.goal = ''; plan.n = +e.target.value; await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); await save(data); draw(); };
+  $('#dyN2').onchange = async e => { const n = clampN(e.target.value); if (!n) { e.target.value = plan.n; toast('請打 1～500 之間的數字'); return; } plan.goal = ''; plan.n = n; await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); await save(data); draw(); toast(`改成每天 ${n} 題`); };
+  $('#dyN2').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   $('#dyDel').onclick = e => twoStep(e.target, `確定刪除「${plan.subj}」的每日一練？（作答紀錄、錯題本不受影響）`, async () => { data.plans = data.plans.filter(p => p !== plan); plan = data.plans[0] || null; data.cur = plan?.id || ''; await save(data); plan ? draw() : setup(); });
-  $('#dyMore')?.addEventListener('click', async () => { $('#dyMore').disabled = true; await fill(plan, plan.n); await save(data); draw(); });
+  const more = async () => { const n = clampN($('#dyMoreN').value); if (!n) { toast('請打 1～500 之間的數字'); $('#dyMoreN').focus(); return; } $('#dyMore').disabled = true; await fill(plan, n); await save(data); draw(); };
+  $('#dyMore')?.addEventListener('click', more);
+  $('#dyMoreN')?.addEventListener('keydown', e => { if (e.key === 'Enter') more(); });
   $('#dyRound')?.addEventListener('click', () => newRound(false));
   $('#dyWrong')?.addEventListener('click', () => newRound(true));
   $$('.dyq', out).forEach(w => {
