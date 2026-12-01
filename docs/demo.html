@@ -610,6 +610,7 @@ details.essays>summary.es-sum:hover{border-color:var(--seal)}
   #printSheet .pr-meta{width:186mm;margin:1mm auto 0;text-align:right;font-size:7.5pt;color:#888}
 }
 @media print{#printSheet .pr-pass{border:.6px solid #ccc;padding:2mm 3mm;margin-bottom:2mm;font-size:9pt;line-height:4.8mm;background:#fafafa}}
+.verc .vh{font-size:.9rem;margin:10px 0 2px}.verc .vl{margin:0;padding-left:1.2em;font-size:.9rem;line-height:1.7}
 .ew-full{background:var(--card,#fff)!important;color:var(--accent,#2F6FA8)!important;border:1.5px solid currentColor!important}
 .dydone{border-top:3px solid var(--ok)}.dydone h2{margin-top:0}
 .dyweak{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:var(--r,12px);padding:10px 14px;margin:0 0 14px}
@@ -1429,7 +1430,13 @@ async function mount(view) {
   </section>
   <section class="card">
     <h2>資料來源</h2>
-    <p class="muted">法條：全國法規資料庫（https://law.moj.gov.tw/），依政府資料開放授權條款-第1版利用。考古題：考選部考畢試題。內容僅供學習參考，以官方公布為準。</p>
+    <p class="muted">法條：全國法規資料庫（https://law.moj.gov.tw/），依政府資料開放授權條款-第1版利用。考古題：考選部考畢試題；郵局題庫為中華郵政職階人員甄試試題（台灣金融研訓院公告），每一題都附官方 PDF 連結。如有權利疑義，請透過「回報與建議」告知，將立即移除。內容僅供學習參考，以官方公布為準。</p>
+  </section>
+  <section class="card verc">
+    <h2>版本</h2>
+    <p><b>白紙六法 ${esc(window.LIUFA_VERSION || '')}</b></p>
+    <p class="muted small">回報問題時附上這行版本，比較好查。如果看起來跟說明不一樣，先按 Cmd＋Shift＋R（手機下拉重新整理）載入最新版。</p>
+    <details><summary>更新紀錄</summary>${(window.LIUFA_LOG || []).map(([d, xs]) => `<h3 class="vh">${esc(d)}</h3><ul class="vl">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>
   </section>`;
   $('#sSave').onclick = async () => {
     const subjects = $('#sSubj').value.split('\n').map(x => x.trim()).filter(Boolean);
@@ -1823,11 +1830,22 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
+window.LIUFA_VERSION = '0.9 封測版・2026-12-01 18:00';
+window.LIUFA_LOG = [
+  ['12/01 下午', ['新增郵局題庫（中華郵政職階人員甄試 111～115 年，16 份、810 題）：可作答、每日一練、題組附原文，國文短文寫作可以用作文紙練；郵政三法、洗錢防制法的條文會標出考過幾次',
+             '郵局的題目大多沒寫條號，由題目內容比對推定是哪一條']],
+  ['12/01', ['作文・申論練習：從考古題隨機抽題，用國考試卷格式寫（寫爭點／練整題／作文）',
+             '匯出 PDF：附科目與題目，作文 13 格、申論一行 18 字，最多 8 頁',
+             '我寫過的：作文、申論作答紀錄集中查看、再匯出',
+             '短文寫作提醒字數限制，超過或不足會標出來']],
+  ['11/30', ['每日一練：自訂每天題數、逐題或整卷、可計時',
+             '收成筆記：做完的題目存成考點，考點頁可以自測']],
+];
 async function sendReport(subject, lines, email) {
   if (!WEB3FORMS_KEY) throw new Error('回報功能還沒有啟用');
   if (rptLeft() <= 0) throw new Error(`今天已經送出 ${RPT_MAX} 則回報了，謝謝你！明天可以再送`);
   const body = { access_key: WEB3FORMS_KEY, subject: (window.DEMO ? '（示範版）' : '') + subject, from_name: '白紙六法',
-    ...(email ? { replyto: email } : {}), message: lines.filter(Boolean).join('\n\n') };
+    ...(email ? { replyto: email } : {}), message: [...lines.filter(Boolean), '版本：' + window.LIUFA_VERSION].join('\n\n') };
   const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('沒有送出成功，請檢查網路後再試一次');
   rptCount();
@@ -1870,6 +1888,7 @@ async function loadIndex(force) {
       const r = await tfetch(base + 'index.json', { cache: force ? 'reload' : 'no-cache' });
       if (!r.ok) throw new Error(r.status);
       IDX = await r.json(); IDX._src = 'online';
+      try { const rp = await tfetch(base + 'post/index.json', { cache: force ? 'reload' : 'no-cache' }); if (rp.ok) mergeIndex(IDX, await rp.json()); } catch (e) {}
       db.setSetting('bankIndex', IDX);
       return IDX;
     } catch (e) { /* 離線或網址錯：用快取 */ }
@@ -1880,12 +1899,25 @@ async function loadIndex(force) {
   if (emb) { IDX = emb.index; IDX._src = 'embedded'; return IDX; }
   throw new Error(base ? '連不上題庫，而且這台裝置還沒有存過題庫' : '尚未設定題庫網址');
 }
+/* 國營事業題庫（例如郵局）放在題庫網站的 post/ 資料夾：考選部的自動更新不會動到它，要下架時整個資料夾刪掉即可。
+   讀取時把它的考試、類科、等級、試卷併進主索引；試卷 id 含「POST」的到 post/p/ 去拿 */
+const isPost = id => /POST/.test(id || '');
+function mergeIndex(I, P) {
+  if (!P?.papers?.length || I._post) return I;
+  const mapTo = (arr, names) => names.map(n => { let k = arr.indexOf(n); if (k < 0) { arr.push(n); k = arr.length - 1; } return k; });
+  const e0 = I.exams.length; I.exams.push(...P.exams);
+  I.classes = I.classes || []; I.levels = I.levels || [];
+  const cm = mapTo(I.classes, P.classes || []), lm = mapTo(I.levels, P.levels || []);
+  for (const r of P.papers) I.papers.push([r[0], r[1] + e0, r[2], r[3], r[4], r[5], (r[6] || []).map(i => cm[i]), (r[7] || []).map(i => lm[i])]);
+  I._post = { n: P.papers.length, source: P.source || '' };
+  return I;
+}
 const OFFICIAL = {};                          // 試卷 id → {q: 試題 PDF, a: 答案 PDF}
-function remember(p) { if (p?.id) OFFICIAL[p.id] = { q: p.source || '', a: p.answer || '', t: `${p.year || ''}年 ${p.level || ''} ${(p.subject || '').replace(/[（(].*$/, '')}`.replace(/\s+/g, ' ').trim() }; return p; }
+function remember(p) { if (p?.id) OFFICIAL[p.id] = { q: p.source || '', a: p.answer || '', org: p.org || '', t: `${p.year || ''}年 ${p.level || ''} ${(p.subject || '').replace(/[（(].*$/, '')}`.replace(/\s+/g, ' ').trim() }; return p; }
 /** 答題後顯示：對照考選部官方的試題、答案 PDF */
 function officialLinks(pid) {
   const o = OFFICIAL[pid]; if (!o || !(o.q || o.a)) return '';
-  return `<div class="official">對照官方：${o.q ? `<a href="${esc(o.q)}" target="_blank" rel="noopener">試題 PDF ↗</a>` : ''}${o.a ? `<a href="${esc(o.a)}" target="_blank" rel="noopener">答案 PDF ↗</a>` : ''}<span class="muted">題目和答案由程式從考選部 PDF 自動讀取，有疑問以官方為準</span>${WEB3FORMS_KEY ? `<button type="button" class="linkbtn rpt-open" data-pid="${esc(pid)}">這題有問題？回報</button>` : ''}</div>`;
+  return `<div class="official">對照官方：${o.q ? `<a href="${esc(o.q)}" target="_blank" rel="noopener">試題 PDF ↗</a>` : ''}${o.a ? `<a href="${esc(o.a)}" target="_blank" rel="noopener">答案 PDF ↗</a>` : ''}<span class="muted">題目和答案由程式從${o.org ? esc(o.org) + '的' : '考選部 '}PDF 自動讀取，有疑問以官方為準</span>${WEB3FORMS_KEY ? `<button type="button" class="linkbtn rpt-open" data-pid="${esc(pid)}">這題有問題？回報</button>` : ''}</div>`;
 }
 async function loadPaper(id) { return remember(await loadPaper0(id)); }
 document.addEventListener('click', async e => {
@@ -1922,7 +1954,7 @@ async function loadPaper0(id) {
   const base = await bankUrl();
   if (base) {
     try {
-      const r = await tfetch(base + 'p/' + id + '.json');
+      const r = await tfetch(base + (isPost(id) ? 'post/p/' : 'p/') + id + '.json');
       if (r.status === 404 && IDX && IDX._src === 'online' && !IDX.papers.some(x => x[0] === id)) {
         await db.setSetting('paper:' + id, null);           // 題庫已下架這份（例如答案配錯），舊的存檔也不要用
         throw Object.assign(new Error('這份試卷已從題庫下架（檢查時發現題目或答案有問題）'), { gone: true });
@@ -1975,7 +2007,7 @@ async function mount(v, param) {
 }
 function status() {
   const src = { online: '已連線', cache: '離線：使用上次存的題庫', embedded: '目前連不上題庫網站，只能做內建的幾份範例試卷；連上網路後會自動換成完整題庫' }[IDX._src];
-  $('#exSt').innerHTML = `題庫共 ${IDX.papers.length.toLocaleString()} 份試卷・更新於 ${esc(IDX.updated)}・${src}・資料來源：考選部考畢試題`;
+  $('#exSt').innerHTML = `題庫共 ${IDX.papers.length.toLocaleString()} 份試卷・更新於 ${esc(IDX.updated)}・${src}・資料來源：考選部考畢試題${IDX._post ? `、${esc(IDX._post.source || '中華郵政職階人員甄試')}` : ''}`;
 }
 async function draw() {
   // 每日一練、模擬考、錯題本記在網址上，重新整理或下次打開還是同一頁
@@ -2408,7 +2440,11 @@ function load() {
     if (base) {
       try {
         const r = await tfetch(base + 'artfreq.json', { cache: 'no-cache' });
-        if (r.ok) { F = await r.json(); db.setSetting('artfreq', F); return F; }
+        if (r.ok) {
+          F = await r.json();
+          try { const rp = await tfetch(base + 'post/artfreq.json', { cache: 'no-cache' }); if (rp.ok) mergeFreq(F, await rp.json()); } catch (e) {}
+          db.setSetting('artfreq', F); return F;
+        }
       } catch (e) {}
       const c = await db.getSetting('artfreq', null);
       if (c) return F = c;
@@ -2417,6 +2453,19 @@ function load() {
     F = el ? JSON.parse(el.textContent).artfreq || null : null;
     return F;
   })().finally(() => { loading = null; });
+}
+/** 把郵局題庫的「題目 → 法條」併進來：試卷編號接在主題庫後面 */
+function mergeFreq(F, P) {
+  if (!P?.ids?.length || F._post) return F;
+  const off = F.ids.length; F.ids = [...F.ids, ...P.ids];
+  for (const key of ['laws', 'inf']) {
+    if (!P[key]) continue; F[key] = F[key] || {};
+    for (const [law, arts] of Object.entries(P[key])) for (const [a, arr] of Object.entries(arts)) {
+      const dst = ((F[key][law] ??= {})[a] ??= []);
+      for (let i = 0; i < arr.length; i += 2) dst.push(arr[i] + off, arr[i + 1]);
+    }
+  }
+  F._post = true; return F;
 }
 /** {n, mcq, essay, items:[{pid, no}]}（新的在前） */
 /** {n, mcq, essay, inf, items:[{pid, no, inf}]}（新的在前）。inf＝題目沒寫條號、由文字比對推定的 */
