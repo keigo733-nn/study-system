@@ -2061,8 +2061,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.10 封測版・2026-12-02';
+window.LIUFA_VERSION = '0.10.1 封測版・2026-12-02';
 window.LIUFA_LOG = [
+  ['12/02 深夜', ['試卷篩選會連動：選了考試（例如郵局），年度、類科、科目只列這個考試有的；可以一鍵改成「我的類組」']],
   ['12/02 晚上', ['手機、電腦同步：設定裡產生同步碼，另一台輸入同一組就會自動合併（不用註冊，資料加密）','備份檔還原可以選「合併」，不會再互相蓋掉']],
   ['12/02', ['法條頁輸入「釋字」看全部 813 號（可依考題數或號次排），輸入「憲判字」看全部憲判字','選考試類組：分成公務人員、專技、郵局三組；郵局的營運職、專業職可以直接選；近年沒有試卷的等級不再列出，重複的類科合併','新增憲法法庭判決（憲判字，111～115 年共 59 號）：主文、理由、考過幾題；法條頁搜尋「憲判字」看目錄，題目裡的憲判字可以點']],
   ['12/01 深夜', ['回報與建議可以附截圖（最多 3 張）']],
@@ -2382,19 +2383,40 @@ async function classPicker(box, s, onPick) {
 
 async function drawList() {
   const s = await settings();
-  const years = [...new Set(IDX.exams.map(e => e[1]))].sort((a, b) => b - a);
+  // 篩選彼此連動：選了考試，年度、類科、科目只列這個考試有的
+  const all = IDX.papers.map(row), inLv = F.level ? all.filter(p => p.levels.includes(F.level)) : all;
+  const years = [...new Set(inLv.map(p => p.exam[1]))].sort((a, b) => b - a);
+  if (F.year && !years.includes(+F.year)) F.year = '';
   const levels = (IDX.levels ? [...IDX.levels] : [...new Set(IDX.exams.map(e => e[3]))]).sort((a, b) => lvRank(a) - lvRank(b) || a.localeCompare(b, 'zh-Hant'));
+  const grp = l => /^郵局/.test(l) ? '中華郵政（郵局）' : /^(專技|相當)/.test(l) ? '專門職業及技術人員' : lvRank(l) < 99 ? '公務人員' : '升官等、轉任等';
+  const lvOpt = l => `<option value="${esc(l)}"${l === F.level ? ' selected' : ''}>${esc(l)}</option>`;
+  const lvOpts = ['公務人員', '專門職業及技術人員', '中華郵政（郵局）', '升官等、轉任等'].map(g => { const ls = levels.filter(l => grp(l) === g); return ls.length ? `<optgroup label="${g}">${ls.map(lvOpt).join('')}</optgroup>` : ''; }).join('');
+  const inYr = inLv.filter(p => !F.year || String(p.exam[1]) === F.year);
+  const clsN = new Map(); for (const p of inYr) for (const c of p.classes) { const k = normCls(c); if (k !== '全類組') clsN.set(k, (clsN.get(k) || 0) + 1); }
+  const clsList = [...clsN.keys()].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  if (F.level && F.cls && !clsList.includes(normCls(F.cls))) F.cls = '';
+  const subjList = [...new Set(inYr.filter(p => !F.cls || p.classes.some(c => c === '全類組' || normCls(c) === normCls(F.cls))).map(p => normSubj(p.subject)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
   $('#exOut').innerHTML = `<div class="card filters">
       <select id="fYear" aria-label="年度"><option value="">全部年度</option>${years.map(y => `<option${String(y) === F.year ? ' selected' : ''}>${y}</option>`).join('')}</select>
-      <select id="fLevel" aria-label="考試"><option value="">全部考試</option>${levels.map(l => `<option${l === F.level ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
-      <input id="fCls" list="clsList" placeholder="類科" value="${esc(F.cls)}" aria-label="類科"><datalist id="clsList">${IDX.classes.slice(0, 3000).map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-      <input id="fQ" type="search" placeholder="科目關鍵字" value="${esc(F.q)}" aria-label="科目">
+      <select id="fLevel" aria-label="考試"><option value="">全部考試</option>${lvOpts}</select>
+      ${F.level ? `<select id="fCls" aria-label="類科"><option value="">全部類科（${clsList.length}）</option>${clsList.map(c => `<option${normCls(F.cls) === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`
+        : `<input id="fCls" list="clsList" placeholder="類科（先選考試比較好找）" value="${esc(F.cls)}" aria-label="類科"><datalist id="clsList">${clsList.slice(0, 3000).map(c => `<option value="${esc(c)}">`).join('')}</datalist>`}
+      <input id="fQ" type="search" placeholder="科目關鍵字" value="${esc(F.q)}" aria-label="科目" list="subjList"><datalist id="subjList">${subjList.slice(0, 600).map(c => `<option value="${esc(c)}">`).join('')}</datalist>
       ${s.examClass || s.subjects.length ? `<label class="row small"><input type="checkbox" id="fMine"${F.mine ? ' checked' : ''}> ${s.examClass ? `只看我的類組（${s.examFam ? esc(s.examFam) + '・' : ''}${esc(s.examLevel)}・${esc(s.examClass)}）` : `只看我的考科（${esc(s.subjects.join('、'))}）`}</label>` : '<input type="checkbox" id="fMine" hidden>'}
+      ${F.level && F.cls && lvRank(F.level) < 99 && !(normCls(F.cls) === normCls(s.examClass) && F.level === s.examLevel) ? `<p class="small mt0">每日一練、模擬考、錯題本都是照「我的類組」出題。<button type="button" class="linkbtn" id="fSetMine">改成「${esc(F.level)}・${esc(normCls(F.cls))}」</button></p>` : ''}
     </div>${s.examClass || s.subjects.length ? '' : '<div class="card" id="plPick"></div>'}<div id="pl"></div>`;
   if ($('#plPick')) classPicker($('#plPick'), s, () => drawList());
-  const re = () => { shown = PAGE; F.year = $('#fYear').value; F.level = $('#fLevel').value; F.cls = $('#fCls').value.trim(); F.q = $('#fQ').value.trim(); F.mine = $('#fMine').checked; drawRows(s); };
-  ['fYear', 'fLevel', 'fMine'].forEach(id => $('#' + id).onchange = re);
-  ['fCls', 'fQ'].forEach(id => $('#' + id).oninput = re);
+  const re = () => { shown = PAGE; F.year = $('#fYear').value; F.level = $('#fLevel').value; F.cls = $('#fCls').value.trim(); F.q = $('#fQ').value.trim(); F.mine = !!$('#fMine')?.checked; drawRows(s); };
+  const redo = () => { re(); drawList(); };                       // 考試、年度、類科改了：其他選單跟著換
+  ['fYear', 'fLevel'].forEach(id => $('#' + id).onchange = redo);
+  if (F.level) $('#fCls').onchange = redo; else $('#fCls').oninput = re;
+  $('#fQ').oninput = re; $('#fMine') && ($('#fMine').onchange = re);
+  $('#fSetMine') && ($('#fSetMine').onclick = async () => {
+    const cls = normCls(F.cls), { subjects } = classSubjects(F.level, cls, '');
+    if (!subjects.length) { toast('找不到這個類組的科目'); return; }
+    await __M['settings'].saveSettings({ examLevel: F.level, examClass: cls, examFam: '', subjects });
+    toast(`已改成 ${F.level}・${cls}，帶入 ${subjects.length} 科：${subjects.join('、')}`); drawList();
+  });
   drawRows(s);
 }
 async function drawRows(s) {
@@ -2402,7 +2424,7 @@ async function drawRows(s) {
   const subj = s.subjects.map(x => x.replace(/\s/g, ''));
   const list = IDX.papers.map(row).filter(p =>
     (!F.year || String(p.exam[1]) === F.year) && (!F.level || p.levels.includes(F.level)) &&
-    (!F.cls || p.classes.some(c => c.includes(F.cls))) && (!F.q || p.subject.includes(F.q)) &&
+    (!F.cls || p.classes.some(c => c === '全類組' || normCls(c).includes(normCls(F.cls)))) && (!F.q || normSubj(p.subject).includes(F.q.replace(/\s/g, '')) || p.subject.includes(F.q)) &&
     (!F.mine || (s.examClass ? inClass(p, s.examLevel, s.examClass, s.examFam) : !subj.length || subj.some(x => p.subject.replace(/\s/g, '').includes(x)))));
   $('#pl').innerHTML = list.length ? list.slice(0, shown).map(p => {
     const a = answered[p.id], n = a ? Object.keys(a).length : 0;
