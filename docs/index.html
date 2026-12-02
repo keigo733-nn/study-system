@@ -1816,9 +1816,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.9.3 封測版・2026-12-02';
+window.LIUFA_VERSION = '0.9.5 封測版・2026-12-02';
 window.LIUFA_LOG = [
-  ['12/02', ['新增憲法法庭判決（憲判字，111～115 年共 59 號）：主文、理由、考過幾題；法條頁搜尋「憲判字」看目錄，題目裡的憲判字可以點']],
+  ['12/02', ['法條頁輸入「釋字」看全部 813 號（可依考題數或號次排），輸入「憲判字」看全部憲判字','選考試類組：分成公務人員、專技、郵局三組；郵局的營運職、專業職可以直接選；近年沒有試卷的等級不再列出，重複的類科合併','新增憲法法庭判決（憲判字，111～115 年共 59 號）：主文、理由、考過幾題；法條頁搜尋「憲判字」看目錄，題目裡的憲判字可以點']],
   ['12/01 深夜', ['回報與建議可以附截圖（最多 3 張）']],
   ['12/01 晚上', ['大法官解釋補齊：釋字第 1～813 號全文、爭點、理由書都能查']],
   ['12/01 下午', ['新增郵局題庫（中華郵政職階人員甄試 111～115 年，16 份、810 題）：可作答、每日一練、題組附原文，國文短文寫作可以用作文紙練；郵政三法、洗錢防制法的條文會標出考過幾次',
@@ -1996,7 +1996,7 @@ async function loadPaper0(id) {
   throw new Error('這份試卷還沒存到這台裝置，請連上網路再開');
 }
 // 等級：新版索引每份試卷自己記（高普考、地特三四五等共用一場考試）；舊版只能用整場考試的
-const LV_ORDER = ['初等考試', '五等考試', '佐級考試', '普通考試', '四等考試', '員級考試', '高考三級', '三等考試', '高員三級', '高考二級', '二等考試', '高考一級', '一等考試', '專技普考', '相當普考', '專技高考', '相當高考'];
+const LV_ORDER = ['初等考試', '五等考試', '佐級考試', '普通考試', '四等考試', '員級考試', '高考三級', '三等考試', '高員三級', '高考二級', '二等考試', '高考一級', '一等考試', '專技普考', '相當普考', '專技高考', '相當高考', '郵局營運職', '郵局專業職(二)內勤', '郵局專業職(二)外勤', '郵局專業職(一)'];
 const lvRank = l => { const i = LV_ORDER.indexOf(l); return i < 0 ? 99 : i; };
 const paperLevels = r => r[7] && IDX.levels ? r[7].map(i => IDX.levels[i]) : [IDX.exams[r[1]][3]];
 const row = r => { const lv = paperLevels(r); return { id: r[0], exam: IDX.exams[r[1]], subject: r[2], nm: r[3], ne: r[4], fixed: !!r[5], classes: r[6].map(i => IDX.classes[i]), levels: lv, lvText: [...lv].sort((a, b) => lvRank(a) - lvRank(b)).join('、') }; };
@@ -2053,13 +2053,13 @@ async function draw() {
 }
 
 /* ---------- 我的類組：選「等級＋類科」，列出這個類組真正要考的科目 ---------- */
-const normCls = c => (c || '').replace(/\s/g, '').replace(/類科$|類$/, '');
+const normCls = c => (c || '').replace(/\s/g, '').replace(/\(/g, '（').replace(/\)/g, '）').replace(/(?:類科|科別|類別|類)$/, '');   // 半形括號、「科別」「類別」結尾都算同一個類科
 const normSubj = t => (t || '').replace(/[（(][^）)]*[）)]/g, '').replace(/\s/g, '');
 // 考試種類：同一場可能是好幾種特考合辦（例如地特＋離島特考），名稱全部保留，讓考生看得出來
 // 一場考試可能是好幾種特考合辦（例如「關務＋身心障礙」），拆成各自的考試名稱
 const famsOf = p => [...new Set(p.exam[2].split(/、|及(?=\d+年)/).map(x => x.replace(/^\d+年/, '').replace(/^(公務人員)?特種考試/, '').replace(/(公務人員)?考試$/, '').trim()).filter(Boolean))];
 const famOf = p => famsOf(p).join('＋');
-const inClass = (p, level, cls, fam) => (!level || p.levels.includes(level)) && (!fam || famsOf(p).includes(fam)) && p.classes.some(c => normCls(c) === normCls(cls));
+const inClass = (p, level, cls, fam) => (!level || p.levels.includes(level)) && (!fam || famsOf(p).includes(fam)) && p.classes.some(c => c === '全類組' || normCls(c) === normCls(cls));   // 郵局「全類組」的科目，每個類科都要考
 function classFamilies(level, cls) {
   const m = new Map(); for (const r of IDX.papers) { const p = row(r); if (inClass(p, level, cls)) for (const f of famsOf(p)) { const x = m.get(f) || { f, n: 0, y: 0 }; x.n++; x.y = Math.max(x.y, p.exam[1]); m.set(f, x); } }
   return [...m.values()].sort((a, b) => b.n - a.n);
@@ -2067,22 +2067,27 @@ function classFamilies(level, cls) {
 function classList(level) {
   const top = Math.max(...IDX.exams.map(e => e[1])), n = new Map();
   for (const r of IDX.papers) { const p = row(r); if (p.exam[1] < top - 3 || (level && !p.levels.includes(level))) continue; for (const c of p.classes) { const k = normCls(c); n.set(k, (n.get(k) || 0) + 1); } }
+  if (n.size > 1) n.delete('全類組');                 // 有分類科時，「全類組」的科目會自動併進每個類科
   return [...n.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
 function classSubjects(level, cls, fam) {
   const ps = IDX.papers.map(row).filter(p => inClass(p, level, cls, fam));
   if (!ps.length) return { year: 0, subjects: [] };
-  const year = Math.max(...ps.map(p => p.exam[1]));
-  const out = []; for (const p of ps) if (p.exam[1] === year) { const t = normSubj(p.subject); if (t && !out.includes(t)) out.push(t); }
+  const year = Math.max(...ps.map(p => p.exam[1])), all = /^郵局/.test(level || '');   // 郵局每年收到的試卷不齊，歷年科目合併
+  const out = []; for (const p of ps.sort((a, b) => b.exam[1] - a.exam[1])) if (all || p.exam[1] === year) { const t = normSubj(p.subject); if (t && !out.includes(t)) out.push(t); }
   const first = t => /^國文/.test(t) ? 0 : /^(法學|公民|憲法)/.test(t) ? 1 : 2;
   return { year, subjects: out.sort((a, b) => first(a) - first(b)) };
 }
 /** 類組選擇器：box 放進去，onPick({level, cls, subjects}) */
 async function classPicker(box, s, onPick) {
   if (!box) return; if (!IDX) await loadIndex();
-  const levels = (IDX.levels ? [...IDX.levels] : [...new Set(IDX.exams.map(e => e[3]))]).filter(l => lvRank(l) < 99).sort((a, b) => lvRank(a) - lvRank(b));
+  const levels = (IDX.levels ? [...IDX.levels] : [...new Set(IDX.exams.map(e => e[3]))]).filter(l => lvRank(l) < 99 && classList(l).length).sort((a, b) => lvRank(a) - lvRank(b));   // 近年沒有試卷的等級不列
+  const grp = l => /^郵局/.test(l) ? '中華郵政（郵局）' : /^(專技|相當)/.test(l) ? '專門職業及技術人員' : '公務人員';
+  const opt = l => `<option value="${esc(l)}"${l === s.examLevel ? ' selected' : ''}>${esc(l.replace(/^郵局/, ''))}</option>`;
+  const lvOpts = ['公務人員', '專門職業及技術人員', '中華郵政（郵局）'].map(g => { const ls = levels.filter(l => grp(l) === g); return ls.length ? `<optgroup label="${g}">${ls.map(opt).join('')}</optgroup>` : ''; }).join('')
+    + '<optgroup label="國營事業（台電、中油、台水、中華電信等）"><option disabled>題庫還沒收錄，可以自己填考科</option></optgroup>';
   box.innerHTML = `<div class="clspick"><b>我的考試類組</b>
-    <div class="row"><select id="cpLv" aria-label="等級"><option value="">選等級</option>${levels.map(l => `<option${l === s.examLevel ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
+    <div class="row"><select id="cpLv" aria-label="等級"><option value="">選考試／等級</option>${lvOpts}</select>
     <select id="cpSel" aria-label="類科"><option value="">先選等級</option></select>
     <input id="cpCls" list="cpList" placeholder="自己輸入類科" value="${esc(s.examClass || '')}" aria-label="類科" hidden><datalist id="cpList"></datalist>
     <select id="cpFam" aria-label="考試" hidden></select>
@@ -2801,11 +2806,39 @@ async function mountXpList(box) {
   if (!d) { box.innerHTML = '<div class="card"><p class="muted">憲法法庭判決資料目前載入不到（可能離線）。</p></div>'; return; }
   const ys = [...new Set(d.keys.map(k => k.split('-')[0]))].reverse();
   box.innerHTML = `<article class="card lawcard"><div class="crumb">憲法法庭判決</div>
-    <p class="muted small">111 年 1 月憲法訴訟新制上路後，大法官改用「憲法法庭判決」（憲判字）取代過去的「釋字」。共 ${d.count} 號，點一下看主文、理由和考過的題目。</p>
+    <p class="muted small">111 年 1 月憲法訴訟新制上路後，大法官改用「憲法法庭判決」（憲判字）取代過去的「釋字」。共 ${d.count} 號，點一下看主文、理由和考過的題目。 <button type="button" class="linkbtn" data-jl>看釋字目錄</button></p>
     ${ys.map(y => `<h3 class="jyi-h">${y} 年</h3><ul class="jyi-list">${d.keys.filter(k => k.startsWith(y + '-')).reverse().map(k => { const x = d.items[k], c = (f?.xp?.[k]?.length || 0) / 2;
       return `<li><button type="button" class="linkbtn strong" data-xk="${k}">第 ${x.n} 號</button>${c ? `<span class="fq-c">考 ${c} 題</span>` : ''}<span class="jyi-i">${esc(x.name || '')}</span></li>`; }).join('')}</ul>`).join('')}
     <p class="muted small">資料來源：維基文庫轉錄之憲法法庭判決原文；最新判決可能還沒收錄。</p></article>`;
   $$('[data-xk]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: xpName(b.dataset.xk) })));
+  $('[data-jl]', box).onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '釋字' }));
+}
+
+/* ---------- 釋字目錄（輸入「釋字」「大法官解釋」） ---------- */
+async function mountJyiList(box, sort = 'hot') {
+  box.innerHTML = '<p class="muted">載入解釋目錄…</p>';
+  const [ix, h] = await Promise.all([index(), heatAll()]); if (!box.isConnected) return;
+  if (!ix) { box.innerHTML = '<div class="card"><p class="muted">大法官解釋資料目前載入不到（可能離線）。</p></div>'; return; }
+  const items = ix.items.slice().sort((a, b) => a.no - b.no), tested = items.filter(x => h[x.no]).length;
+  const li = x => `<li><button type="button" class="linkbtn strong" data-jk="${x.no}">第 ${x.no} 號</button>${h[x.no] ? `<span class="fq-c">考 ${h[x.no]} 題</span>` : ''}<span class="jyi-i">${esc((x.i || '').length > 60 ? x.i.slice(0, 60) + '…' : (x.i || ''))}</span></li>`;
+  let body;
+  if (sort === 'hot') {
+    const hot = items.filter(x => h[x.no]).sort((a, b) => h[b.no] - h[a.no] || b.no - a.no);
+    body = `<ul class="jyi-list">${hot.map(li).join('')}</ul>${hot.length < items.length ? `<p class="muted small">另有 ${items.length - hot.length} 號在題庫裡還沒找到考題，切到「依號次」可以看全部。</p>` : ''}`;
+  } else {
+    const groups = []; for (let a = 1; a <= items[items.length - 1].no; a += 100) groups.push([a, a + 99]);
+    body = groups.reverse().map(([a, b], i) => { const g = items.filter(x => x.no >= a && x.no <= b).reverse(); const t = g.filter(x => h[x.no]).length;
+      return `<details${i === 0 ? ' open' : ''}><summary>第 ${a}～${Math.min(b, items[items.length - 1].no)} 號 <span class="muted small">（${g.length} 號，${t} 號考過）</span></summary><ul class="jyi-list">${g.map(li).join('')}</ul></details>`; }).join('');
+  }
+  box.innerHTML = `<article class="card lawcard"><div class="crumb">司法院大法官解釋</div>
+    <p class="muted small">釋字第 1～${items[items.length - 1].no} 號（111 年起改為憲法法庭判決，輸入「憲判字」看）。題庫裡有 ${tested} 號考過，點一下看解釋文、理由書和考過的題目。</p>
+    <div class="row seg" role="tablist"><button type="button" class="btn small${sort === 'hot' ? ' primary' : ''}" data-js="hot" aria-pressed="${sort === 'hot'}">依考題數</button><button type="button" class="btn small${sort === 'no' ? ' primary' : ''}" data-js="no" aria-pressed="${sort === 'no'}">依號次</button>
+      <button type="button" class="btn small" data-xpl>看憲判字</button></div>
+    ${body}
+    <p class="muted small">考題數包含題目寫出號次的，以及從題目內容推定的。資料來源：司法院大法官解釋原文（維基文庫轉錄）。</p></article>`;
+  $$('[data-jk]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '釋字' + b.dataset.jk })));
+  $$('[data-js]', box).forEach(b => b.onclick = () => mountJyiList(box, b.dataset.js));
+  $('[data-xpl]', box).onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '憲判字' }));
 }
 
 /* ---------- 條文頁：相關大法官解釋（解釋文審查／援引這一條的；憲法條文也列理由書提到的） ---------- */
@@ -2859,7 +2892,7 @@ async function fillGuesses(root) {
   for (const b of boxes) { const n = m[b.dataset.k]; if (n) b.innerHTML = `這題可能在考 ${chip(n)} <span class="badge gray">推定</span>`; }
 }
 
-__M["jyi"] = { find, chip, linkify, index, one, count, mountPage, mountForArticle, popHTML, fillGuesses, findXp, xpChip, xpData, mountXp, mountXpList };
+__M["jyi"] = { find, chip, linkify, index, one, count, mountPage, mountForArticle, popHTML, fillGuesses, findXp, xpChip, xpData, mountXp, mountXpList, mountJyiList };
 })();
 /* ===== mock.js ===== */
 (() => {
@@ -5256,6 +5289,7 @@ async function run(raw) {
   const jm = raw.match(/^(?:司法院)?(?:大法官)?(?:釋字|解釋)\s*(?:第\s*)?([0-9０-９]+|[零〇○一二三四五六七八九十百]+)\s*號?(?:解釋)?$/);
   if (jm && __M['jyi']) { const n = __M['jyi'].find('釋字第' + jm[1] + '號')[0]; if (n) { out.scrollIntoView?.({ block: 'nearest' }); return __M['jyi'].mountPage(out, n); } }
   if (__M['jyi'] && /^(?:憲判字?|憲法法庭判決)$/.test(raw)) return __M['jyi'].mountXpList(out);
+  if (__M['jyi'] && /^(?:司法院)?(?:大法官)?(?:釋字|解釋|大法官解釋|司法院解釋)$/.test(raw)) return __M['jyi'].mountJyiList(out);
   const xm = raw.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(/^(?:憲法法庭)?\s*(\d{3})\s*(?:年度?)?\s*憲判(?:字)?\s*(?:第)?\s*(\d+)\s*(?:號)?\s*(?:判決)?$/);
   if (xm && __M['jyi']) { out.scrollIntoView?.({ block: 'nearest' }); return __M['jyi'].mountXp(out, `${+xm[1]}-${+xm[2]}`); }
   out.innerHTML = '<p class="muted">載入中…</p>';
