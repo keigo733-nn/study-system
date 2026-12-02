@@ -793,7 +793,7 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .jyi-rel{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 .jyi-rel h3{margin:0 0 4px}
 .jyi-list{list-style:none;padding:0;margin:4px 0}
-.sycode{font-size:1.05em;letter-spacing:.06em;padding:1px 6px;border:1px solid var(--line);border-radius:4px}.err-t{color:#c0392b}
+.sytip{background:var(--hl,rgba(127,127,127,.12));padding:6px 10px;border-radius:6px}.sycode{font-size:1.05em;letter-spacing:.06em;padding:1px 6px;border:1px solid var(--line);border-radius:4px}.err-t{color:#c0392b}
 .fbshot{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.fbshots{display:flex;gap:8px;width:100%}.fbsh{position:relative}.fbsh img{width:84px;height:84px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}.fbsh button{position:absolute;top:-6px;right:-6px;background:var(--bg,#fff);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;line-height:18px;text-align:center;padding:0}
 .jyi-list li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
 .jyi-i{flex:1 1 100%;font-size:.86rem;color:var(--sub,#666)}
@@ -1579,7 +1579,7 @@ async function drawSync() {
   const box = $('#syncBox'), S = __M['sync']; if (!box || !S) return;
   const st = await S.state(), when = t => t ? new Date(t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '還沒有';
   if (!st.code) {
-    box.innerHTML = `<p class="small">在手機做題、回家用電腦複習，兩邊的作答紀錄、筆記、複習排程會自動合併。<b>不用註冊</b>：第一台裝置產生一組「同步碼」，在另一台輸入同一組就好。</p>
+    box.innerHTML = `<p class="small">在手機做題、回家用電腦複習，兩邊的作答紀錄、筆記、複習排程會自動合併。<b>不用註冊</b>：第一台裝置產生一組「同步碼」，在另一台輸入同一組就好。之後會自動同步；換裝置時先按一下「立即同步」最保險。</p>
       <p class="small muted">資料在你的裝置上先加密才上傳，雲端只有亂碼，館長也看不到內容。同步碼就是鑰匙，請記下來，也不要給別人。</p>
       <div class="row"><button class="btn primary" id="syNew" type="button">開始同步（產生同步碼）</button></div>
       <div class="row mt"><input id="syIn" placeholder="已經有同步碼？輸入 12 碼，例如 7K3P-QX9M-2WTA" autocomplete="off" autocapitalize="characters" spellcheck="false" style="min-width:16em"><button class="btn" id="syJoin" type="button">連上</button></div>
@@ -1597,6 +1597,7 @@ async function drawSync() {
   box.innerHTML = `<p class="small">✅ 這台裝置已開啟同步。上次同步：${when(st.at)}${st.err ? `<br><span class="err-t">上次同步沒有成功：${esc(st.err)}</span>` : ''}</p>
     <p class="small">同步碼：<code id="syCode" class="sycode">••••-••••-••••</code> <button type="button" class="linkbtn" id="syShow">顯示</button> <button type="button" class="linkbtn" id="syCopy">複製</button><br>
       <span class="muted">在另一台裝置打開「設定 → 手機、電腦同步」，輸入這組同步碼。</span></p>
+    <p class="small sytip">💡 <b>換裝置時，先按「立即同步」再開始做題</b>，拿到的就是另一台的最新進度。平常打開六法、做完題目都會自動同步。</p>
     <div class="row"><button class="btn primary" id="syNow" type="button">立即同步</button><button class="btn" id="syOff" type="button">這台停止同步</button></div>
     <details class="mt"><summary class="small muted">刪除雲端的資料</summary><p class="small muted">所有裝置都不再同步時，可以把雲端那份刪掉。各台裝置上的資料不受影響。</p>
       <button class="btn" id="syWipe" type="button">刪除雲端資料並停止同步</button></details>
