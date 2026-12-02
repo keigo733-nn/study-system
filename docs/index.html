@@ -787,6 +787,7 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .jyi-rel{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 .jyi-rel h3{margin:0 0 4px}
 .jyi-list{list-style:none;padding:0;margin:4px 0}
+.sycode{font-size:1.05em;letter-spacing:.06em;padding:1px 6px;border:1px solid var(--line);border-radius:4px}.err-t{color:#c0392b}
 .fbshot{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.fbshots{display:flex;gap:8px;width:100%}.fbsh{position:relative}.fbsh img{width:84px;height:84px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}.fbsh button{position:absolute;top:-6px;right:-6px;background:var(--bg,#fff);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;line-height:18px;text-align:center;padding:0}
 .jyi-list li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
 .jyi-i{flex:1 1 100%;font-size:.86rem;color:var(--sub,#666)}
@@ -989,8 +990,23 @@ function req(store, mode, fn) {
   }));
 }
 const get = (s, k) => req(s, 'readonly', os => os ? os.get(k) : mem[s].get(k)).then(v => v ?? null);
-const put = (s, v) => req(s, 'readwrite', os => os ? os.put(v) : mem[s].set(v[STORES[s]], v));
-const del = (s, k) => req(s, 'readwrite', os => os ? os.delete(k) : mem[s].delete(k));
+/* 同步／合併用：每筆使用者資料寫入時記下修改時間 _t；刪除時留下「墓碑」，合併時才不會被另一台裝置的舊資料救回來 */
+const SYNC_STORES = ['logs', 'notes', 'kv', 'answers', 'points', 'qmeta'];
+const KV_LOCAL = /^(?:paper:|jyi:|bankIndex$|artfreq$|jyiIndex$|xpData$|lastBackup$|backupSnooze$|iosHintOff$|sync[A-Z]|lawIdx)/;   // 快取和這台裝置自己的設定：不同步
+const isUserRec = (s, k) => SYNC_STORES.includes(s) && !(s === 'kv' && (KV_LOCAL.test(k) || k === '_tomb'));
+const dirty = () => dispatchEvent(new Event('dbdirty'));
+const rawPut = (s, v) => req(s, 'readwrite', os => os ? os.put(v) : mem[s].set(v[STORES[s]], v));
+const put = (s, v) => {
+  const user = v && typeof v === 'object' && isUserRec(s, v[STORES[s]]);
+  if (user) v._t = Date.now();
+  return rawPut(s, v).then(r => { if (user) dirty(); return r; });
+};
+const rawDel = (s, k) => req(s, 'readwrite', os => os ? os.delete(k) : mem[s].delete(k));
+const del = async (s, k) => {
+  const r = await rawDel(s, k);
+  if (isUserRec(s, k)) { const t = (await get('kv', '_tomb'))?.v || {}; t[s + '|' + k] = Date.now(); await rawPut('kv', { k: '_tomb', v: t, _t: Date.now() }); dirty(); }
+  return r;
+};
 const all = s => req(s, 'readonly', os => os ? os.getAll() : [...mem[s].values()]).then(v => v || []);
 async function clear(s) { return req(s, 'readwrite', os => os ? os.clear() : mem[s].clear()); }
 
@@ -1004,6 +1020,56 @@ async function exportAll() {
     logs: await all('logs'), notes: await all('notes'), kv: await all('kv'), answers: await all('answers'), points: await all('points'), qmeta: await all('qmeta') };
 }
 const USER_STORES = ['logs', 'notes', 'kv', 'answers', 'points', 'qmeta'];
+/** 同步用的內容：不含快取（題庫、法條、統計），只有使用者自己的資料 */
+async function exportSync() {
+  const out = { app: 'study', version: 1, sync: 1, exported: new Date().toISOString() };
+  for (const s of SYNC_STORES) out[s] = (await all(s)).filter(v => s !== 'kv' || !KV_LOCAL.test(v.k));
+  return out;
+}
+const tOf = v => v?._t || v?.updated || v?.created || 0;
+/** 兩筆同鍵資料怎麼合併：一般取比較新的；作答紀錄合併各題；每日讀書紀錄各欄取大的 */
+function mergeRec(s, a, b) {                                    // a＝本機，b＝外來
+  const ja = JSON.stringify(a), jb = JSON.stringify(b);
+  if (ja === jb) return a;
+  const ta = tOf(a), tb = tOf(b), [older, newer] = tb > ta || (tb === ta && jb.length > ja.length) ? [a, b] : [b, a];
+  if (s === 'answers') {
+    const r = { ...older, ...newer, picks: { ...(older.picks || {}), ...(newer.picks || {}) } };
+    if (older.wrong || newer.wrong) r.wrong = [...new Set([...(older.wrong || []), ...(newer.wrong || [])])];
+    r._t = Math.max(ta, tb); return r;
+  }
+  if (s === 'kv' && /^act:/.test(a.k) && a.v && b.v) {         // 同一天兩台都有讀書：各項取大的（不重複加總）
+    const v = { ...newer.v }, A = a.v, B = b.v;
+    for (const f of ['q', 'ok', 'rv', 'rvok', 'pts', 'qn']) v[f] = Math.max(A[f] || 0, B[f] || 0);
+    v.papers = { ...(older.v.papers || {}), ...(newer.v.papers || {}) };
+    for (const [id, x] of Object.entries(v.papers)) { const p = A.papers?.[id], q = B.papers?.[id]; if (p && q) v.papers[id] = { ...x, q: Math.max(p.q || 0, q.q || 0), ok: Math.max(p.ok || 0, q.ok || 0) }; }
+    v.notes = { ...(older.v.notes || {}), ...(newer.v.notes || {}) };
+    return { k: a.k, v, _t: Math.max(ta, tb) };
+  }
+  return newer;
+}
+/** 合併：把外來資料（備份檔或另一台裝置）併進本機，不會蓋掉本機比較新的資料。回傳 {changed, removed} */
+async function mergeAll(data) {
+  if (!data || data.app !== 'study') throw new Error('這不是本系統的資料');
+  const lt = (await get('kv', '_tomb'))?.v || {}, rt = (data.kv || []).find(x => x.k === '_tomb')?.v || {};
+  const tomb = { ...lt }; for (const [k, t] of Object.entries(rt)) tomb[k] = Math.max(tomb[k] || 0, t);
+  const old = Date.now() - 180 * 864e5; for (const k in tomb) if (tomb[k] < old) delete tomb[k];   // 半年前的刪除紀錄可以忘了
+  let changed = 0, removed = 0; const writes = [], dels = [];
+  for (const s of SYNC_STORES) {
+    if (data[s] != null && !Array.isArray(data[s])) throw new Error('資料內容不完整（' + s + '）');
+    const key = STORES[s], local = new Map((await all(s)).map(v => [v[key], v]));
+    for (const r of data[s] || []) {
+      const k = r?.[key]; if (k == null || (s === 'kv' && (KV_LOCAL.test(k) || k === '_tomb'))) continue;
+      const l = local.get(k), m = l ? mergeRec(s, l, r) : r;
+      if ((tomb[s + '|' + k] || 0) >= tOf(m) && tOf(m)) continue;         // 已經在某台刪掉了
+      if (!l || JSON.stringify(m) !== JSON.stringify(l)) { writes.push([s, m]); changed++; }
+    }
+    for (const [k, l] of local) if (isUserRec(s, k) && (tomb[s + '|' + k] || 0) > tOf(l)) { dels.push([s, k]); removed++; }
+  }
+  for (const [s, v] of writes) await rawPut(s, v);
+  for (const [s, k] of dels) await rawDel(s, k);
+  if (Object.keys(tomb).length || Object.keys(lt).length) await rawPut('kv', { k: '_tomb', v: tomb, _t: Math.max(0, ...Object.values(tomb)) });
+  return { changed, removed };
+}
 /** 還原：在同一個交易裡清空＋寫入，中途出錯會整個取消，原本的資料不會變動 */
 async function importAll(data) {
   if (!data || data.app !== 'study') throw new Error('這不是本系統的備份檔');
@@ -1049,7 +1115,134 @@ async function copyBackup() {
   await markBackup();
 }
 
-__M["db"] = { get persistent() { return persistent; }, get get() { return get; }, get put() { return put; }, get del() { return del; }, get all() { return all; }, get clear() { return clear; }, get getSetting() { return getSetting; }, get setSetting() { return setSetting; }, get exportAll() { return exportAll; }, get importAll() { return importAll; }, get markBackup() { return markBackup; }, get backupStatus() { return backupStatus; }, get downloadBackup() { return downloadBackup; }, get copyBackup() { return copyBackup; } };
+__M["db"] = { get persistent() { return persistent; }, get get() { return get; }, get put() { return put; }, get del() { return del; }, get all() { return all; }, get clear() { return clear; }, get getSetting() { return getSetting; }, get setSetting() { return setSetting; }, get exportAll() { return exportAll; }, get importAll() { return importAll; }, get mergeAll() { return mergeAll; }, get exportSync() { return exportSync; }, get markBackup() { return markBackup; }, get backupStatus() { return backupStatus; }, get downloadBackup() { return downloadBackup; }, get copyBackup() { return copyBackup; } };
+})();
+/* ===== sync.js ===== */
+(() => {
+// 跨裝置同步：同步碼＝鑰匙。資料在裝置上先壓縮、加密，才放到白紙六法自己的 Firebase（baizhi-liufa）；
+// 伺服器上只有亂碼，館長也看不到內容。文件 ID 是同步碼的雜湊，沒有同步碼就找不到、也打不開。
+const db = __M["db"];
+const CFG = { apiKey: 'AIzaSyDORL2TRCjA1TIRRTMzHxRHxcaL9Yt3CF4', authDomain: 'baizhi-liufa.firebaseapp.com', projectId: 'baizhi-liufa', appId: '1:870692326974:web:58f3d3a4a4e25973fecb6f' };
+const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';      // 去掉容易看錯的 0/O、1/I
+const CHUNK = 900000, MAXN = 8;
+const enc = new TextEncoder(), dec = new TextDecoder();
+const norm = c => (c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/[01OI]/g, '');
+const pretty = c => norm(c).replace(/(.{4})(?=.)/g, '$1-');
+function newCode() { const r = crypto.getRandomValues(new Uint8Array(12)); return [...r].map(x => ABC[x % 32]).join(''); }
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function keys(code) {
+  const c = norm(code);
+  const id = hex(await crypto.subtle.digest('SHA-256', enc.encode('baizhi-liufa-sync-id|' + c)));
+  const base = await crypto.subtle.importKey('raw', enc.encode(c), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode('baizhi-liufa-sync-v1'), iterations: 150000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  return { id, key };
+}
+async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
+async function seal(obj, key) {
+  let raw = enc.encode(JSON.stringify(obj)), gz = 0;
+  if (typeof CompressionStream === 'function') { raw = await pipe(raw, new CompressionStream('gzip')); gz = 1; }
+  const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, raw));
+  const out = new Uint8Array(2 + 12 + ct.length); out.set([1, gz]); out.set(iv, 2); out.set(ct, 14);
+  return b64(out);
+}
+async function open(s, key) {
+  const u = unb64(s); if (u[0] !== 1) throw new Error('同步資料版本不對，請更新白紙六法');
+  let raw;
+  try { raw = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(2, 14) }, key, u.subarray(14))); }
+  catch (e) { throw new Error('同步碼不對，解不開雲端的資料'); }
+  if (u[1]) { if (typeof DecompressionStream !== 'function') throw new Error('這個瀏覽器太舊，無法讀取同步資料'); raw = await pipe(raw, new DecompressionStream('gzip')); }
+  return JSON.parse(dec.decode(raw));
+}
+let conn = null;
+function fb() {
+  return conn ??= (async () => {
+    const base = 'https://www.gstatic.com/firebasejs/10.12.2';
+    const [{ initializeApp }, { getAuth, signInAnonymously }, fs] = await Promise.all([
+      import(base + '/firebase-app.js'), import(base + '/firebase-auth.js'), import(base + '/firebase-firestore.js')]);
+    const app = initializeApp(CFG, 'liufa-sync'); await signInAnonymously(getAuth(app));
+    return { fs, d: fs.getFirestore(app) };
+  })().catch(e => { conn = null; throw new Error('連不上同步伺服器（' + (e.code || e.message || e) + '）'); });
+}
+const rid = () => hex(crypto.getRandomValues(new Uint8Array(6)));
+async function pull(id, key, knownRev) {
+  const { fs, d } = await fb(), m = await fs.getDoc(fs.doc(d, 'sync', id));
+  if (!m.exists()) return { rev: null, data: null };
+  const { n, rev } = m.data(); if (rev === knownRev) return { rev, data: null, same: true };
+  const parts = await Promise.all([...Array(n).keys()].map(i => fs.getDoc(fs.doc(d, 'sync', id, 'c', String(i)))));
+  if (parts.some(p => !p.exists() || p.data().rev !== rev)) return { rev, data: null, busy: true };   // 另一台正在寫：等一下再試
+  return { rev, data: await open(parts.map(p => p.data().d).join(''), key) };
+}
+async function push(id, key, data, oldN) {
+  const { fs, d } = await fb(), s = await seal(data, key), n = Math.ceil(s.length / CHUNK), rev = rid();
+  if (n > MAXN) throw new Error('資料太多，超過同步上限（約 7MB）');
+  for (let i = 0; i < n; i++) await fs.setDoc(fs.doc(d, 'sync', id, 'c', String(i)), { d: s.slice(i * CHUNK, (i + 1) * CHUNK), rev });
+  await fs.setDoc(fs.doc(d, 'sync', id), { n, rev, at: fs.serverTimestamp() });
+  for (let i = n; i < (oldN || 0); i++) fs.deleteDoc(fs.doc(d, 'sync', id, 'c', String(i))).catch(() => {});
+  return { rev, n };
+}
+const hashOf = async o => hex(await crypto.subtle.digest('SHA-256', enc.encode(JSON.stringify(o))));
+let busy = null, dirtyFlag = false, timer = null;
+const state = async () => ({ code: await db.getSetting('syncCode', ''), rev: await db.getSetting('syncRev', null), n: await db.getSetting('syncN', 0),
+  hash: await db.getSetting('syncHash', ''), at: await db.getSetting('syncAt', 0), err: await db.getSetting('syncErr', '') });
+/** 同步一次：先抓雲端合併進來，再把合併後的資料傳上去。回傳 {changed, removed, pushed} */
+function syncNow(opts = {}) {
+  return busy ??= (async () => {
+    const st = await state(); if (!st.code) return { off: true };
+    try {
+      const { id, key } = await keys(st.code);
+      let res = { changed: 0, removed: 0, pushed: false };
+      for (let tries = 0; tries < 3; tries++) {
+        const r = await pull(id, key, st.rev);
+        if (r.busy) { await new Promise(ok => setTimeout(ok, 3000)); continue; }
+        if (r.data) { const m = await db.mergeAll(r.data); res.changed += m.changed; res.removed += m.removed; }
+        const mine = await db.exportSync(); delete mine.exported;
+        const h = await hashOf(mine);
+        if (r.rev && h === st.hash && (r.same || !r.data)) { st.rev = r.rev; break; }     // 沒有新東西
+        if (r.data && h === await hashOf((() => { const x = { ...r.data }; delete x.exported; return x; })())) { st.rev = r.rev; st.hash = h; break; }
+        const again = r.rev ? await pull(id, key, r.rev) : { same: true, rev: null };
+        if (r.rev && !again.same) { st.rev = null; continue; }                              // 剛好另一台也在傳：重來一次
+        const p = await push(id, key, mine, st.n); st.rev = p.rev; st.n = p.n; st.hash = h; res.pushed = true; break;
+      }
+      dirtyFlag = false;
+      await db.setSetting('syncRev', st.rev); await db.setSetting('syncN', st.n); await db.setSetting('syncHash', st.hash);
+      await db.setSetting('syncAt', Date.now()); await db.setSetting('syncErr', '');
+      if (res.changed || res.removed) dispatchEvent(new CustomEvent('syncmerged', { detail: res }));
+      dispatchEvent(new Event('syncstatus'));
+      return res;
+    } catch (e) {
+      await db.setSetting('syncErr', e.message || String(e)); dispatchEvent(new Event('syncstatus'));
+      if (opts.throw) throw e; return { error: e.message };
+    }
+  })().finally(() => { busy = null; });
+}
+async function enable(code, join) {
+  const c = norm(code); if (c.length !== 12) throw new Error('同步碼是 12 個英文字母和數字');
+  if (join) { const { id } = await keys(c), { fs, d } = await fb();     // 輸入別台的同步碼：雲端要真的有這份，打錯字才不會默默開一個新的
+    if (!(await fs.getDoc(fs.doc(d, 'sync', id))).exists()) throw new Error('找不到這組同步碼的資料。請確認有沒有打錯，或先在第一台按「開始同步」'); }
+  await db.setSetting('syncCode', c); await db.setSetting('syncRev', null); await db.setSetting('syncN', 0); await db.setSetting('syncHash', '');
+  return syncNow({ throw: true });
+}
+async function disable(wipe) {
+  const st = await state();
+  if (wipe && st.code) { const { id } = await keys(st.code), { fs, d } = await fb();
+    for (let i = 0; i < Math.max(st.n, 1); i++) await fs.deleteDoc(fs.doc(d, 'sync', id, 'c', String(i))).catch(() => {});
+    await fs.deleteDoc(fs.doc(d, 'sync', id)); }
+  for (const k of ['syncCode', 'syncRev', 'syncN', 'syncHash', 'syncAt', 'syncErr']) await db.setSetting(k, k === 'syncN' ? 0 : '');
+  dispatchEvent(new Event('syncstatus'));
+}
+// 什麼時候同步：打開時、切回這個分頁時（隔 1 分鐘以上）、資料有變動後 2 分鐘、離開時
+const later = () => { clearTimeout(timer); timer = setTimeout(() => syncNow(), 120000); };
+addEventListener('dbdirty', () => { dirtyFlag = true; later(); });
+document.addEventListener('visibilitychange', async () => {
+  const st = await state(); if (!st.code) return;
+  if (document.hidden) { if (dirtyFlag) { clearTimeout(timer); syncNow(); } }
+  else if (Date.now() - st.at > 60000) syncNow();
+});
+setTimeout(() => syncNow(), 4000);
+__M["sync"] = { syncNow, enable, disable, state, newCode, pretty, norm };
 })();
 /* ===== activity.js ===== */
 (() => {
@@ -1343,6 +1536,42 @@ async function settings() {
   cache = { ...DEFAULTS, ...(await db.getSetting('settings', {})) };
   return cache;
 }
+addEventListener('syncmerged', () => { cache = null; });
+/* 手機、電腦同步（設定頁） */
+async function drawSync() {
+  const box = $('#syncBox'), S = __M['sync']; if (!box || !S) return;
+  const st = await S.state(), when = t => t ? new Date(t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '還沒有';
+  if (!st.code) {
+    box.innerHTML = `<p class="small">在手機做題、回家用電腦複習，兩邊的作答紀錄、筆記、複習排程會自動合併。<b>不用註冊</b>：第一台裝置產生一組「同步碼」，在另一台輸入同一組就好。</p>
+      <p class="small muted">資料在你的裝置上先加密才上傳，雲端只有亂碼，館長也看不到內容。同步碼就是鑰匙，請記下來，也不要給別人。</p>
+      <div class="row"><button class="btn primary" id="syNew" type="button">開始同步（產生同步碼）</button></div>
+      <div class="row mt"><input id="syIn" placeholder="已經有同步碼？輸入 12 碼，例如 7K3P-QX9M-2WTA" autocomplete="off" autocapitalize="characters" spellcheck="false" style="min-width:16em"><button class="btn" id="syJoin" type="button">連上</button></div>
+      <p class="small" id="syMsg"></p>`;
+    const go = async (code, join) => {
+      $('#syMsg').textContent = '連線中，第一次同步會花幾秒…'; document.querySelectorAll('#syncBox button').forEach(b => b.disabled = true);
+      try { const r = await S.enable(code, join); toast(r.changed ? `同步完成：從雲端合併 ${r.changed} 筆` : '同步完成'); drawSync(); }
+      catch (e) { const keep = $('#syIn')?.value || ''; await S.disable(false); await drawSync();
+        setTimeout(() => { if ($('#syIn')) $('#syIn').value = keep; if ($('#syMsg')) $('#syMsg').textContent = '沒有成功：' + e.message; }, 80); }
+    };
+    $('#syNew').onclick = () => go(S.newCode());
+    $('#syJoin').onclick = () => { const c = S.norm($('#syIn').value); if (c.length !== 12) { $('#syMsg').textContent = '同步碼是 12 個英文字母和數字（不用打「-」）'; return; } go(c, true); };
+    return;
+  }
+  box.innerHTML = `<p class="small">✅ 這台裝置已開啟同步。上次同步：${when(st.at)}${st.err ? `<br><span class="err-t">上次同步沒有成功：${esc(st.err)}</span>` : ''}</p>
+    <p class="small">同步碼：<code id="syCode" class="sycode">••••-••••-••••</code> <button type="button" class="linkbtn" id="syShow">顯示</button> <button type="button" class="linkbtn" id="syCopy">複製</button><br>
+      <span class="muted">在另一台裝置打開「設定 → 手機、電腦同步」，輸入這組同步碼。</span></p>
+    <div class="row"><button class="btn primary" id="syNow" type="button">立即同步</button><button class="btn" id="syOff" type="button">這台停止同步</button></div>
+    <details class="mt"><summary class="small muted">刪除雲端的資料</summary><p class="small muted">所有裝置都不再同步時，可以把雲端那份刪掉。各台裝置上的資料不受影響。</p>
+      <button class="btn" id="syWipe" type="button">刪除雲端資料並停止同步</button></details>
+    <p class="small" id="syMsg"></p>`;
+  $('#syShow').onclick = () => { $('#syCode').textContent = S.pretty(st.code); };
+  $('#syCopy').onclick = async () => { try { await navigator.clipboard.writeText(S.pretty(st.code)); toast('已複製同步碼'); } catch (e) { $('#syCode').textContent = S.pretty(st.code); } };
+  $('#syNow').onclick = async () => { $('#syMsg').textContent = '同步中…'; const r = await S.syncNow();
+    $('#syMsg').textContent = r.error ? '沒有成功：' + r.error : `完成。${r.changed || r.removed ? `從其他裝置合併 ${r.changed} 筆${r.removed ? `、刪除 ${r.removed} 筆` : ''}。` : '沒有新的資料。'}${r.pushed ? '這台的資料已上傳。' : ''}`; drawSync(); };
+  $('#syOff').onclick = e => twoStep(e.target, '再按一次：這台停止同步（資料留著）', async () => { await S.disable(false); toast('這台已停止同步'); drawSync(); });
+  $('#syWipe').onclick = e => twoStep(e.target, '再按一次確認刪除雲端資料', async () => { try { await S.disable(true); toast('已刪除雲端資料'); } catch (err) { toast('刪除失敗：' + err.message); } drawSync(); });
+}
+addEventListener('syncstatus', () => { if ($('#syncBox') && !$('#syncBox').contains(document.activeElement)) drawSync(); });
 async function saveSettings(patch) {
   cache = { ...(await settings()), ...patch };
   await db.setSetting('settings', cache);
@@ -1363,6 +1592,10 @@ async function mount(view) {
     </div>
     <button class="btn primary" id="sSave" type="button">儲存</button>
   </section>
+  <section class="card" id="syncCard">
+    <h2>手機、電腦同步</h2>
+    <div id="syncBox"><p class="muted small">載入中…</p></div>
+  </section>
   <section class="card">
     <h2>備份</h2>
     <p class="muted">筆記、作答紀錄都只存在這台裝置的瀏覽器裡。清除瀏覽器資料或換電腦前，請先備份。</p>
@@ -1373,7 +1606,7 @@ async function mount(view) {
     </div>
     <details class="mt"><summary>貼上備份內容還原</summary>
       <textarea id="bPaste" rows="4" placeholder="把備份內容貼在這裡"></textarea>
-      <button class="btn" id="bPasteGo" type="button">還原（會覆蓋目前資料）</button>
+      <div class="row"><button class="btn primary" id="bPasteMerge" type="button">合併進來</button><button class="btn" id="bPasteGo" type="button">整個取代（會覆蓋目前資料）</button></div>
     </details>
     <p class="muted" id="bInfo"></p>
     <div id="bConfirm"></div>
@@ -1467,6 +1700,15 @@ async function mount(view) {
       cache = null; toast('還原完成'); info(); dispatchEvent(new CustomEvent('settingschange'));
     } catch (e) { toast('還原失敗：' + (e instanceof SyntaxError ? '這不是完整的備份內容' : e.message)); }
   };
+  const mergeIn = async text => {
+    try {
+      const r = await db.mergeAll(JSON.parse(text));
+      cache = null; toast(r.changed || r.removed ? `合併完成：更新 ${r.changed} 筆${r.removed ? `、刪除 ${r.removed} 筆` : ''}` : '合併完成：兩邊資料本來就一樣');
+      info(); dispatchEvent(new CustomEvent('settingschange')); dispatchEvent(new Event('dbdirty'));
+    } catch (e) { toast('合併失敗：' + (e instanceof SyntaxError ? '這不是完整的備份內容' : e.message)); }
+  };
+  $('#bPasteMerge').onclick = () => mergeIn($('#bPaste').value);
+  drawSync();
   // 從檔案還原：先讓使用者看清楚備份檔的日期和內容，再確認覆蓋
   $('#bFile').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -1474,10 +1716,12 @@ async function mount(view) {
     let d; try { d = JSON.parse(text); } catch (err) { toast('還原失敗：這不是完整的備份檔'); return; }
     if (d?.app !== 'study') { toast('還原失敗：這不是本系統的備份檔'); return; }
     const when = d.exported ? new Date(d.exported).toLocaleString('zh-TW', { dateStyle: 'medium', timeStyle: 'short' }) : '不明';
-    box.innerHTML = `<div class="card alert mt"><b>確定要用這個備份覆蓋目前的資料嗎？</b>
-      <p class="small">備份時間：${esc(when)}・${(d.notes || []).length} 則筆記・${(d.answers || []).length} 份試卷作答紀錄<br>目前這台裝置上的資料會被取代，建議先按上面的「下載備份檔」留一份。</p>
-      <div class="row"><button class="btn primary" id="bYes" type="button">確定覆蓋</button><button class="btn" id="bNo" type="button">取消</button></div></div>`;
-    $('#bYes').onclick = async () => { box.innerHTML = ''; await restore(text); };
+    box.innerHTML = `<div class="card alert mt"><b>這個備份要怎麼放進來？</b>
+      <p class="small">備份時間：${esc(when)}・${(d.notes || []).length} 則筆記・${(d.answers || []).length} 份試卷作答紀錄</p>
+      <p class="small"><b>合併（建議）</b>：兩邊的資料都留著，同一則筆記、同一題留比較新的。手機和電腦互傳用這個。<br><b>整個取代</b>：這台裝置的資料全部換成備份檔的內容，例如換新電腦時。</p>
+      <div class="row"><button class="btn primary" id="bMerge" type="button">合併</button><button class="btn" id="bYes" type="button">整個取代</button><button class="btn" id="bNo" type="button">取消</button></div></div>`;
+    $('#bMerge').onclick = async () => { box.innerHTML = ''; await mergeIn(text); };
+    $('#bYes').onclick = e => twoStep(e.target, '再按一次確認取代', async () => { box.innerHTML = ''; await restore(text); });
     $('#bNo').onclick = () => { box.innerHTML = ''; };
   };
   $('#bPasteGo').onclick = e => twoStep(e.target, '再按一次確認覆蓋', () => restore($('#bPaste').value));
@@ -1816,8 +2060,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.9.5 封測版・2026-12-02';
+window.LIUFA_VERSION = '0.10 封測版・2026-12-02';
 window.LIUFA_LOG = [
+  ['12/02 晚上', ['手機、電腦同步：設定裡產生同步碼，另一台輸入同一組就會自動合併（不用註冊，資料加密）','備份檔還原可以選「合併」，不會再互相蓋掉']],
   ['12/02', ['法條頁輸入「釋字」看全部 813 號（可依考題數或號次排），輸入「憲判字」看全部憲判字','選考試類組：分成公務人員、專技、郵局三組；郵局的營運職、專業職可以直接選；近年沒有試卷的等級不再列出，重複的類科合併','新增憲法法庭判決（憲判字，111～115 年共 59 號）：主文、理由、考過幾題；法條頁搜尋「憲判字」看目錄，題目裡的憲判字可以點']],
   ['12/01 深夜', ['回報與建議可以附截圖（最多 3 張）']],
   ['12/01 晚上', ['大法官解釋補齊：釋字第 1～813 號全文、爭點、理由書都能查']],
@@ -5617,6 +5862,13 @@ async function countdown() {
   el.innerHTML = n != null && n >= 0 ? `<span class="cd-n">${n}</span><span class="cd-t">${esc(s.examName || '考試')}<br>倒數天數</span>` : `<a href="#settings">設定考試日期</a>`;
 }
 addEventListener('settingschange', countdown);
+addEventListener('syncmerged', e => {                // 其他裝置的新資料併進來了：不在打字時就重新整理目前這一頁
+  const a = document.activeElement, editing = a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+  dispatchEvent(new CustomEvent('settingschange')); review.badge();
+  const n = e.detail?.changed || 0;
+  if (!editing && document.body.dataset.page !== 'settings') go(document.body.dataset.page || 'home');
+  if (n) toast(`已從其他裝置同步 ${n} 筆資料`);
+});
 // 浮動法條視窗：右上角一律有 ✕，卡住時可以直接關
 (() => { const p = document.getElementById('pop'); if (!p) return;
   const add = () => { if (!p.hidden && !p.querySelector(':scope > .pop-x')) { const b = document.createElement('button'); b.className = 'pop-x'; b.type = 'button'; b.title = '關閉'; b.setAttribute('aria-label', '關閉'); b.textContent = '✕'; b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); p.hidden = true; }); b.addEventListener('mousedown', e => e.stopPropagation()); p.prepend(b); } };
