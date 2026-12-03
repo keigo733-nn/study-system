@@ -2114,7 +2114,7 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.12.0 封測版・2026-12-03';
+window.LIUFA_VERSION = '0.12.0・2026-12-03';
 window.LIUFA_LOG = [
   ['12/03 深夜', ['設定頁最下方多了「白紙系列」：可以連到白紙書房、白紙手邊和系列首頁']],
   ['12/03 晚上', ['新增國營題庫：經濟部所屬事業機構（台電、中油、台糖、台水）新進職員甄試 110～115 年、台電新進僱用人員甄試 108～115 年，62 份試卷、1,820 題選擇、150 題申論','選考試類組多了「經濟部所屬事業」：國營聯招職員可以選法務、政風、地政、人資、財會、企管等類別；工程類科目算式多，暫不收錄']],
