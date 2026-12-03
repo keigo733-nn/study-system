@@ -20,6 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 準備安全憑證（Mac 的 Python 預設沒有，少了它連不上任何 https 網站）
+        run: |
+          python3 -m pip install --user -q certifi 2>/dev/null || python3 -m pip install --user -q --break-system-packages certifi
+          echo "SSL_CERT_FILE=$(python3 -m certifi)" >> "$GITHUB_ENV"
+          echo "憑證：$(python3 -m certifi)"
+
       - name: 抓大法官解釋（憲法法庭網站）
         run: |
           python3 -u tools/build_jyi.py --laws laws/index.json --out docs/jyi --sleep 1.5 --minutes 100
@@ -29,6 +35,16 @@ jobs:
         run: |
           git config user.name "jyi-bot"
           git config user.email "jyi-bot@users.noreply.github.com"
+          # 保險：這次的目錄比原本少很多（例如整批連不上），就不存，避免把網站上的資料蓋成空的
+          python3 - <<'PY'
+          import json, subprocess, sys
+          new = json.load(open('docs/jyi/index.json', encoding='utf-8')).get('count', 0)
+          try: old = json.loads(subprocess.run(['git', 'show', 'HEAD:docs/jyi/index.json'], capture_output=True, text=True).stdout).get('count', 0)
+          except Exception: old = 0
+          print(f'目錄：原本 {old} 號，這次 {new} 號')
+          if old and new < old * 0.9:
+              print('::error::這次抓到的比原本少很多，判定為連線失敗，不存回專案（網站資料維持原樣）'); sys.exit(1)
+          PY
           git add -A docs/jyi docs/.nojekyll
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -q -m "大法官解釋更新 $(date -u +%F)"
