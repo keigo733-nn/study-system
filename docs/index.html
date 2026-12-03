@@ -690,6 +690,54 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
 .gk-b.weak{border-color:var(--no)}.gk-b.gap{border-style:dashed}
 .gstat{display:flex;gap:4px;flex:none}.gstat i{font-style:normal;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 7px}
 .cloze-bar [hidden]{display:none!important}
+.en-list{margin:8px 0 6px;padding-left:1.6em;display:grid;gap:8px}.en-list li{line-height:1.45}
+.en-meta{margin-left:8px;font-size:.88rem;color:var(--sub)}.en-meta b{color:var(--ink)}
+.en-lead{margin-top:2px}
+.en-k{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 8px;vertical-align:1px}
+.en-any{background:color-mix(in oklab,#2563A8 14%,transparent);color:#2563A8}.en-all{background:color-mix(in oklab,#C0392B 13%,transparent);color:#C0392B}.en-def{background:color-mix(in oklab,#8a8f98 18%,transparent);color:var(--sub)}
+.en-packs{margin:4px 0 6px}.chip.on{background:var(--red);color:var(--on-accent);border-color:var(--red)}
+.ek{border:1.5px dashed var(--line);background:color-mix(in oklab,var(--line) 30%,transparent);border-radius:8px;padding:2px 12px;margin-left:4px;color:var(--sub);font:inherit;font-size:.9em;cursor:pointer;min-width:8em;text-align:left}
+.ek.shown{border-style:solid;color:var(--ink);background:transparent;cursor:default}
+
+html.rd-lock,html.rd-lock body{overflow:hidden}
+.rd-ov{position:fixed;inset:0;z-index:300;background:var(--bg,#fbfaf7);display:flex;flex-direction:column;color:var(--ink,#1f2328)}
+.rd-top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line,#e5e1d8);background:var(--card,#fff)}
+.rd-title{display:flex;flex-direction:column;line-height:1.3;flex:1;min-width:0}.rd-title b{font-size:1.05rem}
+.rd-mode{flex:none}.rd-x{flex:none;font-size:1.1rem}
+.rd-stage{position:relative;flex:1;min-height:0}
+.rd-body{position:absolute;inset:0;overflow-y:auto;padding:0 max(18px,calc((100% - 760px)/2));outline:none;scrollbar-width:thin}
+.rd-pad{height:40%}
+.rd-a{margin:0 0 30px}.rd-a h3{font-size:1rem;margin:0 0 8px;color:var(--red);display:flex;gap:10px;align-items:baseline}
+.rd-fq{font-size:.78rem;font-weight:700;color:#B5521B;background:color-mix(in oklab,#E0592A 12%,transparent);border-radius:999px;padding:0 9px}
+.rd-p,.rd-k{font-family:var(--serif,serif);font-size:1.32rem;line-height:2.05;margin:0 0 6px;letter-spacing:.04em}
+.rd-k{padding-left:2em;text-indent:-1em}.rd-pn{color:var(--sub);margin-right:.4em}
+.rd-fade{position:absolute;left:0;right:0;pointer-events:none;opacity:var(--rdf,1)}
+.rd-ft{top:0;height:30%;background:linear-gradient(var(--bg,#fbfaf7),color-mix(in oklab,var(--bg,#fbfaf7) 10%,transparent))}
+.rd-fb{bottom:0;height:42%;background:linear-gradient(color-mix(in oklab,var(--bg,#fbfaf7) 10%,transparent),var(--bg,#fbfaf7) 85%)}
+.rd-line{position:absolute;left:0;right:0;top:40%;height:0;border-top:2px dashed color-mix(in oklab,var(--red) 35%,transparent);pointer-events:none}
+.rd-ov.spot .rd-fade,.rd-ov.spot .rd-line{display:none}
+.rd-ov.spot .rd-a{opacity:1}.rd-ov.spot .rc{opacity:var(--rdo,.3);transition:opacity .18s,background .18s;border-radius:6px;padding:1px 1px}
+.rd-ov.spot .rc.nx{opacity:var(--rdn,.6)}
+.rd-ov.spot .rc.on{opacity:1;background:color-mix(in oklab,#F5C451 32%,transparent);box-shadow:0 0 0 3px color-mix(in oklab,#F5C451 32%,transparent)}
+.rd-ov.spot h3,.rd-ov.spot .rd-pn{opacity:max(var(--rdo,.3),.45)}
+.rdx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line,#e5e1d8);background:var(--card,#fff)}
+.rd-play{min-width:7.5em}.rd-sp{display:inline-flex;align-items:center;gap:6px;font-size:.9rem}.rd-sp input{width:160px}
+.rd-help{margin-left:auto}
+.rd-done{border:1px solid var(--line,#e5e1d8);border-radius:14px;padding:18px;background:var(--card,#fff);margin:10px 0 30px}.rd-done h3{margin:0 0 6px}
+.rd-dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rd-go{margin-left:6px}
+@media (max-width:640px){.rd-p,.rd-k{font-size:1.15rem}.rd-help{display:none}.rd-sp input{width:110px}}
+
+.kw-num{color:#B5521B;font-weight:600}
+.kw-must{color:#C0392B;font-weight:700}
+.kw-not{color:#C0392B;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.kw-may{color:#2563A8;font-weight:700}
+.kw-conj{text-decoration:underline;text-decoration-color:#8E5BB5;text-decoration-thickness:2px;text-underline-offset:4px}
+[data-skin=night] .kw-num,[data-skin=ink] .kw-num{color:#F0A36B}[data-skin=night] .kw-must,[data-skin=night] .kw-not,[data-skin=ink] .kw-must,[data-skin=ink] .kw-not{color:#F08A7E}[data-skin=night] .kw-may,[data-skin=ink] .kw-may{color:#7FB2E8}
+.cz-grade{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.cz-ok{border-color:#2E8B57;color:#2E8B57}.cz-bad{border-color:#C0392B;color:#C0392B}
+.cz-res{margin:6px 0 12px}.cz-msg{font-weight:700;margin:4px 0 6px}.cz-msg.ok{color:#2E8B57}.cz-msg.no{color:#C0392B}
+.rv-cz{margin-bottom:14px}.rv-czl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}.rv-czl li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .cloze-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0}
 .cz{display:inline-block;height:1.35em;vertical-align:-.25em;margin:0 2px;padding:0 4px;border:0;border-bottom:2px solid var(--red);background:var(--red-soft);border-radius:4px 4px 0 0;color:var(--red);font:inherit;font-weight:700;cursor:pointer;line-height:1.35}
 .cz.shown{background:transparent;min-width:0!important}
@@ -2083,8 +2131,11 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.12.0・2026-12-03';
+window.LIUFA_VERSION = '0.15.0・2026-12-04';
 window.LIUFA_LOG = [
+  ['12/04 凌晨（二）', ['新增「列舉條文排行」（法條頁下方，也可以依科目看）：有一、二、三款的條文，依考過次數 × 款數排行，標出「之一」（符合一款就成立）和「各款」','法規目錄多一個「列舉」分頁；有列舉的條文多一顆「☰ 列舉默寫」：只留主句，每一款都蓋起來，先自己寫出有哪幾款再一款一款翻開']],
+  ['12/04 凌晨', ['新增閱讀模式（章節頁「📖 閱讀模式」、單條頁「📖 從這條讀」）：「片尾」像電影片尾一樣整段往上捲，「聚光」一次亮一小塊、其他變暗；可以調每分鐘幾字，考過 5 次以上的條文自動放慢；讀完直接挑一條白紙默寫']],
+  ['12/04', ['條文的考點字上顏色：「應」紅、「不得」紅粗、「得」藍、「或／及」紫底線、期間和數字橘色；默寫列旁邊可以關掉','白紙默寫完可以按「都記得」或「有忘記」：忘記的條文排進今日複習（1→3→7→14→30→60 天），還會馬上推出考這一條的選擇題']],
   ['12/03 深夜', ['設定頁最下方多了「白紙系列」：可以連到白紙書房、白紙手邊和系列首頁']],
   ['12/03 晚上', ['新增國營題庫：經濟部所屬事業機構（台電、中油、台糖、台水）新進職員甄試 110～115 年、台電新進僱用人員甄試 108～115 年，62 份試卷、1,820 題選擇、150 題申論','選考試類組多了「經濟部所屬事業」：國營聯招職員可以選法務、政風、地政、人資、財會、企管等類別；工程類科目算式多，暫不收錄']],
   ['12/03', ['法條頁多了「？還可以這樣搜」：法條、釋字、憲判字、辭典的搜尋方式一次看','新增法律小辭典（1,895 個名詞，資料來自法律百科）：題目、條文裡的名詞加上虛線，滑過或點一下看白話解釋；法條頁輸入「辭典」看全部']],
@@ -5724,7 +5775,7 @@ __M["notes"] = { get flush() { return flush; }, get mount() { return mount; }, g
 /* ===== lawpage.js ===== */
 (() => {
 // 法條查詢頁
-const { $, $$, esc, toast } = __M["util"];
+const { $, $$, esc, toast, dateStr, addDays } = __M["util"];
 const L = __M["laws"];
 const db = __M["db"];
 const P = __M["points"];
@@ -5747,6 +5798,7 @@ async function mount(view, param) {
          ['辭典', '法律小辭典：1,895 個名詞的白話解釋'], ['辭典 比例原則', '某個名詞的解釋（直接打「比例原則」也可以）']]
         .map(([q, d]) => `<li><button type="button" class="linkbtn strong" data-q="${q.split('、')[0]}">${q}</button><span class="muted small">${d}</span></li>`).join('')}</ul></div>
     <div id="lout"></div>
+    <section class="card mt" id="enHot"><h2>列舉條文排行</h2><p class="muted small">有「一、二、三款」的條文，考過次數 × 款數越高排越前面。選擇題最愛考「下列何者<b>非</b>屬…」，這些清單要記齊。點進去可以「列舉默寫」。</p><div id="enHotL"><button type="button" class="btn small" id="enOpen">看排行</button></div></section>
     <section class="card mt" id="amHot" hidden><h2>新修法 × 常考</h2><p class="muted small">近兩年修正過、而且考古題常考的條文。國考很愛考新修法，這些優先看。</p><ul class="amhot" id="amHotL"></ul></section>
     <section class="card mt" id="recent" hidden><h2>最近修正的法規</h2><p class="muted small">依全國法規資料庫的「最新異動日期」排序。國考常考新修法，讀過的法規有修正記得回頭看。</p><ul class="recent" id="recentL"></ul></section>
     <section class="card mt"><h2>考科包</h2><p class="muted small">一次下載整科法規存到這台裝置，沒網路也能查。</p>
@@ -5763,6 +5815,7 @@ async function mount(view, param) {
   });
   if (L.isEmbedded()) $('[data-pack]').closest('section').remove();
   stat(); recent(); amHot();
+  $('#enOpen').onclick = enumBox;
   const q = param ? decodeURIComponent(param) : lastQ;
   if (q && q.startsWith('gap:')) { tocMode = 'gap'; run(q.slice(4)); }      // 每日一練的「看缺漏地圖」
   else if (q) run(q);
@@ -5844,10 +5897,10 @@ function art(law, idx, para, item) {
     <div class="art-head"><span class="law">${esc(law.n)}</span><span class="no">${L.artLabel(a.no)}</span>${law.x ? '<span class="badge gray">已廢止</span>' : ''}${badge(law)}</div>
     ${(() => { const d = recentAmend(L.lawEntry(law.p), a.no); return d ? `<div class="am-note">這一條在 <b>${ymd(d)}</b> 修正過。新修法常考，注意跟舊法的差別。</div>` : ''; })()}
     <div class="lawtext big${del ? ' deleted' : ''}">${L.renderBody(a.lines, para, item)}</div>
-    ${del ? '' : clozeBar()}
+    ${del ? '' : clozeBar(true, enumOf(a))}
     <div class="nav">
       <span>${idx > 0 ? `<button class="btn" type="button" data-go="${idx - 1}">◀ ${L.artLabel(law.arts[idx - 1].no)}</button>` : ''}</span>
-      <span class="row"><button class="btn" type="button" data-toc>目錄</button><button class="btn" type="button" data-copy>複製條文</button>
+      <span class="row"><button class="btn" type="button" data-toc>目錄</button><button class="btn" type="button" data-read title="片尾／聚光閱讀，讀完接白紙默寫">📖 從這條讀</button><button class="btn" type="button" data-copy>複製條文</button>
         <a class="btn" target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=${law.p}&flno=${encodeURIComponent(a.no)}">官方原文 ↗</a></span>
       <span>${idx < law.arts.length - 1 ? `<button class="btn" type="button" data-go="${idx + 1}">${L.artLabel(law.arts[idx + 1].no)} ▶</button>` : ''}</span>
     </div>
@@ -5862,7 +5915,22 @@ function art(law, idx, para, item) {
   });
   $$('[data-go]').forEach(b => b.onclick = () => { const i = +b.dataset.go; lastQ = L.shortName(law) + law.arts[i].no; $('#lq').value = lastQ; art(law, i); });
   $('[data-toc]').onclick = () => toc(law);
+  $('[data-read]').onclick = () => readFrom(law, idx);
+  $('#lout')._grade = async (ok, res) => {
+    const msg = await czGrade(law, a, ok);
+    res.hidden = false;
+    res.innerHTML = `<p class="cz-msg ${ok ? 'ok' : 'no'}">${esc(msg)}</p>`;
+    if (ok) return;
+    const c = await FQ.of(law.n, a.no).catch(() => null), qs = (c?.items || []).filter(x => x.no > 0);
+    if (!qs.length) { res.insertAdjacentHTML('beforeend', '<p class="muted small">題庫裡還沒有直接考這一條的選擇題。闔上再默寫一次看看。</p>'); return; }
+    res.insertAdjacentHTML('beforeend', `<p class="small"><b>趁現在做做看考這一條的選擇題（${qs.length} 題）</b><span class="muted">：錯的選項常常就是把「得」換成「應」、把期間改掉。</span></p>`);
+    const idx = await __M["exam"].bankIndex().catch(() => null);
+    const meta = pid => { const r = idx?.papers.find(x => x[0] === pid); if (!r) return pid; const ex = idx.exams[r[1]]; return `${ex[1]} ${ex[3]} ${r[2].replace(/[（(].*$/, '')}`; };
+    FQ.practice(res, qs, meta);
+  };
   bindCloze($('#lout'));
+  try { if (sessionStorage.getItem('autoCz') === law.p + ':' + a.no) { sessionStorage.removeItem('autoCz'); $('#lout [data-cz=on]')?.click(); } } catch (e) {}
+  try { if (sessionStorage.getItem('autoEnum') === law.p + ':' + a.no) { sessionStorage.removeItem('autoEnum'); $('#lout [data-cz=enum]')?.click(); } } catch (e) {}
   $('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(`${law.n}${L.artLabel(a.no).replace(/\s/g, '')}\n${a.lines.join('\n')}`); toast('已複製'); } catch (e) { toast('無法複製'); } };
 }
 async function toc(law) { await tocView(law); reveal(); }
@@ -5871,11 +5939,11 @@ async function tocView(law) {
   heat = await FQ.lawCounts(law.n).catch(() => ({}));
   $('#lout').innerHTML = `<article class="card"><div class="art-head"><span class="law">${esc(law.n)}</span>${law.x ? '<span class="badge gray">已廢止</span>' : ''}${badge(law)}</div>
     <div class="meta" style="border:0;margin:0 0 8px;padding:0">最新異動日期：${L.fmtD(law.d)}｜共 ${law.arts.length} 條｜直接輸入條號即可查詢</div>
-    <div class="seg tocmode" role="group" aria-label="顯示"><button type="button" class="segb${tocMode === 'heat' ? ' on' : ''}" data-tm="heat">考試熱度</button><button type="button" class="segb${tocMode === 'gap' ? ' on' : ''}" data-tm="gap">我的缺漏</button></div>
-    ${tocMode === 'gap' ? await gapView(law) : hotList(law) + (has ? heatToc(law) : list(law, law.arts.map((a, i) => i)))}</article>`;
+    <div class="seg tocmode" role="group" aria-label="顯示"><button type="button" class="segb${tocMode === 'heat' ? ' on' : ''}" data-tm="heat">考試熱度</button><button type="button" class="segb${tocMode === 'gap' ? ' on' : ''}" data-tm="gap">我的缺漏</button><button type="button" class="segb${tocMode === 'enum' ? ' on' : ''}" data-tm="enum">列舉</button></div>
+    ${tocMode === 'gap' ? await gapView(law) : tocMode === 'enum' ? await enumView(law) : hotList(law) + (has ? heatToc(law) : list(law, law.arts.map((a, i) => i)))}</article>`;
   $$('[data-tm]').forEach(b => b.onclick = () => { tocMode = b.dataset.tm; tocView(law); });
   $$('[data-ch]').forEach(b => b.onclick = () => chapter(law, +b.dataset.ch));
-  bindList(law);
+  bindList(law); bindEnum($('#lout'));
 }
 let heat = {}, tocMode = 'heat';
 /* ---------- 缺漏地圖：常考 × 我做過沒、錯過沒 ---------- */
@@ -5935,11 +6003,52 @@ function list(law, idxs) {
 /* ---------- 白紙默寫：期間、數字、得／應／不得 挖空，點一下看答案 ---------- */
 const CN_NUM = '[零〇一二三四五六七八九十百千兩\\d]+';
 const CLOZE_RE = new RegExp(`(${CN_NUM}(?:個月|小時|日|月|年|週|星期|人|倍|萬元|元|次|歲|分之${CN_NUM})|(?<=[，；：者時關院人官])(?:不得|得|應))`, 'g');
-const clozeBar = () => `<div class="cloze-bar"><button type="button" class="btn small" data-cz="on">✎ 白紙默寫</button><span class="muted small cz-tip" hidden>點空格看答案。期間、數字、「得／應／不得」都挖掉了。</span><button type="button" class="btn small ghost" data-cz="show" hidden>全部顯示</button><button type="button" class="btn small ghost" data-cz="off" hidden>結束默寫</button></div>`;
+/* 考點字上色：期間・數字（橘）、應（紅）、不得（紅粗）、得（藍）、或／及（紫底線） */
+const KW_RE = new RegExp(`((?<!第)${CN_NUM}(?:個月|小時|日|月|年|週|星期|人|倍|萬元|元|次|歲|分之${CN_NUM})(?:以上|以下|以內|內)?)|(?<=[，；：者時關院人官仍亦均並即則自始而但])(不得|得|應)|(?<=[\\u4e00-\\u9fff])([或及])(?=[\\u4e00-\\u9fff])`, 'g');
+const kwOn = () => { try { return localStorage.getItem('kwHi') !== '0'; } catch (e) { return true; } };
+function markKw(root, on = kwOn()) {
+  $$('.lawtext', root).forEach(t => {
+    if (t.dataset.orig) return;                                   // 默寫中：不動
+    $$('.kw', t).forEach(k => k.replaceWith(k.textContent)); t.normalize();
+    if (!on) return;
+    const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    for (const n of nodes) {
+      if (n.parentElement.closest('button,a,.cz')) continue;
+      KW_RE.lastIndex = 0; if (!KW_RE.test(n.nodeValue)) continue; KW_RE.lastIndex = 0;
+      const span = document.createElement('span');
+      span.innerHTML = esc(n.nodeValue).replace(KW_RE, (m, num, mod, conj) =>
+        `<span class="kw ${num ? 'kw-num' : conj ? 'kw-conj' : m === '不得' ? 'kw-not' : m === '應' ? 'kw-must' : 'kw-may'}">${m}</span>`);
+      n.replaceWith(...span.childNodes);
+    }
+  });
+}
+const kwBtn = () => `<button type="button" class="btn small ghost kw-tg" data-kw aria-pressed="${kwOn()}" title="應、得、不得、或、及、期間和數字上顏色">${kwOn() ? '考點字上色：開' : '考點字上色：關'}</button>`;
+/* 白紙默寫的結果：忘了的條文排進複習（1→3→7→14→30→60 天），記得就往後延 */
+const CZ_STEPS = [1, 3, 7, 14, 30, 60];
+async function czLog() { return (await db.getSetting('clozeLog', {})) || {}; }
+async function czDue() { const t = dateStr(), all = await czLog(); return Object.entries(all).filter(([, r]) => !r.done && r.due && r.due <= t).map(([k, r]) => ({ k, ...r })); }
+async function czGrade(law, a, ok) {
+  const all = await czLog(), k = law.p + ':' + a.no, today = dateStr();
+  let r = all[k], msg;
+  if (ok) {
+    if (!r || r.done) return '很好！這一條記得很熟。';
+    r.step = (r.step || 0) + 1; r.last = today;
+    if (r.step >= CZ_STEPS.length) { r.done = true; delete r.due; msg = '連續記得好幾次，這一條畢業了 🎓'; }
+    else { r.due = addDays(today, CZ_STEPS[r.step]); msg = `記得了，${CZ_STEPS[r.step]} 天後再默寫一次。`; }
+  } else {
+    r = { n: law.n, q: L.shortName(law) + a.no, no: a.no, wrong: (r?.wrong || 0) + 1, step: 0, last: today, due: addDays(today, 1) };
+    msg = '已排進「今日複習」，明天再默寫一次。';
+  }
+  all[k] = r; await db.setSetting('clozeLog', all);
+  dispatchEvent(new Event('qmetachange'));
+  return msg;
+}
+const clozeBar = (grade, en) => `<div class="cloze-bar"${grade ? ' data-grade="1"' : ''}><button type="button" class="btn small" data-cz="on">✎ 白紙默寫</button>${en ? `<button type="button" class="btn small" data-cz="enum" title="只留主句，每一款都蓋起來">☰ 列舉默寫（${en.n} 款）</button>` : ''}${kwBtn()}<span class="muted small cz-tip" hidden>點空格看答案。期間、數字、「得／應／不得」都挖掉了。</span><button type="button" class="btn small ghost" data-cz="show" hidden>全部顯示</button><button type="button" class="btn small ghost" data-cz="off" hidden>結束默寫</button><span class="cz-grade" hidden><span class="muted small">默寫完，你：</span><button type="button" class="btn small cz-ok" data-cz="ok">✓ 都記得</button><button type="button" class="btn small cz-bad" data-cz="bad">✗ 有忘記</button></span></div><div class="cz-res" hidden></div>`;
 function cloze(root, on) {
   $$('.lawtext', root).forEach(t => {
     if (!on) { if (t.dataset.orig) { t.innerHTML = t.dataset.orig; delete t.dataset.orig; } return; }
     if (!t.dataset.orig) t.dataset.orig = t.innerHTML;
+    $$('.kw', t).forEach(k => k.replaceWith(k.textContent)); t.normalize();     // 上色的字先還原，挖空才抓得到
     const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
     for (const n of nodes) {
       if (!CLOZE_RE.test(n.nodeValue)) continue; CLOZE_RE.lastIndex = 0;
@@ -5952,21 +6061,296 @@ function cloze(root, on) {
 function bindCloze(root) {
   const bar = $('.cloze-bar', root); if (!bar) return;
   const tip = $('.cz-tip', bar), show = $('[data-cz=show]', bar);
-  const set = on => {
-    cloze(root, on); const n = on ? $$('.cz', root).length : 0;
+  let enumMode = false;
+  const set = (on, en = false) => {
+    if (!on && enumMode) enumDrill(root, false);
+    enumMode = on && en;
+    if (enumMode) { cloze(root, false); markKw(root, false); enumDrill(root, true); } else cloze(root, on);
+    if (!on) markKw(root);
+    const n = on ? $$(enumMode ? '.ek' : '.cz', root).length : 0;
+    const eb = $('[data-cz=enum]', bar); if (eb) eb.hidden = on;
     $('[data-cz=on]', bar).hidden = on; tip.hidden = !on; $('[data-cz=off]', bar).hidden = !on;
+    const g = $('.cz-grade', bar); if (g) g.hidden = !(on && n && bar.dataset.grade);
+    $('[data-kw]', bar).hidden = on;
+    const res = bar.nextElementSibling; if (res?.classList.contains('cz-res') && on) { res.hidden = true; res.innerHTML = ''; }
     show.hidden = !n; show.textContent = '全部顯示';
-    tip.textContent = on && !n ? '這一條沒有期間、數字或「得／應／不得」可以挖空，試試前後條。' : '點空格看答案。期間、數字、「得／應／不得」都挖掉了。';
+    tip.textContent = enumMode ? `共 ${n} 款都蓋起來了。先在白紙上寫出有哪幾款，再一款一款點開對照。` : on && !n ? '這一條沒有期間、數字或「得／應／不得」可以挖空，試試前後條。' : '點空格看答案。期間、數字、「得／應／不得」都挖掉了。';
   };
   $('[data-cz=on]', bar).onclick = () => set(true);
+  $('[data-cz=enum]', bar) && ($('[data-cz=enum]', bar).onclick = () => set(true, true));
   $('[data-cz=off]', bar).onclick = () => set(false);
+  $('[data-kw]', bar).onclick = e => {
+    const on = !kwOn(); try { localStorage.setItem('kwHi', on ? '1' : '0'); } catch (x) {}
+    e.target.textContent = on ? '考點字上色：開' : '考點字上色：關'; e.target.setAttribute('aria-pressed', String(on)); markKw(root, on);
+  };
+  $$('[data-cz=ok],[data-cz=bad]', bar).forEach(b => b.onclick = async () => {
+    const ok = b.dataset.cz === 'ok';
+    $$('.cz,.ek', root).forEach(x => { x.textContent = x.dataset.a; x.classList.add('shown'); });
+    show.textContent = '全部蓋回';
+    if (root._grade) await root._grade(ok, bar.nextElementSibling);
+  });
+  markKw(root);
   show.onclick = () => {
     const open = show.textContent === '全部顯示';
     $$('.cz', root).forEach(b => { b.textContent = open ? b.dataset.a : ''; b.classList.toggle('shown', open); });
+    $$('.ek', root).forEach(b => { b.textContent = open ? b.dataset.a : '點開看這一款'; b.classList.toggle('shown', open); });
     show.textContent = open ? '全部蓋回' : '全部顯示';
   };
-  root.addEventListener('click', e => { const b = e.target.closest('.cz'); if (b) { b.textContent = b.dataset.a; b.classList.add('shown'); } });
+  root.addEventListener('click', e => { const b = e.target.closest('.cz,.ek'); if (b) { b.textContent = b.dataset.a; b.classList.add('shown'); } });
 }
+
+/* ---------- 閱讀模式：片尾（一目一行，連續往上捲）＋聚光（塊狀閱讀，一塊一塊亮） ---------- */
+const RD_PUN = /[，。；：、！？]/;
+const RD_PROTECT = new RegExp(`${CN_NUM}(?:個月|小時|日|月|年|週|星期|人|倍|萬元|元|次|歲|分之${CN_NUM})(?:以上|以下|以內|內)?|第${CN_NUM}(?:條(?:之${CN_NUM})?|項|款|目)|新臺幣${CN_NUM}(?:萬)?元`, 'g');
+const rdSeg = (() => { try { return new Intl.Segmenter('zh-Hant', { granularity: 'word' }); } catch (e) { return null; } })();
+/** 一行字 → 每塊的 [起, 迄)：先照標點切，太長的照詞語切（不切斷詞、數字、條號） */
+function rdChunks(t) {
+  const out = [], prot = [];
+  for (const m of t.matchAll(RD_PROTECT)) prot.push([m.index, m.index + m[0].length]);
+  const mk = t.match(/^(?:[一二三四五六七八九十]+、|（[一二三四五六七八九十]+）)/); if (mk) prot.push([0, mk[0].length + 2]);   // 「一、」不要自己一塊
+  const inProt = i => prot.some(([a, b]) => i > a && i < b);      // i 這個位置能不能切
+  let s = 0;
+  const clauses = [];
+  for (let i = 0; i < t.length; i++) if (RD_PUN.test(t[i]) && !RD_PUN.test(t[i + 1] || '')) { clauses.push([s, i + 1]); s = i + 1; }
+  if (s < t.length) clauses.push([s, t.length]);
+  // 太短的（「一、」「搜索、」）跟後面併在一起
+  for (let i = 0; i < clauses.length - 1; i++) {
+    const [a, b] = clauses[i], [, d] = clauses[i + 1];
+    if (/^[一二三四五六七八九十]+、$/.test(t.slice(a, b)) || (b - a < 4 && d - a <= 12)) { clauses.splice(i, 2, [a, d]); i--; }
+  }
+  for (const [a, b] of clauses) {
+    if (b - a <= 9) { out.push([a, b]); continue; }
+    // 候選切點：詞語之間、不在數字／條號中間；用動態規劃挑一組「每塊 4～8 字、切在語意轉折」的切法
+    let cuts = [];
+    if (rdSeg) for (const g of rdSeg.segment(t.slice(a, b))) cuts.push(a + g.index);
+    else for (let i = a; i < b; i++) cuts.push(i);
+    cuts = [...new Set(cuts.filter(i => i > a && i < b && !inProt(i)))].sort((x, y) => x - y);
+    const pts = [a, ...cuts, b], cost = pts.map(() => Infinity), prev = pts.map(() => -1); cost[0] = 0;
+    const cutPen = i => {
+      if (i === b) return 0;
+      const L1 = t[i - 1], R1 = t[i];
+      let p = 0;
+      if (/[之的]/.test(L1) || /[之的]/.test(R1)) p += 3;   // 「他人之｜權利」「他人｜之權利」都不要
+      if (/[得應]/.test(L1)) p += 3;                        // 「得」「應」放到下一塊的開頭
+      if (/[得應]/.test(R1)) p += /[當取所獲值習記曉懂覺]/.test(L1) ? 6 : -3;   // 「機關｜得依職權」好；「不當｜得利」「取｜得」不行                       // 「他人之｜權利」：不要把「之」和後面的名詞拆開
+      if (/[於以對向依就致而並或及與但如經由自]/.test(R1)) p -= 2;   // 介詞、連接詞、助動詞前面是好切點
+      if (/[者時後前內外中上下間]/.test(L1)) p -= 2;          // 「…者｜」「…時｜」
+      if (/[\u4e00-\u9fff]/.test(L1) && /[\u4e00-\u9fff]/.test(R1) && p >= 0) p += 2;   // 兩個詞黏在一起，多半是同一個名詞（善良｜風俗）
+      return p;
+    };
+    for (let j = 1; j < pts.length; j++) for (let i = j - 1; i >= 0; i--) {
+      const len = pts[j] - pts[i]; if (len > 11) break;
+      const c = cost[i] + (len < 3 ? 9 : len < 4 ? 3 : len > 9 ? (len - 9) * 3 : Math.abs(len - 6) * 0.5) + cutPen(pts[j]);
+      if (c < cost[j]) { cost[j] = c; prev[j] = i; }
+    }
+    if (!isFinite(cost[pts.length - 1])) { out.push([a, b]); continue; }
+    const seg = []; for (let j = pts.length - 1; j > 0; j = prev[j]) seg.unshift([pts[prev[j]], pts[j]]);
+    out.push(...seg);
+  }
+  return out;
+}
+/** 一行 → HTML：每塊一個 <span class="rc">，裡面的考點字照樣上色 */
+function rdLine(t, kw) {
+  const marks = [];
+  if (kw) { KW_RE.lastIndex = 0; for (const m of t.matchAll(KW_RE)) { const v = m[0], c = m[1] ? 'kw-num' : m[3] ? 'kw-conj' : v === '不得' ? 'kw-not' : v === '應' ? 'kw-must' : 'kw-may'; marks.push([m.index, m.index + v.length, c]); } }
+  return rdChunks(t).map(([a, b]) => {
+    let h = '', i = a;
+    for (const [x, y, c] of marks) { if (y <= a || x >= b) continue; const xs = Math.max(x, a), ys = Math.min(y, b); h += esc(t.slice(i, xs)) + `<span class="kw ${c}">${esc(t.slice(xs, ys))}</span>`; i = ys; }
+    h += esc(t.slice(i, b));
+    return `<span class="rc" data-n="${b - a}">${h}</span>`;
+  }).join('');
+}
+const RD_CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+function rdArt(law, i, kw) {
+  const a = law.arts[i], n = heat[a.no] || 0;
+  const multi = a.lines.filter(l => l.trim() && !/^[一二三四五六七八九十]+、|^（[一二三四五六七八九十]+）/.test(l.trim())).length > 1;
+  let p = 0;
+  const body = a.lines.map(raw => { const l = raw.trim(); if (!l) return '';
+    if (/^[一二三四五六七八九十]+、|^（[一二三四五六七八九十]+）/.test(l)) return `<div class="rd-k">${rdLine(l, kw)}</div>`;
+    p++; return `<div class="rd-p">${multi ? `<span class="rd-pn">${RD_CIRC[p - 1] || p}</span>` : ''}${rdLine(l, kw)}</div>`; }).join('');
+  return `<section class="rd-a${n >= 5 ? ' rd-hot' : ''}" data-i="${i}" data-hot="${n}"><h3>${L.artLabel(a.no)}${n ? `<span class="rd-fq">考過 ${n} 次</span>` : ''}</h3>${body}</section>`;
+}
+const rdGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
+const rdSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+/** 打開閱讀模式。idxs：要讀的條文（法規裡的索引）；title：上方顯示的範圍 */
+async function reader(law, idxs, title) {
+  if (!Object.keys(heat).length) heat = await FQ.lawCounts(law.n).catch(() => ({}));
+  idxs = idxs.filter(i => law.arts[i].lines.join('').trim() !== '（刪除）');
+  if (!idxs.length) return toast('這個範圍沒有可以讀的條文');
+  let mode = rdGet('rdMode', 'roll'), cpm = +rdGet('rdCpm', 350), playing = false, raf = 0, timer = 0, cur = -1, acc = 0, lastT = 0;
+  const kw = kwOn();
+  const ov = document.createElement('div'); ov.className = 'rd-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '閱讀模式');
+  ov.innerHTML = `<div class="rd-top"><div class="rd-title"><b>${esc(law.n.replace(/^中華民國/, ''))}</b><span class="muted small">${esc(title)}・${idxs.length} 條</span></div>
+      <div class="seg rd-mode" role="group" aria-label="閱讀方式"><button type="button" class="segb" data-m="roll" title="一目一行：整段像電影片尾一樣往上捲">片尾</button><button type="button" class="segb" data-m="spot" title="塊狀閱讀：一次亮一小塊，其他變暗">聚光</button></div>
+      <button type="button" class="btn small ghost rd-x" aria-label="關閉">✕</button></div>
+    <div class="rd-stage"><div class="rd-body" tabindex="-1"><div class="rd-pad"></div>${idxs.map(i => rdArt(law, i, kw)).join('')}<div class="rd-end" hidden></div><div class="rd-pad"></div></div><div class="rd-fade rd-ft"></div><div class="rd-fade rd-fb"></div><div class="rd-line"></div></div>
+    <div class="rdx-bar"><button type="button" class="btn primary rd-play">▶ 開始</button>
+      <button type="button" class="btn small ghost rd-prev" title="上一塊（←）">◀</button><button type="button" class="btn small ghost rd-next" title="下一塊（→）">▶</button>
+      <label class="rd-sp">速度 <input type="range" min="150" max="1000" step="25" class="rd-cpm" aria-label="每分鐘字數"> <b class="rd-cpmv"></b> 字／分</label>
+      <label class="rd-sp">遮暗 <input type="range" min="0" max="90" step="5" class="rd-dim" aria-label="其他地方變暗的程度"> <b class="rd-dimv"></b>%</label>
+      <span class="muted small rd-help">空白鍵暫停・＋－調速度・考過 5 次以上自動放慢</span></div>`;
+  document.body.appendChild(ov); document.documentElement.classList.add('rd-lock');
+  const body = $('.rd-body', ov), chunks = $$('.rc', ov), arts = $$('.rd-a', ov), play = $('.rd-play', ov);
+  const total = chunks.reduce((s, c) => s + +c.dataset.n, 0);
+  const hotOf = el => +(el.closest('.rd-a')?.dataset.hot || 0) >= 5 ? 1.5 : 1;
+  const showEnd = () => {
+    const end = $('.rd-end', ov); end.hidden = false;
+    end.innerHTML = `<div class="rd-done"><h3>讀完了！闔上，默寫看看</h3><p class="muted small">剛剛讀過的條文，點一條直接挖空默寫。寫得出來，才算真的讀過。</p>
+      <div class="rd-dl">${idxs.filter(i => { CLOZE_RE.lastIndex = 0; return CLOZE_RE.test(law.arts[i].lines.join('')); }).slice(0, 30).map(i => `<button type="button" class="btn small" data-ci="${i}">✎ ${L.artLabel(law.arts[i].no)}</button>`).join('') || '<span class="muted small">這幾條沒有期間、數字或得／應可以挖空。</span>'}</div></div>`;
+    $$('[data-ci]', end).forEach(b => b.onclick = () => { const i = +b.dataset.ci; try { sessionStorage.setItem('autoCz', law.p + ':' + law.arts[i].no); } catch (e) {} close(); art(law, i); reveal(); });
+  };
+  const setPlay = on => {
+    playing = on; play.textContent = on ? '⏸ 暫停' : (cur >= chunks.length - 1 && mode === 'spot') || (mode === 'roll' && body.scrollTop + body.clientHeight >= body.scrollHeight - 2) ? '↺ 重讀' : '▶ 開始';
+    cancelAnimationFrame(raf); clearTimeout(timer);
+    if (!on) return;
+    if (mode === 'roll') { lastT = 0; raf = requestAnimationFrame(roll); } else step(0);
+  };
+  /* 片尾：照「每分鐘幾字」換算捲動速度；閱讀線上的條文是常考的就放慢 */
+  let pxPerChar = 1;
+  const measure = () => { const pads = $$('.rd-pad', ov).reduce((s, p) => s + p.offsetHeight, 0); pxPerChar = Math.max(0.2, (body.scrollHeight - pads - $('.rd-end', ov).offsetHeight) / Math.max(1, total)); };
+  const atLine = () => { const y = body.getBoundingClientRect().top + body.clientHeight * 0.4; return arts.find(a => { const r = a.getBoundingClientRect(); return r.top <= y && r.bottom >= y; }); };
+  const roll = t => {
+    if (!playing) return;
+    if (lastT) { const dt = Math.min(0.1, (t - lastT) / 1000), a = atLine(); acc += cpm / 60 * pxPerChar * dt / (a && +a.dataset.hot >= 5 ? 1.5 : 1); const px = Math.floor(acc); if (px) { body.scrollTop += px; acc -= px; } }
+    lastT = t;
+    if (body.scrollTop + body.clientHeight >= body.scrollHeight - 2) { showEnd(); return setPlay(false); }
+    if (!$('.rd-end', ov).hidden === false && body.scrollTop + body.clientHeight >= body.scrollHeight - body.clientHeight * 0.6) showEnd();
+    raf = requestAnimationFrame(roll);
+  };
+  /* 聚光：一塊一塊亮；字多停久、句尾多停一下 */
+  const focus = i => {
+    $$('.rc.on,.rc.nx', ov).forEach(c => c.classList.remove('on', 'nx'));
+    cur = Math.max(0, Math.min(chunks.length - 1, i));
+    const c = chunks[cur]; c.classList.add('on'); chunks[cur + 1]?.classList.add('nx');
+    const r = c.getBoundingClientRect(), br = body.getBoundingClientRect();
+    if (r.top < br.top + br.height * 0.25 || r.bottom > br.top + br.height * 0.6) body.scrollTo({ top: body.scrollTop + r.top - br.top - br.height * 0.38, behavior: 'smooth' });
+  };
+  const step = d => {
+    if (!playing) return;
+    if (cur >= chunks.length - 1) { showEnd(); setTimeout(() => $('.rd-end', ov).scrollIntoView({ block: 'center', behavior: 'smooth' }), 50); return setPlay(false); }
+    focus(cur + 1 + d);
+    const c = chunks[cur], n = +c.dataset.n, endS = /[。；：]$/.test(c.textContent), endA = !chunks[cur + 1] || chunks[cur + 1].closest('.rd-a') !== c.closest('.rd-a');
+    timer = setTimeout(() => step(0), (180 + n * 60000 / cpm) * hotOf(c) + (endS ? 250 : 0) + (endA ? 600 : 0));
+  };
+  const setMode = m => {
+    mode = m; rdSet('rdMode', m); setPlay(false);
+    ov.classList.toggle('spot', m === 'spot'); ov.classList.toggle('roll', m === 'roll');
+    $$('[data-m]', ov).forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    $('.rd-prev', ov).hidden = $('.rd-next', ov).hidden = m !== 'spot';
+    if (m === 'spot') { chunks.forEach(c => c.classList.remove('on', 'nx')); const y = body.getBoundingClientRect().top + body.clientHeight * 0.4; let i = chunks.findIndex(c => c.getBoundingClientRect().bottom >= y); focus(i < 0 ? 0 : i); cur--; }
+    play.textContent = '▶ 開始';
+  };
+  const sp = $('.rd-cpm', ov); sp.value = cpm; $('.rd-cpmv', ov).textContent = cpm;
+  const dm = $('.rd-dim', ov), setDim = () => { const d = +dm.value / 100; $('.rd-dimv', ov).textContent = dm.value; ov.style.setProperty('--rdo', (1 - d).toFixed(2)); ov.style.setProperty('--rdn', Math.min(1, 1 - d + 0.3).toFixed(2)); ov.style.setProperty('--rdf', Math.min(1, d / 0.7).toFixed(2)); rdSet('rdDim', dm.value); };
+  dm.value = rdGet('rdDim', 70); dm.oninput = setDim; setDim();
+  sp.oninput = () => { cpm = +sp.value; $('.rd-cpmv', ov).textContent = cpm; rdSet('rdCpm', cpm); };
+  const restart = () => { $('.rd-end', ov).hidden = true; body.scrollTop = 0; chunks.forEach(c => c.classList.remove('on', 'nx')); cur = -1; };
+  play.onclick = () => { if (play.textContent.includes('重讀')) restart(); setPlay(!playing); };
+  $('.rd-prev', ov).onclick = () => { setPlay(false); focus(cur - 1); };
+  $('.rd-next', ov).onclick = () => { setPlay(false); focus(cur + 1); };
+  $$('[data-m]', ov).forEach(b => b.onclick = () => setMode(b.dataset.m));
+  body.addEventListener('click', e => { if (e.target.closest('button')) return; if (mode === 'spot') { const c = e.target.closest('.rc'); if (c && !playing) { focus(chunks.indexOf(c)); return; } } setPlay(!playing); });
+  body.addEventListener('wheel', () => { if (playing && mode === 'roll') setPlay(false); }, { passive: true });
+  const key = e => {
+    if (e.key === 'Escape') return close();
+    if (e.key === ' ') { e.preventDefault(); play.click(); }
+    if (mode === 'spot' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); setPlay(false); focus(cur + (e.key === 'ArrowRight' ? 1 : -1)); }
+    if (e.key === '+' || e.key === '=') { sp.value = Math.min(1000, cpm + 25); sp.oninput(); }
+    if (e.key === '-') { sp.value = Math.max(150, cpm - 25); sp.oninput(); }
+  };
+  const close = () => { setPlay(false); document.removeEventListener('keydown', key); ov.remove(); document.documentElement.classList.remove('rd-lock'); };
+  $('.rd-x', ov).onclick = close;
+  document.addEventListener('keydown', key);
+  setMode(mode); requestAnimationFrame(measure); addEventListener('resize', measure, { once: true });
+  body.focus();
+}
+/** 單條頁「從這條開始讀」：讀到這一章結束（最多 40 條） */
+function readFrom(law, idx) {
+  const c = law.arts[idx].c, idxs = [];
+  for (let i = idx; i < law.arts.length && idxs.length < 40; i++) { if (law.ch.length && law.arts[i].c !== c) break; idxs.push(i); }
+  const path = L.chapterPath(law, c);
+  reader(law, idxs, `${path.length ? path[path.length - 1] + '・' : ''}從${L.artLabel(law.arts[idx].no)}開始`);
+}
+
+
+/* ---------- 列舉條文：有一、二、三款的條文，依「考過次數 × 款數」排行 ---------- */
+const KUAN_RE = /^[一二三四五六七八九十]+、/;
+/** 這一條的列舉資訊：{n 款數, lead 主句, kind 'any'（之一）|'all'（各款都要）|'def'（定義）|''} */
+function enumOf(a) {
+  const ls = a.lines.map(l => l.trim()).filter(Boolean);
+  const n = ls.filter(l => KUAN_RE.test(l)).length; if (n < 2) return null;
+  const k0 = ls.findIndex(l => KUAN_RE.test(l));
+  const lead = (ls[k0 - 1] || ls[0] || '').replace(/[：:]$/, '');
+  const kind = /之一/.test(lead) ? 'any' : /定義|用詞/.test(lead) ? 'def' : /各款|下列|左列|如下/.test(lead) ? 'all' : '';
+  return { n, lead, kind };
+}
+const ENUM_KIND = { any: ['之一', '符合其中一款就成立'], all: ['各款', '列出的全部都要（或全部都算）'], def: ['定義', '用詞定義'] };
+const enumTag = k => ENUM_KIND[k] ? `<span class="en-k en-${k}" title="${ENUM_KIND[k][1]}">${ENUM_KIND[k][0]}</span>` : '';
+const enumScore = r => r.c * Math.min(r.n, 10);
+let ENUMS = null;
+async function enumScan() {
+  if (ENUMS) return ENUMS;
+  await L.loadIndex();
+  const f = await FQ.load().catch(() => null); if (!f) return (ENUMS = []);
+  const names = new Set([...Object.keys(f.laws || {}), ...Object.keys(f.inf || {})]), byName = {};
+  for (const l of L.INDEX.laws) if (!l.x) byName[l.n] = l;
+  const out = [];
+  for (const nm of names) {
+    const e = byName[nm]; if (!e) continue;
+    let law; try { law = await L.loadLaw(e.p); } catch (x) { continue; }
+    const cnt = await FQ.lawCounts(nm).catch(() => ({}));
+    law.arts.forEach((a, i) => { const c = cnt[a.no] || 0; if (!c) return; const en = enumOf(a); if (en) out.push({ law, i, no: a.no, c, ...en }); });
+  }
+  out.sort((x, y) => enumScore(y) - enumScore(x) || y.c - x.c);
+  return (ENUMS = out);
+}
+const enumRow = (r, showLaw = true) => `<li><button type="button" class="linkbtn strong" data-en="${esc(r.law.p)}:${r.i}">${showLaw ? esc(r.law.n.replace(/^中華民國/, '')) + ' ' : ''}${L.artLabel(r.no)}</button>
+  <span class="en-meta"><b>${r.n} 款</b>・考過 ${r.c} 次</span>${enumTag(r.kind)}<div class="muted small en-lead">${esc(r.lead.length > 44 ? r.lead.slice(0, 44) + '…' : r.lead)}</div></li>`;
+function bindEnum(box) {
+  $$('[data-en]', box).forEach(b => b.onclick = async () => {
+    const [p, i] = b.dataset.en.split(':'); const law = await L.loadLaw(p);
+    try { sessionStorage.setItem('autoEnum', p + ':' + law.arts[+i].no); } catch (e) {}
+    lastQ = L.shortName(law) + law.arts[+i].no; $('#lq').value = lastQ;
+    art(law, +i); reveal();
+  });
+}
+const EN_PACKS = [['全部', ''], ['民事法', '民,民訴,強執,家事,非訟'], ['刑事法', '刑,刑訴,速審,少事'], ['憲法・行政法', '憲,增修,憲訴,行程,行訴,行罰,行執,訴願,國賠,地制,公務員服務法,公懲,公任'], ['商事法', '公司,票據,保險,海商,證交'], ['勞動法', '勞基,勞保,勞退,就服,職安']];
+async function enumBox() {
+  const box = $('#enHotL'); if (!box) return;
+  box.innerHTML = '<p class="muted small">整理中…（第一次會久一點）</p>';
+  const all = await enumScan().catch(() => []);
+  if (!all.length) { box.innerHTML = '<p class="muted small">題庫還沒載入，或沒有找到列舉條文。</p>'; return; }
+  let pack = '', show = 20;
+  const draw = () => {
+    const ps = pack ? new Set(pack.split(',').map(k => L.INDEX.alias[k] || (L.INDEX.laws.find(l => l.n === k) || {}).p).filter(Boolean)) : null;
+    const rows = ps ? all.filter(r => ps.has(r.law.p)) : all;
+    box.innerHTML = `<div class="hints en-packs">${EN_PACKS.map(([t, k]) => `<button type="button" class="chip${k === pack ? ' on' : ''}" data-pk="${k}">${t}</button>`).join('')}</div>
+      <ol class="en-list">${rows.slice(0, show).map(r => enumRow(r)).join('')}</ol>
+      ${rows.length > show ? `<button type="button" class="btn small" id="enMore">再看 20 條（共 ${rows.length} 條）</button>` : ''}`;
+    $$('[data-pk]', box).forEach(b => b.onclick = () => { pack = b.dataset.pk; show = 20; draw(); });
+    $('#enMore', box) && ($('#enMore', box).onclick = () => { show += 20; draw(); });
+    bindEnum(box);
+  };
+  draw();
+}
+async function enumView(law) {
+  const cnt = await FQ.lawCounts(law.n).catch(() => ({}));
+  const rows = law.arts.map((a, i) => { const en = enumOf(a); return en && { law, i, no: a.no, c: cnt[a.no] || 0, ...en }; }).filter(Boolean)
+    .sort((x, y) => enumScore(y) - enumScore(x) || y.n - x.n);
+  if (!rows.length) return '<p class="muted">這部法規沒有列舉一、二、三款的條文。</p>';
+  return `<p class="muted small">有一、二、三款的條文，考過次數 × 款數越高排越前面。點進去可以「列舉默寫」：先自己寫出有哪幾款。<br>${enumTag('any')} 符合其中一款就成立　${enumTag('all')} 列出的全部都要</p><ol class="en-list">${rows.map(r => enumRow(r, false)).join('')}</ol>`;
+}
+/* 列舉默寫：只留主句和款號，每一款都蓋起來 */
+function enumDrill(root, on) {
+  $$('.lawtext .k', root).forEach(k => {
+    if (!on) { if (k.dataset.eo) { k.innerHTML = k.dataset.eo; delete k.dataset.eo; } return; }
+    if (k.dataset.eo) return;
+    k.dataset.eo = k.innerHTML;
+    const t = k.textContent, m = t.match(KUAN_RE)?.[0] || '';
+    k.innerHTML = `${esc(m)}<button type="button" class="ek" data-a="${esc(t.slice(m.length))}">點開看這一款</button>`;
+  });
+}
+
 function bindList(law) { $$('[data-i]').forEach(b => b.onclick = () => art(law, +b.dataset.i)); }
 async function chapter(law, ci) { await chapterView(law, ci); reveal(); }
 async function chapterView(law, ci) {
@@ -5978,9 +6362,10 @@ async function chapterView(law, ci) {
   for (const i of idxs) for (const x of items[law.arts[i].no] || []) { const k = x.pid + ':' + x.no; if (!seen.has(k)) { seen.add(k); qs.push(x); } }
   qs.sort((a, b) => b.pid.localeCompare(a.pid) || a.no - b.no);
   $('#lout').innerHTML = `<article class="card"><div class="crumb">${esc(law.n)} › ${esc(L.chapterPath(law, ci).join(' › '))}</div>
-    <div class="row ch-tools"><button class="btn small" type="button" data-toc>◀ 回目錄</button>${qs.length ? `<button class="btn primary small" type="button" id="chGo">練這一章考過的 ${qs.length} 題</button>` : ''}</div>
+    <div class="row ch-tools"><button class="btn small" type="button" data-toc>◀ 回目錄</button><button class="btn small" type="button" data-read>📖 閱讀模式</button>${qs.length ? `<button class="btn primary small" type="button" id="chGo">練這一章考過的 ${qs.length} 題</button>` : ''}</div>
     <div id="chQs"></div>${clozeBar()}${list(law, idxs)}</article>`;
-  $('[data-toc]').onclick = () => toc(law); bindList(law); bindCloze($('#lout'));
+  $('[data-toc]').onclick = () => toc(law); bindList(law); $('#lout')._grade = null; bindCloze($('#lout'));
+  $('[data-read]').onclick = () => reader(law, idxs, L.chapterPath(law, ci).slice(-1)[0] || '');
   if (qs.length) $('#chGo').onclick = async e => {
     e.target.remove();
     const idx = await __M["exam"].bankIndex().catch(() => null);
@@ -5989,7 +6374,7 @@ async function chapterView(law, ci) {
   };
 }
 
-__M["lawpage"] = { get mount() { return mount; }, get run() { return run; } };
+__M["lawpage"] = { get mount() { return mount; }, get run() { return run; }, get czDue() { return czDue; } };
 })();
 /* ===== review.js ===== */
 (() => {
@@ -6003,14 +6388,30 @@ let picks = {}, items = [], session = null;
 
 async function mount(view) {
   view.innerHTML = `<header class="page-h"><h1>今日複習</h1><span class="muted small" id="rvSt"></span></header>
+    <section class="card rv-cz" id="rvCz" hidden></section>
     <div id="rvOut"><p class="muted">整理中…</p></div>
     <section class="card mt" id="rvCause"></section>`;
   picks = {};
   const due = await QM.dueList();
   session = due.map(r => r.k);                  // 這次要複習的題目（作答後不會馬上消失）
   await draw();
-  drawCauses();
+  drawCauses(); drawCz();
 }
+/** 白紙默寫忘記的法條：今天該再默寫一次 */
+async function drawCz() {
+  const box = $('#rvCz'); if (!box) return;
+  const due = await __M["lawpage"].czDue().catch(() => []);
+  if (!due.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<h2>今天要再默寫的法條 <small class="muted">（${due.length} 條）</small></h2>
+    <p class="muted small">之前白紙默寫時忘記的條文。點進去會直接挖空，默寫完按「都記得」或「有忘記」。</p>
+    <ul class="rv-czl">${due.map(r => `<li><button type="button" class="linkbtn strong" data-czk="${esc(r.k)}" data-q="${esc(r.q)}">${esc(r.n.replace(/^中華民國/, ''))} ${esc(L_label(r.no))}</button><span class="muted small">忘記過 ${r.wrong} 次</span></li>`).join('')}</ul>`;
+  box.querySelectorAll('[data-czk]').forEach(b => b.onclick = () => {
+    try { sessionStorage.setItem('autoCz', b.dataset.czk); } catch (e) {}
+    location.hash = '#laws?q=' + encodeURIComponent(b.dataset.q);
+  });
+}
+const L_label = no => __M["laws"].artLabel(no);
 
 async function load() {
   items = [];
@@ -6079,7 +6480,7 @@ const sum = t => Object.values(t).reduce((a, b) => a + b, 0);
 
 /** 側邊選單的待複習數字 */
 async function badge() {
-  const n = (await QM.dueList()).length, el = document.getElementById('rvN');
+  const n = (await QM.dueList()).length + (await __M["lawpage"]?.czDue?.().catch(() => []) || []).length, el = document.getElementById('rvN');
   if (el) { el.textContent = n || ''; el.hidden = !n; }
 }
 
