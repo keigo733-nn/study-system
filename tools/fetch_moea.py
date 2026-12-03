@@ -27,7 +27,7 @@ def get(url, binary=False, tries=3):
     err = None
     for i in range(tries):
         if shutil.which('curl'):
-            r = subprocess.run(['curl', '-fsSL', '--max-time', '90', '-A', UA, '-H', 'Accept-Language: zh-TW,zh;q=0.9', url], capture_output=True)
+            r = subprocess.run(['curl', '-fsSL', '--max-time', '90', '-H', 'Accept-Language: zh-TW,zh;q=0.9', url], capture_output=True)   # 用 curl 預設的身分，跟手動在終端機下載時一樣
             if r.returncode == 0:
                 return r.stdout if binary else r.stdout.decode('utf-8', 'replace')
             err = RuntimeError(f'curl 失敗（{r.returncode}）：{r.stderr.decode("utf-8", "replace").strip()[:200]}')
@@ -71,7 +71,11 @@ def list_all(min_year):
     for kind, base in PAGES.items():
         top = get(HOST + base + '?Page=1&PageSize=1000')
         years = year_filters(top, base)
-        if not years: raise RuntimeError(f'{kind} 列表頁找不到年度篩選，台電可能改版了')
+        if not years:
+            title = (re.search(r'<title>([^<]*)', top, re.I) or [None, '（沒有標題）'])[1].strip()
+            snippet = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', top))[:300]
+            print(f'{kind} 列表頁收到的內容：長度 {len(top)}，標題「{title}」，開頭：{snippet}')
+            raise RuntimeError(f'{kind} 列表頁找不到年度篩選（收到「{title}」，長度 {len(top)}）')
         for y in sorted(years, reverse=True):
             if y < min_year: continue
             links = pdf_links(get(HOST + years[y]))
