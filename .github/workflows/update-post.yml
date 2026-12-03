@@ -20,6 +20,11 @@ jobs:
           python3 -m pip install --user -q pdfplumber==0.11.4 2>/dev/null \
             || python3 -m pip install --user -q --break-system-packages pdfplumber==0.11.4 \
             || echo "::warning::套件安裝失敗，沿用已安裝的版本"
+      - name: 準備安全憑證（Mac 的 Python 預設沒有，少了它連不上任何 https 網站）
+        run: |
+          python3 -m pip install --user -q certifi 2>/dev/null || python3 -m pip install --user -q --break-system-packages certifi
+          echo "SSL_CERT_FILE=$(python3 -m certifi)" >> "$GITHUB_ENV"
+          echo "憑證：$(python3 -m certifi)"
       - name: 下載研訓院公告的試題 PDF
         run: python3 tools/post/fetch_post.py /tmp/post_pdf
       - name: 轉成題庫（只新增、不覆蓋）
