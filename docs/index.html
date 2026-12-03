@@ -787,6 +787,9 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .jyi-rel{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 .jyi-rel h3{margin:0 0 4px}
 .jyi-list{list-style:none;padding:0;margin:4px 0}
+.dterm{border-bottom:1px dashed currentColor;cursor:help;text-decoration:none}.dterm:hover,.dterm:focus{background:rgba(127,127,127,.14);outline:none}
+.dpop{position:absolute;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:.92rem;line-height:1.6}.dpop .row{margin-top:6px;gap:8px;align-items:center}.dpop-x{margin-top:4px}
+.dlist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dchip{border:1px solid var(--line);background:none;border-radius:99px;padding:3px 10px;cursor:pointer;font:inherit;color:inherit}.dchip:hover{border-color:currentColor}.dict-t{margin:.2em 0 .4em}.dicttext p{margin:.4em 0}.dlink{padding:0;border-bottom:1px dashed currentColor}
 .sytip{background:var(--hl,rgba(127,127,127,.12));padding:6px 10px;border-radius:6px}.sycode{font-size:1.05em;letter-spacing:.06em;padding:1px 6px;border:1px solid var(--line);border-radius:4px}.err-t{color:#c0392b}
 .fbshot{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.fbshots{display:flex;gap:8px;width:100%}.fbsh{position:relative}.fbsh img{width:84px;height:84px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}.fbsh button{position:absolute;top:-6px;right:-6px;background:var(--bg,#fff);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;line-height:18px;text-align:center;padding:0}
 .jyi-list li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
@@ -992,7 +995,7 @@ function req(store, mode, fn) {
 const get = (s, k) => req(s, 'readonly', os => os ? os.get(k) : mem[s].get(k)).then(v => v ?? null);
 /* 同步／合併用：每筆使用者資料寫入時記下修改時間 _t；刪除時留下「墓碑」，合併時才不會被另一台裝置的舊資料救回來 */
 const SYNC_STORES = ['logs', 'notes', 'kv', 'answers', 'points', 'qmeta'];
-const KV_LOCAL = /^(?:paper:|jyi:|bankIndex$|artfreq$|jyiIndex$|xpData$|lastBackup$|backupSnooze$|iosHintOff$|sync[A-Z]|lawIdx)/;   // 快取和這台裝置自己的設定：不同步
+const KV_LOCAL = /^(?:paper:|jyi:|dict:|dictIndex$|bankIndex$|artfreq$|jyiIndex$|xpData$|lastBackup$|backupSnooze$|iosHintOff$|sync[A-Z]|lawIdx)/;   // 快取和這台裝置自己的設定：不同步
 const isUserRec = (s, k) => SYNC_STORES.includes(s) && !(s === 'kv' && (KV_LOCAL.test(k) || k === '_tomb'));
 const dirty = () => dispatchEvent(new Event('dbdirty'));
 const rawPut = (s, v) => req(s, 'readwrite', os => os ? os.put(v) : mem[s].set(v[STORES[s]], v));
@@ -1593,6 +1596,11 @@ async function mount(view) {
     </div>
     <button class="btn primary" id="sSave" type="button">儲存</button>
   </section>
+  <section class="card">
+    <h2>法律小辭典</h2>
+    <label class="row small"><input type="checkbox" id="dictOn"> 在題目和條文裡標出法律名詞（虛線底線，滑過或點一下看白話解釋）</label>
+    <p class="muted small">解釋來自法律百科（CC BY-NC 3.0 台灣，2026 年 5 月起停止更新）。在法條頁輸入「辭典」可以看全部名詞。</p>
+  </section>
   <section class="card" id="syncCard">
     <h2>手機、電腦同步</h2>
     <div id="syncBox"><p class="muted small">載入中…</p></div>
@@ -1710,6 +1718,7 @@ async function mount(view) {
   };
   $('#bPasteMerge').onclick = () => mergeIn($('#bPaste').value);
   drawSync();
+  if ($('#dictOn') && __M['dict']) { $('#dictOn').checked = __M['dict'].on; $('#dictOn').onchange = e => __M['dict'].setOn(e.target.checked); }
   // 從檔案還原：先讓使用者看清楚備份檔的日期和內容，再確認覆蓋
   $('#bFile').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -2061,8 +2070,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.10.1 封測版・2026-12-02';
+window.LIUFA_VERSION = '0.11 封測版・2026-12-03';
 window.LIUFA_LOG = [
+  ['12/03', ['新增法律小辭典（1,895 個名詞，資料來自法律百科）：題目、條文裡的名詞加上虛線，滑過或點一下看白話解釋；法條頁輸入「辭典」看全部']],
   ['12/02 深夜', ['試卷篩選會連動：選了考試（例如郵局），年度、類科、科目只列這個考試有的；可以一鍵改成「我的類組」']],
   ['12/02 晚上', ['手機、電腦同步：設定裡產生同步碼，另一台輸入同一組就會自動合併（不用註冊，資料加密）','備份檔還原可以選「合併」，不會再互相蓋掉']],
   ['12/02', ['法條頁輸入「釋字」看全部 813 號（可依考題數或號次排），輸入「憲判字」看全部憲判字','選考試類組：分成公務人員、專技、郵局三組；郵局的營運職、專業職可以直接選；近年沒有試卷的等級不再列出，重複的類科合併','新增憲法法庭判決（憲判字，111～115 年共 59 號）：主文、理由、考過幾題；法條頁搜尋「憲判字」看目錄，題目裡的憲判字可以點']],
@@ -3161,6 +3171,135 @@ async function fillGuesses(root) {
 }
 
 __M["jyi"] = { find, chip, linkify, index, one, count, mountPage, mountForArticle, popHTML, fillGuesses, findXp, xpChip, xpData, mountXp, mountXpList, mountJyiList };
+})();
+/* ===== dict.js ===== */
+(() => {
+// 法律小辭典：資料來自法律百科「法律辭典」（CC BY-NC 3.0 台灣，2026 年 5 月起停止更新），放在題庫網站的 dict/
+// 題目、條文裡出現辭典裡的名詞（3 個字以上），加上虛線底線；滑過或點一下看白話解釋。法條頁輸入「辭典」看全部、「辭典 比例原則」看一個
+const db = __M["db"], { esc, $, $$ } = __M["util"];
+const E = __M["exam"];
+const SRC = 'https://www.legis-pedia.com/dictionary/';
+async function base() { const b = await E.bankUrl(); return b ? b.replace(/exams\/?$/, 'dict/') : ''; }
+let IX = null, ixP = null, RX = null, BY_T = null;
+function index() {
+  if (IX) return Promise.resolve(IX);
+  return ixP ??= (async () => {
+    let d = null; const b = await base();
+    if (b) try { const r = await E.tfetch(b + 'index.json', { cache: 'no-cache' }); if (r.ok) { d = await r.json(); db.setSetting('dictIndex', d); } } catch (e) {}
+    d ??= await db.getSetting('dictIndex', null);
+    if (!d) { ixP = null; return null; }
+    BY_T = new Map(d.items.map(x => [x.t, x]));
+    const ts = d.items.map(x => x.t).filter(t => t.length >= 3 && !/[()（）]/.test(t)).sort((a, b) => b.length - a.length);   // 長的先比對：「不完全給付」先於「給付」
+    RX = ts.length ? new RegExp(ts.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g') : null;
+    return (IX = d);
+  })();
+}
+const CH = {};
+async function one(id) {
+  const ix = await index(); const it = ix?.items.find(x => x.id === +id); if (!it) return null;
+  const k = 'dict:' + it.c;
+  if (!CH[it.c]) {
+    const b = await base();
+    try { const r = await E.tfetch(b + `c/${it.c}.json`); if (r.ok) { CH[it.c] = await r.json(); db.setSetting(k, CH[it.c]); } } catch (e) {}
+    CH[it.c] ??= await db.getSetting(k, null);
+  }
+  return CH[it.c]?.[String(id)] || null;
+}
+const find = async t => { await index(); return BY_T?.get(t) || null; };
+/** 解釋文字：〔編號|文字〕變成可以點的連結 */
+const body = x => x.split('\n').map(p => `<p>${esc(p).replace(/〔(\d+)\|([^〕]*)〕/g, (m, id, w) => `<button type="button" class="linkbtn dlink" data-did="${id}">${w}</button>`)}</p>`).join('');
+const plain = x => x.replace(/〔\d+\|([^〕]*)〕/g, '$1');
+const credit = d => `出自<a href="${SRC}${d.id}" target="_blank" rel="noopener">法律百科〈${esc(d.t)}〉</a>${d.by?.length ? `（${esc(d.by.filter(x => x !== '匿名').join('、'))}）` : ''}・CC BY-NC 3.0 台灣・資料停在 2026 年 5 月，請留意之後的修法`;
+
+/* ---------- 名詞頁、目錄（法條頁） ---------- */
+async function mountTerm(box, t) {
+  box.innerHTML = '<p class="muted">載入解釋…</p>';
+  const it = typeof t === 'number' ? (await index())?.items.find(x => x.id === t) : await find(t);
+  if (!box.isConnected) return;
+  if (!it) { box.innerHTML = `<div class="card"><p class="muted">小辭典裡沒有「${esc(t)}」。</p><button type="button" class="btn small" data-dl>看全部名詞</button></div>`; $('[data-dl]', box).onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '辭典' })); return; }
+  const d = await one(it.id); if (!box.isConnected) return;
+  if (!d) { box.innerHTML = '<div class="card"><p class="muted">解釋目前載入不到（可能離線）。</p></div>'; return; }
+  box.innerHTML = `<article class="card lawcard dictcard"><div class="crumb"><button type="button" class="linkbtn" data-dl>法律小辭典</button></div>
+    <h2 class="dict-t">${esc(d.t)}</h2>
+    ${d.tabs.map(tb => `<section class="dict-sec">${d.tabs.length > 1 || tb.n !== '通用' ? `<h3 class="jyi-h">${esc(tb.n)}</h3>` : ''}<div class="lawtext dicttext">${body(tb.x)}</div></section>`).join('')}
+    <p class="muted small">${credit(d)}。這是幫助看懂的白話說明，考試用語以法條和教科書為準。</p></article>`;
+  $('[data-dl]', box).onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '辭典' }));
+  $$('[data-did]', box).forEach(b => b.onclick = async () => { const x = (await index()).items.find(y => y.id === +b.dataset.did); dispatchEvent(new CustomEvent('openlaw', { detail: '辭典 ' + (x?.t || b.textContent) })); });
+}
+async function mountList(box, q = '', field = '') {
+  box.innerHTML = '<p class="muted">載入小辭典…</p>';
+  const ix = await index(); if (!box.isConnected) return;
+  if (!ix) { box.innerHTML = '<div class="card"><p class="muted">小辭典目前載入不到（可能離線）。</p></div>'; return; }
+  const fields = ['民事法', '刑事法', '行政法', '家事法', '通用'];
+  const draw = () => {
+    const qq = $('#dq', box).value.trim(), f = $('#df', box).value;
+    const hit = ix.items.filter(x => (!qq || x.t.includes(qq)) && (!f || x.f.includes(f))).sort((a, b) => a.t.length - b.t.length || a.t.localeCompare(b.t, 'zh-Hant'));
+    $('#dl', box).innerHTML = hit.slice(0, 300).map(x => `<button type="button" class="dchip" data-t="${esc(x.t)}">${esc(x.t)}</button>`).join('') + (hit.length > 300 ? `<p class="muted small">還有 ${hit.length - 300} 個，輸入關鍵字縮小範圍。</p>` : hit.length ? '' : '<p class="muted">沒有符合的名詞。</p>');
+    $$('#dl [data-t]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: '辭典 ' + b.dataset.t })));
+  };
+  box.innerHTML = `<article class="card lawcard"><div class="crumb">法律小辭典</div>
+    <p class="muted small">${ix.count.toLocaleString()} 個法律名詞的白話解釋。題目和條文裡出現這些名詞時，會加上虛線底線，滑過或點一下就看得到。</p>
+    <div class="row"><input id="dq" type="search" placeholder="找名詞，例如：善意、時效、羈押" value="${esc(q)}" style="flex:1;min-width:10em"><select id="df" aria-label="領域"><option value="">全部領域</option>${fields.map(x => `<option${x === field ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
+    <div id="dl" class="dlist"></div>
+    <p class="muted small">資料來源：<a href="${SRC}" target="_blank" rel="noopener">法律百科・法律辭典</a>（CC BY-NC 3.0 台灣）。法律百科 2026 年 5 月起停止更新，之後修法的內容請以法條為準。</p></article>`;
+  $('#dq', box).oninput = draw; $('#df', box).onchange = draw; draw();
+}
+
+/* ---------- 題目、條文裡標出名詞 ---------- */
+const TARGETS = '.qt .pre, .lawtext:not(.dicttext), .passage .pre';
+let on = true;
+async function mark(root) {
+  if (!on || !(await index()) || !RX) return;
+  for (const el of root.querySelectorAll ? [...(root.matches?.(TARGETS) ? [root] : []), ...root.querySelectorAll(TARGETS)] : []) {
+    if (el.dataset.dmk) continue; el.dataset.dmk = '1';
+    const seen = new Set(); let n = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: t => t.parentElement.closest('a,button,.lawchip,.dterm,mark') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const tn of nodes) {
+      if (n >= 8) break;
+      const s = tn.nodeValue; RX.lastIndex = 0; let m, last = 0, frag = null;
+      while ((m = RX.exec(s)) && n < 8) {
+        if (seen.has(m[0])) continue; seen.add(m[0]); n++;
+        frag ??= document.createDocumentFragment();
+        frag.append(s.slice(last, m.index));
+        const sp = document.createElement('span'); sp.className = 'dterm'; sp.textContent = m[0]; sp.dataset.dt = m[0]; sp.tabIndex = 0; frag.append(sp);
+        last = m.index + m[0].length;
+      }
+      if (frag) { frag.append(s.slice(last)); tn.replaceWith(frag); }
+    }
+  }
+}
+// 浮出解釋
+let pop = null, popFor = null, hideT = null;
+async function show(sp) {
+  clearTimeout(hideT); if (popFor === sp && pop && !pop.hidden) return;
+  popFor = sp; const it = await find(sp.dataset.dt); if (!it || popFor !== sp) return;
+  pop ??= Object.assign(document.createElement('div'), { className: 'dpop', role: 'dialog' });
+  if (!pop.isConnected) document.body.append(pop);
+  pop.innerHTML = `<b>${esc(it.t)}</b> <span class="muted small">${esc(it.f.join('・'))}</span><div class="dpop-x muted small">載入中…</div>`;
+  pop.hidden = false; place(sp);
+  const d = await one(it.id); if (popFor !== sp) return;
+  const tx = d ? plain(d.tabs[0].x) : '';
+  pop.innerHTML = `<b>${esc(it.t)}</b> <span class="muted small">${esc(it.f.join('・'))}</span><div class="dpop-x">${esc(tx.length > 180 ? tx.slice(0, 180) + '…' : tx || '解釋載入不到')}</div>
+    <div class="row"><button type="button" class="btn small" data-more>看完整解釋</button><span class="muted small">法律百科・CC BY-NC</span></div>`;
+  $('[data-more]', pop).onclick = () => { hide(true); dispatchEvent(new CustomEvent('openlaw', { detail: '辭典 ' + it.t })); };
+  place(sp);
+}
+function place(sp) { const r = sp.getBoundingClientRect(), w = Math.min(360, innerWidth - 16); pop.style.width = w + 'px';
+  pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + scrollX + 'px';
+  const below = r.bottom + 8 + pop.offsetHeight < innerHeight; pop.style.top = (below ? r.bottom + 6 : r.top - pop.offsetHeight - 6) + scrollY + 'px'; }
+function hide(now) { clearTimeout(hideT); hideT = setTimeout(() => { if (pop) pop.hidden = true; popFor = null; }, now ? 0 : 250); }
+document.addEventListener('mouseover', e => { const sp = e.target.closest?.('.dterm'); if (sp) show(sp); else if (pop && !pop.hidden && !e.target.closest('.dpop')) hide(); });
+document.addEventListener('click', e => { const sp = e.target.closest?.('.dterm'); if (sp) { e.preventDefault(); e.stopPropagation(); show(sp); return; } if (pop && !pop.hidden && !e.target.closest('.dpop')) hide(true); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop && !pop.hidden) hide(true); if (e.key === 'Enter' && e.target.classList?.contains('dterm')) show(e.target); });
+(async () => {
+  on = (await db.getSetting('dictMark', true)) !== false;
+  const v = document.getElementById('view'); if (!v) return;
+  new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) if (nd.nodeType === 1) mark(nd); }).observe(v, { childList: true, subtree: true });
+  mark(v);
+})();
+async function setOn(x) { on = !!x; await db.setSetting('dictMark', on); if (!on) $$('.dterm').forEach(s => s.replaceWith(s.textContent)); else { $$('[data-dmk]').forEach(e => delete e.dataset.dmk); mark(document.getElementById('view')); } }
+__M["dict"] = { index, one, find, mountTerm, mountList, setOn, get on() { return on; } };
 })();
 /* ===== mock.js ===== */
 (() => {
@@ -5488,7 +5627,7 @@ let lastQ = '';
 async function mount(view, param) {
   view.innerHTML = `<header class="page-h"><h1>法條查詢</h1><span class="muted small" id="lStat"></span></header>
     <form class="searchbar" id="lf" autocomplete="off">
-      <input id="lq" placeholder="民184、刑訴159-1、民法第184條第2項、勞基、釋字603" aria-label="輸入法條或釋字">
+      <input id="lq" placeholder="民184、刑訴159-1、勞基、釋字603、辭典 比例原則" aria-label="輸入法條或釋字">
       <button class="btn primary" type="submit">查詢</button>
     </form>
     <div class="hints">${['民184', '刑訴159-1', '憲23', '行程102', '民法第一百八十四條第2項', '勞基', '釋字603'].map(x => `<button type="button" class="chip" data-q="${x}">${x}</button>`).join('')}</div>
@@ -5557,6 +5696,8 @@ async function run(raw) {
   const jm = raw.match(/^(?:司法院)?(?:大法官)?(?:釋字|解釋)\s*(?:第\s*)?([0-9０-９]+|[零〇○一二三四五六七八九十百]+)\s*號?(?:解釋)?$/);
   if (jm && __M['jyi']) { const n = __M['jyi'].find('釋字第' + jm[1] + '號')[0]; if (n) { out.scrollIntoView?.({ block: 'nearest' }); return __M['jyi'].mountPage(out, n); } }
   if (__M['jyi'] && /^(?:憲判字?|憲法法庭判決)$/.test(raw)) return __M['jyi'].mountXpList(out);
+  const dm = raw.match(/^(?:法律)?(?:小)?(?:辭典|詞典|名詞)(?:[\s：:]+(.+))?$/);
+  if (dm && __M['dict']) { out.scrollIntoView?.({ block: 'nearest' }); return dm[1] ? __M['dict'].mountTerm(out, dm[1].trim()) : __M['dict'].mountList(out); }
   if (__M['jyi'] && /^(?:司法院)?(?:大法官)?(?:釋字|解釋|大法官解釋|司法院解釋)$/.test(raw)) return __M['jyi'].mountJyiList(out);
   const xm = raw.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(/^(?:憲法法庭)?\s*(\d{3})\s*(?:年度?)?\s*憲判(?:字)?\s*(?:第)?\s*(\d+)\s*(?:號)?\s*(?:判決)?$/);
   if (xm && __M['jyi']) { out.scrollIntoView?.({ block: 'nearest' }); return __M['jyi'].mountXp(out, `${+xm[1]}-${+xm[2]}`); }
@@ -5566,7 +5707,7 @@ async function run(raw) {
     out.innerHTML = `<div class="card">「${esc(raw)}」符合多部法規，是哪一部？<ul class="sugg">${r.cands.map(c => `<li><button type="button" class="linkbtn" data-n="${esc(c.n)}">${esc(c.n)}</button></li>`).join('')}</ul></div>`;
     $$('[data-n]', out).forEach(b => b.onclick = () => run(b.dataset.n + (L.parseQuery(raw).art || ''))); return;
   }
-  if (r.err) { out.innerHTML = `<div class="card err">${esc(r.err)}</div>`; return; }
+  if (r.err) { if (__M['dict'] && await __M['dict'].find(raw)) return __M['dict'].mountTerm(out, raw); out.innerHTML = `<div class="card err">${esc(r.err)}</div>`; return; }
   if (r.lawOnly) return toc(r.law);
   art(r.law, r.idx, r.para, r.item);
 }
