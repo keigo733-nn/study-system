@@ -14,7 +14,7 @@ refs = 題目中出現的法條，例如 {"q":"行政程序法102", "law":"行�
 import json, re, subprocess, sys, unicodedata
 
 # 解析程式版本：改版後，先前解析失敗的試卷會自動重試
-PARSER_VERSION = 8          # 8：加上試題／答案檔交叉比對
+PARSER_VERSION = 9          # 8：加上試題／答案檔交叉比對；9：答案檔科目被截斷或黏著類科名稱時也能配對（只重試先前失敗的）
 REFS_VERSION = 2            # 法條辨識改版時加 1：已上架的試卷會用存好的文字重新辨識（不用重新下載）
 
 SUB_MARKS = {'\ue129': '①', '\ue12a': '②', '\ue12b': '③', '\ue12c': '④', '\ue12d': '⑤', '\ue12e': '⑥'}   # 子題、注意事項的圈號
@@ -497,7 +497,9 @@ def check_pair(paper, ans, expect_subject=None, expect_year=None):
         return None if ac in qc else f'答案檔的試題代號 {ac} 跟試題上的代號（{"、".join(sorted(qc)[:6])}）對不上，可能配錯答案'
     want, got = _norm_subject(expect_subject), _norm_subject(ans.get('subject'))
     if want and got:
-        return None if (want in got or (len(got) >= 4 and got in want)) else \
+        # 答案檔的科目常被截斷、或前面黏著類科名稱（例如「警察人員航海組 海巡法規概要(包括…」）：
+        # 只要官方科目名稱的前 8 個字完整出現在答案檔的科目裡，就當成同一科
+        return None if (want in got or (len(got) >= 4 and got in want) or (len(want) >= 8 and want[:8] in got)) else \
             f'答案檔的科目「{(ans.get("subject") or "").strip()[:30]}」跟這份試題不同，可能配錯答案'
     if ac or qc:                                   # 只有一邊有代號、又沒有科目名稱可比：無法確認，但也沒有矛盾
         return None

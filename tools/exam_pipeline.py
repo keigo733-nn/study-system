@@ -172,7 +172,7 @@ def artfreq_of(paper_ids, load):
     return freq
 
 
-FREQ_VERSION = 3          # 2：加上推定（inf）；3：加上大法官解釋（jyi）、憲法法庭判決（xp）。版本不同時會重新統計一次
+FREQ_VERSION = 4          # 2：加上推定（inf）；3：加上大法官解釋（jyi）、憲法法庭判決（xp）；4：同一年文字相同的題目只算一次。版本不同時會重新統計一次
 
 
 def jyi_freq_of(paper_ids, load):
@@ -216,10 +216,29 @@ LAWS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs'
 JYI_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'jyi')
 
 
+def dedupe_loader(load):
+    """同一年、文字完全相同的題目只算一次。例如地特三等各類科的「民法」申論不同、測驗題卻共用同一份，
+    官方給了兩個試卷，題目會被重複計算。保留第一次出現的那一份（試卷順序固定，所以每次結果一樣）。"""
+    first = {}
+    def key(kind, year, text):
+        t = re.sub(r'\W', '', text or '')
+        return (kind, year, t[:120]) if len(t) >= 15 else None
+    def wrapped(pid):
+        p = load(pid)
+        y = p.get('year')
+        def keep(kind, item, text):
+            k = key(kind, y, text)
+            return k is None or first.setdefault(k, (pid, item['no'])) == (pid, item['no'])
+        return {**p, 'mcq': [q for q in p.get('mcq', []) if keep('m', q, q.get('q', '') + ''.join(q.get('opts') or []))],
+                'essays': [e for e in p.get('essays', []) if keep('e', e, e.get('text', ''))]}
+    return wrapped
+
+
 def write_artfreq(out_dir, paper_ids):
-    def load(pid):
+    def raw(pid):
         with open(os.path.join(out_dir, 'p', pid + '.json'), encoding='utf-8') as f:
             return json.load(f)
+    load = dedupe_loader(raw)
     freq = artfreq_of(paper_ids, load)
     out = {'v': FREQ_VERSION, 'updated': time.strftime('%Y-%m-%d %H:%M'), 'ids': paper_ids, 'laws': freq}
     out['jyi'], out['xp'] = jyi_freq_of(paper_ids, load)
