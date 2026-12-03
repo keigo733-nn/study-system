@@ -796,6 +796,7 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .dterm{border-bottom:1px dashed currentColor;cursor:help;text-decoration:none}.dterm:hover,.dterm:focus{background:rgba(127,127,127,.14);outline:none}
 .dpop{position:absolute;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:.92rem;line-height:1.6}.dpop .row{margin-top:6px;gap:8px;align-items:center}.dpop-x{margin-top:4px}
 .dlist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dchip{border:1px solid var(--line);background:none;border-radius:99px;padding:3px 10px;cursor:pointer;font:inherit;color:inherit}.dchip:hover{border-color:currentColor}.dict-t{margin:.2em 0 .4em}.dicttext p{margin:.4em 0}.dlink{padding:0;border-bottom:1px dashed currentColor}
+.chip-how{border-style:dashed}.howto{margin:8px 0 12px}.howto h3{margin:0 0 6px;font-size:1rem}.howl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px}.howl li{display:flex;flex-direction:column;gap:1px}
 .sytip{background:var(--hl,rgba(127,127,127,.12));padding:6px 10px;border-radius:6px}.sycode{font-size:1.05em;letter-spacing:.06em;padding:1px 6px;border:1px solid var(--line);border-radius:4px}.err-t{color:#c0392b}
 .fbshot{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.fbshots{display:flex;gap:8px;width:100%}.fbsh{position:relative}.fbsh img{width:84px;height:84px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}.fbsh button{position:absolute;top:-6px;right:-6px;background:var(--bg,#fff);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;line-height:18px;text-align:center;padding:0}
 .jyi-list li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
@@ -2107,9 +2108,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.11 封測版・2026-12-03';
+window.LIUFA_VERSION = '0.11.1 封測版・2026-12-03';
 window.LIUFA_LOG = [
-  ['12/03', ['新增法律小辭典（1,895 個名詞，資料來自法律百科）：題目、條文裡的名詞加上虛線，滑過或點一下看白話解釋；法條頁輸入「辭典」看全部']],
+  ['12/03', ['法條頁多了「？還可以這樣搜」：法條、釋字、憲判字、辭典的搜尋方式一次看','新增法律小辭典（1,895 個名詞，資料來自法律百科）：題目、條文裡的名詞加上虛線，滑過或點一下看白話解釋；法條頁輸入「辭典」看全部']],
   ['12/02 深夜', ['試卷篩選會連動：選了考試（例如郵局），年度、類科、科目只列這個考試有的；可以一鍵改成「我的類組」']],
   ['12/02 晚上', ['手機、電腦同步：設定裡產生同步碼，另一台輸入同一組就會自動合併（不用註冊，資料加密）','備份檔還原可以選「合併」，不會再互相蓋掉']],
   ['12/02', ['法條頁輸入「釋字」看全部 813 號（可依考題數或號次排），輸入「憲判字」看全部憲判字','選考試類組：分成公務人員、專技、郵局三組；郵局的營運職、專業職可以直接選；近年沒有試卷的等級不再列出，重複的類科合併','新增憲法法庭判決（憲判字，111～115 年共 59 號）：主文、理由、考過幾題；法條頁搜尋「憲判字」看目錄，題目裡的憲判字可以點']],
@@ -5667,7 +5668,13 @@ async function mount(view, param) {
       <input id="lq" placeholder="民184、刑訴159-1、勞基、釋字603、辭典 比例原則" aria-label="輸入法條或釋字">
       <button class="btn primary" type="submit">查詢</button>
     </form>
-    <div class="hints">${['民184', '刑訴159-1', '憲23', '行程102', '民法第一百八十四條第2項', '勞基', '釋字603'].map(x => `<button type="button" class="chip" data-q="${x}">${x}</button>`).join('')}</div>
+    <div class="hints">${['民184', '刑訴159-1', '憲23', '行程102', '勞基', '釋字603', '113憲判8', '辭典 比例原則'].map(x => `<button type="button" class="chip" data-q="${x}">${x}</button>`).join('')}<button type="button" class="chip chip-how" id="lHow" aria-expanded="false">？還可以這樣搜</button></div>
+    <div class="card howto" id="lHowBox" hidden><h3>法條頁可以這樣搜</h3><ul class="howl">
+      ${[['民184、刑訴159-1、憲23', '法規簡稱＋條號，直接跳到那一條'], ['民法第一百八十四條第2項', '中文條號、項、款也可以'], ['勞基、行程', '只打法規名稱：看整部法規的目錄'],
+         ['釋字', '全部 813 號大法官解釋，可依考題數排序'], ['釋字603', '某一號解釋的解釋文、理由書、考過的題目'],
+         ['憲判字', '111 年起的憲法法庭判決目錄'], ['113憲判8', '某一號憲法法庭判決'],
+         ['辭典', '法律小辭典：1,895 個名詞的白話解釋'], ['辭典 比例原則', '某個名詞的解釋（直接打「比例原則」也可以）']]
+        .map(([q, d]) => `<li><button type="button" class="linkbtn strong" data-q="${q.split('、')[0]}">${q}</button><span class="muted small">${d}</span></li>`).join('')}</ul></div>
     <div id="lout"></div>
     <section class="card mt" id="amHot" hidden><h2>新修法 × 常考</h2><p class="muted small">近兩年修正過、而且考古題常考的條文。國考很愛考新修法，這些優先看。</p><ul class="amhot" id="amHotL"></ul></section>
     <section class="card mt" id="recent" hidden><h2>最近修正的法規</h2><p class="muted small">依全國法規資料庫的「最新異動日期」排序。國考常考新修法，讀過的法規有修正記得回頭看。</p><ul class="recent" id="recentL"></ul></section>
@@ -5675,7 +5682,9 @@ async function mount(view, param) {
       <div class="row">${PACKS.map(([t, k]) => `<button class="btn" type="button" data-pack="${k}">${t}</button>`).join('')}</div>
       <p class="muted small" id="packSt"></p></section>`;
   $('#lf').onsubmit = e => { e.preventDefault(); run($('#lq').value); };
-  $$('.hints .chip').forEach(c => c.onclick = () => run(c.dataset.q));
+  $$('.hints .chip[data-q]').forEach(c => c.onclick = () => run(c.dataset.q));
+  $('#lHow').onclick = () => { const bx = $('#lHowBox'), o = bx.hidden; bx.hidden = !o; $('#lHow').setAttribute('aria-expanded', String(o)); };
+  $$('#lHowBox [data-q]').forEach(b => b.onclick = () => { $('#lHowBox').hidden = true; $('#lHow').setAttribute('aria-expanded', 'false'); run(b.dataset.q); });
   $$('[data-pack]').forEach(b => b.onclick = async () => {
     await L.loadIndex(); const ps = b.dataset.pack.split(',').map(k => L.INDEX.alias[k]).filter(Boolean); let n = 0;
     for (const p of ps) { $('#packSt').textContent = `下載中 ${++n}/${ps.length}：${L.lawEntry(p).n}`; try { await L.loadLaw(p); } catch (e) {} }
