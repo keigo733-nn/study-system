@@ -13,7 +13,7 @@
 
 台電網站擋住時（例如 403），印出警告並正常結束，不會弄壞現有題庫。
 """
-import argparse, datetime, glob, hashlib, html, json, os, re, shutil, sys, tempfile, time
+import argparse, datetime, glob, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.request, urllib.parse
 
 HOST = 'https://www.taipower.com.tw'
@@ -22,16 +22,23 @@ UA = 'Mozilla/5.0 (compatible; baizhi-liufa-bot/1.0; +https://keigo733-nn.github
 LAW = re.compile(r'法')
 
 def get(url, binary=False, tries=3):
+    """先用系統的 curl（Mac 內建的 curl 會自動補齊台電網站缺的中繼憑證；一樣會檢查憑證），不行再用 Python"""
+    url = urllib.parse.quote(url, safe=':/?&=%#')     # 檔名有中文
+    err = None
     for i in range(tries):
+        if shutil.which('curl'):
+            r = subprocess.run(['curl', '-fsSL', '--max-time', '90', '-A', UA, '-H', 'Accept-Language: zh-TW,zh;q=0.9', url], capture_output=True)
+            if r.returncode == 0:
+                return r.stdout if binary else r.stdout.decode('utf-8', 'replace')
+            err = RuntimeError(f'curl 失敗（{r.returncode}）：{r.stderr.decode("utf-8", "replace").strip()[:200]}')
         try:
-            url = urllib.parse.quote(url, safe=':/?&=%#')     # 檔名有中文
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'zh-TW,zh;q=0.9'})
             with urllib.request.urlopen(req, timeout=60) as r:
                 b = r.read()
                 return b if binary else b.decode('utf-8', 'replace')
         except Exception as e:
             err = e
-            time.sleep(3 * (i + 1))
+        time.sleep(3 * (i + 1))
     raise err
 
 def year_filters(page_html, base):
