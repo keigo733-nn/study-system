@@ -1,0 +1,45 @@
+name: 更新國營題庫（台電公告，用自己的 Mac 抓）
+
+# 台電網站會擋國外機房的連線，所以這個排程交給你自己的 Mac 跑（GitHub 的 self-hosted runner）。
+# Mac 沒開機或在睡覺時，工作會排隊等著，Mac 醒來連上網路後就會自動接著跑（最多等 24 小時）。
+
+on:
+  schedule:
+    - cron: '23 6 * * 3'         # 每週三下午 2:23（台灣時間），這時間 Mac 比較可能開著
+  workflow_dispatch:             # 也可以在 Actions 頁面手動按 Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exam-bank               # 跟考選部題庫排程排隊，不會同時推送
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安裝工具（已經裝過就會跳過）
+        run: |
+          python3 -m pip install --user -q pdfplumber scikit-learn 2>/dev/null \
+            || python3 -m pip install --user -q --break-system-packages pdfplumber scikit-learn \
+            || echo "::warning::套件安裝失敗，沿用已安裝的版本"
+
+      - name: 抓台電試題並轉成題庫（沒有新試題幾秒就結束；連不上台電只會警告，不會弄壞題庫）
+        run: python3 -u tools/fetch_moea.py --out docs/exams/moea --laws laws/index.json --min-year 108
+
+      - name: 存回專案（GitHub Pages 會自動更新網站）
+        run: |
+          git config user.name "exam-bot"
+          git config user.email "exam-bot@users.noreply.github.com"
+          git add -A docs/exams/moea
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -q -m "國營題庫更新 $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            echo "推送衝突，重試 $i"; sleep 20
+          done
+          echo "::error::推送失敗 5 次，下次排程會重做"; exit 1
