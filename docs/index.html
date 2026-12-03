@@ -2486,9 +2486,97 @@ const isEng = q => { const t = q.q + q.opts.join(''); return (t.match(/[A-Za-z]/
 const RE_CON = /憲法|釋字|大法官|憲判字|增修條文|總統|立法院|立法委員|監察院|考試院|司法院|行政院|國民大會|基本權|基本國策|地方自治|公民投票|政黨|罷免|國家機關|權力分立|覆議|彈劾|不信任案/;
 const RE_OTH = /民法|刑法|勞動基準|勞基法|公司法|行政程序|消費者|著作權|個人資料|性別|家庭暴力|遺囑|繼承|契約|債權|物權|法律解釋|解釋方法|法源|習慣|公法|私法|法規|中央法規標準|商標|專利|動產|不動產|勞工|法人|時效|強制執行|法制史|統治時期|原住民|兩岸|大陸地區/;
 const PCACHE = new Map();
+/* ---------- 綜合法學這類「一份卷子好幾部法」：依科目名稱列的法，切成連續的段落 ---------- */
+const LAWKW = {
+  '憲法': /憲法|釋字|大法官|憲判字|增修條文|總統|立法院|立法委員|監察院|考試院|司法院|基本權|基本國策|公民投票|政黨|罷免|彈劾/g,
+  '行政法': /行政程序|行政處分|訴願|行政訴訟|國家賠償|行政罰|行政執行|公務員|行政契約|行政命令|法規命令|行政規則|行政機關|地方制度|政府資訊公開|損失補償|行政法院|行政指導|陳情|聽證|公法人/g,
+  '國際公法': /國際法|聯合國|條約|公約|國家承認|政府承認|外交|領域|領海|海洋法|國際法院|國際組織|國際人權|戰爭|武力|自衛|引渡|豁免|安理會|國際刑事/g,
+  '國際私法': /涉外|準據法|國際私法|反致|定性|住所地法|本國法|行為地法|外國法|國籍法/g,
+  '刑法': /刑法|罪|刑罰|故意|過失|未遂|共犯|正犯|教唆|幫助犯|緩刑|沒收|假釋|累犯|竊盜|詐欺|殺人|傷害|偽造|阻卻違法|責任能力|數罪併罰/g,
+  '刑事訴訟法': /刑事訴訟|偵查|羈押|搜索|扣押|自白|證人|鑑定|審判|上訴|被告|辯護|自訴|再審|非常上訴|起訴|緩起訴|簡易判決|通訊監察|交互詰問|證據能力|限制出境/g,
+  '法律倫理': /倫理|律師法|法官法|律師公會|懲戒|職務監督|職務評定|利益衝突|保密義務|法官獨立|真實義務|受任/g,
+  '民法': /民法|契約|買賣|租賃|侵權|物權|抵押|質權|地上權|繼承|遺囑|遺產|婚姻|離婚|夫妻|監護|收養|債務|債權|時效|所有權|占有|不當得利|無因管理|代理|保證|贈與|承攬/g,
+  '民事訴訟法': /民事訴訟|判決|上訴|抗告|當事人|管轄|和解|調解|假扣押|假處分|再審|訴訟標的|既判力|反訴|訴之變更|第三人撤銷|支付命令|督促程序|小額|簡易程序|爭點|起訴|原告|被告|受訴法院/g,
+  '公司法': /公司|股東|董事|股份|監察人|股票|章程|發起人|重整/g,
+  '保險法': /保險|要保人|被保險人|受益人|保險金|保險費|複保險/g,
+  '票據法': /票據|匯票|本票|支票|背書|付款人|發票人|承兌|執票人|追索/g,
+  '證券交易法': /證券|公開發行|內線|有價證券|證交|公開收購|短線交易/g,
+  '強制執行法': /強制執行|執行法院|查封|拍賣|執行名義|債務人異議|第三人異議|參與分配|拘提|管收/g,
+  '海商法': /海商|船舶|運送人|載貨證券|船長|海難|共同海損/g,
+  '英文': null,
+};
+// 律師、司法官第一試（75 題版本）每年配分固定：直接照官方分段（逐年核對過交界的題目）
+const KNOWN_SPLIT = {
+  '憲法|行政法|國際公法|國際私法': [75, [1, 21, 56, 66]],
+  '刑法|刑事訴訟法|法律倫理': [75, [1, 36, 61]],
+  '民法|民事訴訟法': [80, [1, 51]],
+  '公司法|保險法|票據法|證券交易法|強制執行法|英文': [70, [1, 16, 26, 36, 46, 56]],
+  '公司法|保險法|票據法|海商法|證券交易法|英文': [70, [1, 16, 26, 36, 46, 56]],
+};
+function lawListOf(sub) {
+  const m = sub.match(/[（(]([^（）()]+)[）)]$/);
+  const body = m && m[1].includes('、') ? m[1] : sub.split(/[）)]/).pop();
+  if (!body.includes('、')) return null;
+  const out = [];
+  for (const raw of body.split(/[、，,]/).map(x => x.trim()).filter(Boolean)) {
+    const it = raw === '法學英文' ? '英文' : raw;
+    const k = Object.keys(LAWKW).find(k => k === it || (it.includes(k) && it.length <= k.length + 2));
+    if (!k) return null;
+    out.push(k);
+  }
+  return out.length >= 2 ? out : null;
+}
+function splitByLaw(qs, parts) {
+  const nos = qs.map(q => q.no), known = KNOWN_SPLIT[parts.join('|')];
+  if (known && qs.length === known[0] && nos.every((n, i) => n === i + 1))
+    return qs.map(q => known[1].filter(st => q.no >= st).length - 1);
+  const ei = parts.indexOf('英文');
+  const S = qs.map(q => {
+    const s = parts.map(() => 0);
+    if (ei >= 0) { if (isEng(q)) { s.fill(-5); s[ei] = 10; return s; } s[ei] = -5; }
+    for (const r of q.refs || []) {
+      const name = (r.law || '').replace(/^中華民國/, '');
+      let j = parts.findIndex(p => p !== '英文' && name.startsWith(p));
+      if (j < 0) j = parts.findIndex(p => p !== '英文' && LAWKW[p] && name.match(LAWKW[p]));
+      if (j >= 0) s[j] += 3;
+    }
+    const t = q.q + ' ' + q.opts.join(' ');
+    parts.forEach((p, j) => { if (LAWKW[p]) s[j] += 0.5 * Math.min(4, (t.match(LAWKW[p]) || []).length); });
+    return s;
+  });
+  const n = qs.length, k = parts.length;
+  const run = ok => {           // 動態規劃：段落依科目名稱的順序、連續排列
+    const NEG = -1e18, dp = Array.from({ length: n }, () => Array(k).fill(NEG)), bk = Array.from({ length: n }, () => Array(k).fill(0));
+    dp[0][0] = S[0][0];
+    for (let i = 1; i < n; i++) for (let j = 0; j < k; j++) {
+      let c = dp[i - 1][j], bj = j;
+      if (j > 0 && ok(nos[i]) && dp[i - 1][j - 1] > c) { c = dp[i - 1][j - 1]; bj = j - 1; }
+      if (c > NEG / 2) { dp[i][j] = c + S[i][j]; bk[i][j] = bj; }
+    }
+    let j = dp[n - 1][k - 1] > NEG / 2 ? k - 1 : dp[n - 1].indexOf(Math.max(...dp[n - 1]));
+    const val = dp[n - 1][j], lab = Array(n);
+    for (let i = n - 1; i >= 0; i--) { lab[i] = j; j = bk[i][j]; }
+    return [val, lab];
+  };
+  const [vg, lg] = run(no => (no - 1) % 5 === 0), [vf, lf] = run(() => true);   // 配分慣例是 5 題一段
+  return vg >= vf - 6 ? lg : lf;
+}
 function partsOf(p) {
   if (PCACHE.has(p.id)) return PCACHE.get(p.id);
   const sub = (p.subject || '').replace(/\s/g, ''); let res = null;
+  const laws = p.mcq.length >= 10 ? lawListOf(sub) : null;
+  if (laws) {
+    // 舊制（103～106 年）最後是複選題，又從第一部法排一輪：單選、複選各自分段
+    const lab = new Map();
+    for (const grp of [p.mcq.filter(q => !q.multi), p.mcq.filter(q => q.multi)]) {
+      if (!grp.length) continue;
+      const l = grp.length >= laws.length ? splitByLaw(grp, laws) : grp.map(() => 0);
+      grp.forEach((q, i) => lab.set(q, l[i]));
+    }
+    const parts = laws.map((n, j) => [n, p.mcq.filter(q => lab.get(q) === j)]).filter(x => x[1].length);
+    if (parts.length > 1) res = { parts, of: Object.fromEntries(parts.flatMap(([n, qs]) => qs.map(q => [q.no, n]))), eng: laws.includes('英文') };
+    PCACHE.set(p.id, res); return res;
+  }
   if (p.mcq.length && /英文|法學緒論/.test(sub) && /法|憲|公民/.test(sub) && !/以英文命題/.test(sub)) {
     const eng = /英文/.test(sub) ? p.mcq.filter(isEng) : [], rest = p.mcq.filter(q => !eng.includes(q)), g = [];
     const second = /法學緒論/.test(sub) ? (/兩岸/.test(sub) ? '法緒＋兩岸' : '法緒') : /原住民族行政及法規/.test(sub) ? '原民法規' : null;
@@ -2504,7 +2592,11 @@ function partsOf(p) {
   }
   PCACHE.set(p.id, res); return res;
 }
-const range = qs => { const n = qs.map(q => q.no); return Math.min(...n) === Math.max(...n) ? `${n[0]}` : `${Math.min(...n)}–${Math.max(...n)}`; };
+const range = qs => {          // 題號可能分成好幾段（例如單選 1–15、複選 61–65）
+  const n = [...new Set(qs.map(q => q.no))].sort((a, b) => a - b), seg = [];
+  for (const x of n) { const last = seg[seg.length - 1]; if (last && x === last[1] + 1) last[1] = x; else seg.push([x, x]); }
+  return seg.map(([a, b]) => a === b ? `${a}` : `${a}–${b}`).join('、');
+};
 let mixPart = (() => { try { return localStorage.getItem('mixPart') || 'law'; } catch (e) { return 'law'; } })();
 const visibleQs = (p, P) => !P ? p.mcq : mixPart === 'all' ? p.mcq : mixPart === 'law' ? (P.eng ? p.mcq.filter(q => P.of[q.no] !== '英文') : p.mcq) : P.parts.some(x => x[0] === mixPart) ? p.mcq.filter(q => P.of[q.no] === mixPart) : p.mcq;
 
