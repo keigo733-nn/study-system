@@ -177,6 +177,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.72re
 .refrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:.82rem;color:var(--sub)}
 details.inl{display:inline}details.inl>summary{display:inline;cursor:pointer;color:var(--accent,#3b5b92)}details.inl[open]{display:block}
 details.essays>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;list-style:none}details.essays>summary::-webkit-details-marker{display:none}details.essays>summary h2::before{content:'▸ ';}details.essays[open]>summary h2::before{content:'▾ '}
+#lout{scroll-margin-top:72px}
 .mixbar{margin-top:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
 .mixchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mixchips .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.88em;color:inherit}
 .mixchips .chip.on{background:var(--accent,#3b5b92);border-color:var(--accent,#3b5b92);color:#fff}.mixchips .chip:disabled{opacity:.5;cursor:default}
@@ -5793,7 +5794,15 @@ async function amHot() {
 }
 const badge = law => ({ cache: '<span class="badge ok">已存本機</span>', updated: '<span class="badge">已更新為最新版</span>', stale: '<span class="badge gray">離線：本機舊版</span>' }[law._from] || '');
 
-async function run(raw) {
+/* 從頁面下方的清單（新修法×常考、最近修正、最常考的條文…）點條文時，結果是顯示在上面：
+   結果的開頭不在畫面裡，就捲上去，不然會以為沒反應 */
+function reveal() {
+  const o = $('#lout'); if (!o) return;
+  const top = o.getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight * 0.5) o.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+async function run(raw) { await runQuery(raw); reveal(); }
+async function runQuery(raw) {
   raw = (raw || '').trim(); if (!raw) return;
   lastQ = raw; $('#lq').value = raw;
   const out = $('#lout');
@@ -5844,14 +5853,15 @@ function art(law, idx, para, item) {
   bindCloze($('#lout'));
   $('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(`${law.n}${L.artLabel(a.no).replace(/\s/g, '')}\n${a.lines.join('\n')}`); toast('已複製'); } catch (e) { toast('無法複製'); } };
 }
-async function toc(law) {
+async function toc(law) { await tocView(law); reveal(); }
+async function tocView(law) {
   const has = law.ch.length;
   heat = await FQ.lawCounts(law.n).catch(() => ({}));
   $('#lout').innerHTML = `<article class="card"><div class="art-head"><span class="law">${esc(law.n)}</span>${law.x ? '<span class="badge gray">已廢止</span>' : ''}${badge(law)}</div>
     <div class="meta" style="border:0;margin:0 0 8px;padding:0">最新異動日期：${L.fmtD(law.d)}｜共 ${law.arts.length} 條｜直接輸入條號即可查詢</div>
     <div class="seg tocmode" role="group" aria-label="顯示"><button type="button" class="segb${tocMode === 'heat' ? ' on' : ''}" data-tm="heat">考試熱度</button><button type="button" class="segb${tocMode === 'gap' ? ' on' : ''}" data-tm="gap">我的缺漏</button></div>
     ${tocMode === 'gap' ? await gapView(law) : hotList(law) + (has ? heatToc(law) : list(law, law.arts.map((a, i) => i)))}</article>`;
-  $$('[data-tm]').forEach(b => b.onclick = () => { tocMode = b.dataset.tm; toc(law); });
+  $$('[data-tm]').forEach(b => b.onclick = () => { tocMode = b.dataset.tm; tocView(law); });
   $$('[data-ch]').forEach(b => b.onclick = () => chapter(law, +b.dataset.ch));
   bindList(law);
 }
@@ -5946,7 +5956,8 @@ function bindCloze(root) {
   root.addEventListener('click', e => { const b = e.target.closest('.cz'); if (b) { b.textContent = b.dataset.a; b.classList.add('shown'); } });
 }
 function bindList(law) { $$('[data-i]').forEach(b => b.onclick = () => art(law, +b.dataset.i)); }
-async function chapter(law, ci) {
+async function chapter(law, ci) { await chapterView(law, ci); reveal(); }
+async function chapterView(law, ci) {
   heat = await FQ.lawCounts(law.n).catch(() => ({}));
   const lv = law.ch[ci].lv; let end = law.ch.length;
   for (let j = ci + 1; j < law.ch.length; j++) if (law.ch[j].lv <= lv) { end = j; break; }
