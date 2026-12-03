@@ -1642,6 +1642,11 @@ async function mount(view) {
     <h2>資料來源</h2>
     <p class="muted">法條：全國法規資料庫（https://law.moj.gov.tw/），依政府資料開放授權條款-第1版利用。考古題：考選部考畢試題；郵局題庫為中華郵政職階人員甄試試題（台灣金融研訓院公告）；國營題庫為經濟部所屬事業機構新進職員、台電新進僱用人員甄試試題（台灣電力公司公告，只收法律、管理、共同科目）；每一題都附官方 PDF 連結。如有權利疑義，請透過「回報與建議」告知，將立即移除。內容僅供學習參考，以官方公布為準。</p>
   </section>
+  <section class="card series-c">
+    <h2>白紙系列</h2>
+    <p>白紙六法和 <a href="https://baizhi-shufang.netlify.app/" target="_blank" rel="noopener">白紙書房</a>（讀書計時、線上自習室）、白紙手邊（上班族的離線工作桌）是同一系列。<a href="https://keigo733-nn.github.io/" target="_blank" rel="noopener">看看白紙系列 →</a></p>
+    <p class="muted small">by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a>・若覺得以上的內容，真的有幫助到您、很實用，歡迎「<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>」我的頻道，或使用「超級感謝」支持，謝謝</p>
+  </section>
   <section class="card verc">
     <h2>版本</h2>
     <p><b>白紙六法 ${esc(window.LIUFA_VERSION || '')}</b></p>
@@ -2074,6 +2079,7 @@ function rptLeft() {
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
 window.LIUFA_VERSION = '0.12.0 封測版・2026-12-03';
 window.LIUFA_LOG = [
+  ['12/03 深夜', ['設定頁最下方多了「白紙系列」：可以連到白紙書房、白紙手邊和系列首頁']],
   ['12/03 晚上', ['新增國營題庫：經濟部所屬事業機構（台電、中油、台糖、台水）新進職員甄試 110～115 年、台電新進僱用人員甄試 108～115 年，62 份試卷、1,820 題選擇、150 題申論','選考試類組多了「經濟部所屬事業」：國營聯招職員可以選法務、政風、地政、人資、財會、企管等類別；工程類科目算式多，暫不收錄']],
   ['12/03', ['法條頁多了「？還可以這樣搜」：法條、釋字、憲判字、辭典的搜尋方式一次看','新增法律小辭典（1,895 個名詞，資料來自法律百科）：題目、條文裡的名詞加上虛線，滑過或點一下看白話解釋；法條頁輸入「辭典」看全部']],
   ['12/02 深夜', ['試卷篩選會連動：選了考試（例如郵局），年度、類科、科目只列這個考試有的；可以一鍵改成「我的類組」']],
