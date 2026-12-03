@@ -1,4 +1,5 @@
 name: 更新郵局題庫
+# 研訓院網站會擋國外機房的連線，所以交給自己的 Mac 跑（self-hosted runner）。Mac 睡著時工作會排隊，醒來就接著跑。
 # 每週一早上（台灣時間 9:17）去台灣金融研訓院抓中華郵政職階人員甄試的考古題；有新試題才更新 docs/exams/post
 on:
   schedule:
@@ -10,14 +11,15 @@ permissions:
   contents: write
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install pdfplumber==0.11.4
+      - name: 安裝工具（已經裝過就會跳過）
+        run: |
+          python3 -m pip install --user -q pdfplumber==0.11.4 2>/dev/null \
+            || python3 -m pip install --user -q --break-system-packages pdfplumber==0.11.4 \
+            || echo "::warning::套件安裝失敗，沿用已安裝的版本"
       - name: 下載研訓院公告的試題 PDF
         run: python3 tools/post/fetch_post.py /tmp/post_pdf
       - name: 轉成題庫（只新增、不覆蓋）
@@ -30,4 +32,8 @@ jobs:
           git add docs/exams/post tools/post/known_urls.txt
           if git diff --cached --quiet -- docs/exams/post/p tools/post/known_urls.txt; then echo "沒有新試題"; exit 0; fi
           git commit -m "郵局題庫自動更新"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            echo "推送衝突，重試 $i"; sleep 20
+          done
+          echo "::error::推送失敗 5 次，下次排程會重做"; exit 1
