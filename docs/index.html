@@ -1639,7 +1639,7 @@ async function mount(view) {
   </section>
   <section class="card">
     <h2>資料來源</h2>
-    <p class="muted">法條：全國法規資料庫（https://law.moj.gov.tw/），依政府資料開放授權條款-第1版利用。考古題：考選部考畢試題；郵局題庫為中華郵政職階人員甄試試題（台灣金融研訓院公告），每一題都附官方 PDF 連結。如有權利疑義，請透過「回報與建議」告知，將立即移除。內容僅供學習參考，以官方公布為準。</p>
+    <p class="muted">法條：全國法規資料庫（https://law.moj.gov.tw/），依政府資料開放授權條款-第1版利用。考古題：考選部考畢試題；郵局題庫為中華郵政職階人員甄試試題（台灣金融研訓院公告）；國營題庫為經濟部所屬事業機構新進職員、台電新進僱用人員甄試試題（台灣電力公司公告，只收法律、管理、共同科目）；每一題都附官方 PDF 連結。如有權利疑義，請透過「回報與建議」告知，將立即移除。內容僅供學習參考，以官方公布為準。</p>
   </section>
   <section class="card verc">
     <h2>版本</h2>
@@ -2071,8 +2071,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.11.1 封測版・2026-12-03';
+window.LIUFA_VERSION = '0.12.0 封測版・2026-12-03';
 window.LIUFA_LOG = [
+  ['12/03 晚上', ['新增國營題庫：經濟部所屬事業機構（台電、中油、台糖、台水）新進職員甄試 110～115 年、台電新進僱用人員甄試 108～115 年，62 份試卷、1,820 題選擇、150 題申論','選考試類組多了「經濟部所屬事業」：國營聯招職員可以選法務、政風、地政、人資、財會、企管等類別；工程類科目算式多，暫不收錄']],
   ['12/03', ['法條頁多了「？還可以這樣搜」：法條、釋字、憲判字、辭典的搜尋方式一次看','新增法律小辭典（1,895 個名詞，資料來自法律百科）：題目、條文裡的名詞加上虛線，滑過或點一下看白話解釋；法條頁輸入「辭典」看全部']],
   ['12/02 深夜', ['試卷篩選會連動：選了考試（例如郵局），年度、類科、科目只列這個考試有的；可以一鍵改成「我的類組」']],
   ['12/02 晚上', ['手機、電腦同步：設定裡產生同步碼，另一台輸入同一組就會自動合併（不用註冊，資料加密）','備份檔還原可以選「合併」，不會再互相蓋掉']],
@@ -2174,7 +2175,7 @@ async function loadIndex(force) {
       const r = await tfetch(base + 'index.json', { cache: force ? 'reload' : 'no-cache' });
       if (!r.ok) throw new Error(r.status);
       IDX = await r.json(); IDX._src = 'online';
-      try { const rp = await tfetch(base + 'post/index.json', { cache: force ? 'reload' : 'no-cache' }); if (rp.ok) mergeIndex(IDX, await rp.json()); } catch (e) {}
+      for (const b of EXTRA_BANKS) try { const rp = await tfetch(base + b.dir + '/index.json', { cache: force ? 'reload' : 'no-cache' }); if (rp.ok) mergeIndex(IDX, await rp.json(), b.dir); } catch (e) {}
       db.setSetting('bankIndex', IDX);
       return IDX;
     } catch (e) { /* 離線或網址錯：用快取 */ }
@@ -2187,15 +2188,16 @@ async function loadIndex(force) {
 }
 /* 國營事業題庫（例如郵局）放在題庫網站的 post/ 資料夾：考選部的自動更新不會動到它，要下架時整個資料夾刪掉即可。
    讀取時把它的考試、類科、等級、試卷併進主索引；試卷 id 含「POST」的到 post/p/ 去拿 */
-const isPost = id => /POST/.test(id || '');
-function mergeIndex(I, P) {
-  if (!P?.papers?.length || I._post) return I;
+const EXTRA_BANKS = [{ dir: 'post', rx: /POST/ }, { dir: 'moea', rx: /MOEA/ }];   // 郵局、經濟部所屬事業（台電、中油、台糖、台水）
+const bankDir = id => (EXTRA_BANKS.find(b => b.rx.test(id || ''))?.dir || '');
+function mergeIndex(I, P, key = 'post') {
+  if (!P?.papers?.length || I._extra?.[key]) return I;
   const mapTo = (arr, names) => names.map(n => { let k = arr.indexOf(n); if (k < 0) { arr.push(n); k = arr.length - 1; } return k; });
   const e0 = I.exams.length; I.exams.push(...P.exams);
   I.classes = I.classes || []; I.levels = I.levels || [];
   const cm = mapTo(I.classes, P.classes || []), lm = mapTo(I.levels, P.levels || []);
   for (const r of P.papers) I.papers.push([r[0], r[1] + e0, r[2], r[3], r[4], r[5], (r[6] || []).map(i => cm[i]), (r[7] || []).map(i => lm[i])]);
-  I._post = { n: P.papers.length, source: P.source || '' };
+  (I._extra ??= {})[key] = { n: P.papers.length, source: P.source || '' };
   return I;
 }
 const OFFICIAL = {};                          // 試卷 id → {q: 試題 PDF, a: 答案 PDF}
@@ -2203,7 +2205,7 @@ function remember(p) { if (p?.id) OFFICIAL[p.id] = { q: p.source || '', a: p.ans
 /** 答題後顯示：對照考選部官方的試題、答案 PDF */
 function officialLinks(pid) {
   const o = OFFICIAL[pid]; if (!o || !(o.q || o.a)) return '';
-  return `<div class="official">對照官方：${o.q ? `<a href="${esc(o.q)}" target="_blank" rel="noopener">試題 PDF ↗</a>` : ''}${o.a ? `<a href="${esc(o.a)}" target="_blank" rel="noopener">答案 PDF ↗</a>` : ''}<span class="muted">題目和答案由程式從${o.org ? esc(o.org) + '的' : '考選部 '}PDF 自動讀取，有疑問以官方為準</span>${WEB3FORMS_KEY ? `<button type="button" class="linkbtn rpt-open" data-pid="${esc(pid)}">這題有問題？回報</button>` : ''}</div>`;
+  return `<div class="official">對照官方：${o.q ? `<a href="${esc(o.q)}" target="_blank" rel="noopener">${/\.pdf|Download/i.test(o.q) ? '試題 PDF' : '公告頁（試題、解答 PDF）'} ↗</a>` : ''}${o.a ? `<a href="${esc(o.a)}" target="_blank" rel="noopener">答案 PDF ↗</a>` : ''}<span class="muted">題目和答案由程式從${o.org ? esc(o.org) + '的' : '考選部 '}PDF 自動讀取，有疑問以官方為準</span>${WEB3FORMS_KEY ? `<button type="button" class="linkbtn rpt-open" data-pid="${esc(pid)}">這題有問題？回報</button>` : ''}</div>`;
 }
 async function loadPaper(id) { return remember(await loadPaper0(id)); }
 document.addEventListener('click', async e => {
@@ -2240,7 +2242,7 @@ async function loadPaper0(id) {
   const base = await bankUrl();
   if (base) {
     try {
-      const r = await tfetch(base + (isPost(id) ? 'post/p/' : 'p/') + id + '.json');
+      const r = await tfetch(base + (bankDir(id) ? bankDir(id) + '/p/' : 'p/') + id + '.json');
       if (r.status === 404 && IDX && IDX._src === 'online' && !IDX.papers.some(x => x[0] === id)) {
         await db.setSetting('paper:' + id, null);           // 題庫已下架這份（例如答案配錯），舊的存檔也不要用
         throw Object.assign(new Error('這份試卷已從題庫下架（檢查時發現題目或答案有問題）'), { gone: true });
@@ -2254,7 +2256,8 @@ async function loadPaper0(id) {
   throw new Error('這份試卷還沒存到這台裝置，請連上網路再開');
 }
 // 等級：新版索引每份試卷自己記（高普考、地特三四五等共用一場考試）；舊版只能用整場考試的
-const LV_ORDER = ['初等考試', '五等考試', '佐級考試', '普通考試', '四等考試', '員級考試', '高考三級', '三等考試', '高員三級', '高考二級', '二等考試', '高考一級', '一等考試', '專技普考', '相當普考', '專技高考', '相當高考', '郵局營運職', '郵局專業職(二)內勤', '郵局專業職(二)外勤', '郵局專業職(一)'];
+const LV_ORDER = ['初等考試', '五等考試', '佐級考試', '普通考試', '四等考試', '員級考試', '高考三級', '三等考試', '高員三級', '高考二級', '二等考試', '高考一級', '一等考試', '專技普考', '相當普考', '專技高考', '相當高考', '郵局營運職', '郵局專業職(二)內勤', '郵局專業職(二)外勤', '郵局專業職(一)', '台電僱用人員', '國營聯招職員'];
+const MOEA_G = '經濟部所屬事業（台電、中油、台糖、台水）';
 const lvRank = l => { const i = LV_ORDER.indexOf(l); return i < 0 ? 99 : i; };
 const paperLevels = r => r[7] && IDX.levels ? r[7].map(i => IDX.levels[i]) : [IDX.exams[r[1]][3]];
 const row = r => { const lv = paperLevels(r); return { id: r[0], exam: IDX.exams[r[1]], subject: r[2], nm: r[3], ne: r[4], fixed: !!r[5], classes: r[6].map(i => IDX.classes[i]), levels: lv, lvText: [...lv].sort((a, b) => lvRank(a) - lvRank(b)).join('、') }; };
@@ -2293,7 +2296,7 @@ async function mount(v, param) {
 }
 function status() {
   const src = { online: '已連線', cache: '離線：使用上次存的題庫', embedded: '目前連不上題庫網站，只能做內建的幾份範例試卷；連上網路後會自動換成完整題庫' }[IDX._src];
-  $('#exSt').innerHTML = `題庫共 ${IDX.papers.length.toLocaleString()} 份試卷・更新於 ${esc(IDX.updated)}・${src}・資料來源：考選部考畢試題${IDX._post ? `、${esc(IDX._post.source || '中華郵政職階人員甄試')}` : ''}`;
+  $('#exSt').innerHTML = `題庫共 ${IDX.papers.length.toLocaleString()} 份試卷・更新於 ${esc(IDX.updated)}・${src}・資料來源：考選部考畢試題${Object.values(IDX._extra || {}).map(x => '、' + esc(x.source)).join('')}`;
 }
 async function draw() {
   // 每日一練、模擬考、錯題本記在網址上，重新整理或下次打開還是同一頁
@@ -2331,7 +2334,7 @@ function classList(level) {
 function classSubjects(level, cls, fam) {
   const ps = IDX.papers.map(row).filter(p => inClass(p, level, cls, fam));
   if (!ps.length) return { year: 0, subjects: [] };
-  const year = Math.max(...ps.map(p => p.exam[1])), all = /^郵局/.test(level || '');   // 郵局每年收到的試卷不齊，歷年科目合併
+  const year = Math.max(...ps.map(p => p.exam[1])), all = /^(郵局|台電|國營)/.test(level || '');   // 郵局、國營每年收到的試卷不齊，歷年科目合併
   const out = []; for (const p of ps.sort((a, b) => b.exam[1] - a.exam[1])) if (all || p.exam[1] === year) { const t = normSubj(p.subject); if (t && !out.includes(t)) out.push(t); }
   const first = t => /^國文/.test(t) ? 0 : /^(法學|公民|憲法)/.test(t) ? 1 : 2;
   return { year, subjects: out.sort((a, b) => first(a) - first(b)) };
@@ -2340,10 +2343,10 @@ function classSubjects(level, cls, fam) {
 async function classPicker(box, s, onPick) {
   if (!box) return; if (!IDX) await loadIndex();
   const levels = (IDX.levels ? [...IDX.levels] : [...new Set(IDX.exams.map(e => e[3]))]).filter(l => lvRank(l) < 99 && classList(l).length).sort((a, b) => lvRank(a) - lvRank(b));   // 近年沒有試卷的等級不列
-  const grp = l => /^郵局/.test(l) ? '中華郵政（郵局）' : /^(專技|相當)/.test(l) ? '專門職業及技術人員' : '公務人員';
+  const grp = l => /^郵局/.test(l) ? '中華郵政（郵局）' : /^(台電|國營)/.test(l) ? MOEA_G : /^(專技|相當)/.test(l) ? '專門職業及技術人員' : '公務人員';
   const opt = l => `<option value="${esc(l)}"${l === s.examLevel ? ' selected' : ''}>${esc(l.replace(/^郵局/, ''))}</option>`;
-  const lvOpts = ['公務人員', '專門職業及技術人員', '中華郵政（郵局）'].map(g => { const ls = levels.filter(l => grp(l) === g); return ls.length ? `<optgroup label="${g}">${ls.map(opt).join('')}</optgroup>` : ''; }).join('')
-    + '<optgroup label="國營事業（台電、中油、台水、中華電信等）"><option disabled>題庫還沒收錄，可以自己填考科</option></optgroup>';
+  const lvOpts = ['公務人員', '專門職業及技術人員', '中華郵政（郵局）', MOEA_G].map(g => { const ls = levels.filter(l => grp(l) === g); return ls.length ? `<optgroup label="${g}">${ls.map(opt).join('')}</optgroup>` : ''; }).join('')
+    + '<optgroup label="其他國營事業（中華電信、桃園機場等）"><option disabled>題庫還沒收錄，可以自己填考科</option></optgroup>';
   box.innerHTML = `<div class="clspick"><b>我的考試類組</b>
     <div class="row"><select id="cpLv" aria-label="等級"><option value="">選考試／等級</option>${lvOpts}</select>
     <select id="cpSel" aria-label="類科"><option value="">先選等級</option></select>
@@ -2399,9 +2402,9 @@ async function drawList() {
   const years = [...new Set(inLv.map(p => p.exam[1]))].sort((a, b) => b - a);
   if (F.year && !years.includes(+F.year)) F.year = '';
   const levels = (IDX.levels ? [...IDX.levels] : [...new Set(IDX.exams.map(e => e[3]))]).sort((a, b) => lvRank(a) - lvRank(b) || a.localeCompare(b, 'zh-Hant'));
-  const grp = l => /^郵局/.test(l) ? '中華郵政（郵局）' : /^(專技|相當)/.test(l) ? '專門職業及技術人員' : lvRank(l) < 99 ? '公務人員' : '升官等、轉任等';
+  const grp = l => /^郵局/.test(l) ? '中華郵政（郵局）' : /^(台電|國營)/.test(l) ? MOEA_G : /^(專技|相當)/.test(l) ? '專門職業及技術人員' : lvRank(l) < 99 ? '公務人員' : '升官等、轉任等';
   const lvOpt = l => `<option value="${esc(l)}"${l === F.level ? ' selected' : ''}>${esc(l)}</option>`;
-  const lvOpts = ['公務人員', '專門職業及技術人員', '中華郵政（郵局）', '升官等、轉任等'].map(g => { const ls = levels.filter(l => grp(l) === g); return ls.length ? `<optgroup label="${g}">${ls.map(lvOpt).join('')}</optgroup>` : ''; }).join('');
+  const lvOpts = ['公務人員', '專門職業及技術人員', '中華郵政（郵局）', MOEA_G, '升官等、轉任等'].map(g => { const ls = levels.filter(l => grp(l) === g); return ls.length ? `<optgroup label="${g}">${ls.map(lvOpt).join('')}</optgroup>` : ''; }).join('');
   const inYr = inLv.filter(p => !F.year || String(p.exam[1]) === F.year);
   const clsN = new Map(); for (const p of inYr) for (const c of p.classes) { const k = normCls(c); if (k !== '全類組') clsN.set(k, (clsN.get(k) || 0) + 1); }
   const clsList = [...clsN.keys()].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
@@ -2754,7 +2757,7 @@ function load() {
         const r = await tfetch(base + 'artfreq.json', { cache: 'no-cache' });
         if (r.ok) {
           F = await r.json();
-          try { const rp = await tfetch(base + 'post/artfreq.json', { cache: 'no-cache' }); if (rp.ok) mergeFreq(F, await rp.json()); } catch (e) {}
+          for (const b of [{ dir: 'post' }, { dir: 'moea' }]) try { const rp = await tfetch(base + b.dir + '/artfreq.json', { cache: 'no-cache' }); if (rp.ok) mergeFreq(F, await rp.json(), b.dir); } catch (e) {}
           db.setSetting('artfreq', F); return F;
         }
       } catch (e) {}
@@ -2767,8 +2770,8 @@ function load() {
   })().finally(() => { loading = null; });
 }
 /** 把郵局題庫的「題目 → 法條」併進來：試卷編號接在主題庫後面 */
-function mergeFreq(F, P) {
-  if (!P?.ids?.length || F._post) return F;
+function mergeFreq(F, P, key = 'post') {
+  if (!P?.ids?.length || F._extra?.[key]) return F;
   const off = F.ids.length; F.ids = [...F.ids, ...P.ids];
   for (const key of ['laws', 'inf']) {
     if (!P[key]) continue; F[key] = F[key] || {};
@@ -2777,7 +2780,7 @@ function mergeFreq(F, P) {
       for (let i = 0; i < arr.length; i += 2) dst.push(arr[i] + off, arr[i + 1]);
     }
   }
-  F._post = true; return F;
+  (F._extra ??= {})[key] = true; return F;
 }
 /** {n, mcq, essay, items:[{pid, no}]}（新的在前） */
 /** {n, mcq, essay, inf, items:[{pid, no, inf}]}（新的在前）。inf＝題目沒寫條號、由文字比對推定的 */
