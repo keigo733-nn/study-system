@@ -1,4 +1,4 @@
-# 大法官解釋資料（2026-11-28 19:59）
+# 大法官解釋資料（2026-12-03 12:34）
 
 - 這次新抓：0 號
 - 已有資料：0 / 813 號
@@ -7,26 +7,26 @@
 
 ## 這次失敗
 
-- 第 1 號：<urlopen error timed out>
-- 第 2 號：<urlopen error timed out>
-- 第 3 號：<urlopen error timed out>
-- 第 4 號：<urlopen error timed out>
-- 第 5 號：<urlopen error timed out>
-- 第 6 號：<urlopen error timed out>
-- 第 7 號：<urlopen error timed out>
-- 第 8 號：<urlopen error timed out>
-- 第 9 號：<urlopen error timed out>
-- 第 10 號：<urlopen error timed out>
-- 第 11 號：<urlopen error timed out>
-- 第 12 號：<urlopen error timed out>
-- 第 13 號：<urlopen error timed out>
-- 第 14 號：<urlopen error timed out>
-- 第 15 號：<urlopen error timed out>
-- 第 16 號：<urlopen error timed out>
-- 第 17 號：<urlopen error timed out>
-- 第 18 號：<urlopen error timed out>
-- 第 19 號：<urlopen error timed out>
-- 第 20 號：<urlopen error timed out>
+- 第 1 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 2 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 3 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 4 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 5 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 6 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 7 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 8 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 9 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 10 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 11 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 12 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 13 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 14 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 15 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 16 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 17 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 18 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 19 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+- 第 20 號：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
 
 ## 還沒有資料：813 號
 
