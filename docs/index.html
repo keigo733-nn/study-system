@@ -698,7 +698,19 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
 .wm-p{font-variant-numeric:tabular-nums;margin-right:4px}.wm-p.lo{color:#C0392B}
 .wm-top{margin:8px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-sm)}.wm-top ol{margin:6px 0 0;padding-left:1.4em;line-height:2}
 .wm-law{border-top:1px dotted var(--line);padding:6px 0}.wm-law summary{cursor:pointer}.wm-law ul{list-style:none;margin:6px 0 4px;padding-left:12px;line-height:2}
-.mr-list{margin:8px 0;padding-left:2.2em;line-height:2}.mr-tag{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;display:inline}.fold>summary::after{content:'展開 ▾';margin-left:auto;font-size:.8rem;color:var(--sub)}.fold[open]>summary::after{content:'收起 ▴'}.fold[open]>summary{margin-bottom:8px}
+.plan-main{border-left:4px solid var(--accent,#2E8B57)}
+.cz-note{margin:8px 0;padding:8px 12px;border-radius:var(--r-sm);background:color-mix(in oklab,#2E8B57 12%,transparent);border-left:4px solid #2E8B57;font-size:.88rem}
+.cf{border-top:1px dotted var(--line);padding:6px 0}.cf summary{cursor:pointer;line-height:1.8}.cf-w{color:#C0392B;font-weight:700}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}@media(max-width:640px){.cf-grid{grid-template-columns:1fr}}
+.cf-t{font-size:.92rem;line-height:1.8;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);margin-top:4px}
+mark.cf-d{background:color-mix(in oklab,#E0A030 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.nm-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}.nm-card{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin:10px 0}
+.nm-card.ok{border-color:#2E8B57}.nm-card.bad{border-color:#C0392B}.nm-body{line-height:2;margin:6px 0}.nm-act{gap:6px;align-items:center;flex-wrap:wrap}
+.pl-prog{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.pl-list{margin:0;padding-left:1.4em;line-height:1.9}.pl-list li{margin:4px 0}.pl-arts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dy-f{font-size:.72rem;font-weight:700;color:#C0392B;background:color-mix(in oklab,#C0392B 12%,transparent);border-radius:999px;padding:1px 8px;margin-right:6px}
+.mr-go{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.mr-list{margin:8px 0;padding-left:2.2em;line-height:2}.mr-tag{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px}
 .mr-tag.new{background:color-mix(in oklab,#8a8f98 18%,transparent);color:var(--sub)}.mr-tag.ok{background:color-mix(in oklab,#2E8B57 14%,transparent);color:#2E8B57}.mr-tag.wrong{background:color-mix(in oklab,#C0392B 13%,transparent);color:#C0392B}
 .am-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.am-list li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
 
@@ -2123,6 +2135,7 @@ function enroll(rec) {
 }
 /** 一般作答：答錯就排進複習；在複習頁作答：答對往後延、答錯從頭來 */
 async function onAnswer(p, q, correct, inReview = false) {
+  dispatchEvent(new CustomEvent('qanswered', { detail: { pid: p.id, no: q.no, ok: !!correct } }));
   const rec = await ensure(p, q);
   if (inReview && rec.review) {
     if (correct) {
@@ -2233,8 +2246,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.16.0・2026-12-04';
+window.LIUFA_VERSION = '0.17.0・2026-12-04';
 window.LIUFA_LOG = [
+  ['12/04 深夜（二）', ['錯一題就默寫一次：選擇題答錯，題目考的那一條自動排進明天的白紙默寫（今日複習）','易混條文對照（今日複習頁）：常在同一題一起考的兩條，並排顯示、標出不一樣的字，你錯過的排前面','數字專練（必讀 100 條）：只挖期間和數字，忘了的排進白紙默寫','今天的份（首頁）：設好考試日期，依必讀 100 條、弱點章節、待複習，排出今天該做什麼；最後兩週只複習','首頁的備份提醒：開了「手機、電腦同步」就不再催備份；沒開的人，提醒裡多一顆「開啟同步」','畫面整理：首頁最上面是「今天的份」，照著點就好；弱點地圖、易混條文在今日複習頁預設收起來，標題旁邊有一行摘要','每日一練優先出弱點：約一半是你錯過、或必讀還沒練過的條文考過的題（標「🎯 弱點題」，可在更多設定關掉）','必讀 100 條可以直接練題：按「▶ 練這 100 條考過的題」，依排名一題一題作答；切到「還沒練過」只出沒做過的題，切到「做錯過」只出你做錯的題']],
   ['12/04 深夜', ['舊題標示：題目考的條文在那次考試之後修正過，對完答案會出現「⚠ 此題依舊法出題，答案可能已不同」，告訴你哪一條、哪天修的','弱點地圖（今日複習頁）：做過的題目依法規、章節算答對率，列出最該回去讀的章節，點了直接打開那一章','我的必讀 100 條（法條頁）：依類組會考到的法規，挑全國考過最多次的 100 條，標出還沒練過、做錯過','修法提醒（首頁）：你收過考點、寫過筆記、做錯過的條文，近一年修正了就提醒你']],
   ['12/04 晚上', ['每日一練的兩種作答方式改名：「🌱 練功模式」做一題對一題，適合新手；「🎯 實戰模式」全部做完才對答案，適合考前驗收']],
   ['12/04 中午', ['「加到主畫面」的提示不只 iPhone：Android 依瀏覽器和手機品牌（小米／紅米、OPPO、vivo、華為、三星）給步驟，Chrome 可以一鍵加入；在 LINE、Facebook 裡打開會提醒先換到瀏覽器']],
@@ -3198,11 +3212,12 @@ async function oldLaw(key) {
 async function fillOld(root = document) {
   for (const ph of $$('.oldlaw-ph:not([data-done])', root)) {
     ph.dataset.done = '1';
+    const cz = justCz.get(ph.dataset.k), czH = cz ? `<div class="cz-note">✎ 已把 <b>${esc(cz.join('、'))}</b> 排進明天的白紙默寫，錯過的條文要默寫一次才算數。</div>` : '';
     const r = await oldLaw(ph.dataset.k).catch(() => null);
-    if (!r) continue;
+    if (!r) { ph.innerHTML = czH; continue; }
     const sure = r.hits.filter(h => !h.inf), list = (sure.length ? sure : r.hits).slice(0, 3);
     ph.innerHTML = `<div class="oldlaw"><b>⚠ 此題依舊法出題，答案可能已不同</b>
-      <span>這是 ${r.y} 年的題目，${list.map(h => `<span class="lawchip" data-q="${esc(shortN(h.law) + h.art)}">${esc(shortN(h.law))} ${esc(artTxt(h.art))}</span> ${h.whole ? '（全文修正）' : ''}在 ${rocDate(h.d)} 修正過`).join('；')}。${sure.length ? '' : '（系統推定這題考的是這一條）'}請對照現行條文，不要背到舊答案。</span></div>`;
+      <span>這是 ${r.y} 年的題目，${list.map(h => `<span class="lawchip" data-q="${esc(shortN(h.law) + h.art)}">${esc(shortN(h.law))} ${esc(artTxt(h.art))}</span> ${h.whole ? '（全文修正）' : ''}在 ${rocDate(h.d)} 修正過`).join('；')}。${sure.length ? '' : '（系統推定這題考的是這一條）'}請對照現行條文，不要背到舊答案。</span></div>${czH}`;
   }
 }
 let fillT = 0;
@@ -3245,13 +3260,14 @@ const bar = (ok, n) => { const v = pct(ok, n); return `<span class="wm-bar"><i s
 async function drawWeak(box) {
   box.innerHTML = '<h2>弱點地圖</h2><p class="muted small">整理中…</p>';
   const rows = await weakMap().catch(() => []);
-  if (!rows.length) { box.innerHTML = '<h2>弱點地圖</h2><p class="muted small">做過的法科題目累積到一部法 3 題以上，這裡就會依章節算出答對率，告訴你該回去讀哪一章。</p>'; return; }
+  if (!rows.length) { box.innerHTML = '<h2>弱點地圖</h2><p class="muted small">做過的法科題目累積到一部法 3 題以上，這裡就會依章節算出答對率，告訴你該回去讀哪一章。</p>'; fold(box, '題目還不夠'); return; }
   const weakest = rows.flatMap(l => Object.values(l.chs).filter(c => c.n >= 3).map(c => ({ ...c, law: l.law, p: l.p }))).sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - a.n).slice(0, 5);
   box.innerHTML = `<h2>弱點地圖</h2><p class="muted small">把做過的題目依「考的是哪一章」加總。答對率低、題數又多的章節，最值得回去讀。</p>
     ${weakest.length ? `<div class="wm-top"><b>最該回去讀的章節</b><ol>${weakest.map(c => `<li><button type="button" class="linkbtn strong" data-wl="${esc(c.p)}" data-wc="${c.idx}">${esc(shortN(c.law))}・${esc(c.name)}</button> ${bar(c.ok, c.n)} <span class="muted small">${c.ok}/${c.n} 題</span></li>`).join('')}</ol></div>` : ''}
     <div class="wm-laws">${rows.slice(0, 12).map(l => `<details class="wm-law"><summary><b>${esc(shortN(l.law))}</b> ${bar(l.ok, l.n)} <span class="muted small">${l.ok}/${l.n} 題</span></summary>
       <ul>${Object.values(l.chs).sort((a, b) => a.ok / a.n - b.ok / b.n).map(c => `<li><button type="button" class="linkbtn" data-wl="${esc(l.p)}" data-wc="${c.idx}">${esc(c.name)}</button> ${bar(c.ok, c.n)} <span class="muted small">${c.ok}/${c.n}</span></li>`).join('')}</ul></details>`).join('')}</div>`;
   $$('[data-wl]', box).forEach(b => b.onclick = () => goChapter(b.dataset.wl, +b.dataset.wc));
+  const w0 = weakest[0]; fold(box, w0 ? `最弱：${esc(shortN(w0.law))}・${esc(w0.name.split('・').pop())} ${pct(w0.ok, w0.n)}%` : `${rows.length} 部法規`);
 }
 async function goChapter(p, ci) {
   const law = await L.loadLaw(p);
@@ -3272,25 +3288,46 @@ async function mustRead() {
   for (const law of laws) {
     if (!by[law]) continue;
     const cnt = await FQ.lawCounts(law), items = await FQ.lawItems(law);
-    for (const [art, c] of Object.entries(cnt)) rows.push({ law, p: by[law].p, art, c, s: FQ.stateOf((items[art] || []).filter(x => x.no > 0), st) });
+    for (const [art, c] of Object.entries(cnt)) { const qs = (items[art] || []).filter(x => x.no > 0); rows.push({ law, p: by[law].p, art, c, qs, s: FQ.stateOf(qs, st) }); }
   }
   rows.sort((a, b) => b.c - a.c);
-  return { rows: rows.slice(0, 100), laws: laws.length, subj: s.subjects, cls: s.examClass };
+  return { rows: rows.slice(0, 100), laws: laws.length, subj: s.subjects, cls: s.examClass, st };
 }
 async function drawMust(box) {
   box.innerHTML = '<p class="muted small">整理中…</p>';
-  const r = await mustRead().catch(e => ({ err: e.message }));
+  const r = await mustCached().catch(e => ({ err: e.message }));
   if (r.need) { box.innerHTML = '<p class="muted small">先到「設定 → 我的考試」選好類組或填考科，這裡才知道要從哪些法規挑。</p><a class="btn small" href="#settings">去設定</a>'; return; }
   if (r.err || !r.rows?.length) { box.innerHTML = `<p class="muted small">${esc(r.err || '你的考科在題庫裡還沒有對到法條的題目。')}</p>`; return; }
   let f = 'all';
+  /** 目前篩選的條文考過的選擇題：依排名、同題去重；「還沒練過」只出沒做過的題，「做錯過」只出做錯的題 */
+  const pool = () => {
+    const seen = new Set(), out = [];
+    for (const x of r.rows) {
+      if (f === 'new' && x.s.done) continue; if (f === 'wrong' && !x.s.wrong) continue;
+      const qs = [...x.qs].sort((a, b) => b.pid.localeCompare(a.pid) || a.no - b.no);
+      for (const q of qs) { const k = q.pid + ':' + q.no; if (seen.has(k)) continue; if (f === 'wrong' && r.st[k] !== 'wrong') continue; seen.add(k); out.push(q); }
+    }
+    return out;
+  };
   const draw = () => {
     const rows = r.rows.map((x, i) => ({ ...x, i: i + 1 })).filter(x => f === 'all' || (f === 'new' ? !x.s.done : x.s.wrong));
     const nNew = r.rows.filter(x => !x.s.done).length, nW = r.rows.filter(x => x.s.wrong).length;
     box.innerHTML = `<p class="muted small">從「${esc(r.cls || r.subj.join('、'))}」會考到的 ${r.laws} 部法規裡，挑出全國考試考過最多次的 100 條。排名用全部考試的次數，題目夠多才準。</p>
       <div class="hints"><button type="button" class="chip${f === 'all' ? ' on' : ''}" data-mf="all">全部 100 條</button><button type="button" class="chip${f === 'new' ? ' on' : ''}" data-mf="new">還沒練過（${nNew}）</button><button type="button" class="chip${f === 'wrong' ? ' on' : ''}" data-mf="wrong">做錯過（${nW}）</button></div>
+      <div class="mr-go">${pool().length ? `<button type="button" class="btn primary small" data-mgo>▶ 練這${f === 'all' ? ' 100 條' : f === 'new' ? '些還沒練過的條文' : '些做錯過的條文'}考過的題（${pool().length} 題）</button><span class="muted small">選擇題，一題一題作答、馬上對答案。依排名順序出題，同一題只出一次。</span>` : ''}<button type="button" class="btn small" data-mnum>🔢 數字專練</button></div><div id="mustQs"></div>
       <ol class="mr-list">${rows.map(x => `<li value="${x.i}"><button type="button" class="linkbtn strong" data-mq="${esc(shortN(x.law) + x.art)}">${esc(shortN(x.law))} ${esc(artTxt(x.art))}</button>
         <span class="muted small">考過 ${x.c} 次</span>${x.s.wrong ? `<span class="mr-tag wrong">錯過 ${x.s.wrong}</span>` : x.s.done ? `<span class="mr-tag ok">練過</span>` : '<span class="mr-tag new">還沒練</span>'}</li>`).join('') || '<li class="muted">這一類目前沒有。</li>'}</ol>`;
     $$('[data-mf]', box).forEach(b => b.onclick = () => { f = b.dataset.mf; draw(); });
+    $('[data-mnum]', box).onclick = () => drawNum(box, () => drawMust(box));
+    $('[data-mgo]', box) && ($('[data-mgo]', box).onclick = async e => {
+      e.target.closest('.mr-go').remove(); $('.mr-list', box).hidden = true;
+      const idx = await __M['exam'].bankIndex().catch(() => null);
+      const meta = pid => { const p = idx?.papers.find(x => x[0] === pid); if (!p) return pid; const ex = idx.exams[p[1]]; return `${ex[1]} ${ex[3]} ${p[2].replace(/[（(].*$/, '')}`; };
+      const box2 = $('#mustQs', box);
+      box2.innerHTML = '<button type="button" class="btn small ghost" data-mback>◀ 回清單</button>';
+      $('[data-mback]', box2).onclick = () => draw();
+      FQ.practice(box2, pool(), meta);
+    });
     $$('[data-mq]', box).forEach(b => b.onclick = () => { location.hash = '#laws?q=' + encodeURIComponent(b.dataset.mq); });
   };
   draw();
@@ -3328,7 +3365,203 @@ async function drawAmend(box) {
   $('[data-amok]', box).onclick = async () => { const s = new Set(await db.getSetting('amendSeen', [])); list.forEach(x => s.add(x.key)); await db.setSetting('amendSeen', [...s]); drawAmend(box); };
 }
 
-__M["coach"] = { get oldLaw() { return oldLaw; }, get fillOld() { return fillOld; }, get drawWeak() { return drawWeak; }, get drawMust() { return drawMust; }, get drawAmend() { return drawAmend; }, get amendAlerts() { return amendAlerts; } };
+
+/* ---------- 共用：必讀 100 條結果在這次開啟內共用（作答後狀態會變，所以只快取題目對照，狀態每次重算） ---------- */
+let MUST = null;
+async function mustCached() {
+  if (!MUST) MUST = mustRead().catch(e => { MUST = null; throw e; });
+  const r = await MUST; if (r.need || !r.rows) return r;
+  const st = await FQ.myState();
+  for (const x of r.rows) x.s = FQ.stateOf(x.qs, st);
+  r.st = st; return r;
+}
+addEventListener('settingschange', () => { MUST = null; });
+const CN = '[零〇一二三四五六七八九十百千兩\\d]+';
+const NUM_RE = new RegExp(`(?<!第)${CN}(?:個月|小時|日|月|年|週|星期|人|倍|萬元|元|次|歲|分之${CN})(?:以上|以下|以內|內)?`, 'g');
+const CZ_TEST = new RegExp(`${CN}(?:個月|小時|日|月|年|週|星期|人|倍|萬元|元|次|歲|分之${CN})|(?<=[，；：者時關院人官])(?:不得|得|應)`);
+const addDays = (d, n) => { const t = new Date(d + 'T00:00:00'); t.setDate(t.getDate() + n); return dateStr(t); };
+/** 把一條排進白紙默寫（明天）；已經在排程裡、還沒畢業的就不動 */
+async function czSchedule(lawName, p, no, why) {
+  const all = (await db.getSetting('clozeLog', {})) || {}, k = p + ':' + no, r = all[k];
+  if (r && !r.done && r.due) return false;
+  const today = dateStr();
+  all[k] = { n: lawName, q: shortN(lawName) + no, no, wrong: (r?.wrong || 0) + 1, step: 0, last: today, due: addDays(today, 1), why };
+  await db.setSetting('clozeLog', all); dispatchEvent(new Event('qmetachange'));
+  return true;
+}
+
+/* ---------- 5-1. 做錯一題 → 那一條排進明天的白紙默寫 ---------- */
+const justCz = new Map();       // 'pid:no' → ['刑法 第 185 條之 3', …]（剛排進去的，給作答區顯示）
+addEventListener('qanswered', async e => {
+  const { pid, no, ok } = e.detail || {}; if (ok || !pid) return;
+  try {
+    const key = pid + ':' + no, rev = await FQ.reverse(), by = await lawsByName(), cache = {}, done = [];
+    for (const [law, art] of refsOf(rev, key).slice(0, 2)) {
+      const en = by[law]; if (!en) continue;
+      let L1 = cache[en.p]; if (L1 === undefined) { try { L1 = cache[en.p] = await L.loadLaw(en.p); } catch (x) { L1 = cache[en.p] = null; } }
+      const a = L1?.arts.find(x => String(x.no) === art); if (!a || !CZ_TEST.test(a.lines.join(''))) continue;   // 沒有可挖空的字就不排
+      if (await czSchedule(law, en.p, art, '錯題')) done.push(shortN(law) + ' ' + artTxt(art));
+    }
+    if (done.length) { justCz.set(key, done); const ph = document.querySelector(`.oldlaw-ph[data-k="${CSS.escape(key)}"]`); if (ph) { delete ph.dataset.done; fillOld(); } }
+  } catch (x) {}
+});
+
+/* ---------- 5-2. 易混條文：常在同一題一起考、你又錯過的兩條，並排比對 ---------- */
+async function confusePairs(limit = 12) {
+  const rev = await FQ.reverse(), st = await FQ.myState(), pair = new Map();
+  for (const [k, refs] of Object.entries(rev)) {
+    const sure = refs.filter(r => !r[2]); if (sure.length < 2 || sure.length > 4) continue;
+    const wrong = st[k] === 'wrong';
+    for (let i = 0; i < sure.length; i++) for (let j = i + 1; j < sure.length; j++) {
+      const [a, b] = [sure[i], sure[j]]; if (a[0] !== b[0] || String(a[1]) === String(b[1]) || Math.abs(parseFloat(a[1]) - parseFloat(b[1])) > 12) continue;   // 同一部法、條號相近（同一區塊）才算易混
+      const [x, y] = [String(a[1]), String(b[1])].sort((m, n) => parseFloat(m) - parseFloat(n) || m.localeCompare(n));
+      const id = a[0] + '|' + x + '|' + y, P = pair.get(id) || { law: a[0], a: x, b: y, n: 0, w: 0 };
+      P.n++; if (wrong) P.w++; pair.set(id, P);
+    }
+  }
+  const all = [...pair.values()].filter(p => p.n >= 3);
+  const mine = all.filter(p => p.w).sort((a, b) => b.w - a.w || b.n - a.n);
+  let pool = mine;
+  if (mine.length < limit) {
+    const r = await mustCached().catch(() => null), laws = new Set((r?.rows || []).map(x => x.law));
+    pool = mine.concat(all.filter(p => !p.w && (!laws.size || laws.has(p.law))).sort((a, b) => b.n - a.n));
+  }
+  return { mine: mine.length, list: pool.slice(0, limit) };
+}
+/** 兩段文字逐字比對：共同的部分正常，不同的字標出來 */
+function diff2(A, B) {
+  const a = [...A], b = [...B], n = a.length, m = b.length;
+  if (n * m > 400000) return [esc(A), esc(B)];
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ka = new Array(n).fill(false), kb = new Array(m).fill(false);
+  for (let i = 0, j = 0; i < n && j < m;) { if (a[i] === b[j]) { ka[i] = kb[j] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  const out = (s, k) => { let h = '', on = false; s.forEach((c, i) => { const d = !k[i] && !/[\s，。；：、（）]/.test(c); if (d !== on) { h += d ? '<mark class="cf-d">' : '</mark>'; on = d; } h += c === '\n' ? '<br>' : esc(c); }); return h + (on ? '</mark>' : ''); };
+  return [out(a, ka), out(b, kb)];
+}
+async function drawConfuse(box) {
+  box.innerHTML = '<h2>易混條文對照</h2><p class="muted small">整理中…</p>';
+  const r = await confusePairs().catch(() => ({ list: [] }));
+  if (!r.list.length) { box.innerHTML = '<h2>易混條文對照</h2><p class="muted small">設定好考科、多做一些題目之後，這裡會列出常在同一題一起考的兩條條文，並排比對哪裡不一樣。</p>'; fold(box, '還沒有資料'); return; }
+  box.innerHTML = `<h2>易混條文對照</h2><p class="muted small">這些條文常在<b>同一題</b>裡一起出現，選擇題就是拿它們的差別出題。${r.mine ? `前 ${Math.min(r.mine, r.list.length)} 組是你做錯過的。` : '你還沒有錯在這類題，先列考古題最常一起考的。'}點開看兩條哪裡不一樣（標色的字）。</p>
+    <div class="cf-list">${r.list.map((p, i) => `<details class="cf" data-i="${i}"><summary><b>${esc(shortN(p.law))}</b> ${esc(artTxt(p.a))} ⇄ ${esc(artTxt(p.b))} <span class="muted small">一起考過 ${p.n} 題${p.w ? `・<span class="cf-w">你錯過 ${p.w} 題</span>` : ''}</span></summary><div class="cf-body muted small">載入中…</div></details>`).join('')}</div>`;
+  $$('details.cf', box).forEach(d => d.addEventListener('toggle', async () => {
+    if (!d.open || d.dataset.ok) return; d.dataset.ok = 1;
+    const p = r.list[+d.dataset.i], body = $('.cf-body', d);
+    try {
+      const by = await lawsByName(), law = await L.loadLaw(by[p.law].p);
+      const ta = law.arts.find(x => String(x.no) === p.a), tb = law.arts.find(x => String(x.no) === p.b);
+      if (!ta || !tb) { body.textContent = '找不到條文（可能已刪除）。'; return; }
+      const [ha, hb] = diff2(ta.lines.join('\n'), tb.lines.join('\n'));
+      body.className = 'cf-body';
+      body.innerHTML = `<div class="cf-grid"><div><button type="button" class="linkbtn strong" data-cq="${esc(shortN(p.law) + p.a)}">${esc(artTxt(p.a))}</button><div class="cf-t">${ha}</div></div><div><button type="button" class="linkbtn strong" data-cq="${esc(shortN(p.law) + p.b)}">${esc(artTxt(p.b))}</button><div class="cf-t">${hb}</div></div></div>
+        <p class="muted small">先蓋住右邊，看左邊能不能說出「右邊哪裡不一樣」；說得出來，這組才算分清楚。</p>`;
+      $$('[data-cq]', body).forEach(b => b.onclick = () => { location.hash = '#laws?q=' + encodeURIComponent(b.dataset.cq); });
+    } catch (e) { body.textContent = '載入失敗：' + e.message; }
+  }));
+  fold(box, r.mine ? `你錯過 ${r.mine} 組` : `${r.list.length} 組常一起考`);
+}
+
+/* ---------- 5-3. 數字專練：必讀 100 條裡有期間、數字的，只挖數字 ---------- */
+async function drawNum(box, back) {
+  box.innerHTML = '<p class="muted small">挑出有數字的條文…</p>';
+  const r = await mustCached(), by = await lawsByName(), cache = {}, arts = [];
+  for (const x of r.rows) {
+    let law = cache[x.p]; if (law === undefined) { try { law = cache[x.p] = await L.loadLaw(x.p); } catch (e) { law = cache[x.p] = null; } }
+    const a = law?.arts.find(y => String(y.no) === x.art); if (!a) continue;
+    const t = a.lines.join('\n'); NUM_RE.lastIndex = 0; if (!NUM_RE.test(t)) continue;
+    arts.push({ ...x, t, lawN: x.law });
+  }
+  let shown = 0, got = 0, miss = 0;
+  box.innerHTML = `<div class="nm-head"><button type="button" class="btn small ghost" data-nback>◀ 回清單</button><b>🔢 數字專練</b><span class="muted small">必讀 100 條裡有 ${arts.length} 條有期間或數字。只挖數字，先在心裡（或白紙上）說出答案，再點開對照。忘了的會排進明天的白紙默寫。</span></div><div class="nm-list"></div>`;
+  $('[data-nback]', box).onclick = back;
+  const list = $('.nm-list', box);
+  const more = () => {
+    $('.nm-more', box)?.remove();
+    const slice = arts.slice(shown, shown + 8); shown += slice.length;
+    list.insertAdjacentHTML('beforeend', slice.map((x, i) => {
+      const body = esc(x.t).replace(NUM_RE, m => `<button type="button" class="cz" data-a="${esc(m)}" style="min-width:${Math.max(2, m.length) * 1.05}em"></button>`).replace(/\n/g, '<br>');
+      return `<div class="nm-card" data-i="${shown - slice.length + i}"><div class="nm-t"><b>${esc(shortN(x.law))} ${esc(artTxt(x.art))}</b> <span class="muted small">考過 ${x.c} 次</span></div><div class="nm-body lawtext">${body}</div>
+        <div class="row nm-act"><button type="button" class="btn small" data-nshow>全部顯示</button><button type="button" class="btn small" data-nok>✓ 都說對</button><button type="button" class="btn small" data-nbad>✗ 有忘記</button><span class="muted small nm-msg"></span></div></div>`;
+    }).join(''));
+    if (shown < arts.length) list.insertAdjacentHTML('beforeend', `<button type="button" class="btn wide nm-more">再來 ${Math.min(8, arts.length - shown)} 條（${shown}/${arts.length}）</button>`);
+    $('.nm-more', box) && ($('.nm-more', box).onclick = more);
+  };
+  list.addEventListener('click', async e => {
+    const cz = e.target.closest('.cz'); if (cz) { cz.textContent = cz.dataset.a; cz.classList.add('shown'); return; }
+    const card = e.target.closest('.nm-card'); if (!card) return;
+    const x = arts[+card.dataset.i], msg = $('.nm-msg', card), open = () => $$('.cz', card).forEach(b => { b.textContent = b.dataset.a; b.classList.add('shown'); });
+    if (e.target.matches('[data-nshow]')) open();
+    else if (e.target.matches('[data-nok],[data-nbad]')) {
+      open(); $$('[data-nok],[data-nbad]', card).forEach(b => b.disabled = true);
+      if (e.target.matches('[data-nok]')) { got++; msg.textContent = '很好！'; }
+      else { miss++; msg.textContent = (await czSchedule(x.law, x.p, x.art, '數字')) ? '已排進明天的白紙默寫。' : '這條本來就在默寫排程裡。'; }
+      card.classList.add(e.target.matches('[data-nok]') ? 'ok' : 'bad');
+    }
+  });
+  more();
+}
+
+/* ---------- 5-4. 考前倒數：今天的份 ---------- */
+async function drawPlan(box) {
+  const s = await __M['settings'].settings();
+  if (!s.examDate) {
+    if (!(s.subjects || []).length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<h2>🗓 今天的份</h2><p class="muted small">填上考試日期，我幫你把「必讀 100 條、弱點章節、該複習的」排成每天的份量，打開就知道今天做什麼。</p><a class="btn primary small" href="#settings">設定考試日期</a>`;
+    return;
+  }
+  const left = Math.round((new Date(s.examDate + 'T00:00:00') - new Date(dateStr() + 'T00:00:00')) / 864e5);
+  if (left < 0) { box.hidden = true; return; }
+  const r = await mustCached().catch(() => null);
+  if (!r || r.need || !r.rows?.length) { box.hidden = true; return; }
+  const todo = r.rows.filter(x => !x.s.done), wrongs = r.rows.filter(x => x.s.wrong), sprint = left <= 14;
+  const per = sprint ? 0 : Math.min(todo.length, Math.max(2, Math.ceil(todo.length / Math.max(1, left - 14))));
+  const today = todo.slice(0, per);
+  const czN = (await __M['lawpage'].czDue().catch(() => [])).length, rvN = (await __M['qmeta'].dueList().catch(() => [])).length;
+  const wm = await weakMap().catch(() => []);
+  const wch = wm.flatMap(l => Object.values(l.chs).filter(c => c.n >= 3 && c.ok / c.n < 0.7).map(c => ({ ...c, law: l.law, p: l.p }))).sort((a, b) => a.ok / a.n - b.ok / b.n)[0];
+  const doneN = 100 - todo.length, items = [];
+  if (today.length) items.push(`<li><b>新條文 ${today.length} 條</b>：讀條文、練它考過的題<div class="pl-arts">${today.map(x => `<button type="button" class="hot-b" data-pq="${esc(shortN(x.law) + x.art)}">${esc(shortN(x.law))} ${esc(artTxt(x.art))}</button>`).join('')}</div></li>`);
+  if (sprint && wrongs.length) items.push(`<li><b>衝刺：錯過的必讀條文</b>還有 ${wrongs.length} 條做錯過，到法條頁「必讀 100 條 → 做錯過」整批再練一次</li>`);
+  if (wch) items.push(`<li><b>弱點章節</b>：<button type="button" class="linkbtn strong" data-pl="${esc(wch.p)}" data-pc="${wch.idx}">${esc(shortN(wch.law))}・${esc(wch.name.split('・').pop())}</button> <span class="muted small">答對 ${pct(wch.ok, wch.n)}%</span></li>`);
+  const cf = await confusePairs(3).catch(() => null);
+  if (cf?.mine) items.push(`<li><b>易混條文</b>：你錯過 ${cf.mine} 組常一起考的條文，例如 ${esc(shortN(cf.list[0].law))} ${esc(artTxt(cf.list[0].a))} ⇄ ${esc(artTxt(cf.list[0].b))} <a href="#review" data-cfgo>並排比對 →</a></li>`);
+  if (czN || rvN) items.push(`<li><b>複習</b>：${czN ? `白紙默寫 ${czN} 條` : ''}${czN && rvN ? '、' : ''}${rvN ? `錯題 ${rvN} 題` : ''} <a href="#review">去複習 →</a></li>`);
+  if (!items.length) items.push('<li>必讀條文都練過了，今天把錯題和默寫顧好就好 👍</li>');
+  box.hidden = false;
+  box.innerHTML = `<h2>🗓 今天的份 <span class="muted small">距離${esc(s.examName || '考試')} ${left} 天</span></h2>
+    <div class="pl-prog"><span class="wm-bar"><i class="hi" style="width:${doneN}%"></i></span><span class="small">必讀 100 條已練 <b>${doneN}</b> 條${sprint ? '・進入最後兩週：不碰新的，專心複習錯的' : `・照這個速度，考前 14 天練完`}</span></div>
+    <ol class="pl-list">${items.join('')}</ol>`;
+  $$('[data-pq]', box).forEach(b => b.onclick = () => { location.hash = '#laws?q=' + encodeURIComponent(b.dataset.pq); });
+  $$('[data-pl]', box).forEach(b => b.onclick = () => goChapter(b.dataset.pl, +b.dataset.pc));
+  $('[data-cfgo]', box) && ($('[data-cfgo]', box).onclick = () => { try { sessionStorage.setItem('openFold', 'rvConf'); } catch (e) {} });
+}
+/** 進階卡片預設收起來：標題＋一行摘要，點開才看細節（事件綁定保留） */
+function fold(box, hint) {
+  const h = box.querySelector(':scope > h2'); if (!h) return;
+  const d = document.createElement('details'), sm = document.createElement('summary');
+  d.className = 'fold'; sm.append(h); sm.insertAdjacentHTML('beforeend', hint ? `<span class="muted small fold-hint">${hint}</span>` : '');
+  d.append(sm, ...[...box.childNodes]); box.append(d);
+  try { if (sessionStorage.getItem('openFold') === box.id) { d.open = true; sessionStorage.removeItem('openFold'); setTimeout(() => box.scrollIntoView({ block: 'start' }), 100); } } catch (e) {}
+}
+
+/* ---------- 5-5. 每日一練優先出弱點：錯過的條文＋必讀還沒練過的條文 ---------- */
+let FOCUS = null, FOCUS_DAY = '';
+async function focusKeys() {
+  if (FOCUS && FOCUS_DAY === dateStr()) return FOCUS;
+  const rev = await FQ.reverse(), st = await FQ.myState(), want = new Map();
+  const add = (law, art) => { (want.get(law) || want.set(law, new Set()).get(law)).add(String(art)); };
+  for (const [k, v] of Object.entries(st)) if (v === 'wrong') for (const [law, art] of refsOf(rev, k)) add(law, art);
+  const r = await mustCached().catch(() => null);
+  for (const x of r?.rows || []) if (!x.s.done) add(x.law, x.art);
+  const keys = new Set();
+  for (const [law, arts] of want) { const it = await FQ.lawItems(law).catch(() => ({})); for (const a of arts) for (const q of it[a] || []) if (q.no > 0) keys.add(q.pid + ':' + q.no); }
+  FOCUS = keys; FOCUS_DAY = dateStr(); return keys;
+}
+addEventListener('qanswered', () => { FOCUS_DAY = ''; });
+
+__M["coach"] = { get focusKeys() { return focusKeys; }, get drawConfuse() { return drawConfuse; }, get drawNum() { return drawNum; }, get drawPlan() { return drawPlan; }, get czSchedule() { return czSchedule; }, get oldLaw() { return oldLaw; }, get fillOld() { return fillOld; }, get drawWeak() { return drawWeak; }, get drawMust() { return drawMust; }, get drawAmend() { return drawAmend; }, get amendAlerts() { return amendAlerts; } };
 })();
 /* ===== jyi.js ===== */
 (() => {
@@ -4608,10 +4841,19 @@ async function absorbNew(plan) {
 /** 從順序裡往下拿題目，跳過題組、缺圖、沒有答案的題目，直到今天還沒做的有 want 題 */
 async function fill(plan, want) {
   let guard = 0;
+  // 優先出弱點（預設開）：大約一半的題目，從還沒做到的順序裡挑「錯過的條文」「必讀還沒練過的條文」考過的題，換到前面來
+  let fk = null, fNeed = 0;
+  if (plan.focus !== false) { try { fk = await __M['coach'].focusKeys(); fNeed = Math.ceil(want / 2); } catch (e) {} }
   while (plan.batch.filter(x => !x.k).length < want && plan.pos < plan.order.length && guard++ < want * 6) {
+    let isF = false;
+    if (fk?.size && fNeed > 0) {
+      const end = Math.min(plan.order.length, plan.pos + 4000);
+      for (let i = plan.pos; i < end; i++) if (fk.has(plan.order[i])) { [plan.order[plan.pos], plan.order[i]] = [plan.order[i], plan.order[plan.pos]]; isF = true; break; }
+      if (!isF) fNeed = 0;
+    }
     const key = plan.order[plan.pos++], [pid, no] = split(key);
     let p; try { p = await EX.loadPaper(pid); } catch (e) { continue; }
-    if (usable(p.mcq.find(q => q.no === no))) plan.batch.push({ key });
+    if (usable(p.mcq.find(q => q.no === no))) { plan.batch.push(isF ? { key, f: 1 } : { key }); if (isF) fNeed--; }
   }
 }
 async function ensureToday(plan) {
@@ -4745,7 +4987,7 @@ function bindTabs() {
   $$('[data-dp]', out).forEach(b => b.onclick = async () => { plan = data.plans.find(p => p.id === b.dataset.dp); data.cur = plan.id; out.innerHTML = '<p class="muted">準備今天的題目…</p>'; await ensureToday(plan); await save(data); draw(); });
   $('[data-dnew]', out)?.addEventListener('click', () => setup(true));
 }
-const qHead = (it, i, n, p) => `<div class="rv-src">今天第 ${i + 1} / ${n} 題・<span class="muted">${esc(p.year)} ${esc(p.level || '')} ${esc(norm(p.subject))} 第 ${split(it.key)[1]} 題</span></div>`;
+const qHead = (it, i, n, p) => `<div class="rv-src">${it.f ? '<span class="dy-f" title="你錯過、或必讀還沒練過的條文考過的題">🎯 弱點題</span>' : ''}今天第 ${i + 1} / ${n} 題・<span class="muted">${esc(p.year)} ${esc(p.level || '')} ${esc(norm(p.subject))} 第 ${split(it.key)[1]} 題</span></div>`;
 async function draw() {
   if (!out?.isConnected) return;
   const y = scrollY;
@@ -4767,6 +5009,7 @@ async function draw() {
       <div class="dy-stat"><span>題庫 <b>${fmtN(did)}</b> / ${fmtN(total)} 題（${pctAll}%）</span><span>今天 <b>${doneToday}</b> / ${plan.batch.length} 題${doneToday ? `・答對 ${rightToday}` : ''}</span>${roundEnd ? '' : plan.goal ? `<span class="muted">目標 ${plan.goal.slice(5).replace('-', '/')} 掃完・還有 ${Math.max(0, dayDiff(dateStr(), plan.goal) + 1)} 天</span>` : daysLeft > 0 ? `<span class="muted">照每天 ${plan.n} 題，大約 ${daysLeft} 天做完一輪</span>` : ''}</div>
       <details class="dy-set"><summary class="muted small">更多設定</summary><div class="row">
         <label class="small">改成在<input type="date" id="dyGoal" value="${esc(plan.goal || '')}" min="${dateStr()}">前掃完</label>
+        <label class="small"><input type="checkbox" id="dyFocus"${plan.focus !== false ? ' checked' : ''}> 優先出弱點題（約一半是你錯過、或必讀還沒練過的條文）</label>
         <button type="button" class="btn small ghost" id="dyDel">刪除這科的每日一練</button></div></details></div>
     ${await weakHtml(plan, allDone)}
     ${lastRes ? resHtml(lastRes) : ''}
@@ -4784,6 +5027,7 @@ async function draw() {
   $('#dyGoal').onchange = async e => { const v = e.target.value; plan.goal = v && v >= dateStr() ? v : ''; if (plan.goal) { plan.n = paceN(plan, dateStr()); await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); } await save(data); draw(); toast(plan.goal ? `改成 ${plan.goal.slice(5).replace('-', '/')} 前掃完，每天約 ${plan.n} 題` : '取消目標日期'); };
   $('#dyN2').onchange = async e => { const n = clampN(e.target.value); if (!n) { e.target.value = plan.n; toast('請打 1～500 之間的數字'); return; } plan.goal = ''; plan.n = n; await fill(plan, Math.max(0, plan.n - plan.batch.filter(x => x.k).length)); await save(data); draw(); toast(`改成每天 ${n} 題`); };
   $('#dyN2').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+  $('#dyFocus').onchange = async e => { plan.focus = e.target.checked; await save(data); toast(plan.focus ? '明天起約一半出弱點題' : '回到原本的洗牌順序'); };
   $('#dyDel').onclick = e => twoStep(e.target, `確定刪除「${plan.subj}」的每日一練？（作答紀錄、錯題本不受影響）`, async () => { data.plans = data.plans.filter(p => p !== plan); plan = data.plans[0] || null; data.cur = plan?.id || ''; await save(data); plan ? draw() : setup(); });
   const more = async () => { const n = clampN($('#dyMoreN').value); if (!n) { toast('請打 1～500 之間的數字'); $('#dyMoreN').focus(); return; } $('#dyMore').disabled = true; await fill(plan, n); plan.sess = null; await save(data); draw(); };
   $('#dyMore')?.addEventListener('click', more);
@@ -5554,6 +5798,7 @@ async function mount(view) {
   const firstTodo = steps.findIndex(x => !x.done);
   view.innerHTML = `<header class="page-h"><h1>今天</h1><span class="muted">${dateStr().replace(/-/g, '/')}${n != null && n >= 0 ? `・距離${esc(s.examName || '考試')}還有 <b class="cd-inline">${n}</b> 天` : ''}</span></header>
     <div id="hSafe"></div>
+    <section class="card plan-main" id="hPlan" hidden></section>
     ${showGuide ? `<section class="card guide">
       <div class="guide-h"><h2>開始使用：五個步驟建立你的筆記系統</h2><span class="muted small">${doneN}/${steps.length}</span></div>
       <div class="gbar"><i style="width:${doneN / steps.length * 100}%"></i></div>
@@ -5612,7 +5857,7 @@ async function mount(view) {
   __M['mock']?.homeCard($('#hMock')).catch(() => {});
   __M['daily']?.homeCard($('#hDaily')).catch(() => {});
   drawReview(); drawNotes(); drawAmend(); drawHot(s); drawStrip(); drawSafety(view);
-  __M['coach'].drawAmend($('#hAmend2'));
+  __M['coach'].drawAmend($('#hAmend2')); __M['coach'].drawPlan($('#hPlan'));
 }
 
 /** 資料安全提醒：iPhone 加入主畫面、超過 7 天沒備份 */
@@ -5631,10 +5876,10 @@ async function drawSafety(view) {
   } else if (d.android && !d.standalone && !hsOff) {
     html = `<section class="card alert">${await SET.homeHint()}
       <div class="row"><button type="button" class="btn small ghost" data-hs-off>我已經加了，不再提醒</button></div></section>`;
-  } else if (b.hasData && (b.days == null || b.days >= 7) && now > snooze) {
+  } else if (b.hasData && (b.days == null || b.days >= 7) && now > snooze && !(await __M['sync'].state().catch(() => ({}))).code) {   // 開了同步，雲端已經有一份，就不催備份
     html = `<section class="card alert"><h2>💾 ${b.days == null ? '你還沒有備份過' : `已經 ${b.days} 天沒有備份`}</h2>
-      <p class="small">筆記、作答紀錄和複習排程只存在這個瀏覽器裡。清除瀏覽器資料、換手機或換電腦，資料就會不見。按一下就能存一份到電腦或手機。</p>
-      <div class="row"><button type="button" class="btn primary small" data-bk>下載備份</button>
+      <p class="small">筆記、作答紀錄和複習排程只存在這個瀏覽器裡。清除瀏覽器資料、換手機或換電腦，資料就會不見。開啟「手機、電腦同步」最省事：不用註冊，兩台自動合併，雲端也多一份；或按一下下載備份檔。</p>
+      <div class="row"><a class="btn primary small" href="#settings">開啟同步</a><button type="button" class="btn small" data-bk>下載備份</button>
       <button type="button" class="btn small ghost" data-snooze>3 天後再提醒</button></div></section>`;
   }
   if (!box.isConnected) return;
@@ -6686,12 +6931,13 @@ async function mount(view) {
     <section class="card rv-cz" id="rvCz" hidden></section>
     <div id="rvOut"><p class="muted">整理中…</p></div>
     <section class="card mt" id="rvCause"></section>
-    <section class="card mt" id="rvWeak"></section>`;
+    <section class="card mt" id="rvWeak"></section>
+    <section class="card mt" id="rvConf"></section>`;
   picks = {};
   const due = await QM.dueList();
   session = due.map(r => r.k);                  // 這次要複習的題目（作答後不會馬上消失）
   await draw();
-  drawCauses(); drawCz(); __M['coach'].drawWeak($('#rvWeak'));
+  drawCauses(); drawCz(); __M['coach'].drawWeak($('#rvWeak')); __M['coach'].drawConfuse($('#rvConf'));
 }
 /** 白紙默寫忘記的法條：今天該再默寫一次 */
 async function drawCz() {
