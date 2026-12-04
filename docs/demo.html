@@ -686,6 +686,18 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
 .gk-b.weak{border-color:var(--no)}.gk-b.gap{border-style:dashed}
 .gstat{display:flex;gap:4px;flex:none}.gstat i{font-style:normal;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 7px}
 .cloze-bar [hidden]{display:none!important}
+.oldlaw{margin:8px 0;padding:10px 12px;border-radius:var(--r-sm);background:color-mix(in oklab,#E0A030 14%,transparent);border-left:4px solid #D98E04;font-size:.9rem;line-height:1.7}
+.oldlaw b{display:block;color:#A86400;margin-bottom:2px}.oldlaw .lawchip{cursor:pointer}
+.wm-bar{display:inline-block;width:90px;height:8px;border-radius:99px;background:color-mix(in oklab,var(--line) 70%,transparent);vertical-align:middle;margin:0 6px;overflow:hidden}
+.wm-bar i{display:block;height:100%;border-radius:99px}.wm-bar i.lo{background:#C0392B}.wm-bar i.mid{background:#D98E04}.wm-bar i.hi{background:#2E8B57}
+.wm-p{font-variant-numeric:tabular-nums;margin-right:4px}.wm-p.lo{color:#C0392B}
+.wm-top{margin:8px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-sm)}.wm-top ol{margin:6px 0 0;padding-left:1.4em;line-height:2}
+.wm-law{border-top:1px dotted var(--line);padding:6px 0}.wm-law summary{cursor:pointer}.wm-law ul{list-style:none;margin:6px 0 4px;padding-left:12px;line-height:2}
+.mr-list{margin:8px 0;padding-left:2.2em;line-height:2}.mr-tag{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px}
+.mr-tag.new{background:color-mix(in oklab,#8a8f98 18%,transparent);color:var(--sub)}.mr-tag.ok{background:color-mix(in oklab,#2E8B57 14%,transparent);color:#2E8B57}.mr-tag.wrong{background:color-mix(in oklab,#C0392B 13%,transparent);color:#C0392B}
+.am-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.am-list li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+
+.dg-tag{font-style:normal;font-size:.7rem;font-weight:700;color:#2E8B57;background:color-mix(in oklab,#2E8B57 14%,transparent);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px}
 .hs-more{margin-top:6px}.hs-more summary{cursor:pointer;color:var(--red)}.hs-more ul{margin:6px 0;padding-left:1.2em;line-height:1.7}
 
 .en-list{margin:8px 0 6px;padding-left:1.6em;display:grid;gap:8px}.en-list li{line-height:1.45}
@@ -2252,8 +2264,10 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.15.1・2026-12-04';
+window.LIUFA_VERSION = '0.16.0・2026-12-04';
 window.LIUFA_LOG = [
+  ['12/04 深夜', ['舊題標示：題目考的條文在那次考試之後修正過，對完答案會出現「⚠ 此題依舊法出題，答案可能已不同」，告訴你哪一條、哪天修的','弱點地圖（今日複習頁）：做過的題目依法規、章節算答對率，列出最該回去讀的章節，點了直接打開那一章','我的必讀 100 條（法條頁）：依類組會考到的法規，挑全國考過最多次的 100 條，標出還沒練過、做錯過','修法提醒（首頁）：你收過考點、寫過筆記、做錯過的條文，近一年修正了就提醒你']],
+  ['12/04 晚上', ['每日一練的兩種作答方式改名：「🌱 練功模式」做一題對一題，適合新手；「🎯 實戰模式」全部做完才對答案，適合考前驗收']],
   ['12/04 中午', ['「加到主畫面」的提示不只 iPhone：Android 依瀏覽器和手機品牌（小米／紅米、OPPO、vivo、華為、三星）給步驟，Chrome 可以一鍵加入；在 LINE、Facebook 裡打開會提醒先換到瀏覽器']],
   ['12/04 凌晨（二）', ['新增「列舉條文排行」（法條頁下方，也可以依科目看）：有一、二、三款的條文，依考過次數 × 款數排行，標出「之一」（符合一款就成立）和「各款」','法規目錄多一個「列舉」分頁；有列舉的條文多一顆「☰ 列舉默寫」：只留主句，每一款都蓋起來，先自己寫出有哪幾款再一款一款翻開']],
   ['12/04 凌晨', ['新增閱讀模式（章節頁「📖 閱讀模式」、單條頁「📖 從這條讀」）：「片尾」像電影片尾一樣整段往上捲，「聚光」一次亮一小塊、其他變暗；可以調每分鐘幾字，考過 5 次以上的條文自動放慢；讀完直接挑一條白紙默寫']],
@@ -2662,6 +2676,7 @@ function qBlock(q, pick, cur, opts = {}) {
       return `<button type="button" class="opt ${cls}" data-k="${k}"${pick ? ' disabled' : ''}><b>${k}</b><span>${esc(o)}</span>${cls === 'missed' ? `<em>${q.multi ? '正確答案・漏選' : '正確答案'}</em>` : ''}</button>`; }).join('')}
     ${q.multi && !pick ? `<button type="button" class="btn submit"${cur ? '' : ' disabled'}>送出（已選 ${cur.split('').join('、') || '無'}）</button>` : ''}
     ${pick ? `<div class="after"><div class="verdict ${ok ? 'ok' : 'no'}">${/^[#＃]$/.test(q.ans || '') ? '官方對這題公布了更正答案，系統沒有讀到內容，請點下方「答案 PDF」看備註' : /送分|一律給分/.test(q.ans) ? '✓ 本題一律給分（更正答案）' : ok ? '✓ 答對' + (/或/.test(q.ans) ? `（更正答案：${esc(q.ans)} 皆給分）` : '') : `✗ 答錯，你選 ${pick}，正確答案是 ${esc(q.ans)}`}</div>${officialLinks(opts.pid || paper.id)}${chips(q.refs, q, opts.pid)}` : ''}
+    ${pick ? `<div class="oldlaw-ph" data-k="${esc((opts.pid || paper.id) + ':' + q.no)}"></div>` : ''}
     ${pick ? QM.block(opts.pid || paper.id, q.no, !ok) : ''}
     ${opts.extra || ''}
     ${pick ? `<div class="hvbox" data-pid="${esc(opts.pid || paper.id)}" data-no="${q.no}"><button type="button" class="btn small hvopen">✎ 收成筆記</button></div></div>` : ''}
@@ -3170,6 +3185,181 @@ function practice(box, items, meta) {
 }
 
 __M["freq"] = { get load() { return load; }, get of() { return of; }, get hasInf() { return hasInf; }, get lawItems() { return lawItems; }, get reverse() { return reverse; }, get myState() { return myState; }, get stateOf() { return stateOf; }, get practice() { return practice; }, get lawCounts() { return lawCounts; }, get countLabel() { return countLabel; }, get mountArticle() { return mountArticle; } };
+})();
+/* ===== coach.js ===== */
+(() => {
+// 教練功能：舊法題標示、弱點地圖（章節答對率）、必讀 100 條、修法提醒
+const { $, $$, esc, dateStr } = __M["util"];
+const L = __M["laws"];
+const db = __M["db"];
+const FQ = __M["freq"];
+
+let BYNAME = null, BYSRC = null;
+async function lawsByName() {
+  await L.loadIndex();
+  if (BYNAME && BYSRC === L.INDEX) return BYNAME;   // 內嵌索引換成線上索引（有修法紀錄）時要重建
+  BYSRC = L.INDEX; BYNAME = {};
+  for (const l of L.INDEX.laws) if (!l.x) BYNAME[l.n] = l;
+  return BYNAME;
+}
+const rocDate = d => `${+d.slice(0, 4) - 1911}/${+d.slice(4, 6)}/${+d.slice(6, 8)}`;
+const shortN = n => n.replace(/^中華民國/, '');
+const artTxt = a => { a = String(a); return '第 ' + (a.includes('-') ? a.replace('-', ' 條之 ') : a + ' 條'); };
+/** 這一條在 rocYear 之後最近一次修正（含全文修正 '*'）→ {d, whole} */
+function amendAfter(entry, art, rocYear) {
+  let hit = null;
+  for (const [d, arts] of entry?.am || []) {
+    if (+d.slice(0, 4) - 1911 <= rocYear) continue;
+    if (arts === '*' || (Array.isArray(arts) && arts.includes(String(art)))) if (!hit || d > hit.d) hit = { d, whole: arts === '*' };
+  }
+  return hit;
+}
+
+/* ---------- 1. 舊法題：題目考的條文，在考試那年之後修正過 ---------- */
+async function oldLaw(key) {
+  const [pid] = key.split(':'), y = parseInt(String(pid).slice(0, 3), 10);
+  if (!y || y > 200) return null;
+  const rev = await FQ.reverse(), by = await lawsByName(), out = [], seen = new Set();
+  for (const [law, art, inf] of rev[key] || []) {
+    if (seen.has(law + art)) continue; seen.add(law + art);
+    const h = amendAfter(by[law], art, y); if (h) out.push({ law, art, inf, ...h });
+  }
+  return out.length ? { y, hits: out } : null;
+}
+async function fillOld(root = document) {
+  for (const ph of $$('.oldlaw-ph:not([data-done])', root)) {
+    ph.dataset.done = '1';
+    const r = await oldLaw(ph.dataset.k).catch(() => null);
+    if (!r) continue;
+    const sure = r.hits.filter(h => !h.inf), list = (sure.length ? sure : r.hits).slice(0, 3);
+    ph.innerHTML = `<div class="oldlaw"><b>⚠ 此題依舊法出題，答案可能已不同</b>
+      <span>這是 ${r.y} 年的題目，${list.map(h => `<span class="lawchip" data-q="${esc(shortN(h.law) + h.art)}">${esc(shortN(h.law))} ${esc(artTxt(h.art))}</span> ${h.whole ? '（全文修正）' : ''}在 ${rocDate(h.d)} 修正過`).join('；')}。${sure.length ? '' : '（系統推定這題考的是這一條）'}請對照現行條文，不要背到舊答案。</span></div>`;
+  }
+}
+let fillT = 0;
+new MutationObserver(() => { clearTimeout(fillT); fillT = setTimeout(() => fillOld(), 120); }).observe(document.documentElement, { childList: true, subtree: true });
+
+/* ---------- 共用：一題考的是哪些條文（有標明的優先，沒有才用推定的） ---------- */
+function refsOf(rev, key) {
+  const all = rev[key] || [], sure = all.filter(r => !r[2]);
+  const use = sure.length ? sure : all, seen = new Set(), out = [];
+  for (const [law, art] of use) if (!seen.has(law + art)) { seen.add(law + art); out.push([law, String(art)]); }
+  return out;
+}
+async function chapterOf(lawName, art, cache) {
+  const by = await lawsByName(), e = by[lawName]; if (!e) return null;
+  let law = cache[e.p]; if (law === undefined) { try { law = cache[e.p] = await L.loadLaw(e.p); } catch (x) { law = cache[e.p] = null; } }
+  if (!law) return null;
+  const a = law.arts.find(x => String(x.no) === art); if (!a) return null;
+  const path = law.ch?.length ? L.chapterPath(law, a.c) : [];
+  return { p: e.p, name: path.slice(0, 2).join('・') || '（全部條文）', idx: a.c };
+}
+
+/* ---------- 2. 弱點地圖：作答紀錄依法規、章節算答對率 ---------- */
+async function weakMap() {
+  const st = await FQ.myState(), keys = Object.keys(st); if (!keys.length) return [];
+  const rev = await FQ.reverse(), cache = {}, laws = {};
+  for (const k of keys) {
+    const ok = st[k] === 'ok', done = new Set();
+    for (const [law, art] of refsOf(rev, k)) {
+      const ch = await chapterOf(law, art, cache); if (!ch) continue;
+      const lk = law + '|' + ch.name; if (done.has(lk)) continue; done.add(lk);
+      const L1 = laws[law] ??= { law, p: ch.p, n: 0, ok: 0, chs: {} }, C = L1.chs[ch.name] ??= { name: ch.name, idx: ch.idx, n: 0, ok: 0 };
+      if (!done.has(law)) { done.add(law); L1.n++; if (ok) L1.ok++; }
+      C.n++; if (ok) C.ok++;
+    }
+  }
+  return Object.values(laws).filter(l => l.n >= 3).sort((a, b) => b.n - a.n);
+}
+const pct = (ok, n) => Math.round(ok / n * 100);
+const bar = (ok, n) => { const v = pct(ok, n); return `<span class="wm-bar"><i style="width:${v}%" class="${v < 60 ? 'lo' : v < 80 ? 'mid' : 'hi'}"></i></span><b class="wm-p ${v < 60 ? 'lo' : ''}">${v}%</b>`; };
+async function drawWeak(box) {
+  box.innerHTML = '<h2>弱點地圖</h2><p class="muted small">整理中…</p>';
+  const rows = await weakMap().catch(() => []);
+  if (!rows.length) { box.innerHTML = '<h2>弱點地圖</h2><p class="muted small">做過的法科題目累積到一部法 3 題以上，這裡就會依章節算出答對率，告訴你該回去讀哪一章。</p>'; return; }
+  const weakest = rows.flatMap(l => Object.values(l.chs).filter(c => c.n >= 3).map(c => ({ ...c, law: l.law, p: l.p }))).sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - a.n).slice(0, 5);
+  box.innerHTML = `<h2>弱點地圖</h2><p class="muted small">把做過的題目依「考的是哪一章」加總。答對率低、題數又多的章節，最值得回去讀。</p>
+    ${weakest.length ? `<div class="wm-top"><b>最該回去讀的章節</b><ol>${weakest.map(c => `<li><button type="button" class="linkbtn strong" data-wl="${esc(c.p)}" data-wc="${c.idx}">${esc(shortN(c.law))}・${esc(c.name)}</button> ${bar(c.ok, c.n)} <span class="muted small">${c.ok}/${c.n} 題</span></li>`).join('')}</ol></div>` : ''}
+    <div class="wm-laws">${rows.slice(0, 12).map(l => `<details class="wm-law"><summary><b>${esc(shortN(l.law))}</b> ${bar(l.ok, l.n)} <span class="muted small">${l.ok}/${l.n} 題</span></summary>
+      <ul>${Object.values(l.chs).sort((a, b) => a.ok / a.n - b.ok / b.n).map(c => `<li><button type="button" class="linkbtn" data-wl="${esc(l.p)}" data-wc="${c.idx}">${esc(c.name)}</button> ${bar(c.ok, c.n)} <span class="muted small">${c.ok}/${c.n}</span></li>`).join('')}</ul></details>`).join('')}</div>`;
+  $$('[data-wl]', box).forEach(b => b.onclick = () => goChapter(b.dataset.wl, +b.dataset.wc));
+}
+async function goChapter(p, ci) {
+  const law = await L.loadLaw(p);
+  location.hash = '#laws?q=' + encodeURIComponent(L.shortName(law));
+  try { sessionStorage.setItem('openCh', p + ':' + ci); } catch (e) {}
+}
+
+/* ---------- 3. 必讀 100 條：我的考科會考到的法規裡，全國考過最多次的條文 ---------- */
+async function mustRead() {
+  const s = await __M['settings'].settings(), subj = (s.subjects || []).map(x => x.replace(/\s/g, '')).filter(Boolean);
+  if (!subj.length) return { need: true };
+  const idx = await __M['exam'].bankIndex(), mine = new Set();
+  for (const r of idx.papers) if (subj.some(x => String(r[2]).replace(/\s/g, '').includes(x))) mine.add(r[0]);
+  const rev = await FQ.reverse(), lc = {};
+  for (const [k, refs] of Object.entries(rev)) if (mine.has(k.split(':')[0])) for (const [law] of refs) lc[law] = (lc[law] || 0) + 1;
+  const tot = Object.values(lc).reduce((a, b) => a + b, 0), laws = Object.keys(lc).filter(l => lc[l] >= Math.max(5, tot * 0.01));
+  const by = await lawsByName(), st = await FQ.myState(), rows = [];
+  for (const law of laws) {
+    if (!by[law]) continue;
+    const cnt = await FQ.lawCounts(law), items = await FQ.lawItems(law);
+    for (const [art, c] of Object.entries(cnt)) rows.push({ law, p: by[law].p, art, c, s: FQ.stateOf((items[art] || []).filter(x => x.no > 0), st) });
+  }
+  rows.sort((a, b) => b.c - a.c);
+  return { rows: rows.slice(0, 100), laws: laws.length, subj: s.subjects, cls: s.examClass };
+}
+async function drawMust(box) {
+  box.innerHTML = '<p class="muted small">整理中…</p>';
+  const r = await mustRead().catch(e => ({ err: e.message }));
+  if (r.need) { box.innerHTML = '<p class="muted small">先到「設定 → 我的考試」選好類組或填考科，這裡才知道要從哪些法規挑。</p><a class="btn small" href="#settings">去設定</a>'; return; }
+  if (r.err || !r.rows?.length) { box.innerHTML = `<p class="muted small">${esc(r.err || '你的考科在題庫裡還沒有對到法條的題目。')}</p>`; return; }
+  let f = 'all';
+  const draw = () => {
+    const rows = r.rows.map((x, i) => ({ ...x, i: i + 1 })).filter(x => f === 'all' || (f === 'new' ? !x.s.done : x.s.wrong));
+    const nNew = r.rows.filter(x => !x.s.done).length, nW = r.rows.filter(x => x.s.wrong).length;
+    box.innerHTML = `<p class="muted small">從「${esc(r.cls || r.subj.join('、'))}」會考到的 ${r.laws} 部法規裡，挑出全國考試考過最多次的 100 條。排名用全部考試的次數，題目夠多才準。</p>
+      <div class="hints"><button type="button" class="chip${f === 'all' ? ' on' : ''}" data-mf="all">全部 100 條</button><button type="button" class="chip${f === 'new' ? ' on' : ''}" data-mf="new">還沒練過（${nNew}）</button><button type="button" class="chip${f === 'wrong' ? ' on' : ''}" data-mf="wrong">做錯過（${nW}）</button></div>
+      <ol class="mr-list">${rows.map(x => `<li value="${x.i}"><button type="button" class="linkbtn strong" data-mq="${esc(shortN(x.law) + x.art)}">${esc(shortN(x.law))} ${esc(artTxt(x.art))}</button>
+        <span class="muted small">考過 ${x.c} 次</span>${x.s.wrong ? `<span class="mr-tag wrong">錯過 ${x.s.wrong}</span>` : x.s.done ? `<span class="mr-tag ok">練過</span>` : '<span class="mr-tag new">還沒練</span>'}</li>`).join('') || '<li class="muted">這一類目前沒有。</li>'}</ol>`;
+    $$('[data-mf]', box).forEach(b => b.onclick = () => { f = b.dataset.mf; draw(); });
+    $$('[data-mq]', box).forEach(b => b.onclick = () => { location.hash = '#laws?q=' + encodeURIComponent(b.dataset.mq); });
+  };
+  draw();
+}
+
+/* ---------- 4. 修法提醒：你收過考點、寫過筆記、做錯過的條文，近一年修正了 ---------- */
+async function amendAlerts() {
+  const by = await lawsByName(), byP = {}; for (const l of Object.values(by)) byP[l.p] = l;
+  const since = (() => { const t = new Date(); t.setFullYear(t.getFullYear() - 1); return t.toISOString().slice(0, 10).replace(/-/g, ''); })();
+  const seen = new Set(await db.getSetting('amendSeen', [])), arts = new Map();
+  const add = (law, art, why) => { const k = law + '|' + art; const a = arts.get(k) || { law, art, why: new Set() }; a.why.add(why); arts.set(k, a); };
+  for (const p of await db.all('points')) if (p.artId) { const [lp, no] = p.artId.split(':'); if (byP[lp]) add(byP[lp].n, no, '考點'); }
+  const rev = await FQ.reverse(), st = await FQ.myState();
+  for (const [k, v] of Object.entries(st)) if (v === 'wrong') for (const [law, art] of refsOf(rev, k)) add(law, art, '錯題');
+  for (const r of await db.all('qmeta')) if ((r.note || '').trim() || r.tags?.length) for (const [law, art] of refsOf(rev, r.k)) add(law, art, '筆記');
+  const out = [];
+  for (const a of arts.values()) {
+    const e = by[a.law]; if (!e?.am) continue;
+    for (const [d, list] of e.am) if (d >= since && (list === '*' || (Array.isArray(list) && list.includes(a.art)))) {
+      const key = a.law + '|' + a.art + '|' + d; if (!seen.has(key)) out.push({ ...a, d, key, whole: list === '*', why: [...a.why] });
+    }
+  }
+  return out.sort((x, y) => y.d.localeCompare(x.d));
+}
+async function drawAmend(box) {
+  const list = await amendAlerts().catch(() => []);
+  if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<h2>📣 你讀過的條文修法了</h2><p class="muted small">下面這些是你收過考點、寫過筆記或做錯過的條文，近一年修正過。回去看看現行條文，舊的考點或筆記可能要改。</p>
+    <ul class="am-list">${list.slice(0, 8).map(x => `<li><button type="button" class="linkbtn strong" data-aq="${esc(shortN(x.law) + x.art)}">${esc(shortN(x.law))} ${esc(artTxt(x.art))}</button>
+      <span class="muted small">${rocDate(x.d)} ${x.whole ? '全文修正' : '修正'}・你的${x.why.join('、')}</span></li>`).join('')}</ul>
+    ${list.length > 8 ? `<p class="muted small">還有 ${list.length - 8} 條。</p>` : ''}
+    <button type="button" class="btn small ghost" data-amok>都看過了，不再提醒</button>`;
+  $$('[data-aq]', box).forEach(b => b.onclick = () => { location.hash = '#laws?q=' + encodeURIComponent(b.dataset.aq); });
+  $('[data-amok]', box).onclick = async () => { const s = new Set(await db.getSetting('amendSeen', [])); list.forEach(x => s.add(x.key)); await db.setSetting('amendSeen', [...s]); drawAmend(box); };
+}
+
+__M["coach"] = { get oldLaw() { return oldLaw; }, get fillOld() { return fillOld; }, get drawWeak() { return drawWeak; }, get drawMust() { return drawMust; }, get drawAmend() { return drawAmend; }, get amendAlerts() { return amendAlerts; } };
 })();
 /* ===== jyi.js ===== */
 (() => {
@@ -4665,8 +4855,8 @@ function gateHtml(n, after) {
   const mode = plan.mode || 'each', timer = plan.timer || 'off', lim = plan.limit || Math.max(1, Math.ceil(n * 1.2));
   return `<div class="card dygate"><h2>${after ? `還有 ${n} 題沒寫，要繼續做嗎？` : `準備開始：${n} 題`}</h2>
     <div class="dg-row"><span class="dg-k">對答案</span>
-      <label class="dg-opt"><input type="radio" name="dgMode" value="each"${mode === 'each' ? ' checked' : ''}><span><b>逐題</b><small>做一題、看一題答案，邊做邊訂正</small></span></label>
-      <label class="dg-opt"><input type="radio" name="dgMode" value="sheet"${mode === 'sheet' ? ' checked' : ''}><span><b>整卷</b><small>全部做完按「交卷」，才一起對答案，像真的考試</small></span></label></div>
+      <label class="dg-opt"><input type="radio" name="dgMode" value="each"${mode === 'each' ? ' checked' : ''}><span><b>🌱 練功模式 <em class="dg-tag">新手推薦</em></b><small>做一題、對一題，錯了馬上看解答。剛開始讀、第一次碰這一科，用這個</small></span></label>
+      <label class="dg-opt"><input type="radio" name="dgMode" value="sheet"${mode === 'sheet' ? ' checked' : ''}><span><b>🎯 實戰模式</b><small>全部做完按「交卷」才一起對答案，像真的考試。讀過一輪、考前驗收，用這個</small></span></label></div>
     <div class="dg-row"><span class="dg-k">計時</span>
       <label class="dg-opt sm"><input type="radio" name="dgTimer" value="off"${timer === 'off' ? ' checked' : ''}><span><b>不計時</b></span></label>
       <label class="dg-opt sm"><input type="radio" name="dgTimer" value="up"${timer === 'up' ? ' checked' : ''}><span><b>計時</b><small>看自己用了多久</small></span></label>
@@ -4688,7 +4878,7 @@ function bindGate() {
 }
 function sessBar(sess, list) {
   const todo = list.filter(x => !x.it.k), sel = todo.filter(x => x.it.sel).length;
-  return `<div class="mockbar sticky dybar"><b>${sess.mode === 'sheet' ? '整卷作答' : '逐題作答'}</b>
+  return `<div class="mockbar sticky dybar"><b>${sess.mode === 'sheet' ? '🎯 實戰模式' : '🌱 練功模式'}</b>
     <span class="muted small">${sess.mode === 'sheet' ? `已作答 ${sel} / ${todo.length} 題・交卷才對答案` : `還有 ${todo.length} 題`}</span>
     ${sess.timer !== 'off' ? '<span id="dyClock" class="dy-clock">…</span>' : ''}
     ${sess.mode === 'sheet' ? '<button class="btn small primary" id="dySubmit" type="button">交卷</button>' : ''}
@@ -4729,7 +4919,7 @@ function bindSess(sess, list) {
 }
 function resHtml(r) {
   const pct = r.n ? Math.round(r.right / r.n * 100) : 0;
-  return `<div class="card dyres"><h2>${r.mode === 'sheet' ? '整卷成績' : '這一回的成績'}</h2>
+  return `<div class="card dyres"><h2>${r.mode === 'sheet' ? '實戰成績' : '這一回練功的成績'}</h2>
     <div class="mr-big"><b>${r.right}</b> / ${r.n} 題（${pct}%）</div>
     <p class="muted small">用了 ${r.used} 分鐘${r.limit ? `（限時 ${r.limit} 分鐘${r.auto ? '，時間到自動交卷' : ''}）` : ''}。${r.skipped ? `沒寫的 ${r.skipped} 題留到下一次。` : ''}${r.right < r.n ? '答錯的已經收進錯題本，也排進了複習；下面每一題都看得到正確答案。' : ''}</p></div>`;
 }
@@ -5418,6 +5608,7 @@ async function mount(view) {
       <section class="card" id="hMock"></section>
       <section class="card" id="hNotes"></section>
       <section class="card" id="hAmend" hidden></section>
+      <section class="card" id="hAmend2" hidden></section>
       <section class="card" id="hHot" hidden></section>
     </div>`;
   $('#gHide')?.addEventListener('click', async () => { await db.setSetting('onboardHidden', true); mount(view); });
@@ -5452,6 +5643,7 @@ async function mount(view) {
   __M['mock']?.homeCard($('#hMock')).catch(() => {});
   __M['daily']?.homeCard($('#hDaily')).catch(() => {});
   drawReview(); drawNotes(); drawAmend(); drawHot(s); drawStrip(); drawSafety(view);
+  __M['coach'].drawAmend($('#hAmend2'));
 }
 
 /** 資料安全提醒：iPhone 加入主畫面、超過 7 天沒備份 */
@@ -5539,7 +5731,7 @@ async function drawHot(s) {
   }
   if (!rows.length || !box.isConnected) return;
   box.hidden = false;
-  box.innerHTML = `<h2>我的考科最常考的條文</h2><p class="muted small">考古題明文提到的次數。點進去可以看條文、直接練習考過的題目。</p>
+  box.innerHTML = `<h2>我的考科最常考的條文</h2><p class="muted small">考古題明文提到的次數。點進去可以看條文、直接練習考過的題目。<a href="#laws" data-must>看完整的「必讀 100 條」→</a></p>
     ${rows.map(r => `<div class="hot-row"><b>${esc(r.law.n.replace(/^中華民國/, ''))}</b><div class="hot-l">${r.top.map(([a, n]) => `<button type="button" class="hot-b" data-q="${esc(L.shortName(r.law) + a)}">${esc(L.artLabel(a))}<span>${n}</span></button>`).join('')}</div></div>`).join('')}`;
   $$('[data-q]', box).forEach(b => b.onclick = () => dispatchEvent(new CustomEvent('openlaw', { detail: b.dataset.q })));
 }
@@ -5927,6 +6119,7 @@ async function mount(view, param) {
          ['辭典', '法律小辭典：1,895 個名詞的白話解釋'], ['辭典 比例原則', '某個名詞的解釋（直接打「比例原則」也可以）']]
         .map(([q, d]) => `<li><button type="button" class="linkbtn strong" data-q="${q.split('、')[0]}">${q}</button><span class="muted small">${d}</span></li>`).join('')}</ul></div>
     <div id="lout"></div>
+    <section class="card mt" id="mustHot"><h2>我的必讀 100 條</h2><p class="muted small">依你的類組會考到的法規，挑出全國考試考過最多次的 100 條，標出哪些還沒練過、哪些常錯。讀書順序有數據根據。</p><div id="mustL"><button type="button" class="btn small" id="mustOpen">看清單</button></div></section>
     <section class="card mt" id="enHot"><h2>列舉條文排行</h2><p class="muted small">有「一、二、三款」的條文，考過次數 × 款數越高排越前面。選擇題最愛考「下列何者<b>非</b>屬…」，這些清單要記齊。點進去可以「列舉默寫」。</p><div id="enHotL"><button type="button" class="btn small" id="enOpen">看排行</button></div></section>
     <section class="card mt" id="amHot" hidden><h2>新修法 × 常考</h2><p class="muted small">近兩年修正過、而且考古題常考的條文。國考很愛考新修法，這些優先看。</p><ul class="amhot" id="amHotL"></ul></section>
     <section class="card mt" id="recent" hidden><h2>最近修正的法規</h2><p class="muted small">依全國法規資料庫的「最新異動日期」排序。國考常考新修法，讀過的法規有修正記得回頭看。</p><ul class="recent" id="recentL"></ul></section>
@@ -5945,6 +6138,7 @@ async function mount(view, param) {
   if (L.isEmbedded()) $('[data-pack]').closest('section').remove();
   stat(); recent(); amHot();
   $('#enOpen').onclick = enumBox;
+  $('#mustOpen').onclick = () => __M['coach'].drawMust($('#mustL'));
   const q = param ? decodeURIComponent(param) : lastQ;
   if (q && q.startsWith('gap:')) { tocMode = 'gap'; run(q.slice(4)); }      // 每日一練的「看缺漏地圖」
   else if (q) run(q);
@@ -6062,7 +6256,10 @@ function art(law, idx, para, item) {
   try { if (sessionStorage.getItem('autoEnum') === law.p + ':' + a.no) { sessionStorage.removeItem('autoEnum'); $('#lout [data-cz=enum]')?.click(); } } catch (e) {}
   $('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(`${law.n}${L.artLabel(a.no).replace(/\s/g, '')}\n${a.lines.join('\n')}`); toast('已複製'); } catch (e) { toast('無法複製'); } };
 }
-async function toc(law) { await tocView(law); reveal(); }
+async function toc(law) {
+  try { const oc = sessionStorage.getItem('openCh'); if (oc && oc.startsWith(law.p + ':')) { sessionStorage.removeItem('openCh'); const ci = +oc.split(':')[1]; if (law.ch?.[ci]) { await chapter(law, ci); return; } } } catch (e) {}
+  await tocView(law); reveal();
+}
 async function tocView(law) {
   const has = law.ch.length;
   heat = await FQ.lawCounts(law.n).catch(() => ({}));
@@ -6519,12 +6716,13 @@ async function mount(view) {
   view.innerHTML = `<header class="page-h"><h1>今日複習</h1><span class="muted small" id="rvSt"></span></header>
     <section class="card rv-cz" id="rvCz" hidden></section>
     <div id="rvOut"><p class="muted">整理中…</p></div>
-    <section class="card mt" id="rvCause"></section>`;
+    <section class="card mt" id="rvCause"></section>
+    <section class="card mt" id="rvWeak"></section>`;
   picks = {};
   const due = await QM.dueList();
   session = due.map(r => r.k);                  // 這次要複習的題目（作答後不會馬上消失）
   await draw();
-  drawCauses(); drawCz();
+  drawCauses(); drawCz(); __M['coach'].drawWeak($('#rvWeak'));
 }
 /** 白紙默寫忘記的法條：今天該再默寫一次 */
 async function drawCz() {
