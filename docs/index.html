@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="白紙六法">
+<link rel="manifest" href="manifest.webmanifest">
 <title>白紙六法｜國考法條＋歷屆考古題</title>
 <meta name="description" content="國考法條＋歷屆考古題，每一條法條都看得到考過幾次。法條自動更新、題目裡的條號點了就看得到、每日一練、申論與作文練習、錯題複習。免費、沒有廣告、不用註冊，資料只存在自己的裝置。">
 <meta property="og:title" content="白紙六法｜國考法條＋歷屆考古題">
@@ -690,6 +691,8 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
 .gk-b.weak{border-color:var(--no)}.gk-b.gap{border-style:dashed}
 .gstat{display:flex;gap:4px;flex:none}.gstat i{font-style:normal;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 7px}
 .cloze-bar [hidden]{display:none!important}
+.hs-more{margin-top:6px}.hs-more summary{cursor:pointer;color:var(--red)}.hs-more ul{margin:6px 0;padding-left:1.2em;line-height:1.7}
+
 .en-list{margin:8px 0 6px;padding-left:1.6em;display:grid;gap:8px}.en-list li{line-height:1.45}
 .en-meta{margin-left:8px;font-size:.88rem;color:var(--sub)}.en-meta b{color:var(--ink)}
 .en-lead{margin-top:2px}
@@ -1675,7 +1678,7 @@ async function mount(view) {
     </details>
     <p class="muted" id="bInfo"></p>
     <div id="bConfirm"></div>
-    ${iosNeedsHomeScreen() ? `<div class="card alert mt">${iosHowTo(true)}</div>` : ''}
+    <div id="sHome"></div>
   </section>
   ${window.__report?.enabled() ? `<section class="card">
     <h2>回報與建議</h2>
@@ -1755,6 +1758,7 @@ async function mount(view) {
     } catch (e) { msg.textContent = e.message; }
     $('#fbSend').disabled = false;
   });
+  homeHint({ hasData: true }).then(h => { const b = $('#sHome'); if (b && h) { b.innerHTML = `<div class="card alert mt">${h}</div>`; bindInstall(b, () => { b.innerHTML = ''; }); } });
   $('#bDown').onclick = async () => {
     await db.downloadBackup(); info();
     toast('已開始下載；若沒有反應，請改用「複製備份內容」');
@@ -1814,7 +1818,93 @@ function iosHowTo(hasData) {
     : `<ol class="small"><li>按 Safari 的分享鈕 <b>⬆︎</b> →「加入主畫面」。</li><li>以後都從主畫面的「白紙六法」圖示打開。</li></ol>`}`;
 }
 
-__M["settings"] = { get settings() { return settings; }, get saveSettings() { return saveSettings; }, get mount() { return mount; }, get iosNeedsHomeScreen() { return iosNeedsHomeScreen; }, get iosHowTo() { return iosHowTo; } };
+
+/* ---------- 加到主畫面：iPhone、Android 各品牌、LINE 等 App 內建瀏覽器 ---------- */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; dispatchEvent(new Event('installready')); });
+addEventListener('appinstalled', () => { installEvt = null; });
+const UA = navigator.userAgent;
+function devInfo() {
+  const ios = /iP(hone|ad|od)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(UA);
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const inapp = /\bLine\//.test(UA) ? 'LINE' : /Instagram/.test(UA) ? 'Instagram' : /FBAN|FBAV|FB_IAB|Messenger/.test(UA) ? 'Facebook' : /MicroMessenger/.test(UA) ? '微信' : (android && /; wv\)/.test(UA)) ? 'App' : '';
+  const browser = /SamsungBrowser/.test(UA) ? 'samsung' : /MiuiBrowser|XiaoMi\//.test(UA) ? 'mi' : /HuaweiBrowser|HBPC/.test(UA) ? 'huawei' : /HeyTapBrowser|OppoBrowser/.test(UA) ? 'oppo' : /VivoBrowser/.test(UA) ? 'vivo' : /EdgA|EdgiOS/.test(UA) ? 'edge' : /Firefox|FxiOS/.test(UA) ? 'firefox' : /CriOS|Chrome/.test(UA) ? 'chrome' : /Safari/.test(UA) ? 'safari' : '';
+  return { ios, android, standalone, inapp, browser, brand: brandOf(UA) };
+}
+function brandOf(s) {
+  s = s || '';
+  return /XiaoMi|Redmi|\bMi\s?\d|\bMIX\b|POCO|MIUI|HyperOS|\b2[0-9]{3}[0-9A-Z]{3,7}[A-Z]\b/i.test(s) ? 'xiaomi'
+    : /Samsung|SM-[A-Z]\d/i.test(s) ? 'samsung'
+    : /HUAWEI|HONOR|HarmonyOS|\b(?:ELS|ANA|NOH|LIO|VOG|JAD|ALN|FIG|MAR)-/i.test(s) ? 'huawei'
+    : /OPPO|realme|OnePlus|\bCPH\d|\bRMX\d|\bPH[A-Z]\d{3}/i.test(s) ? 'oppo'
+    : /vivo|\bV2\d{3}/i.test(s) ? 'vivo'
+    : /ASUS|Zenfone/i.test(s) ? 'asus'
+    : /Pixel/i.test(s) ? 'pixel' : '';
+}
+/** Chrome 會把手機型號藏起來，要另外問 */
+async function brandAsync() {
+  const d = devInfo(); if (d.brand) return d.brand;
+  try { const h = await navigator.userAgentData?.getHighEntropyValues(['model']); return brandOf(h?.model); } catch (e) { return ''; }
+}
+const BRAND_NAME = { xiaomi: '小米／紅米／POCO', samsung: '三星', huawei: '華為／榮耀', oppo: 'OPPO／realme／OnePlus', vivo: 'vivo', asus: 'ASUS', pixel: 'Pixel' };
+const BRAND_FIX = {
+  xiaomi: '設定 →「應用程式」→「應用程式管理」→ 找到你用的瀏覽器（例如 Chrome）→「其他權限」→「建立桌面捷徑」改成<b>允許</b>。小米預設會擋，這是最常見的原因。',
+  oppo: '設定 →「應用程式」→「應用程式管理」→ 瀏覽器 →「權限」，找「建立捷徑」或「桌面捷徑」改成<b>允許</b>。',
+  vivo: '設定（或 i 管家）→「應用程式與權限」→「權限管理」→ 瀏覽器，找「桌面捷徑」改成<b>允許</b>。',
+  huawei: '新的華為手機沒有 Chrome，可以用內建的「華為瀏覽器」：選單 →「添加至」→「桌面」。如果沒出現，到 設定 →「應用」→「權限管理」→ 瀏覽器 → 允許「建立桌面快捷方式」。',
+  samsung: '三星通常不用另外設定。用內建的「Samsung Internet」也可以：下方選單 ≡ →「新增頁面至」→「主畫面」。'
+};
+const BROWSER_STEPS = {
+  chrome: '按右上角 <b>⋮</b> →「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」→「新增」。',
+  samsung: '按下方選單 <b>≡</b> →「<b>新增頁面至</b>」→「<b>主畫面</b>」。',
+  mi: '按下方選單 <b>≡</b> →「<b>加到桌面</b>」（有些版本叫「新增至 → 桌面」）。',
+  huawei: '按選單 →「<b>添加至</b>」→「<b>桌面</b>」。',
+  oppo: '按選單 →「<b>加到主畫面</b>」或「添加到桌面」。',
+  vivo: '按選單 →「<b>加到桌面</b>」。',
+  edge: '按下方 <b>⋯</b> →「<b>新增至手機</b>」或「加到主畫面」。',
+  firefox: '按 <b>⋮</b> →「<b>安裝</b>」或「加入主畫面」。'
+};
+/** 在 LINE、Facebook 裡打開：先換到真正的瀏覽器 */
+function inappHowTo(d) {
+  const ext = (() => { try { const u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1'); return u.href; } catch (e) { return location.href; } })();
+  return `<h2>📱 你現在是在 ${esc(d.inapp)} 裡打開的</h2>
+    <p class="small">${esc(d.inapp)} 裡的瀏覽器會把資料跟一般瀏覽器分開，關掉後筆記和作答紀錄可能不見，也沒辦法加到主畫面。請先換到 ${d.ios ? 'Safari' : 'Chrome'} 打開。</p>
+    <ol class="small">${d.inapp === 'LINE' ? `<li>按下面的「用瀏覽器開啟」，或按右上（iPhone 在右下）的選單 →「${d.ios ? '在 Safari 中開啟' : '用預設瀏覽器開啟'}」。</li>` : `<li>按右上角 <b>⋯</b> →「${d.ios ? '在 Safari 中開啟' : '在瀏覽器中開啟'}」。</li>`}
+      <li>在 ${d.ios ? 'Safari' : 'Chrome'} 裡再加到主畫面。</li></ol>
+    ${d.inapp === 'LINE' ? `<div class="row"><a class="btn primary small" href="${esc(ext)}">用瀏覽器開啟</a></div>` : ''}`;
+}
+/** Android 的步驟：依瀏覽器給第一步，依品牌給「按了沒反應」的解法 */
+function androidHowTo(d, brand) {
+  const first = BROWSER_STEPS[d.browser] || BROWSER_STEPS.chrome;
+  const fix = brand && BRAND_FIX[brand];
+  const others = Object.keys(BRAND_FIX).filter(k => k !== brand);
+  return `<h2>📱 把白紙六法加到主畫面</h2>
+    <p class="small">從主畫面的圖示打開，就像 App 一樣全螢幕，下次也不用再找網址。</p>
+    ${installEvt ? '<div class="row"><button type="button" class="btn primary small" data-install>一鍵加到主畫面</button></div>' : ''}
+    <ol class="small"><li>${first}</li><li>以後都從主畫面的「白紙六法」圖示打開。</li></ol>
+    ${fix ? `<p class="small"><b>${BRAND_NAME[brand]}手機按了沒出現圖示？</b>${fix}</p>` : ''}
+    <details class="small hs-more"><summary>${fix ? '其他品牌' : '按了沒出現圖示？依手機品牌看'}</summary><ul>${others.map(k => `<li><b>${BRAND_NAME[k]}</b>：${BRAND_FIX[k]}</li>`).join('')}</ul>
+      <p class="muted">各家系統版本的選項名稱可能略有不同，找意思相近的就對了。</p></details>`;
+}
+function bindInstall(box, after) {
+  $('[data-install]', box)?.addEventListener('click', async () => {
+    if (!installEvt) return toast('請改用選單裡的「加到主畫面」');
+    installEvt.prompt(); const r = await installEvt.userChoice.catch(() => null); installEvt = null;
+    if (r?.outcome === 'accepted') toast('已加到主畫面'); after?.();
+  });
+}
+/** 首頁、設定頁共用：現在這台裝置需要哪一種提示（不需要就回傳空字串） */
+async function homeHint(opts = {}) {
+  const d = devInfo();
+  if (d.standalone) return '';
+  if (d.inapp) return inappHowTo(d);
+  if (d.ios) return iosHowTo(opts.hasData);
+  if (d.android) return androidHowTo(d, await brandAsync());
+  return '';
+}
+
+__M["settings"] = { get settings() { return settings; }, get saveSettings() { return saveSettings; }, get mount() { return mount; }, get iosNeedsHomeScreen() { return iosNeedsHomeScreen; }, get iosHowTo() { return iosHowTo; }, get devInfo() { return devInfo; }, get homeHint() { return homeHint; }, get bindInstall() { return bindInstall; } };
 })();
 /* ===== points.js ===== */
 (() => {
@@ -2131,8 +2221,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.15.0・2026-12-04';
+window.LIUFA_VERSION = '0.15.1・2026-12-04';
 window.LIUFA_LOG = [
+  ['12/04 中午', ['「加到主畫面」的提示不只 iPhone：Android 依瀏覽器和手機品牌（小米／紅米、OPPO、vivo、華為、三星）給步驟，Chrome 可以一鍵加入；在 LINE、Facebook 裡打開會提醒先換到瀏覽器']],
   ['12/04 凌晨（二）', ['新增「列舉條文排行」（法條頁下方，也可以依科目看）：有一、二、三款的條文，依考過次數 × 款數排行，標出「之一」（符合一款就成立）和「各款」','法規目錄多一個「列舉」分頁；有列舉的條文多一顆「☰ 列舉默寫」：只留主句，每一款都蓋起來，先自己寫出有哪幾款再一款一款翻開']],
   ['12/04 凌晨', ['新增閱讀模式（章節頁「📖 閱讀模式」、單條頁「📖 從這條讀」）：「片尾」像電影片尾一樣整段往上捲，「聚光」一次亮一小塊、其他變暗；可以調每分鐘幾字，考過 5 次以上的條文自動放慢；讀完直接挑一條白紙默寫']],
   ['12/04', ['條文的考點字上顏色：「應」紅、「不得」紅粗、「得」藍、「或／及」紫底線、期間和數字橘色；默寫列旁邊可以關掉','白紙默寫完可以按「都記得」或「有忘記」：忘記的條文排進今日複習（1→3→7→14→30→60 天），還會馬上推出考這一條的選擇題']],
@@ -5336,13 +5427,18 @@ async function mount(view) {
 async function drawSafety(view) {
   const box = $('#hSafe'); if (!box) return;
   const SET = __M["settings"], b = await db.backupStatus(), now = Date.now();
-  const iosOff = await db.getSetting('iosHintOff', false);
+  const iosOff = await db.getSetting('iosHintOff', false), hsOff = await db.getSetting('homeHintOff', false), d = SET.devInfo();
   const snooze = await db.getSetting('backupSnooze', 0);
   let html = '';
-  if (SET.iosNeedsHomeScreen() && !iosOff) {
+  if (d.inapp && !d.standalone) {
+    html = `<section class="card alert">${await SET.homeHint({ hasData: b.hasData })}</section>`;
+  } else if (SET.iosNeedsHomeScreen() && !iosOff) {
     html = `<section class="card alert">${SET.iosHowTo(b.hasData)}
       <div class="row">${b.hasData ? '<button type="button" class="btn primary small" data-bk>下載備份</button>' : ''}
       <button type="button" class="btn small ghost" data-ios-off>我已經加了，不再提醒</button></div></section>`;
+  } else if (d.android && !d.standalone && !hsOff) {
+    html = `<section class="card alert">${await SET.homeHint()}
+      <div class="row"><button type="button" class="btn small ghost" data-hs-off>我已經加了，不再提醒</button></div></section>`;
   } else if (b.hasData && (b.days == null || b.days >= 7) && now > snooze) {
     html = `<section class="card alert"><h2>💾 ${b.days == null ? '你還沒有備份過' : `已經 ${b.days} 天沒有備份`}</h2>
       <p class="small">筆記、作答紀錄和複習排程只存在這個瀏覽器裡。清除瀏覽器資料、換手機或換電腦，資料就會不見。按一下就能存一份到電腦或手機。</p>
@@ -5354,6 +5450,8 @@ async function drawSafety(view) {
   $('[data-bk]', box)?.addEventListener('click', async () => { await db.downloadBackup(); toast('已開始下載備份'); drawSafety(view); });
   $('[data-snooze]', box)?.addEventListener('click', async () => { await db.setSetting('backupSnooze', now + 3 * 86400000); drawSafety(view); });
   $('[data-ios-off]', box)?.addEventListener('click', async () => { await db.setSetting('iosHintOff', true); drawSafety(view); });
+  $('[data-hs-off]', box)?.addEventListener('click', async () => { await db.setSetting('homeHintOff', true); drawSafety(view); });
+  SET.bindInstall(box, async () => { await db.setSetting('homeHintOff', true); drawSafety(view); });
 }
 
 async function drawReview() {
