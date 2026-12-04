@@ -20,7 +20,7 @@ import argparse, csv, gzip, hashlib, io, json, os, re, sys, tempfile, time, urll
 from collections import OrderedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parse_exam import build_paper, build_law_matcher, PARSER_VERSION, REFS_VERSION
+from parse_exam import build_paper, build_law_matcher, PARSER_VERSION, REFS_VERSION, ESSAY_FIX, HAS_SCORE
 
 UA = 'Mozilla/5.0 (study-system exam bank; contact via repository issues)'
 
@@ -340,6 +340,24 @@ def main():
     backfill_answer_links(a.out, papers, state)
     refs_changed = refresh_refs(a.out, papers, state, find)
 
+    # 申論切題改版：已上架的試卷裡，只有「有的題目有配分、有的沒有」才可能受影響，這些重新解析；其他的直接標記為已檢查
+    efix = set()
+    for p in papers:
+        st = state.get(p['id'])
+        if not st or st.get('status') != 'ok' or st.get('ef', 0) >= ESSAY_FIX or not st.get('ne'):
+            continue
+        try:
+            es = json.load(open(os.path.join(a.out, 'p', p['id'] + '.json'), encoding='utf-8')).get('essays') or []
+        except (OSError, ValueError):
+            continue
+        hs = [bool(HAS_SCORE.search(e.get('text', ''))) for e in es]
+        if any(hs) and not all(hs):
+            efix.add(p['id'])
+        else:
+            st['ef'] = ESSAY_FIX
+    if efix:
+        print(f'申論切題改版：{len(efix)} 份已上架的試卷要重新解析')
+
     def todo(p):
         st = state.get(p['id'])
         if p['type'] == '實地考試':
@@ -355,6 +373,8 @@ def main():
         if st['status'] == 'fail' and st.get('pv', 1) < PARSER_VERSION:   # 解析程式改版 → 自動重試
             return True
         if st['status'] == 'ok' and st.get('cv', 0) < CHECK_VERSION:     # 已上架、但還沒經過新的檢查 → 重新檢查
+            return True
+        if p['id'] in efix:                        # 申論切題改版
             return True
         return st['status'] == 'fail' and a.retry_failed
     # 新試卷優先；已上架的重新檢查排在最後，有空才做
@@ -386,7 +406,7 @@ def main():
                 with open(os.path.join(a.out, 'p', p['id'] + '.json'), 'w', encoding='utf-8') as f:
                     json.dump(compact(p, paper), f, ensure_ascii=False, separators=(',', ':'))
                 state[p['id']] = {'status': 'ok', 'a_url': p['a_url'], 'nm': len(paper['mcq']), 'ne': len(paper['essays']),
-                                  'cv': CHECK_VERSION, 'al': 1, 'rv': REFS_VERSION}
+                                  'cv': CHECK_VERSION, 'al': 1, 'rv': REFS_VERSION, 'ef': ESSAY_FIX}
                 ok_n += 1; streak = 0
             except DownloadError as e:                 # 下載問題：下次重試；連續 3 次都回傳網頁（不是 PDF）就不再嘗試
                 net_fail += 1; streak += 1

@@ -14,7 +14,8 @@ refs = 題目中出現的法條，例如 {"q":"行政程序法102", "law":"行�
 import json, re, subprocess, sys, unicodedata
 
 # 解析程式版本：改版後，先前解析失敗的試卷會自動重試
-PARSER_VERSION = 9          # 8：加上試題／答案檔交叉比對；9：答案檔科目被截斷或黏著類科名稱時也能配對（只重試先前失敗的）
+PARSER_VERSION = 10         # 8：加上試題／答案檔交叉比對；9：答案檔科目被截斷或黏著類科名稱時也能配對（只重試先前失敗的）；10：題目後面附的參考法條不再被切成另一題
+ESSAY_FIX = 1               # 申論題切題改版時加 1：已上架、而且可能受影響的申論試卷會重新解析
 REFS_VERSION = 2            # 法條辨識改版時加 1：已上架的試卷會用存好的文字重新辨識（不用重新下載）
 
 SUB_MARKS = {'\ue129': '①', '\ue12a': '②', '\ue12b': '③', '\ue12c': '④', '\ue12d': '⑤', '\ue12e': '⑥'}   # 子題、注意事項的圈號
@@ -104,8 +105,9 @@ def parse_questions(path):
                 continue
             body = re.sub(r'\n(?![「①②③④⑤⑥]|[（(][一二三四五六七八九十]+[）)])', '', m.group(2)).strip()
             sm = re.search(r'（(\d+)\s*分）\s*$', body)
-            essays.append({'no': cn2num(m.group(1)), 'text': body, 'score': int(sm.group(1)) if sm else None})
+            essays.append({'no': cn2num(m.group(1)), 'text': body, 'score': int(sm.group(1)) if sm else None, '_mk': m.group(1)})
         by_heading = bool(essays)
+        essays = merge_appendix(essays)
         if not essays:
             parts = re.split(r'\n(?=\d{1,2}[.．])', '\n' + strip_notices(essay_txt))
             for p in parts:
@@ -139,11 +141,36 @@ def parse_questions(path):
         sc = [int(x) for x in re.findall(r'[（(](\d+)\s*分[）)]', e['text'])]
         if len(sc) > 1:
             e['score'] = sum(sc)
+        elif len(sc) == 1 and not e.get('score'):    # 配分在題目中間（後面還接著參考法條）
+            e['score'] = sc[0]
         if re.search(r'(?<![（(\d])\d+\s*分[）)]', e['text']):   # 子題文字是圖片，只剩「15 分）」
             e['broken'] = True
     meta['essays'] = essays
     meta['mcq'] = mcq
     return meta
+
+
+HAS_SCORE = re.compile(r'[（(]\s*\d+\s*分\s*[）)]')
+ASKS = re.compile(r'[？?]|試問|試述|試說明|試分析|試論|試就|請(?:問|說明|分析|論|回答|附理由|就|依)')
+
+
+def merge_appendix(essays):
+    """司律二試等試卷，題目後面常附「參考法條」，條文裡的「一、二、」會被誤當成新的一題。
+    有配分的才是題目；沒有配分、又接在題目後面的，是附錄條文的一部分，接回上一題。"""
+    if essays and any(HAS_SCORE.search(e['text']) for e in essays) and not all(HAS_SCORE.search(e['text']) for e in essays):
+        out = []
+        for e in essays:
+            if out and not HAS_SCORE.search(e['text']) and not ASKS.search(e['text']):   # 沒配分、也沒在問問題 → 附錄條文
+                out[-1]['text'] += '\n' + e['_mk'] + '、' + e['text']
+                out[-1]['appx'] = True
+            else:
+                out.append(e)
+        if not HAS_SCORE.search(out[0]['text']):   # 題號是圖片、只抓到附錄條文的「一、二、」：放棄用題號切，改用配分切
+            return []
+        essays = out
+    for e in essays:
+        e.pop('_mk', None)
+    return essays
 
 
 def strip_notices(txt):
