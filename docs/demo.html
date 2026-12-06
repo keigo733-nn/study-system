@@ -1709,7 +1709,8 @@ async function mount(view) {
       <div class="wide" id="sClass"></div>
       <label class="wide">考科（選好類組會自動帶入，也可以自己改；一行一科）<textarea id="sSubj" rows="7">${esc(s.subjects.join('\n'))}</textarea></label>
     </div>
-    <button class="btn primary" id="sSave" type="button">儲存</button>
+    <div class="row"><button class="btn primary" id="sSave" type="button">儲存</button>
+      <button class="btn" id="sToSf" type="button" title="在白紙書房開啟，書房會先問你要不要換成這些科目">把考科帶到白紙書房 ↗</button></div>
   </section>
   <section class="card">
     <h2>法律小辭典</h2>
@@ -1766,6 +1767,14 @@ async function mount(view) {
     <p class="muted small">回報問題時附上這行版本，比較好查。如果看起來跟說明不一樣，先按 Cmd＋Shift＋R（手機下拉重新整理）載入最新版。</p>
     <details><summary>更新紀錄</summary>${(window.LIUFA_LOG || []).map(([d, xs]) => `<h3 class="vh">${esc(d)}</h3><ul class="vl">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>
   </section>`;
+  $('#sToSf').onclick = () => {                     // 白紙書房讀網址參數帶入考科；兩邊資料各存各的
+    const subs = $('#sSubj').value.split('\n').map(x => x.trim()).filter(Boolean);
+    if (!subs.length) { toast('先選類組或填考科'); return; }
+    const q = new URLSearchParams({ from: 'liufa', subjects: subs.join('|') });
+    if ($('#sExam').value.trim()) q.set('examName', $('#sExam').value.trim());
+    if ($('#sDate').value) q.set('examDate', $('#sDate').value);
+    open('https://baizhi-shufang.netlify.app/?' + q, '_blank', 'noopener');
+  };
   $('#sSave').onclick = async () => {
     const subjects = $('#sSubj').value.split('\n').map(x => x.trim()).filter(Boolean);
     await saveSettings({ bankUrl: $('#sBank') ? $('#sBank').value.trim() : (s.bankUrl || ''), examName: $('#sExam').value.trim(), examDate: $('#sDate').value, subjects });
@@ -2278,8 +2287,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.17.1・2026-12-06';
+window.LIUFA_VERSION = '0.17.2・2026-12-06';
 window.LIUFA_LOG = [
+  ['12/06 晚上', ['跟白紙書房串起來：設定頁「把考科帶到白紙書房」一鍵帶過去；書房「主動輸出」時可以直接來六法刷這科的題，盲點清單裡的條號點了會開六法的條文']],
   ['12/06', ['法條頁「新修法 × 常考」只列你的類組會考到的法規（沒選類組才列全部）','日期一律改用民國年（法規資料日期、最近修正的法規、條文修正提醒）','首頁：最上面固定是「今天的份」；剛開始用的前 3 天不跳「還沒備份」提醒；新手五步驟還沒做完時，下面的功能卡先收起來，畫面比較短']],
   ['12/04 深夜（二）', ['錯一題就默寫一次：選擇題答錯，題目考的那一條自動排進明天的白紙默寫（今日複習）','易混條文對照（今日複習頁）：常在同一題一起考的兩條，並排顯示、標出不一樣的字，你錯過的排前面','數字專練（必讀 100 條）：只挖期間和數字，忘了的排進白紙默寫','今天的份（首頁）：設好考試日期，依必讀 100 條、弱點章節、待複習，排出今天該做什麼；最後兩週只複習','首頁的備份提醒：開了「手機、電腦同步」就不再催備份；沒開的人，提醒裡多一顆「開啟同步」','畫面整理：首頁最上面是「今天的份」，照著點就好；弱點地圖、易混條文在今日複習頁預設收起來，標題旁邊有一行摘要','每日一練優先出弱點：約一半是你錯過、或必讀還沒練過的條文考過的題（標「🎯 弱點題」，可在更多設定關掉）','必讀 100 條可以直接練題：按「▶ 練這 100 條考過的題」，依排名一題一題作答；切到「還沒練過」只出沒做過的題，切到「做錯過」只出你做錯的題']],
   ['12/04 深夜', ['舊題標示：題目考的條文在那次考試之後修正過，對完答案會出現「⚠ 此題依舊法出題，答案可能已不同」，告訴你哪一條、哪天修的','弱點地圖（今日複習頁）：做過的題目依法規、章節算答對率，列出最該回去讀的章節，點了直接打開那一章','我的必讀 100 條（法條頁）：依類組會考到的法規，挑全國考過最多次的 100 條，標出還沒練過、做錯過','修法提醒（首頁）：你收過考點、寫過筆記、做錯過的條文，近一年修正了就提醒你']],
@@ -7023,7 +7033,8 @@ async function draw() {
     out.innerHTML = `<div class="empty"><h2>今天沒有要複習的題目 🎉</h2>
       <p>這兩種題目會自動排進來：<b>答錯的題目</b>，和你<b>寫過題目筆記</b>的題目。<br>
       排程是 1 天 → 3 天 → 7 天 → 14 天 → 30 天 → 60 天，答對就往後延、答錯從頭來。<br>剛好在快忘記的時候再考一次，是最省時間的記憶方法。</p>
-      <a class="btn primary" href="#exam">去做考古題</a></div>`;
+      <a class="btn primary" href="#exam">去做考古題</a>
+      <p class="muted small" style="margin-top:14px">想把今天練到的觀念寫成白紙？到 <a href="https://baizhi-shufang.netlify.app/" target="_blank" rel="noopener">白紙書房</a> 開一段「主動輸出」，闔上書默寫出來。</p></div>`;
     return;
   }
   out.innerHTML = `<p class="muted small">先自己作答，不要看筆記。答完會顯示你之前寫的筆記和下次複習時間。</p>` + items.map(x => {
