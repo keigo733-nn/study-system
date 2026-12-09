@@ -1,0 +1,31 @@
+# 白紙技檢：下載技能檢定中心的學科題庫 PDF，放到 jijian-raw 分支（不影響白紙六法網站）
+# 手動執行：Actions → fetch-jijian → Run workflow，選 ubuntu（GitHub 機房）或 mac（你自己的 Mac）
+name: fetch-jijian
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: '在哪裡跑：ubuntu 或 mac'
+        default: 'ubuntu'
+        type: choice
+        options: [ubuntu, mac]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","macOS"]') || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/fetch_jijian.py, sparse-checkout-cone-mode: false }
+      - name: 下載
+        run: python3 tools/fetch_jijian.py "$RUNNER_TEMP/raw"
+      - name: 推到 jijian-raw 分支
+        run: |
+          cd "$RUNNER_TEMP/raw"
+          git init -q -b jijian-raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "技檢學科題庫 $(date +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" jijian-raw
