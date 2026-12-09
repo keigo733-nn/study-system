@@ -18,6 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/fetch_jijian.py, sparse-checkout-cone-mode: false }
+      - name: 準備安全憑證（Mac 的 Python 預設沒有）
+        if: runner.os == 'macOS'
+        run: |
+          python3 -m pip install --user -q certifi 2>/dev/null || python3 -m pip install --user -q --break-system-packages certifi
+          echo "SSL_CERT_FILE=$(python3 -m certifi)" >> "$GITHUB_ENV"
       - name: 下載
         run: python3 tools/fetch_jijian.py "$RUNNER_TEMP/raw"
       - name: 推到 jijian-raw 分支
