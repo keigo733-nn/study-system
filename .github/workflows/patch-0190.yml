@@ -1,0 +1,22 @@
+name: patch-0190
+# 一次性：白紙六法 0.18.0（卡片）＋ 0.19.0（近年冷熱、跨考試必考）。已經加過就跳過。
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          python3 tools/patch_cards.py docs/index.html docs/demo.html
+          python3 tools/patch_trend.py docs/index.html docs/demo.html
+          sha256sum docs/index.html docs/demo.html
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html docs/demo.html
+          git diff --cached --quiet || git commit -m "六法 0.19.0：卡片、近年冷熱、跨考試必考"
+          git push
