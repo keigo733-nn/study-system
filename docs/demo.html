@@ -2303,9 +2303,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.19.0・2026-12-10';
+window.LIUFA_VERSION = '0.19.1・2026-12-10';
 window.LIUFA_LOG = [
-  ['12/10', ['法條頁「考過幾次」多了冷熱：近 5 年和之前 10 年各考幾次、每年的小長條，近年明顯變多標 🔥、近年很少考標 🧊','也列出這一條有幾種考試都考過（高普考、地特、特考、專技、郵局、國營…）','必讀 100 條多兩個篩選：「🔥 近年變熱」和「🌐 跨考試必考」，一樣可以直接練題','新增「卡片」：筆記裡的粗體字、用【】括起來的字會自動變成填空卡，照 1→3→7→14→30→60 天排複習；想不起來的明天再考','筆記頁多一顆「練卡片」，可以只練這一則筆記']],
+  ['12/10', ['必讀 100 條：公職社工師、公職護理師、公職心理師這類考科合在一起又都是申論題的類組，改用拆開後的科目（例如行政法）找出常考條文','設定類組：選專技類科（護理師、社工師、心理師等）不會再跳出一長串「選考試」的選單','法條頁「考過幾次」多了冷熱：近 5 年和之前 10 年各考幾次、每年的小長條，近年明顯變多標 🔥、近年很少考標 🧊','也列出這一條有幾種考試都考過（高普考、地特、特考、專技、郵局、國營…）','必讀 100 條多兩個篩選：「🔥 近年變熱」和「🌐 跨考試必考」，一樣可以直接練題','新增「卡片」：筆記裡的粗體字、用【】括起來的字會自動變成填空卡，照 1→3→7→14→30→60 天排複習；想不起來的明天再考','筆記頁多一顆「練卡片」，可以只練這一則筆記']],
   ['12/06 晚上', ['跟白紙書房串起來：設定頁「把考科帶到白紙書房」一鍵帶過去；書房「主動輸出」時可以直接來六法刷這科的題，盲點清單裡的條號點了會開六法的條文']],
   ['12/06', ['法條頁「新修法 × 常考」只列你的類組會考到的法規（沒選類組才列全部）','日期一律改用民國年（法規資料日期、最近修正的法規、條文修正提醒）','首頁：最上面固定是「今天的份」；剛開始用的前 3 天不跳「還沒備份」提醒；新手五步驟還沒做完時，下面的功能卡先收起來，畫面比較短']],
   ['12/04 深夜（二）', ['錯一題就默寫一次：選擇題答錯，題目考的那一條自動排進明天的白紙默寫（今日複習）','易混條文對照（今日複習頁）：常在同一題一起考的兩條，並排顯示、標出不一樣的字，你錯過的排前面','數字專練（必讀 100 條）：只挖期間和數字，忘了的排進白紙默寫','今天的份（首頁）：設好考試日期，依必讀 100 條、弱點章節、待複習，排出今天該做什麼；最後兩週只複習','首頁的備份提醒：開了「手機、電腦同步」就不再催備份；沒開的人，提醒裡多一顆「開啟同步」','畫面整理：首頁最上面是「今天的份」，照著點就好；弱點地圖、易混條文在今日複習頁預設收起來，標題旁邊有一行摘要','每日一練優先出弱點：約一半是你錯過、或必讀還沒練過的條文考過的題（標「🎯 弱點題」，可在更多設定關掉）','必讀 100 條可以直接練題：按「▶ 練這 100 條考過的題」，依排名一題一題作答；切到「還沒練過」只出沒做過的題，切到「做錯過」只出你做錯的題']],
@@ -2565,6 +2565,7 @@ const famsOf = p => [...new Set(p.exam[2].split(/、|及(?=\d+年)/).map(x => x.
 const famOf = p => famsOf(p).join('＋');
 const inClass = (p, level, cls, fam) => (!level || p.levels.includes(level)) && (!fam || famsOf(p).includes(fam)) && p.classes.some(c => c === '全類組' || normCls(c) === normCls(cls));   // 郵局「全類組」的科目，每個類科都要考
 function classFamilies(level, cls) {
+  if (/^(專技|相當)/.test(level || '')) return [];   // 專技常是十幾種醫事、社工考試合辦一場，類科本身就分得出來，不用再選考試
   const m = new Map(); for (const r of IDX.papers) { const p = row(r); if (inClass(p, level, cls)) for (const f of famsOf(p)) { const x = m.get(f) || { f, n: 0, y: 0 }; x.n++; x.y = Math.max(x.y, p.exam[1]); m.set(f, x); } }
   return [...m.values()].sort((a, b) => b.n - a.n);
 }
@@ -3398,6 +3399,11 @@ async function mustRead() {
   for (const r of idx.papers) if (subj.some(x => String(r[2]).replace(/\s/g, '').includes(x))) mine.add(r[0]);
   const rev = await FQ.reverse(), lc = {};
   for (const [k, refs] of Object.entries(rev)) if (mine.has(k.split(':')[0])) for (const [law] of refs) lc[law] = (lc[law] || 0) + 1;
+  if (!Object.values(lc).some(v => v >= 5)) {   // 合併的考科（「行政法、社會福利政策與法規」）都是申論題、對不到法條：拆開每一科再找
+    const parts = [...new Set(subj.flatMap(x => x.split(/[、，,]/)).map(x => x.replace(/[（(].*$/, '')).filter(x => x.length >= 2 && !subj.includes(x)))];
+    for (const r of idx.papers) if (parts.some(x => String(r[2]).replace(/\s/g, '').includes(x))) mine.add(r[0]);
+    for (const [k, refs] of Object.entries(rev)) if (mine.has(k.split(':')[0])) for (const [law] of refs) lc[law] = (lc[law] || 0) + 1;
+  }
   const tot = Object.values(lc).reduce((a, b) => a + b, 0), laws = Object.keys(lc).filter(l => lc[l] >= Math.max(5, tot * 0.01));
   const by = await lawsByName(), st = await FQ.myState(), rows = [];
   for (const law of laws) {
