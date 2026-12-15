@@ -14,7 +14,47 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keigo733-nn.github.io/study-system/">
 <link rel="canonical" href="https://keigo733-nn.github.io/study-system/">
-<script>try{var k=localStorage.getItem("skin")||({light:"morning",dark:"night"})[localStorage.getItem("theme")]||"auto",h=new Date().getHours();if(["auto","morning","night","kraft","ink","matcha"].indexOf(k)<0)k="auto";if(k==="auto")k=h>=6&&h<18?"morning":"night";if(k!=="morning")document.documentElement.dataset.skin=k}catch(e){}</script>
+<script>
+/* 白紙系列節日主題：聖誕 12/1–12/26、農曆新年從除夕前一週到元宵，期間自動換成節日風格。期間內自己選了別的風格就照他的，過了期間回到原本的風格 */
+window.BZ_HOLI = window.BZ_HOLI || (function () {
+  var CNY = { 2025: 129, 2026: 217, 2027: 206, 2028: 126, 2029: 213, 2030: 203, 2031: 123, 2032: 211, 2033: 131, 2034: 219, 2035: 208, 2036: 128, 2037: 215, 2038: 204, 2039: 124, 2040: 212, 2041: 201, 2042: 122, 2043: 210, 2044: 130, 2045: 217, 2046: 206, 2047: 126, 2048: 214, 2049: 202, 2050: 123 };   // 農曆正月初一（香港天文台、中央氣象署曆表）
+  var SK = 'skin-holiday-skip', memo = {};
+  function cny(y) {   // 這一年的正月初一；表外的年份用瀏覽器內建農曆推算
+    if (y in memo) return memo[y];
+    var v = CNY[y], r = null;
+    if (v) r = new Date(y, Math.floor(v / 100) - 1, v % 100);
+    else try {
+      var f = new Intl.DateTimeFormat('en-u-ca-chinese', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
+      for (var i = 0; i < 35 && !r; i++) {
+        var d = new Date(y, 0, 19 + i, 12), p = f.formatToParts(d), m = '', dd = '';
+        for (var j = 0; j < p.length; j++) { if (p[j].type === 'month') m = p[j].value; if (p[j].type === 'day') dd = p[j].value; }
+        if (m === '1' && dd === '1') r = new Date(y, 0, 19 + i);
+      }
+    } catch (e) {}
+    return (memo[y] = r);
+  }
+  var md = function (d) { return (d.getMonth() + 1) + '/' + d.getDate(); };
+  function info(now) {   // 現在是不是節日期間
+    var d = now || new Date(), y = d.getFullYear(), t = new Date(y, d.getMonth(), d.getDate()).getTime();
+    if (d.getMonth() === 11 && d.getDate() <= 26) return { id: 'xmas-' + y, skin: 'xmas', name: '聖誕', theme: '聖誕小屋', icon: '🎄', from: '12/1', to: '12/26' };
+    var c = cny(y);
+    if (c) {
+      var s = new Date(y, c.getMonth(), c.getDate() - 8), e = new Date(y, c.getMonth(), c.getDate() + 14);
+      if (t >= s.getTime() && t <= e.getTime()) return { id: 'cny-' + y, skin: 'cny', name: '新年', theme: '新春書齋', icon: '🧧', from: md(s), to: md(e) };
+    }
+    return null;
+  }
+  function active(now) { var h = info(now); try { if (h && localStorage.getItem(SK) === h.id) return null; } catch (e) {} return h; }
+  function picked(k) {   // 他自己點了一個風格：節日期間選節日風格只是「照節日走」，不存成他的風格；選別的就這次節日先不換
+    var h = info(); if (!h) return true;
+    try { if (k === h.skin) { localStorage.removeItem(SK); return false; } localStorage.setItem(SK, h.id); } catch (e) {}
+    return true;
+  }
+  function note() { var h = info(); return h ? h.icon + ' ' + h.name + '期間（' + h.from + '–' + h.to + '）會自動換成「' + h.theme + '」；想用別的直接選，過了期間就回到你原本的風格。' : ''; }
+  return { info: info, active: active, picked: picked, note: note, cny: cny, key: SK };
+})();
+</script>
+<script>try{var hh=window.BZ_HOLI&&BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin")||({light:"morning",dark:"night"})[localStorage.getItem("theme")]||"auto",h=new Date().getHours();if(["auto","morning","night","kraft","ink","matcha","xmas","cny"].indexOf(k)<0)k="auto";if(k==="auto")k=h>=6&&h<18?"morning":"night";if(k!=="morning")document.documentElement.dataset.skin=k}catch(e){}</script>
 <script>try{var w=+localStorage.getItem("readWidth");if(w)document.documentElement.style.setProperty("--readw",w>=1400?"none":w+"px")}catch(e){}</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -466,6 +506,11 @@ details summary{cursor:pointer;color:var(--sub);margin-bottom:8px}
 :root[data-skin="xmas"] body{background-size:44px 44px,44px 44px,100% 360px;background-position:0 0,22px 22px,0 0;background-repeat:repeat,repeat,no-repeat}
 :root[data-skin="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:100;pointer-events:none;background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
 @media print{:root[data-skin="xmas"] body::before{display:none}}
+:root[data-skin="cny"]{color-scheme:light;--bg:#FBF2E6;--card:#FFFBF5;--field:#FFFFFF;--ink:#2A1C17;--sub:#73605A;--line:#EED8C3;--red:#B3262D;--red-soft:#F9E2DD;--on-accent:#FFFFFF;--seal:#9A6A0C;--seal-soft:#F8EBCB;--bg-img:radial-gradient(circle,rgba(212,167,44,.17) 0 1.7px,transparent 2.3px),radial-gradient(circle,rgba(179,38,45,.08) 0 1.4px,transparent 2px),linear-gradient(180deg,#F8DCCF 0,rgba(251,242,230,0) 360px);--r:12px;--r-sm:8px;--bw:1px;--shadow:0 1px 2px rgba(90,30,20,.06),0 6px 18px rgba(90,30,20,.08);--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--wood:#D4A72C}
+:root[data-skin="cny"] body{background-size:48px 48px,48px 48px,100% 360px;background-position:0 0,24px 24px,0 0;background-repeat:repeat,repeat,no-repeat}
+:root[data-skin="cny"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:100;pointer-events:none;background:repeating-linear-gradient(90deg,#B3262D 0 22px,#E3B341 22px 26px,#B3262D 26px 30px,#E3B341 30px 34px)}
+@media print{:root[data-skin="cny"] body::before{display:none}}
+.skin-holi{background:var(--seal-soft);color:var(--ink);border-radius:8px;padding:6px 10px;margin:0 0 8px}
 :root{--ok:light-dark(#2E7D4A,#9CD3A8);--ok-soft:light-dark(#E3F2E7,#1E2C21);--no:light-dark(#C0392B,#F08C7A);--no-soft:light-dark(#FCE7E4,#3A201A);--hl:light-dark(#FFF1A8,#4D3F14)}
 body{font-family:var(--body);background-color:var(--bg);background-image:var(--bg-img);background-attachment:fixed}
 .side{background:color-mix(in srgb,var(--card) 92%,transparent)}
@@ -1738,7 +1783,7 @@ async function mount(view) {
   </section>` : ''}
   <section class="card">
     <h2>風格</h2>
-    <p class="muted small">白紙系列共用的風格，挑出最適合長時間讀條文的幾套，12 月多一套聖誕小屋。「自動切換」是白天（6～18 點）晨光自習室、晚上夜讀館。電腦版左下角也可以切換風格、調整頁面寬度。</p>
+    <p class="muted small">白紙系列共用的風格，挑出最適合長時間讀條文的幾套。聖誕和農曆新年期間會自動換成節日風格。「自動切換」是白天（6～18 點）晨光自習室、晚上夜讀館。電腦版左下角也可以切換風格、調整頁面寬度。</p>
     ${window.__skinPicker ? window.__skinPicker() : ''}
   </section>
   <section class="card">
@@ -2276,9 +2321,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.19.2・2026-12-15';
+window.LIUFA_VERSION = '0.19.3・2026-12-15';
 window.LIUFA_LOG = [
-  ['12/15', ['風格多一套「🎄 聖誕小屋」：雪白底、松綠和聖誕紅，上面掛一條燈串。在設定頁「風格」或電腦版左下角挑，想換回來隨時可以換']],
+  ['12/15', ['風格多一套「🎄 聖誕小屋」：雪白底、松綠和聖誕紅，上面掛一條燈串。在設定頁「風格」或電腦版左下角挑，想換回來隨時可以換', '風格再多一套「🧧 新春書齋」：紅紙春聯配金色點綴', '節日自動換風格：聖誕（12/1～12/26）和農曆新年（除夕前一週到元宵）期間，打開就是節日風格；期間內自己選別的就照你選的，過了期間回到你原本的風格']],
   ['12/10', ['必讀 100 條：公職社工師、公職護理師、公職心理師這類考科合在一起又都是申論題的類組，改用拆開後的科目（例如行政法）找出常考條文','設定類組：選專技類科（護理師、社工師、心理師等）不會再跳出一長串「選考試」的選單','法條頁「考過幾次」多了冷熱：近 5 年和之前 10 年各考幾次、每年的小長條，近年明顯變多標 🔥、近年很少考標 🧊','也列出這一條有幾種考試都考過（高普考、地特、特考、專技、郵局、國營…）','必讀 100 條多兩個篩選：「🔥 近年變熱」和「🌐 跨考試必考」，一樣可以直接練題','新增「卡片」：筆記裡的粗體字、用【】括起來的字會自動變成填空卡，照 1→3→7→14→30→60 天排複習；想不起來的明天再考','筆記頁多一顆「練卡片」，可以只練這一則筆記']],
   ['12/06 晚上', ['跟白紙書房串起來：設定頁「把考科帶到白紙書房」一鍵帶過去；書房「主動輸出」時可以直接來六法刷這科的題，盲點清單裡的條號點了會開六法的條文']],
   ['12/06', ['法條頁「新修法 × 常考」只列你的類組會考到的法規（沒選類組才列全部）','日期一律改用民國年（法規資料日期、最近修正的法規、條文修正提醒）','首頁：最上面固定是「今天的份」；剛開始用的前 3 天不跳「還沒備份」提醒；新手五步驟還沒做完時，下面的功能卡先收起來，畫面比較短']],
@@ -7428,30 +7473,33 @@ addEventListener('qmetachange', () => review.badge());
 })();
 
 // 風格：跟白紙書房同一套。「自動」＝白天 6～18 點晨光自習室，其他時間夜讀館；記在這台裝置
-const SKINS = [{"id": "auto", "name": "自動切換", "desc": "白天晨光、晚上夜讀", "sw": ["#F3F6F9", "#2F6FA8", "#14110D", "#F2A640"]}, {"id": "morning", "name": "晨光自習室", "desc": "明亮的新式圖書館", "sw": ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]}, {"id": "night", "name": "夜讀館", "desc": "深色木頭與暖黃檯燈", "sw": ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]}, {"id": "kraft", "name": "牛皮紙書房", "desc": "牛皮紙、鋼筆墨與舊書香", "sw": ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]}, {"id": "ink", "name": "墨白極簡", "desc": "黑白分明，只留一抹朱紅", "sw": ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]}, {"id": "matcha", "name": "抹茶和室", "desc": "和紙米白、抹茶綠與朱紅印", "sw": ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]}, {"id": "xmas", "name": "聖誕小屋", "desc": "雪白、松綠、聖誕紅與金色燈串", "sw": ["#F7F3EC", "#1F6B45", "#C9A24A", "#C62D3A"]}];
+const SKINS = [{"id": "auto", "name": "自動切換", "desc": "白天晨光、晚上夜讀", "sw": ["#F3F6F9", "#2F6FA8", "#14110D", "#F2A640"]}, {"id": "morning", "name": "晨光自習室", "desc": "明亮的新式圖書館", "sw": ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]}, {"id": "night", "name": "夜讀館", "desc": "深色木頭與暖黃檯燈", "sw": ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]}, {"id": "kraft", "name": "牛皮紙書房", "desc": "牛皮紙、鋼筆墨與舊書香", "sw": ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]}, {"id": "ink", "name": "墨白極簡", "desc": "黑白分明，只留一抹朱紅", "sw": ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]}, {"id": "matcha", "name": "抹茶和室", "desc": "和紙米白、抹茶綠與朱紅印", "sw": ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]}, {"id": "xmas", "name": "聖誕小屋", "desc": "雪白、松綠、聖誕紅與金色燈串", "sw": ["#F7F3EC", "#1F6B45", "#C9A24A", "#C62D3A"]}, {"id": "cny", "name": "新春書齋", "desc": "紅紙春聯、金色點綴的新年喜氣", "sw": ["#FBF2E6", "#B3262D", "#D4A72C", "#2A1C17"]}];
 function getSkin() {
   try { const k = localStorage.getItem('skin') || ({ light: 'morning', dark: 'night' })[localStorage.getItem('theme')] || 'auto'; return SKINS.some(x => x.id === k) ? k : 'auto'; } catch (e) { return 'auto'; }
 }
+// 節日期間（聖誕、農曆新年）畫面先照節日走；他在期間內自己選了別的就照他的，過了期間回到他原本的風格
+const holiNow = () => (window.BZ_HOLI && BZ_HOLI.active()) || null;
+const shownSkin = () => { const hh = holiNow(); return hh ? hh.skin : getSkin(); };
 function applySkin() {
-  const s = getSkin(), h = new Date().getHours(), k = s === 'auto' ? (h >= 6 && h < 18 ? 'morning' : 'night') : s;
+  const s = shownSkin(), h = new Date().getHours(), k = s === 'auto' ? (h >= 6 && h < 18 ? 'morning' : 'night') : s;
   if (k === 'morning') delete document.documentElement.dataset.skin; else document.documentElement.dataset.skin = k;
   const meta = document.querySelector('meta[name=theme-color]');
   if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#2F6FA8';
 }
 function setSkin(k) {
-  try { localStorage.setItem('skin', k); } catch (e) {}
-  applySkin();
+  try { if (!window.BZ_HOLI || BZ_HOLI.picked(k)) localStorage.setItem('skin', k); } catch (e) {}
+  applySkin(); k = shownSkin();
   document.querySelectorAll('.skin[data-skin-b]').forEach(b => b.setAttribute('aria-checked', b.dataset.skinB === k));
   document.querySelectorAll('.sctl select').forEach(x => { x.value = k; });
 }
 const swatch = sw => `<span class="sw" style="background:${sw[0]}"><i style="left:8px;width:38%;background:${sw[1]}"></i><i style="left:calc(38% + 14px);width:22%;background:${sw[2]}"></i><i style="right:8px;width:12%;background:${sw[3]}"></i></span>`;
-window.__skinPicker = () => `<div class="skins" role="radiogroup" aria-label="風格">${SKINS.map(x => `<button type="button" class="skin" role="radio" data-skin-b="${x.id}" aria-checked="${getSkin() === x.id}">${swatch(x.sw)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>`;
+window.__skinPicker = () => `${window.BZ_HOLI && BZ_HOLI.note() ? `<p class="small skin-holi">${BZ_HOLI.note()}</p>` : ''}<div class="skins" role="radiogroup" aria-label="風格">${SKINS.map(x => `<button type="button" class="skin" role="radio" data-skin-b="${x.id}" aria-checked="${shownSkin() === x.id}">${swatch(x.sw)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>`;
 document.addEventListener('click', e => { const b = e.target.closest('.skin[data-skin-b]'); if (b) setSkin(b.dataset.skinB); });
-applySkin(); setInterval(applySkin, 10 * 60 * 1000);   // 自動模式：時間到了換白天／夜晚
+applySkin(); setInterval(() => { applySkin(); document.querySelectorAll('.sctl select').forEach(x => { x.value = shownSkin(); }); }, 10 * 60 * 1000);   // 自動模式：時間到了換白天／夜晚；節日開始或結束也會跟著換
 (() => {
   const box = document.createElement('label'); box.className = 'sctl';
   box.innerHTML = `風格<select aria-label="風格">${SKINS.map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</select>`;
-  const sel = box.querySelector('select'); sel.value = getSkin(); sel.onchange = () => setSkin(sel.value);
+  const sel = box.querySelector('select'); sel.value = shownSkin(); sel.onchange = () => setSkin(sel.value);
   const cd = $('#cd'); cd.parentNode.insertBefore(box, cd);
 })();
 
