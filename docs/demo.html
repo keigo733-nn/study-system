@@ -698,6 +698,19 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
 .sctl select{font-size:.82rem;padding:4px 6px;min-height:30px}
 .wctl+.sctl+.cd,.sctl+.cd{margin-top:0}
 @media (max-width:700px){.sctl{display:none}}
+/* 「🎨 配色」按鈕與選單：白紙系列每一站同一個樣子。電腦版在左邊選單下方，手機版在每頁標題的右上角 */
+.sk-btn{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;line-height:1.6;cursor:pointer}
+.sk-btn:hover,.sk-btn[aria-expanded="true"]{border-color:var(--red);color:var(--red)}
+.sk-side{align-self:flex-start;margin:2px 12px 10px}
+.sk-ph{display:none}
+@media (max-width:700px){.sk-side{display:none}.page-h{position:relative;padding-right:46px}.page-h>.sk-ph{display:inline-flex;position:absolute;top:2px;right:0;padding:3px 8px}.page-h>.sk-ph span{display:none}}
+.skpop{position:fixed;z-index:300;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.18);padding:12px 14px 14px}
+.skpop[hidden]{display:none}
+.skpop-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.skpop-h b{font-size:1rem}
+.skpop-x{border:0;background:none;color:var(--sub);font-size:1.2rem;line-height:1;padding:4px 6px;border-radius:8px;cursor:pointer}.skpop-x:hover{background:var(--red-soft);color:var(--ink)}
+.skpop>p{margin:2px 0 8px;font-size:.78rem;color:var(--sub);line-height:1.5}
+.skpop .skins{grid-template-columns:1fr 1fr;gap:8px;margin-top:0}.skpop .skin{padding:7px;gap:4px}.skpop .skin .sw{height:40px}.skpop .skin-holi{font-size:.78rem}
+@media print{.sk-btn,.skpop{display:none!important}}
 .pctl fieldset label.row{flex-wrap:nowrap;align-items:flex-start;gap:6px}.pctl fieldset label.row input[type=checkbox]{flex:none;margin-top:.3em}
 .clspick .row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.clspick select,.clspick input{flex:1 1 160px;min-width:0}
 /* 考前筆記 */
@@ -2352,7 +2365,7 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.19.3・2026-12-15';
+window.LIUFA_VERSION = '0.19.4・2026-12-15';
 window.LIUFA_LOG = [
   ['12/15', ['風格多一套「🎄 聖誕小屋」：雪白底、松綠和聖誕紅，上面掛一條燈串。在設定頁「風格」或電腦版左下角挑，想換回來隨時可以換', '風格再多一套「🧧 新春書齋」：紅紙春聯配金色點綴', '節日自動換風格：聖誕（12/1～12/26）和農曆新年（除夕前一週到元宵）期間，打開就是節日風格；期間內自己選別的就照你選的，過了期間回到你原本的風格']],
   ['12/10', ['必讀 100 條：公職社工師、公職護理師、公職心理師這類考科合在一起又都是申論題的類組，改用拆開後的科目（例如行政法）找出常考條文','設定類組：選專技類科（護理師、社工師、心理師等）不會再跳出一長串「選考試」的選單','法條頁「考過幾次」多了冷熱：近 5 年和之前 10 年各考幾次、每年的小長條，近年明顯變多標 🔥、近年很少考標 🧊','也列出這一條有幾種考試都考過（高普考、地特、特考、專技、郵局、國營…）','必讀 100 條多兩個篩選：「🔥 近年變熱」和「🌐 跨考試必考」，一樣可以直接練題','新增「卡片」：筆記裡的粗體字、用【】括起來的字會自動變成填空卡，照 1→3→7→14→30→60 天排複習；想不起來的明天再考','筆記頁多一顆「練卡片」，可以只練這一則筆記']],
@@ -7527,11 +7540,40 @@ const swatch = sw => `<span class="sw" style="background:${sw[0]}"><i style="lef
 window.__skinPicker = () => `${window.BZ_HOLI && BZ_HOLI.note() ? `<p class="small skin-holi">${BZ_HOLI.note()}</p>` : ''}<div class="skins" role="radiogroup" aria-label="風格">${SKINS.map(x => `<button type="button" class="skin" role="radio" data-skin-b="${x.id}" aria-checked="${shownSkin() === x.id}">${swatch(x.sw)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>`;
 document.addEventListener('click', e => { const b = e.target.closest('.skin[data-skin-b]'); if (b) setSkin(b.dataset.skinB); });
 applySkin(); setInterval(() => { applySkin(); document.querySelectorAll('.sctl select').forEach(x => { x.value = shownSkin(); }); }, 10 * 60 * 1000);   // 自動模式：時間到了換白天／夜晚；節日開始或結束也會跟著換
+// 「🎨 配色」：白紙系列每一站同一個按鈕和選單（電腦版在左邊選單、手機版在每頁標題右上角）；選單內容就是設定頁的「風格」
 (() => {
-  const box = document.createElement('label'); box.className = 'sctl';
-  box.innerHTML = `風格<select aria-label="風格">${SKINS.map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</select>`;
-  const sel = box.querySelector('select'); sel.value = shownSkin(); sel.onchange = () => setSkin(sel.value);
-  const cd = $('#cd'); cd.parentNode.insertBefore(box, cd);
+  // 選單擺在按鈕旁邊：按鈕在左半邊就靠左對齊、在右半邊就靠右對齊；下面放不下就往上開
+  const skPlace = (b, pop) => {
+    const r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight, pw = Math.min(380, W - 24);
+    let x = r.left + r.width / 2 < W / 2 ? r.left : r.right - pw; x = Math.max(12, Math.min(x, W - pw - 12));
+    const below = H - r.bottom - 16, above = r.top - 16;
+    Object.assign(pop.style, { width: pw + 'px', left: x + 'px', right: 'auto' });
+    if (below >= 360 || below >= above) Object.assign(pop.style, { top: (r.bottom + 8) + 'px', bottom: 'auto', maxHeight: below + 'px' });
+    else Object.assign(pop.style, { bottom: (H - r.top + 8) + 'px', top: 'auto', maxHeight: above + 'px' });
+  };
+  const pop = document.createElement('div'); pop.className = 'skpop'; pop.id = 'skPop'; pop.hidden = true;
+  pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', '配色'); document.body.append(pop);
+  let cur = null;
+  const mk = cls => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sk-btn ' + cls; b.title = '換配色';
+    b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false'); b.innerHTML = '🎨<span>配色</span>'; return b; };
+  const open = b => {
+    if (cur) cur.setAttribute('aria-expanded', 'false');
+    cur = b || null; pop.hidden = !cur; if (!cur) return;
+    pop.innerHTML = '<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div>' +
+      '<p>選了會記在這台裝置，白紙系列首頁、技檢、打字也會跟著換。</p>' + window.__skinPicker();
+    cur.setAttribute('aria-expanded', 'true'); skPlace(cur, pop);
+    const c = pop.querySelector('.skin[aria-checked=true]'); if (c) c.focus();
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.sk-btn'); if (b) return open(cur === b ? null : b);
+    if (e.target.closest('.skpop-x')) { const c = cur; open(null); if (c) c.focus(); return; }
+    if (cur && !e.target.closest('#skPop')) open(null);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) { const c = cur; open(null); c.focus(); } }, true);
+  addEventListener('resize', () => { if (cur) { if (cur.offsetParent) skPlace(cur, pop); else open(null); } });
+  const cd = $('#cd'); cd.parentNode.insertBefore(mk('sk-side'), cd);
+  const addPh = () => { const h = document.querySelector('#view .page-h'); if (h && !h.querySelector('.sk-ph')) h.append(mk('sk-ph')); };
+  new MutationObserver(addPh).observe($('#view'), { childList: true, subtree: true }); addPh();
 })();
 
 
