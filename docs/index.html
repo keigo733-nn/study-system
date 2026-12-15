@@ -462,6 +462,10 @@ details summary{cursor:pointer;color:var(--sub);margin-bottom:8px}
 :root[data-skin="matcha"]{color-scheme:light;--bg:#F2F0E4;--card:#FBFAF3;--field:#FBFAF3;--ink:#2E3326;--sub:#6E7462;--line:#DEDCC9;--red:#5E7D3E;--red-soft:#E3EAD3;--on-accent:#FFFFFF;--seal:#C0533A;--seal-soft:#F4DED4;--bg-img:linear-gradient(180deg,#E6EAD6 0,rgba(242,240,228,0) 300px);--r:10px;--r-sm:8px;--bw:1px;--shadow:0 1px 0 rgba(94,78,48,.08),0 6px 18px rgba(94,78,48,.08);--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--wood:#C9B48A}
 :root[data-skin="ink"]{color-scheme:light;--bg:#F6F6F3;--card:#FFFFFF;--field:#FFFFFF;--ink:#141414;--sub:#6B6B66;--line:#DCDCD7;--red:#1A1A1A;--red-soft:#ECECE8;--on-accent:#FFFFFF;--seal:#C8102E;--seal-soft:#F7E1E4;--bg-img:none;--r:4px;--r-sm:3px;--bw:1px;--shadow:0 0 0 1px rgba(0,0,0,.02);--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--wood:#CFCFC9}
 :root[data-skin="kraft"]{color-scheme:light;--bg:#E8DAC0;--card:#F3E9D6;--field:#F3E9D6;--ink:#33281D;--sub:#76644F;--line:#D2BF9E;--red:#3F5E52;--red-soft:#D8DFCF;--on-accent:#FFFFFF;--seal:#A8432F;--seal-soft:#EED4C6;--bg-img:repeating-linear-gradient(90deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px),linear-gradient(180deg,#E0CFAE 0,rgba(232,218,192,0) 320px);--r:8px;--r-sm:6px;--bw:1px;--shadow:0 1px 0 rgba(78,57,32,.12),0 6px 16px rgba(78,57,32,.10);--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--wood:#B8925F}
+:root[data-skin="xmas"]{color-scheme:light;--bg:#F7F3EC;--card:#FFFDF9;--field:#FFFFFF;--ink:#1F2A22;--sub:#5E6A60;--line:#E5DCCB;--red:#1F6B45;--red-soft:#E0EEE4;--on-accent:#FFFFFF;--seal:#C62D3A;--seal-soft:#F9E0E1;--bg-img:radial-gradient(circle,rgba(31,107,69,.10) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(198,45,58,.09) 0 1.4px,transparent 2px),linear-gradient(180deg,#E2EEE5 0,rgba(247,243,236,0) 360px);--r:12px;--r-sm:8px;--bw:1px;--shadow:0 1px 2px rgba(30,60,40,.06),0 6px 18px rgba(30,60,40,.08);--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--wood:#C9A24A}
+:root[data-skin="xmas"] body{background-size:44px 44px,44px 44px,100% 360px;background-position:0 0,22px 22px,0 0;background-repeat:repeat,repeat,no-repeat}
+:root[data-skin="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:100;pointer-events:none;background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
+@media print{:root[data-skin="xmas"] body::before{display:none}}
 :root{--ok:light-dark(#2E7D4A,#9CD3A8);--ok-soft:light-dark(#E3F2E7,#1E2C21);--no:light-dark(#C0392B,#F08C7A);--no-soft:light-dark(#FCE7E4,#3A201A);--hl:light-dark(#FFF1A8,#4D3F14)}
 body{font-family:var(--body);background-color:var(--bg);background-image:var(--bg-img);background-attachment:fixed}
 .side{background:color-mix(in srgb,var(--card) 92%,transparent)}
@@ -1734,7 +1738,7 @@ async function mount(view) {
   </section>` : ''}
   <section class="card">
     <h2>風格</h2>
-    <p class="muted small">白紙系列共用的風格，挑出最適合長時間讀條文的幾套。「自動切換」是白天（6～18 點）晨光自習室、晚上夜讀館。電腦版左下角也可以切換風格、調整頁面寬度。</p>
+    <p class="muted small">白紙系列共用的風格，挑出最適合長時間讀條文的幾套，12 月多一套聖誕小屋。「自動切換」是白天（6～18 點）晨光自習室、晚上夜讀館。電腦版左下角也可以切換風格、調整頁面寬度。</p>
     ${window.__skinPicker ? window.__skinPicker() : ''}
   </section>
   <section class="card">
@@ -2272,8 +2276,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.19.1・2026-12-10';
+window.LIUFA_VERSION = '0.19.2・2026-12-15';
 window.LIUFA_LOG = [
+  ['12/15', ['風格多一套「🎄 聖誕小屋」：雪白底、松綠和聖誕紅，上面掛一條燈串。在設定頁「風格」或電腦版左下角挑，想換回來隨時可以換']],
   ['12/10', ['必讀 100 條：公職社工師、公職護理師、公職心理師這類考科合在一起又都是申論題的類組，改用拆開後的科目（例如行政法）找出常考條文','設定類組：選專技類科（護理師、社工師、心理師等）不會再跳出一長串「選考試」的選單','法條頁「考過幾次」多了冷熱：近 5 年和之前 10 年各考幾次、每年的小長條，近年明顯變多標 🔥、近年很少考標 🧊','也列出這一條有幾種考試都考過（高普考、地特、特考、專技、郵局、國營…）','必讀 100 條多兩個篩選：「🔥 近年變熱」和「🌐 跨考試必考」，一樣可以直接練題','新增「卡片」：筆記裡的粗體字、用【】括起來的字會自動變成填空卡，照 1→3→7→14→30→60 天排複習；想不起來的明天再考','筆記頁多一顆「練卡片」，可以只練這一則筆記']],
   ['12/06 晚上', ['跟白紙書房串起來：設定頁「把考科帶到白紙書房」一鍵帶過去；書房「主動輸出」時可以直接來六法刷這科的題，盲點清單裡的條號點了會開六法的條文']],
   ['12/06', ['法條頁「新修法 × 常考」只列你的類組會考到的法規（沒選類組才列全部）','日期一律改用民國年（法規資料日期、最近修正的法規、條文修正提醒）','首頁：最上面固定是「今天的份」；剛開始用的前 3 天不跳「還沒備份」提醒；新手五步驟還沒做完時，下面的功能卡先收起來，畫面比較短']],
@@ -7423,7 +7428,7 @@ addEventListener('qmetachange', () => review.badge());
 })();
 
 // 風格：跟白紙書房同一套。「自動」＝白天 6～18 點晨光自習室，其他時間夜讀館；記在這台裝置
-const SKINS = [{"id": "auto", "name": "自動切換", "desc": "白天晨光、晚上夜讀", "sw": ["#F3F6F9", "#2F6FA8", "#14110D", "#F2A640"]}, {"id": "morning", "name": "晨光自習室", "desc": "明亮的新式圖書館", "sw": ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]}, {"id": "night", "name": "夜讀館", "desc": "深色木頭與暖黃檯燈", "sw": ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]}, {"id": "kraft", "name": "牛皮紙書房", "desc": "牛皮紙、鋼筆墨與舊書香", "sw": ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]}, {"id": "ink", "name": "墨白極簡", "desc": "黑白分明，只留一抹朱紅", "sw": ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]}, {"id": "matcha", "name": "抹茶和室", "desc": "和紙米白、抹茶綠與朱紅印", "sw": ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]}];
+const SKINS = [{"id": "auto", "name": "自動切換", "desc": "白天晨光、晚上夜讀", "sw": ["#F3F6F9", "#2F6FA8", "#14110D", "#F2A640"]}, {"id": "morning", "name": "晨光自習室", "desc": "明亮的新式圖書館", "sw": ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]}, {"id": "night", "name": "夜讀館", "desc": "深色木頭與暖黃檯燈", "sw": ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]}, {"id": "kraft", "name": "牛皮紙書房", "desc": "牛皮紙、鋼筆墨與舊書香", "sw": ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]}, {"id": "ink", "name": "墨白極簡", "desc": "黑白分明，只留一抹朱紅", "sw": ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]}, {"id": "matcha", "name": "抹茶和室", "desc": "和紙米白、抹茶綠與朱紅印", "sw": ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]}, {"id": "xmas", "name": "聖誕小屋", "desc": "雪白、松綠、聖誕紅與金色燈串", "sw": ["#F7F3EC", "#1F6B45", "#C9A24A", "#C62D3A"]}];
 function getSkin() {
   try { const k = localStorage.getItem('skin') || ({ light: 'morning', dark: 'night' })[localStorage.getItem('theme')] || 'auto'; return SKINS.some(x => x.id === k) ? k : 'auto'; } catch (e) { return 'auto'; }
 }
