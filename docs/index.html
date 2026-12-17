@@ -1782,7 +1782,7 @@ async function saveSettings(patch) {
   dispatchEvent(new CustomEvent('settingschange'));
 }
 
-async function mount(view) {
+async function mount(view, p) {
   const s = await settings();
   view.innerHTML = `<header class="page-h"><h1>設定與備份</h1></header>
   <section class="card">
@@ -1795,7 +1795,8 @@ async function mount(view) {
       <label class="wide">考科（選好類組會自動帶入，也可以自己改；一行一科）<textarea id="sSubj" rows="7">${esc(s.subjects.join('\n'))}</textarea></label>
     </div>
     <div class="row"><button class="btn primary" id="sSave" type="button">儲存</button>
-      <button class="btn" id="sToSf" type="button" title="在白紙書房開啟，書房會先問你要不要換成這些科目">把考科帶到白紙書房 ↗</button></div>
+      <button class="btn" id="sToSf" type="button" title="在白紙書房開啟，書房會先問你要不要換成這些科目">把考科帶到白紙書房 ↗</button>
+      <a class="btn" href="https://keigo733-nn.github.io/calendar/" target="_blank" rel="noopener" title="國考和技檢的報名日、考試日">從考試行事曆選日期 ↗</a></div>
   </section>
   <section class="card">
     <h2>法律小辭典</h2>
@@ -1866,6 +1867,12 @@ async function mount(view) {
     await saveSettings({ bankUrl: $('#sBank') ? $('#sBank').value.trim() : (s.bankUrl || ''), examName: $('#sExam').value.trim(), examDate: $('#sDate').value, subjects });
     toast('已儲存');
   };
+  /* calendar-prefill */
+  if (p && typeof p === 'object' && (p.examName || p.examDate)) {
+    if (p.examName) $('#sExam').value = String(p.examName).slice(0, 80);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(p.examDate || '')) $('#sDate').value = p.examDate;
+    toast('已帶入行事曆的考試，確認後按「儲存」');
+  }
   __M['exam'].classPicker($('#sClass'), s, ({ level, cls, subjects }) => { $('#sSubj').value = subjects.join('\n'); toast(`已帶入${level}・${cls}的 ${subjects.length} 個考科`); }).catch(() => {});
   const info = async () => {
     const n = (await db.all('notes')).length, a = (await db.all('answers')).length, b = await db.backupStatus();
