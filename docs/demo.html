@@ -1044,15 +1044,7 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 /* ==BZ-BIG-START== */
 /* ===== 大字高對比（跟白紙打字同一套，給看字吃力的人）：字放大、對比拉到最高、焦點框很明顯；蓋過配色。
    記在這台裝置的 localStorage「bz-big」：dark 黑底黃字、light 白底黑字。同一個網域的白紙各站一起換。 ===== */
-.bg-btn{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;line-height:1.6;cursor:pointer}
-.bg-btn:hover,.bg-btn[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
-.bg-btn{flex:none}.sk-btn+.bg-btn,.bg-btn.bg-after{margin-left:6px!important}
-.bg-btn:hover,.bg-btn[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
-@media (max-width:520px){.bg-btn span{display:none}}
-.bg-btn.sk-side{margin:0 12px 10px!important}
-.bg-btn.sk-ph{display:none}
-@media (max-width:700px){.bg-btn.sk-side{display:none}.page-h{padding-right:96px}.page-h>.bg-btn.sk-ph{display:inline-flex;right:48px;margin:0!important}}
-.bzbig-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.bzbig-row{margin:4px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .bzbig-row>b{display:block;font-size:.95rem}
 .bzbig-row>small{display:block;color:var(--sub);font-size:.78rem;line-height:1.5;margin:2px 0 8px}
 .bzbig-opts{display:flex;gap:6px;flex-wrap:wrap}
@@ -7793,7 +7785,7 @@ __M["app"] = {  };
 </script>
 <script>
 /* ==BZ-BIG-JS-START== */
-/* 大字高對比：右上角 🎨 配色旁邊的 👁 開關，配色選單最下面也能選黑底黃字或白底黑字。
+/* 大字高對比：在右上角 🎨 配色選單最上面的「大字畫面」選黑底黃字或白底黑字。
    記在這台裝置（localStorage 的 bz-big），跟白紙打字同一套，同網域的白紙各站一起換。 */
 (function () {
   var K = 'bz-big', r = document.documentElement;
@@ -7814,15 +7806,6 @@ __M["app"] = {  };
     apply();
   }
   if (!window.BZ_BIG) window.BZ_BIG = { get: get, set: set };
-  function mkBtn(sk) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'bg-btn ' + Array.prototype.filter.call(sk.classList, function (c) { return c !== 'sk-btn'; }).join(' ');
-    b.setAttribute('aria-pressed', 'false');
-    b.setAttribute('aria-label', '大字高對比');
-    b.innerHTML = '👁<span>大字</span>';
-    return b;
-  }
   function row() {
     var d = document.createElement('div');
     d.className = 'bzbig-row';
@@ -7837,14 +7820,14 @@ __M["app"] = {  };
   function place() {
     if (busy) return; busy = true;
     try {
-      document.querySelectorAll('.sk-btn').forEach(function (sk) {
-        var n = sk.nextElementSibling;
-        if (n && n.classList.contains('bg-btn')) return;
-        sk.parentNode.insertBefore(mkBtn(sk), sk.nextSibling);
-      });
       document.querySelectorAll('.skpop').forEach(function (p) {
         if (!p.querySelector('.skins,.wd-skins') || p.querySelector('.bzbig-row')) return;
-        p.appendChild(row());
+        var h = p.querySelector('.skpop-h');
+        if (h) {
+          var hb = h.querySelector('b');
+          if (hb && hb.textContent.trim() === '配色') hb.textContent = '配色・大字';
+          h.parentNode.insertBefore(row(), h.nextSibling);
+        } else p.insertBefore(row(), p.firstChild);
       });
       apply();
     } finally { busy = false; }
