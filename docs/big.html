@@ -7796,7 +7796,7 @@ __M["app"] = {  };
         sk.parentNode.insertBefore(mkBtn(sk), sk.nextSibling);
       });
       document.querySelectorAll('.skpop').forEach(function (p) {
-        if (!p.querySelector('.skins') || p.querySelector('.bzbig-row')) return;
+        if (!p.querySelector('.skins,.wd-skins') || p.querySelector('.bzbig-row')) return;
         p.appendChild(row());
       });
       apply();
