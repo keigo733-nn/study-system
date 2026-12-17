@@ -1051,7 +1051,8 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 .bg-btn:hover,.bg-btn[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
 @media (max-width:520px){.bg-btn span{display:none}}
 .bg-btn.sk-side{margin:0 12px 10px!important}
-@media (max-width:700px){.page-h{padding-right:96px}.page-h>.bg-btn.sk-ph{right:48px;margin:0!important}}
+.bg-btn.sk-ph{display:none}
+@media (max-width:700px){.bg-btn.sk-side{display:none}.page-h{padding-right:96px}.page-h>.bg-btn.sk-ph{display:inline-flex;right:48px;margin:0!important}}
 .bzbig-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .bzbig-row>b{display:block;font-size:.95rem}
 .bzbig-row>small{display:block;color:var(--sub);font-size:.78rem;line-height:1.5;margin:2px 0 8px}
@@ -1073,6 +1074,7 @@ body[data-page=exam] .view,body[data-page=review] .view,body[data-page=laws] .vi
 :root[data-big] ::placeholder{color:var(--sub);opacity:1}
 :root[data-big] .card,:root[data-big] .btn,:root[data-big] input,:root[data-big] select,:root[data-big] textarea{border-width:2px}
 :root[data-big] .paper,:root[data-big] .psheet{color:#000}
+:root[data-big] .gnum{flex:0 0 2em;width:2em;height:2em;line-height:1;background:var(--bg);border:2px solid var(--ink);color:var(--ink)}
 }
 @media print{.bg-btn,.bzbig-row{display:none!important}}
 /* ==BZ-BIG-END== */
