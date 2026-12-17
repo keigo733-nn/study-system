@@ -6595,7 +6595,7 @@ async function mount(view, param) {
   else if (q) run(q);
 }
 async function stat() {
-  try { await L.loadIndex(); $('#lStat').textContent = `${L.INDEX.laws.filter(l => !l.x).length} 部法規・資料日期 ${L.fmtD(L.INDEX.updated.split(' ')[0].replace(/\D/g, ''))}・${L.isEmbedded() ? (L.INDEX._remote ? '已自動更新到最新版' : '全部法規已內建，離線可用') : `本機已存 ${(await L.cachedLawCodes()).length} 部`}${L.INDEX._offline ? '・離線中' : ''}`; } catch (e) { $('#lStat').textContent = '無法載入法規目錄'; }
+  try { await L.loadIndex(); $('#lStat').textContent = `${L.INDEX.laws.filter(l => !l.x).length} 部法規・資料日期 ${L.fmtD((L.INDEX.updated.match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/) || []).slice(1).map((s, i) => i ? s.padStart(2, '0') : s).join(''))}・${L.isEmbedded() ? (L.INDEX._remote ? '已自動更新到最新版' : '全部法規已內建，離線可用') : `本機已存 ${(await L.cachedLawCodes()).length} 部`}${L.INDEX._offline ? '・離線中' : ''}`; } catch (e) { $('#lStat').textContent = '無法載入法規目錄'; }
 }
 async function recent() {
   try { await L.loadIndex(); } catch (e) { return; }
