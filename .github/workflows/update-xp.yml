@@ -1,0 +1,41 @@
+name: 更新憲判字
+# 憲法法庭判決（憲判字）從維基文庫抓（憲法法庭官網常維護、也會擋國外主機）。
+# 維基文庫不擋 GitHub，所以用雲端跑，不用開 Mac。每月 3 號早上（台灣時間 10:41）跑一次。
+on:
+  schedule:
+    - cron: '41 2 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exam-bank
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 從維基文庫抓憲判字
+        run: python3 -u tools/fetch_xp_wiki.py /tmp/xp_wiki
+      - name: 轉成判決資料（只多不少才存）
+        run: |
+          old=$(python3 -c "import json;print(json.load(open('docs/jyi/xp.json'))['count'])")
+          python3 -u tools/build_xp_wiki.py --laws laws/index.json --out /tmp/xp_out '/tmp/xp_wiki/x_*.json'
+          new=$(python3 -c "import json;print(json.load(open('/tmp/xp_out/xp.json'))['count'])")
+          echo "原本 $old 號，這次 $new 號"
+          if [ "$new" -lt "$old" ]; then echo "::warning::這次抓到的比原本少，可能維基文庫限流，先不更新"; exit 0; fi
+          if [ "$new" -eq "$old" ]; then echo "沒有新判決"; exit 0; fi
+          cp /tmp/xp_out/xp.json docs/jyi/xp.json
+      - name: 有變動才存回
+        run: |
+          git config user.name "exam-bot"
+          git config user.email "exam-bot@users.noreply.github.com"
+          git add docs/jyi/xp.json
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -q -m "憲判字更新 $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            echo "推送衝突，重試 $i"; sleep 20
+          done
+          echo "::error::推送失敗 5 次，下個月會重做"; exit 1

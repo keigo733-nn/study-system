@@ -25,6 +25,13 @@ jobs:
           python3 -m pip install --user -q certifi 2>/dev/null || python3 -m pip install --user -q --break-system-packages certifi
           echo "SSL_CERT_FILE=$(python3 -m certifi)" >> "$GITHUB_ENV"
           echo "憑證：$(python3 -m certifi)"
+      - name: 等網路連上（Mac 剛睡醒時網路還沒好，直接抓會全部失敗）
+        run: |
+          for i in $(seq 1 30); do
+            curl -s -m 10 -o /dev/null https://svc.tabf.org.tw && echo "網路好了" && exit 0
+            echo "網路還沒好，10 秒後再試（$i/30）"; sleep 10
+          done
+          echo "::error::等了 5 分鐘還是連不上研訓院"; exit 1
       - name: 下載研訓院公告的試題 PDF
         run: python3 tools/post/fetch_post.py /tmp/post_pdf
       - name: 轉成題庫（只新增、不覆蓋）

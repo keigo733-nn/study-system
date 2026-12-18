@@ -5,7 +5,7 @@ name: 更新國營題庫（台電公告，用自己的 Mac 抓）
 
 on:
   schedule:
-    - cron: '23 6 * * 3'         # 每週三下午 2:23（台灣時間），這時間 Mac 比較可能開著
+    - cron: '23 6 5 6,12 *'      # 一年兩次：6/5 和 12/5 下午 2:23（台灣時間）。國營甄試一年一次，試題公告後抓一次就夠
   workflow_dispatch:             # 也可以在 Actions 頁面手動按 Run workflow
 
 permissions:
@@ -27,6 +27,14 @@ jobs:
           python3 -m pip install --user -q pdfplumber scikit-learn 2>/dev/null \
             || python3 -m pip install --user -q --break-system-packages pdfplumber scikit-learn \
             || echo "::warning::套件安裝失敗，沿用已安裝的版本"
+
+      - name: 等網路連上（Mac 剛睡醒時網路還沒好，直接抓會全部失敗）
+        run: |
+          for i in $(seq 1 30); do
+            curl -s -m 10 -o /dev/null https://www.taipower.com.tw && echo "網路好了" && exit 0
+            echo "網路還沒好，10 秒後再試（$i/30）"; sleep 10
+          done
+          echo "::error::等了 5 分鐘還是連不上台電"; exit 1
 
       - name: 抓台電試題並轉成題庫（沒有新試題幾秒就結束；連不上台電只會警告，不會弄壞題庫）
         run: python3 -u tools/fetch_moea.py --out docs/exams/moea --laws laws/index.json --min-year 108
