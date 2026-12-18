@@ -1,9 +1,9 @@
 name: 更新郵局題庫
 # 研訓院網站會擋國外機房的連線，所以交給自己的 Mac 跑（self-hosted runner）。Mac 睡著時工作會排隊，醒來就接著跑。
-# 每週一早上（台灣時間 9:17）去台灣金融研訓院抓中華郵政職階人員甄試的考古題；有新試題才更新 docs/exams/post
+# 每週二早上（台灣時間 9:17）去台灣金融研訓院抓中華郵政職階人員甄試的考古題；有新試題才更新 docs/exams/post
 on:
   schedule:
-    - cron: '17 1 * * 1'
+    - cron: '17 1 * * 2'
   workflow_dispatch:
   push:
     branches: [post-auto-test]

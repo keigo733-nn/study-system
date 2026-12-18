@@ -1,31 +1,54 @@
 # 白紙技檢：下載技能檢定中心的學科題庫 PDF，放到 jijian-raw 分支（不影響白紙六法網站）
-# 手動執行：Actions → fetch-jijian → Run workflow，選 ubuntu（GitHub 機房）或 mac（你自己的 Mac）
+# 每季自動跑一次（1、4、7、10 月 8 號下午 2:23，台灣時間），用你自己的 Mac 抓；Mac 睡著會排隊，最多等 24 小時。
+# 兩天後（10 號）baizhi-jijian 的 build-data 會自動把新 PDF 整理成網站題目。
+# 也可以手動：Actions → fetch-jijian → Run workflow，選 mac（你自己的 Mac）或 ubuntu（GitHub 機房）
 name: fetch-jijian
 on:
+  schedule:
+    - cron: '23 6 8 1,4,7,10 *'
   workflow_dispatch:
     inputs:
       runner:
-        description: '在哪裡跑：ubuntu 或 mac'
-        default: 'ubuntu'
+        description: '在哪裡跑：mac 或 ubuntu'
+        default: 'mac'
         type: choice
-        options: [ubuntu, mac]
+        options: [mac, ubuntu]
 permissions:
   contents: write
 jobs:
   fetch:
-    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","macOS"]') || 'ubuntu-latest' }}
-    timeout-minutes: 60
+    runs-on: ${{ inputs.runner == 'ubuntu' && 'ubuntu-latest' || fromJSON('["self-hosted","macOS"]') }}
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/fetch_jijian.py, sparse-checkout-cone-mode: false }
+      # 不做整個專案的 checkout，只下載這支程式，免得在 Mac 上留下「只下載部分檔案」的設定，害郵局、國營排程出錯
+      - name: 下載抓題程式
+        run: curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tools/fetch_jijian.py" -o "$RUNNER_TEMP/fetch_jijian.py"
       - name: 準備安全憑證（Mac 的 Python 預設沒有）
         if: runner.os == 'macOS'
         run: |
           python3 -m pip install --user -q certifi 2>/dev/null || python3 -m pip install --user -q --break-system-packages certifi
           echo "SSL_CERT_FILE=$(python3 -m certifi)" >> "$GITHUB_ENV"
+      - name: 等網路連上（Mac 剛睡醒時網路還沒好）
+        run: |
+          for i in $(seq 1 30); do
+            curl -s -m 10 -o /dev/null https://owinform.wdasec.gov.tw/ && echo "網路好了" && exit 0
+            echo "網路還沒好，10 秒後再試（$i/30）"; sleep 10
+          done
+          echo "::error::等了 5 分鐘還是連不上技能檢定中心"; exit 1
       - name: 下載
-        run: python3 tools/fetch_jijian.py "$RUNNER_TEMP/raw"
+        run: python3 "$RUNNER_TEMP/fetch_jijian.py" "$RUNNER_TEMP/raw"
+      - name: 跟上次比（變少太多或完全沒變就不更新）
+        id: cmp
+        run: |
+          git clone -q --depth 1 --branch jijian-raw "https://github.com/${{ github.repository }}.git" "$RUNNER_TEMP/old" || mkdir -p "$RUNNER_TEMP/old"
+          old=$(ls "$RUNNER_TEMP/old" | grep -ci '\.pdf$' || true)
+          new=$(ls "$RUNNER_TEMP/raw" | grep -ci '\.pdf$' || true)
+          echo "上次 $old 份，這次 $new 份"
+          if [ "$new" -lt $(( old * 9 / 10 )) ]; then echo "::warning::這次比上次少太多，可能沒抓完，先不更新"; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if diff -rq -x .git -x manifest.json "$RUNNER_TEMP/old" "$RUNNER_TEMP/raw" >/dev/null; then echo "題庫沒有變動"; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=1" >> "$GITHUB_OUTPUT"
       - name: 推到 jijian-raw 分支
+        if: steps.cmp.outputs.go == '1'
         run: |
           cd "$RUNNER_TEMP/raw"
           git init -q -b jijian-raw
@@ -34,3 +57,6 @@ jobs:
           git add -A
           git commit -qm "技檢學科題庫 $(date +%F)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" jijian-raw
+      - name: 清掉暫存
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/raw" "$RUNNER_TEMP/old" "$RUNNER_TEMP/fetch_jijian.py"

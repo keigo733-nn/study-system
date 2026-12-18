@@ -2,7 +2,7 @@ name: 更新法規
 
 on:
   schedule:
-    - cron: '43 19 * * 0'       # 每週一凌晨 3:43（臺灣時間）；法務部資料每月更新，每週檢查一次就夠
+    - cron: '43 19 * * 1'       # 每週二凌晨 3:43（臺灣時間）；法務部資料每月更新，每週檢查一次就夠
   workflow_dispatch:             # 也可以在 Actions 頁面手動按 Run workflow
 
 permissions:
