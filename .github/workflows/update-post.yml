@@ -15,6 +15,16 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: 確保檔案齊全（之前技檢工作在這台 Mac 只下載部分檔案，設定會殘留）
+        run: |
+          git sparse-checkout disable 2>/dev/null || true
+          git config --unset core.sparseCheckout 2>/dev/null || true
+          git config --unset core.sparseCheckoutCone 2>/dev/null || true
+          git config --worktree --unset core.sparseCheckout 2>/dev/null || true
+          rm -f .git/info/sparse-checkout
+          git read-tree -mu HEAD
+          git reset -q --hard HEAD
+          ls -l tools/post/fetch_post.py
       - name: 安裝工具（已經裝過就會跳過）
         run: |
           python3 -m pip install --user -q pdfplumber==0.11.4 2>/dev/null \
