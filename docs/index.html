@@ -2372,8 +2372,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.19.4・2026-12-15';
+window.LIUFA_VERSION = '0.19.5・2026-12-19';
 window.LIUFA_LOG = [
+  ['12/19', ['回報題目時，信裡的題目改寫成「第 6 題：題目內容」，題號不再和題目黏在一起']],
   ['12/15', ['風格多一套「🎄 聖誕小屋」：雪白底、松綠和聖誕紅，上面掛一條燈串。在設定頁「風格」或電腦版左下角挑，想換回來隨時可以換', '風格再多一套「🧧 新春書齋」：紅紙春聯配金色點綴', '節日自動換風格：聖誕（12/1～12/26）和農曆新年（除夕前一週到元宵）期間，打開就是節日風格；期間內自己選別的就照你選的，過了期間回到你原本的風格']],
   ['12/10', ['必讀 100 條：公職社工師、公職護理師、公職心理師這類考科合在一起又都是申論題的類組，改用拆開後的科目（例如行政法）找出常考條文','設定類組：選專技類科（護理師、社工師、心理師等）不會再跳出一長串「選考試」的選單','法條頁「考過幾次」多了冷熱：近 5 年和之前 10 年各考幾次、每年的小長條，近年明顯變多標 🔥、近年很少考標 🧊','也列出這一條有幾種考試都考過（高普考、地特、特考、專技、郵局、國營…）','必讀 100 條多兩個篩選：「🔥 近年變熱」和「🌐 跨考試必考」，一樣可以直接練題','新增「卡片」：筆記裡的粗體字、用【】括起來的字會自動變成填空卡，照 1→3→7→14→30→60 天排複習；想不起來的明天再考','筆記頁多一顆「練卡片」，可以只練這一則筆記']],
   ['12/06 晚上', ['跟白紙書房串起來：設定頁「把考科帶到白紙書房」一鍵帶過去；書房「主動輸出」時可以直接來六法刷這科的題，盲點清單裡的條號點了會開六法的條文']],
@@ -2541,11 +2542,11 @@ document.addEventListener('click', async e => {
   const note = form.querySelector('textarea').value.trim(), email = form.querySelector('input[type=email]').value.trim();
   const msg = form.querySelector('.rpt-msg');
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'email 格式好像不對；不想留可以空白'; return; }
-  const o = OFFICIAL[pid] || {}, q = box.querySelector('.qt')?.innerText.slice(0, 200) || '';
+  const o = OFFICIAL[pid] || {}, q = (box.querySelector('.qt .pre') || box.querySelector('.qt'))?.innerText.replace(/^\s*\d+\s*/, '').trim().slice(0, 200) || '';
   send.disabled = true; msg.textContent = '送出中…';
   try {
     await sendReport(`白紙六法回報：${o.t || pid} 第${no}題（${type}）`, [
-      `【問題】${type}`, note && `【說明】\n${note}`, `【試卷】${o.t || ''}（${pid}）第 ${no} 題`, q && `【題目】${q}`,
+      `【問題】${type}`, note && `【說明】\n${note}`, `【試卷】${o.t || ''}（${pid}）第 ${no} 題`, q && `【題目】第 ${no} 題：${q}`,
       o.q && `【官方試題】${o.q}`, o.a && `【官方答案】${o.a}`, `【聯絡信箱】${email || '未提供'}`]);
     form.innerHTML = '<p class="small">收到了，謝謝你！館長會核對官方 PDF 後修正。</p>';
   } catch (err) { msg.textContent = err.message; send.disabled = false; }
