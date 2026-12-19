@@ -212,6 +212,85 @@ def load_root(src):
     return root.get('UpdateDate', '') or (root.findtext('UpdateDate') or ''), out
 
 
+def opt(key):
+    return next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--' + key + '=')), '')
+
+
+def order_list(path):
+    """tools/order_list.txt → [(名稱, 母法名稱)]"""
+    out = []
+    for line in open(path, encoding='utf-8'):
+        line = line.split('#', 1)[0].rstrip()
+        if not line.strip():
+            continue
+        parts = [x.strip() for x in re.split(r'\t+|\s{2,}', line) if x.strip()]
+        out.append((parts[0], parts[1] if len(parts) > 1 else ''))
+    return out
+
+
+def plain_name(n):
+    """「都市計畫法臺灣省施行細則（89.12.29 訂定）」→「都市計畫法臺灣省施行細則」"""
+    return re.sub(r'[（(][^（）()]*[）)]$', '', n).strip()
+
+
+def add_orders(index, names, out):
+    """收錄清單上的命令（施行細則、規則、辦法）。
+    --orders=<法務部命令 zip>：從新資料轉換；下載失敗時用 --keep-orders-from=<舊的 docs/laws> 沿用上次的版本。"""
+    lst_path = opt('order-list')
+    if not lst_path:
+        return
+    wanted = order_list(lst_path)
+    src, keep = opt('orders'), opt('keep-orders-from')
+    got = {}
+    if src and os.path.exists(src):
+        try:
+            _, orders = load_root(src)
+            want_names = {w for w, _ in wanted}
+            for law in orders:
+                meta, full = parse_law(law)
+                n = plain_name(meta['n'])
+                if n in want_names and meta['p'] and not meta['x']:
+                    meta['n'] = full['n'] = n
+                    got[n] = (meta, full)
+        except Exception as e:                     # 命令資料壞掉不要拖垮法律的更新
+            print('::warning::命令資料讀取失敗，改用舊版：', e, file=sys.stderr)
+            got = {}
+    if not got and keep and os.path.exists(os.path.join(keep, 'index.json')):
+        old = json.load(open(os.path.join(keep, 'index.json'), encoding='utf-8'))
+        for e in old.get('laws', []):
+            f = os.path.join(keep, 'law', e['p'] + '.json')
+            if e.get('kind') == '命令' and os.path.exists(f):
+                full = json.load(open(f, encoding='utf-8'))
+                got[e['n']] = ({k: full.get(k, e.get(k, '')) for k in ('p', 'n', 'kind', 'cat', 'd', 'x')}, full)
+        if got:
+            print(f'::warning::這次沒有新的命令資料，沿用上次的 {len(got)} 部', file=sys.stderr)
+    added = 0
+    for n, parent in wanted:
+        if n not in got:
+            print('命令清單上的法規找不到，已略過：', n, file=sys.stderr)
+            continue
+        if n in names:
+            continue
+        meta, full = got[n]
+        up = names.get(parent)
+        if up:
+            full['up'] = up['p']
+        with open(os.path.join(out, 'law', meta['p'] + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(full, f, ensure_ascii=False, separators=(',', ':'))
+        entry = {k: meta[k] for k in ('p', 'n', 'kind', 'cat', 'd', 'x')}
+        entry['kind'] = '命令'
+        entry['cnt'] = len(full['arts'])
+        if up:
+            entry['up'] = up['p']                  # 母法的 pcode：網頁用來互相連結
+        am = parse_hist(full.get('hist', ''))
+        if am:
+            entry['am'] = am
+        index.append(entry)
+        names[n] = entry
+        added += 1
+    print(f'命令：收錄 {added} 部（清單 {len(wanted)} 部）')
+
+
 def main(src, out):
     updated, laws = load_root(src)
     minimum = int(next((a.split('=')[1] for a in sys.argv if a.startswith('--min=')), '0'))
@@ -233,6 +312,7 @@ def main(src, out):
             entry['am'] = am                      # [[YYYYMMDD, [條號…] 或 '*'], …]（2018 年以後）
         index.append(entry)
         names[meta['n']] = entry
+    add_orders(index, names, out)
     alias_map = {}
     for short, fullname in ALIASES.items():
         if fullname in names:

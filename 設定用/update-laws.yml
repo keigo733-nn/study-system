@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '43 19 * * 0'       # 每週一凌晨 3:43（臺灣時間）；法務部資料每月更新，每週檢查一次就夠
   workflow_dispatch:             # 也可以在 Actions 頁面手動按 Run workflow
+  push:                          # 改了命令清單（tools/order_list.txt）就馬上重抓
+    branches: [main]
+    paths: ['tools/order_list.txt', 'tools/build_laws.py']
 
 permissions:
   contents: write
@@ -44,10 +47,22 @@ jobs:
           fi
           [ -n "$ok" ] || { echo "::error::下載不到法規資料，請看 README 的「法規更新失敗時」"; exit 1; }
 
+      - name: 下載全國法規資料庫（命令：施行細則、規則、辦法；失敗就沿用上次的版本）
+        run: |
+          for url in "https://law.moj.gov.tw/api/ch/order/json" "https://law.moj.gov.tw/api/ch/order/xml"; do
+            echo "嘗試 $url"
+            if curl -fsSL --retry 3 --retry-delay 10 -A "Mozilla/5.0 (study-system law updater)" -o /tmp/order.zip "$url" \
+               && [ "$(head -c 2 /tmp/order.zip)" = "PK" ]; then echo "下載成功（$(du -h /tmp/order.zip | cut -f1)）"; exit 0; fi
+          done
+          rm -f /tmp/order.zip
+          if [ -f data/ChOrder.zip ]; then cp data/ChOrder.zip /tmp/order.zip; echo "::warning::命令改用專案裡的備案檔 data/ChOrder.zip"; exit 0; fi
+          echo "::warning::下載不到命令資料，這次沿用上次的施行細則"
+
       - name: 轉換與比對
         id: build
         run: |
-          python3 tools/build_laws.py /tmp/law.zip /tmp/laws_new --min=1000
+          python3 tools/build_laws.py /tmp/law.zip /tmp/laws_new --min=1000 \
+            --orders=/tmp/order.zip --keep-orders-from=docs/laws --order-list=tools/order_list.txt
           python3 - <<'PY'
           import json, os
           new = json.load(open('/tmp/laws_new/index.json', encoding='utf-8'))

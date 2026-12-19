@@ -1556,7 +1556,7 @@ async function embedded() {
 
 /* ---------- 自動更新：GitHub 每週從全國法規資料庫重抓一次，放在題庫網站的 laws/ ---------- */
 const EMB_D = {};                     // 內建（打包時）版本的最新異動日期
-let remoteTried = false;
+let remoteTried = false, remoteP = null;
 function remoteBase() {
   let u = (window.LAW_URL || (window.BANK_URL || '').replace(/exams\/?$/, 'laws/')).trim();
   if (!u && location.protocol.startsWith('http')) u = new URL('laws/', location.href).href;
@@ -1610,7 +1610,7 @@ function loadIndex() {
         const c = await db.get('lawcache', '__remote');      // 上次連線抓到的新目錄
         if (c && dkey(c.data) > dkey(EMB.index)) applyIndex(c.data);
       } catch (e) {}
-      refreshRemote();
+      remoteP = refreshRemote();
       return INDEX;
     }
     try {
@@ -1728,7 +1728,8 @@ function resolveLaw(t) {
 /** 「民187」→ {law, idx, a, id, para, item} 或 {err} */
 async function lookup(raw) {
   await loadIndex();
-  const q = parseQuery(raw), r = resolveLaw(q.lawText);
+  const q = parseQuery(raw); let r = resolveLaw(q.lawText);
+  if (r.err && remoteP) { await remoteP; r = resolveLaw(q.lawText); }   // 內建沒有（例如新收的施行細則）：等線上目錄
   if (r.err) return { err: r.err };
   if (r.cands) return { err: `「${q.lawText}」符合多部法規：${r.cands.slice(0, 4).map(c => c.n).join('、')}…`, cands: r.cands };
   const law = await loadLaw(r.p);
@@ -2436,8 +2437,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.20.0・2026-12-19';
+window.LIUFA_VERSION = '0.21.0・2026-12-19';
 window.LIUFA_LOG = [
+  ['12/19 下午', ['收錄最常考的 30 部施行細則（消防法、災害防救法、兩岸人民關係條例、警察法、審計法…），以及建築技術規則、土地登記規則、旅行業管理規則等 8 部常考的規則・辦法；直接輸入「消防法施行細則5」就能查','法條頁上方可以在母法和施行細則之間一鍵切換','考古題寫「○○法施行細則第 X 條」時，以前會被誤算成母法的第 X 條，現在會正確算到施行細則，「考過幾次」更準']],
   ['12/19 中午', ['網站版改成「程式」和「內建法規、題庫」分開下載：之後更新只需要下載新的程式（幾百 KB），內建資料沒變就不用重抓；也加上離線快取，斷網一樣打得開','示範版改成和正式版共用同一份程式']],
   ['12/19', ['回報題目時，信裡的題目改寫成「第 6 題：題目內容」，題號不再和題目黏在一起']],
   ['12/15', ['風格多一套「🎄 聖誕小屋」：雪白底、松綠和聖誕紅，上面掛一條燈串。在設定頁「風格」或電腦版左下角挑，想換回來隨時可以換', '風格再多一套「🧧 新春書齋」：紅紙春聯配金色點綴', '節日自動換風格：聖誕（12/1～12/26）和農曆新年（除夕前一週到元宵）期間，打開就是節日風格；期間內自己選別的就照你選的，過了期間回到你原本的風格']],
@@ -6630,7 +6632,7 @@ async function mount(view, param) {
   else if (q) run(q);
 }
 async function stat() {
-  try { await L.loadIndex(); $('#lStat').textContent = `${L.INDEX.laws.filter(l => !l.x).length} 部法規・資料日期 ${L.fmtD((L.INDEX.updated.match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/) || []).slice(1).map((s, i) => i ? s.padStart(2, '0') : s).join(''))}・${L.isEmbedded() ? (L.INDEX._remote ? '已自動更新到最新版' : '全部法規已內建，離線可用') : `本機已存 ${(await L.cachedLawCodes()).length} 部`}${L.INDEX._offline ? '・離線中' : ''}`; } catch (e) { $('#lStat').textContent = '無法載入法規目錄'; }
+  try { await L.loadIndex(); $('#lStat').textContent = `${(() => { const live = L.INDEX.laws.filter(l => !l.x), o = live.filter(l => l.kind === '命令').length; return o ? `${live.length - o} 部法律＋${o} 部施行細則等命令` : `${live.length} 部法規`; })()}・資料日期 ${L.fmtD((L.INDEX.updated.match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/) || []).slice(1).map((s, i) => i ? s.padStart(2, '0') : s).join(''))}・${L.isEmbedded() ? (L.INDEX._remote ? '已自動更新到最新版' : '全部法規已內建，離線可用') : `本機已存 ${(await L.cachedLawCodes()).length} 部`}${L.INDEX._offline ? '・離線中' : ''}`; } catch (e) { $('#lStat').textContent = '無法載入法規目錄'; }
 }
 async function recent() {
   try { await L.loadIndex(); } catch (e) { return; }
@@ -6671,6 +6673,18 @@ async function amHot() {
   $('#amHot').hidden = false;
 }
 const badge = law => ({ cache: '<span class="badge ok">已存本機</span>', updated: '<span class="badge">已更新為最新版</span>', stale: '<span class="badge gray">離線：本機舊版</span>' }[law._from] || '');
+/* ---------- 施行細則・規則・辦法（命令）：和母法互相跳轉 ---------- */
+const isOrder = law => (L.lawEntry(law.p)?.kind || law.kind) === '命令';
+const orderTag = law => isOrder(law) ? `<span class="badge gray">${/施行細則$/.test(law.n) ? '施行細則' : '命令'}</span>` : '';
+function relLinks(law) {
+  const ix = L.INDEX; if (!ix) return '';
+  const up = L.lawEntry(law.p)?.up || law.up, parent = up && L.lawEntry(up);
+  const kids = ix.laws.filter(l => l.up === law.p && !l.x);
+  if (!parent && !kids.length) return '';
+  const chip = l => `<button type="button" class="chip" data-rel="${esc(l.n)}">${esc(l.n.replace(/^中華民國/, ''))}</button>`;
+  return `<div class="hints rel-l" style="margin:6px 0 4px">${parent ? `<span class="muted small">母法</span>${chip(parent)}` : ''}${kids.length ? `<span class="muted small">${kids.every(l => /施行細則$/.test(l.n)) ? '施行細則' : '相關施行細則・規則'}</span>${kids.map(chip).join('')}` : ''}</div>`;
+}
+function bindRel(box) { $$('[data-rel]', box).forEach(b => b.onclick = () => run(b.dataset.rel)); }
 
 /* 從頁面下方的清單（新修法×常考、最近修正、最常考的條文…）點條文時，結果是顯示在上面：
    結果的開頭不在畫面裡，就捲上去，不然會以為沒反應 */
@@ -6707,7 +6721,8 @@ function art(law, idx, para, item) {
   const del = a.lines.join('').trim() === '（刪除）';
   $('#lout').innerHTML = `<article class="card lawcard">
     <div class="crumb">${esc(path.join(' › '))}</div>
-    <div class="art-head"><span class="law">${esc(law.n)}</span><span class="no">${L.artLabel(a.no)}</span>${law.x ? '<span class="badge gray">已廢止</span>' : ''}${badge(law)}</div>
+    <div class="art-head"><span class="law">${esc(law.n)}</span><span class="no">${L.artLabel(a.no)}</span>${orderTag(law)}${law.x ? '<span class="badge gray">已廢止</span>' : ''}${badge(law)}</div>
+    ${relLinks(law)}
     ${(() => { const d = recentAmend(L.lawEntry(law.p), a.no); return d ? `<div class="am-note">這一條在 <b>${ymd(d)}</b> 修正過。新修法常考，注意跟舊法的差別。</div>` : ''; })()}
     <div class="lawtext big${del ? ' deleted' : ''}">${L.renderBody(a.lines, para, item)}</div>
     ${del ? '' : clozeBar(true, enumOf(a))}
@@ -6728,6 +6743,7 @@ function art(law, idx, para, item) {
   });
   $$('[data-go]').forEach(b => b.onclick = () => { const i = +b.dataset.go; lastQ = L.shortName(law) + law.arts[i].no; $('#lq').value = lastQ; art(law, i); });
   $('[data-toc]').onclick = () => toc(law);
+  bindRel($('#lout'));
   $('[data-read]').onclick = () => readFrom(law, idx);
   $('#lout')._grade = async (ok, res) => {
     const msg = await czGrade(law, a, ok);
@@ -6753,11 +6769,13 @@ async function toc(law) {
 async function tocView(law) {
   const has = law.ch.length;
   heat = await FQ.lawCounts(law.n).catch(() => ({}));
-  $('#lout').innerHTML = `<article class="card"><div class="art-head"><span class="law">${esc(law.n)}</span>${law.x ? '<span class="badge gray">已廢止</span>' : ''}${badge(law)}</div>
+  $('#lout').innerHTML = `<article class="card"><div class="art-head"><span class="law">${esc(law.n)}</span>${orderTag(law)}${law.x ? '<span class="badge gray">已廢止</span>' : ''}${badge(law)}</div>
     <div class="meta" style="border:0;margin:0 0 8px;padding:0">最新異動日期：${L.fmtD(law.d)}｜共 ${law.arts.length} 條｜直接輸入條號即可查詢</div>
+    ${relLinks(law)}
     <div class="seg tocmode" role="group" aria-label="顯示"><button type="button" class="segb${tocMode === 'heat' ? ' on' : ''}" data-tm="heat">考試熱度</button><button type="button" class="segb${tocMode === 'gap' ? ' on' : ''}" data-tm="gap">我的缺漏</button><button type="button" class="segb${tocMode === 'enum' ? ' on' : ''}" data-tm="enum">列舉</button></div>
     ${tocMode === 'gap' ? await gapView(law) : tocMode === 'enum' ? await enumView(law) : hotList(law) + (has ? heatToc(law) : list(law, law.arts.map((a, i) => i)))}</article>`;
   $$('[data-tm]').forEach(b => b.onclick = () => { tocMode = b.dataset.tm; tocView(law); });
+  bindRel($('#lout'));
   $$('[data-ch]').forEach(b => b.onclick = () => chapter(law, +b.dataset.ch));
   bindList(law); bindEnum($('#lout'));
 }
