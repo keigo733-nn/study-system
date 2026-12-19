@@ -125,5 +125,18 @@
 | `data/ExamQandA_Csv.csv.gz` | 考選部官方清單（壓縮檔） |
 | `laws/index.json` | 法規目錄（辨識題目中的法條用，法規排程會自動更新） |
 | `docs/laws/` | 自動產生的法規資料（不要手動修改） |
-| `docs/index.html` | 線上版讀書系統 |
+| `docs/index.html` | 線上版讀書系統（只有程式；內建資料在 `docs/bundle/`） |
+| `docs/bundle/` | 內建法規、題庫、示範資料（gzip，檔名帶內容雜湊：資料沒變檔名就不變） |
+| `docs/demo.html` | 示範版入口，轉到 `./?demo=1`（和正式版共用同一份程式） |
+| `docs/sw.js` | service worker：網站版斷網也打得開 |
+| `tools/build_offline.py` | 把網站版包回「資料全包在裡面」的單一 HTML（下載版，file:// 直接打開） |
+| `.github/workflows/build-offline.yml` | 下載版自動打包，放在 Releases 的「offline」頁 |
 | `docs/exams/` | 自動產生的題庫（不要手動修改）；`artfreq.json` 是每條法條考過幾次 |
+
+## 網站版和下載版
+
+- **網站版**：`docs/index.html` 只放程式（約 0.6MB），內建法規、題庫放在 `docs/bundle/`。只改程式時，git 每次只多存一份 index.html。
+  改程式就直接改 `docs/index.html`；不要把資料再貼回 index.html。
+- **示範版**：`demo.html` 會轉到 `./?demo=1`，程式看到 `window.DEMO` 就改用示範資料庫（studydb-demo）並載入 `bundle/demoseed-*.json.gz`。
+- **下載版**：`python3 tools/build_offline.py docs 白紙六法.html --zip` 產生單一檔與 zip。推上 GitHub 後也會自動打包，
+  下載網址：https://github.com/keigo733-nn/study-system/releases/tag/offline
