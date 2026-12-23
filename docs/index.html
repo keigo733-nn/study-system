@@ -1159,6 +1159,14 @@ body[data-page=home] #view .card>h2::before{content:none}
 }
 @media screen and (max-width:480px){#mustHot:has(#mustOpen),#enHot:has(#enOpen){column-gap:14px}}
 /* ==UI-0220-END== */
+/* ===== 從白紙書房過來刷題：下方的回傳條 ===== */
+#sfBar{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;max-width:calc(100vw - 24px);background:var(--card);color:var(--ink);border:1px solid var(--seal);border-radius:999px;box-shadow:0 6px 22px rgba(0,0,0,.18);font-size:.86rem;line-height:1.4}
+#sfBar .btn{white-space:nowrap;border-radius:999px}
+#sfBar .sf-x{border:0;background:none;color:inherit;opacity:.6;font-size:1rem;cursor:pointer;padding:4px 6px}
+.sf-hit{outline:2px solid var(--seal);outline-offset:6px;border-radius:8px}
+@media (max-width:700px){#sfBar{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:space-between;border-radius:14px}
+  body.has-sf .view{padding-bottom:160px}body.has-sf .score{bottom:calc(124px + env(safe-area-inset-bottom))}body.has-sf #toast{bottom:calc(134px + env(safe-area-inset-bottom))}}
+@media print{#sfBar{display:none!important}}
 /* ==BZ-BIG-START== */
 /* ===== 大字高對比（跟白紙打字同一套，給看字吃力的人）：字放大、對比拉到最高、焦點框很明顯；蓋過配色。
    記在這台裝置的 localStorage「bz-big」：dark 黑底黃字、light 白底黑字。同一個網域的白紙各站一起換。 ===== */
@@ -2437,7 +2445,7 @@ function enroll(rec) {
 }
 /** 一般作答：答錯就排進複習；在複習頁作答：答對往後延、答錯從頭來 */
 async function onAnswer(p, q, correct, inReview = false) {
-  dispatchEvent(new CustomEvent('qanswered', { detail: { pid: p.id, no: q.no, ok: !!correct } }));
+  dispatchEvent(new CustomEvent('qanswered', { detail: { pid: p.id, no: q.no, ok: !!correct, p, q } }));
   const rec = await ensure(p, q);
   if (inReview && rec.review) {
     if (correct) {
@@ -2548,8 +2556,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.22.0・2026-12-22';
+window.LIUFA_VERSION = '0.23.0・2026-12-23';
 window.LIUFA_LOG = [
+  ['12/23', ['從白紙書房的「默寫・刷題」計時中過來刷題，這段做了幾題、答錯哪些會自動帶回書房：結算時題數已經填好，錯題直接進盲點清單。畫面下方會有一條「來自白紙書房」，按「回書房」就回去']],
   ['12/22', ['介面整理：首頁「今天的份」放大成主卡，倒數天數和進度一眼看到；兩週日曆在手機上改成一週一排','手機底部選單的待複習數字移到圖示右上角；考點頁的內容不再被擠成窄窄一欄；考古題分頁排成一條','選擇題的 A、B、C、D 放進圓圈，答對答錯更好認；下拉選單、勾選框統一樣式']],
   ['12/19 下午', ['收錄最常考的 30 部施行細則（消防法、災害防救法、兩岸人民關係條例、警察法、審計法…），以及建築技術規則、土地登記規則、旅行業管理規則等 8 部常考的規則・辦法；直接輸入「消防法施行細則5」就能查','法條頁上方可以在母法和施行細則之間一鍵切換','考古題寫「○○法施行細則第 X 條」時，以前會被誤算成母法的第 X 條，現在會正確算到施行細則，「考過幾次」更準']],
   ['12/19 中午', ['網站版改成「程式」和「內建法規、題庫」分開下載：之後更新只需要下載新的程式（幾百 KB），內建資料沒變就不用重抓；也加上離線快取，斷網一樣打得開','示範版改成和正式版共用同一份程式']],
@@ -2773,7 +2782,7 @@ async function mount(v, param) {
     if (param.view === 'mock') view = 'mock';
     if (param.view === 'daily') view = 'daily';
     if (param.view === 'essays') view = 'essays';
-    if (param.paper) { view = 'paper'; paper = { id: param.paper }; }
+    if (param.paper) { view = 'paper'; paper = { id: param.paper }; if (+param.no) mixPart = 'all'; }
   }
   v.innerHTML = `<header class="page-h"><h1>考古題</h1>
       <div class="exam-tabs"><button class="btn small" id="tList" type="button">試卷</button><button class="btn small" id="tDaily" type="button">每日一練</button><button class="btn small" id="tWrong" type="button">錯題本</button><button class="btn small" id="tMock" type="button">模擬考</button><button class="btn small" id="tEssay" type="button">作文・申論</button></div></header>
@@ -2785,7 +2794,7 @@ async function mount(v, param) {
   $('#tEssay').onclick = () => { view = 'essays'; draw(); };
   try { await loadIndex(); } catch (e) { $('#exSt').innerHTML = `${esc(e.message)}。<a href="#settings">到設定頁填題庫網址</a>`; return; }
   status();
-  if (view === 'paper' && paper) openPaper(paper.id); else draw();
+  if (view === 'paper' && paper) { await openPaper(paper.id); const no = +param?.no, el = no && $(`.exq[data-no="${no}"]`); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('sf-hit'); } } else draw();
 }
 function status() {
   const src = { online: '已連線', cache: '離線：使用上次存的題庫', embedded: '目前連不上題庫網站，只能做內建的幾份範例試卷；連上網路後會自動換成完整題庫' }[IDX._src];
@@ -7615,6 +7624,75 @@ async function badge() {
 const countOf = note => cardsOf(note).length;
 
 __M["cards"] = { get mount() { return mount; }, get badge() { return badge; }, get cardsOf() { return cardsOf; }, get countOf() { return countOf; }, get dueCards() { return dueCards; } };
+})();
+/* ===== sfback.js ===== */
+(() => {
+// 從白紙書房的「默寫・刷題」計時中過來（#exam?…&sf=那段的開始時間）：記下這段做了哪些題，帶回書房。
+//   ① 書房分頁還在 → 每答一題就直接傳過去（postMessage，只傳給書房的網址）
+//   ② 傳不到（書房分頁關了、手機把它收起來）→ 按「帶回書房」用網址帶：書房網址#lf=…，# 後面的內容不會送到伺服器
+// 只帶：這段的時間、做了幾題、對幾題，和答錯的題目（哪一題、題目開頭、條號）。答錯後又答對的，跟錯題本一樣算對。
+const { $, esc, toast } = __M["util"];
+const SF = 'https://baizhi-shufang.netlify.app/', ORG = new URL(SF).origin, LS = 'bz-sf', TAB = 'bz-sf-tab', IDLE = 3 * 3600e3;
+const all = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
+const put = m => { try { localStorage.setItem(LS, JSON.stringify(m)); } catch (e) {} };
+let sid = 0, acked = 0, hid = false;
+try { sid = +sessionStorage.getItem(TAB) || 0; } catch (e) {}
+function arrive() {                                   // 網址帶著 sf＝從書房過來的
+  const m = /[?&]sf=(\d{13})(?:&|$)/.exec(location.hash); if (!m || Math.abs(Date.now() - +m[1]) > 864e5) return;
+  if (sid !== +m[1]) { sid = +m[1]; acked = 0; hid = false; }
+  try { sessionStorage.setItem(TAB, sid); } catch (e) {}
+  const a = all(); a[sid] ??= { at: Date.now(), q: {} };
+  for (const k of Object.keys(a)) if (Date.now() - a[k].at > 2 * 864e5) delete a[k];
+  put(a); draw();
+}
+function rec() {                                      // 這段的紀錄；太久沒動作就當作結束了
+  const x = sid && all()[sid]; if (!x) return null;
+  if (Date.now() - x.at > IDLE) { sid = 0; try { sessionStorage.removeItem(TAB); } catch (e) {} draw(); return null; }
+  return x;
+}
+const clean = t => String(t || '').replace(/\s+/g, ' ').trim();
+function textOf(p, q) {
+  const sub = clean(p.subject).replace(/[（(].*$/, ''), stem = [...clean(q.q)], law = [...new Set((q.refs || []).filter(r => r.art).map(r => r.law.replace(/^中華民國/, '') + '第' + r.art + '條'))].slice(0, 2);
+  return `${stem.slice(0, 30).join('')}${stem.length > 30 ? '…' : ''}（${[`${p.year} ${p.level || ''} ${sub} 第 ${q.no} 題`.replace(/\s+/g, ' '), ...law].join('・')}）`.slice(0, 118);
+}
+function pack() {
+  const x = rec(); if (!x) return null;
+  const L = Object.entries(x.q), bad = L.filter(([, v]) => !v.ok);
+  return L.length ? { s: sid, t: x.at, n: L.length, r: L.length - bad.length, w: bad.slice(-200).map(([k, v]) => [k, v.x, v.s]) } : null;
+}
+function send() {
+  const p = pack(); if (!p) return;
+  try { if (window.opener && !window.opener.closed) window.opener.postMessage({ bz: 'lf', p }, ORG); } catch (e) {}
+}
+addEventListener('message', e => { if (e.origin === ORG && e.data?.bz === 'lfok' && e.data.s === sid) { acked = Math.max(acked, +e.data.t || 0); draw(); } });
+addEventListener('qanswered', e => {
+  const { p, q, ok } = e.detail || {}; if (!sid || !p || !q || !rec()) return;
+  const a = all(), x = a[sid]; if (!x) return;
+  x.q[p.id + ':' + q.no] = ok ? { ok: 1 } : { x: textOf(p, q), s: clean(p.subject).replace(/[（(].*$/, '').slice(0, 40) };
+  x.at = Math.max(Date.now(), x.at + 1); put(a); hid = false; clearTimeout(send.t); send.t = setTimeout(send, 150); draw();   // 交卷時一次很多題，合成一包
+});
+function url(p) {
+  const b = new TextEncoder().encode(JSON.stringify(p)); let t = ''; for (const c of b) t += String.fromCharCode(c);
+  return SF + '#lf=' + btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function back() {
+  const p = pack();
+  if (p && acked < p.t) { open(url(p), '_blank', 'noopener'); return; }      // 還沒送到：用網址帶
+  if (window.opener && !window.opener.closed) { window.close(); setTimeout(() => toast('題數已經帶回去了，請切換到書房的分頁結算'), 300); return; }
+  if (!p) toast('還沒有作答。做完題目再回書房，題數會自動帶回去'); else toast('題數已經帶回去了，請切換到書房的分頁結算');
+}
+function draw() {
+  let el = $('#sfBar'); const x = sid && all()[sid];
+  document.body.classList.toggle('has-sf', !!x && !hid);
+  if (!x || hid) { el?.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'sfBar'; el.className = 'no-print'; el.setAttribute('role', 'status'); document.body.append(el); }
+  const L = Object.values(x.q), n = L.length, bad = L.filter(v => !v.ok).length, done = n && acked >= x.at;
+  el.innerHTML = `<span>來自白紙書房${n ? `・刷了 <b>${n}</b> 題${bad ? `，錯 <b>${bad}</b> 題` : ''}${done ? '，已帶回 ✓' : ''}` : '・做完的題數會帶回去'}</span><span><button type="button" class="btn small primary" data-b>${n && !done ? '帶回書房' : '回書房'}</button><button type="button" class="sf-x" aria-label="收起">✕</button></span>`;
+  $('[data-b]', el).onclick = back; $('.sf-x', el).onclick = () => { hid = true; draw(); };
+}
+addEventListener('hashchange', arrive);
+arrive(); if (sid && rec()) { draw(); send(); }
+__M["sfback"] = { pack, url };
 })();
 /* ===== app.js ===== */
 (() => {
