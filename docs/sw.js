@@ -1,5 +1,5 @@
 /* 白紙六法 service worker：讓網站版斷網也打得開
-   - 網頁（index.html、demo.html）：先連網拿最新的，連不上就用上次存的
+   - 網頁（index.html、demo.html）：先連網拿最新的；連不上、或訊號太差等超過 4 秒，就用上次存的（新的抓到會存起來，下次打開就是新的）
    - bundle/ 裡的內建資料：檔名帶雜湊、內容不會變，存過就直接用
    - 其他（法規、題庫的 JSON）不經過這裡，程式自己會存在 IndexedDB */
 const CACHE = 'liufa-v1';
@@ -35,17 +35,19 @@ self.addEventListener('fetch', e => {
   }
   if (!(rel === '' || rel === 'index.html' || rel === 'demo.html')) return;   // 只管這兩個網頁
   const key = rel === 'demo.html' ? 'demo.html' : 'index.html';
-  e.respondWith((async () => {
-    const c = await caches.open(CACHE);
-    try {
-      const r = await fetch(req);
-      if (r.ok) {
-        await c.put(key, r.clone());
-        if (key === 'index.html') e.waitUntil(r.clone().text().then(keep));
-      }
-      return r;
-    } catch (err) {
-      return (await c.match(key)) || (await c.match('index.html')) || Response.error();
+  const net = (async () => {                     // 從網路拿，順便存起來
+    const r = await fetch(req);
+    if (r.ok) {
+      const c = await caches.open(CACHE), t = key === 'index.html' ? r.clone() : null;
+      await c.put(key, r.clone());
+      if (t) e.waitUntil(t.text().then(keep));
     }
+    return r;
+  })();
+  e.waitUntil(net.catch(() => {}));
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE), old = (await c.match(key)) || (await c.match('index.html'));
+    if (!old) return net;
+    try { return (await Promise.race([net, new Promise(r => setTimeout(r, 4000))])) || old; } catch (err) { return old; }
   })());
 });

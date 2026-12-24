@@ -140,3 +140,20 @@
 - **示範版**：`demo.html` 會轉到 `./?demo=1`，程式看到 `window.DEMO` 就改用示範資料庫（studydb-demo）並載入 `bundle/demoseed-*.json.gz`。
 - **下載版**：`python3 tools/build_offline.py docs 白紙六法.html --zip` 產生單一檔與 zip。推上 GitHub 後也會自動打包，
   下載網址：https://github.com/keigo733-nn/study-system/releases/tag/offline
+
+## 和其他白紙工具怎麼接
+
+| 從 → 到 | 怎麼接 |
+|---|---|
+| 考試行事曆 → 六法 | 六法直接讀 `calendar/exam-calendar-NNN.json`：選好類組就帶入考試日、報名期間提醒、官方改期自動跟著改。行事曆上的「帶到白紙六法」走 `#settings?examName=…&examDate=…` |
+| 白紙書房 → 六法 | `#exam?subject=科目&sf=<13 位時間>`：直接看到第一題（畫面是 `#today?subject=科目`），做完「帶回白紙書房」用 `postMessage` 或 `#lf=…` 帶回題數和錯題 |
+| 六法 → 白紙書房 | 設定頁「把考科帶到白紙書房」：`?from=liufa&subjects=甲\|乙&examName=…&examDate=…` |
+| 六法 → 白紙打字 | 法條頁「⌨ 練打字」：`baizhi-typing/#art?t=標題&s=內文` |
+| 白紙手邊、書房 → 六法 | `#laws?q=勞動基準法施行細則24`。手邊認得哪些法規寫在 `workdesk*.html` 的 `LIUFA_P`、`LAW_INDEX`，六法新增命令時要一起加 |
+| 共用設定 | 同一個網域共用 `localStorage`：`skin`（配色）、`bz-big`（大字）、`bz-cal-star`（追蹤的考試） |
+
+## 今天的份（`today.js`）
+
+- 每天第一次打開首頁時排好，存在 kv 的 `dayPlan`，當天不變：複習（默寫＋錯題）→ 新條文（讀＋考過的題）→ 最弱的章節 → 不是法科的考科輪流；考前 14 天只複習錯的，考試當天不排新的。
+- 在哪一頁做的都算數（聽 `qanswered` 事件）；兩台裝置同步時，做過的會合起來。
+- 排好後先把今天要用的試卷抓到這台裝置，之後沒有網路也能做完。試卷快取只留最近用到的 250 份。
