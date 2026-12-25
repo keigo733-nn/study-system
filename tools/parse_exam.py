@@ -45,6 +45,39 @@ def pdftext(path, layout=False):
     return subprocess.run(args, capture_output=True, check=True).stdout.decode('utf-8')
 
 
+def _west(c):
+    """西文字：半形字、帶符號的拉丁字母、彎引號"""
+    return c.isascii() or '\u00c0' <= c <= '\u024f' or '\u1e00' <= c <= '\u1eff' or c in '“”‘’…'
+
+
+def need_space(a, b):
+    """PDF 換行的兩段接起來時，中間要不要補空格：中文不用；兩邊都是西文字就要，不然會變成 studyin、theCustoms"""
+    if not a or not b or a[-1].isspace() or b[0].isspace() or not (_west(a[-1]) and _west(b[0])):
+        return False
+    if a[-1] in '-—–/([{“‘' or b[0] in ',.;:!?)]}%”':       # 行尾是連字號（同一個字）、行首是標點
+        return False
+    return not re.search(r'(?:https?://|www\.)\S*$', a[-200:])   # 網址換行
+
+
+def glue(a, b):
+    return a + (' ' if need_space(a, b) else '') + b
+
+
+KEEP_NL = r'(?![「①②③④⑤⑥]|[（(][一二三四五六七八九十]+[）)])'   # 子題、引文前面的換行要留著
+
+
+def unwrap(t):
+    """申論題：把 PDF 的換行接回去"""
+    return re.sub(r'\n+' + KEEP_NL, lambda m: ' ' if need_space(t[max(0, m.start() - 200):m.start()], t[m.end():m.end() + 1]) else '', t)
+
+
+def tidy_en(t):
+    """英文裡的彎引號在 PDF 是全形字，看起來有空，實際上沒有空格：the word“fire”means、students’ability"""
+    t = re.sub(r'(?<=[A-Za-z,;:])(?=“[A-Za-z])', ' ', t)
+    t = re.sub(r'(?<=[A-Za-z,.?!]”)(?=[A-Za-z])', ' ', t)
+    return re.sub(r'\b([A-Za-z]{2,}s’)(?=[A-Za-z]{3,})', r'\1 ', t)
+
+
 def strip_page_headers(text):
     """移除每頁上方重複的「代號：…／頁次：…」區塊。"""
     out, skipping = [], False
@@ -103,7 +136,7 @@ def parse_questions(path):
             m = re.match(r'([一二三四五六七八九十]+)、(.*)', p.strip(), re.S)
             if not m:
                 continue
-            body = re.sub(r'\n(?![「①②③④⑤⑥]|[（(][一二三四五六七八九十]+[）)])', '', m.group(2)).strip()
+            body = unwrap(m.group(2)).strip()
             sm = re.search(r'（(\d+)\s*分）\s*$', body)
             essays.append({'no': cn2num(m.group(1)), 'text': body, 'score': int(sm.group(1)) if sm else None, '_mk': m.group(1)})
         by_heading = bool(essays)
@@ -114,7 +147,7 @@ def parse_questions(path):
                 m = re.match(r'(\d{1,2})[.．](.*)', p.strip(), re.S)
                 if not m:
                     continue
-                body = re.sub(r'\n(?![「①②③④⑤⑥]|[（(][一二三四五六七八九十]+[）)])', '', m.group(2)).strip()
+                body = unwrap(m.group(2)).strip()
                 sm = re.search(r'（(\d+)\s*分）\s*$', body)
                 essays.append({'no': int(m.group(1)), 'text': body, 'score': int(sm.group(1)) if sm else None})
             if not all(e['score'] for e in essays):
@@ -125,9 +158,9 @@ def parse_questions(path):
             body = strip_notices(essay_txt)
             if len(body) > 20:
                 hm = re.search(r'[（(](\d+)\s*分[）)]', text[i_essay.start():i_essay.start() + 40])
-                essays = [{'no': 1, 'text': re.sub(r'\n(?![「①②③④⑤⑥]|[（(][一二三四五六七八九十]+[）)])', '', body), 'score': int(hm.group(1)) if hm else None}]
+                essays = [{'no': 1, 'text': unwrap(body), 'score': int(hm.group(1)) if hm else None}]
         if by_heading and len(pre) > 60:          # 多題共用的引文（作文題常見）
-            essays[0]['passage'] = re.sub(r'\n', '', pre)
+            essays[0]['passage'] = re.sub(r'\n', '', unwrap(pre))
 
     # 測驗題：用每個字的座標重組成行（不同試卷的文字順序不一定可靠）
     if mcq_txt:
@@ -192,7 +225,7 @@ def split_essays_by_score(txt):
         part = part.strip()
         if not part or not re.search(r'分）$', part):
             continue
-        text = re.sub(r'\n(?![「①②③④⑤⑥]|[（(][一二三四五六七八九十]+[）)])', '', part).strip()
+        text = unwrap(part).strip()
         if essays and re.match(r'^[①②③④⑤⑥]|^[（(][一二三四五六七八九十]+[）)]', text):
             essays[-1]['text'] += '\n' + text
             sm = re.search(r'（(\d+)\s*分）$', text)
@@ -288,7 +321,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
                     any(c in qm.group(2) for c in OPT_MARKS) or next_starts_opt(li) or not qm.group(2).strip()):
                 qm = None
             if not qm and group is not None and (cur is None or (mcq and mcq[-1].get('passage') is not None and expect <= group['to'] and False)):
-                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() and group['text'][-1:].isascii() else '') + s
+                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() and group['text'][-1:].isascii() or need_space(group['text'], s) else '') + s
                 continue
             if qm and int(qm.group(1)) == expect:
                 stem = qm.group(2).strip()
@@ -312,7 +345,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
             continue
         if cur is None:
             if group is not None:                  # 題組短文內容
-                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() else '') + s
+                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() or need_space(group['text'], s) else '') + s
             continue
         if pua and s[0] in OPT_MARKS:               # 一行可能有好幾個選項
             for piece in re.split('(?=[' + ''.join(OPT_MARKS) + '])', s):
@@ -324,11 +357,11 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
                 if m and m.group(1) == 'ABCDE'[len(cur['opts'])]:
                     cur['opts'].append(piece[m.end():].strip()); opt = len(cur['opts']) - 1
                 elif opt is not None:
-                    cur['opts'][opt] += piece
+                    cur['opts'][opt] = glue(cur['opts'][opt], piece)
         elif opt is None:
-            cur['q'] += ('\n' if s.startswith('「') or cur['q'].endswith('」') else '') + s
+            cur['q'] = cur['q'] + '\n' + s if s.startswith('「') or cur['q'].endswith('」') else glue(cur['q'], s)
         else:
-            cur['opts'][opt] += s
+            cur['opts'][opt] = glue(cur['opts'][opt], s)
     for q in mcq:
         if re.search(r'附圖|下圖|如圖|右圖|左圖|上圖|圖中|附表|下表|如表', q['q'] + ''.join(q['opts'])) \
                 or any(not o.strip() for o in q['opts']) or re.search('[\ue000-\uf8ff]', q['q'] + ''.join(q['opts'])):
@@ -355,7 +388,7 @@ def parse_unnumbered(lines, opt_x, is_opt, pua, OPT_RE):
                 if m:
                     cur['opts'].append(piece[m.end():].strip()); opt = len(cur['opts']) - 1
                 elif opt is not None:
-                    cur['opts'][opt] += piece
+                    cur['opts'][opt] = glue(cur['opts'][opt], piece)
 
     def join(ls):
         out = ''
@@ -363,7 +396,7 @@ def parse_unnumbered(lines, opt_x, is_opt, pua, OPT_RE):
             if out and (t.startswith('「') or out.endswith('」')):
                 out += '\n' + t
             else:
-                out += ('' if not out or out.endswith(('-', '—')) else ' ' if t[:1].isascii() and out[-1:].isascii() else '') + t
+                out += ('' if not out or out.endswith(('-', '—')) else ' ' if t[:1].isascii() and out[-1:].isascii() or need_space(out, t) else '') + t
         return out
 
     for x, t in lines:
@@ -401,10 +434,10 @@ def parse_unnumbered(lines, opt_x, is_opt, pua, OPT_RE):
             add_opts(s)
             continue
         if cur is not None and opt is not None and len(cur['opts']) < 4 and x > opt_x + 2 and not buf:
-            cur['opts'][opt] += s                                   # 選項換行
+            cur['opts'][opt] = glue(cur['opts'][opt], s)            # 選項換行
             continue
         if cur is not None and opt is not None and len(cur['opts']) >= 4 and x > opt_x + 2 and not buf:
-            cur['opts'][opt] += s                                   # 最後一個選項換行
+            cur['opts'][opt] = glue(cur['opts'][opt], s)            # 最後一個選項換行
             continue
         buf.append((x, s))
     return mcq
@@ -547,8 +580,14 @@ def build_paper(qpdf, apdf, find, expect_subject=None, expect_year=None):
         paper['code'] = ans['code']
     paper['exam'] = ans.get('exam', paper.get('title', ''))
     for e in paper['essays']:
+        for k in ('text', 'passage'):
+            if e.get(k):
+                e[k] = tidy_en(e[k])
         e['refs'] = find(e['text'])
     for q in paper['mcq']:
+        q['q'], q['opts'] = tidy_en(q['q']), [tidy_en(o) for o in q['opts']]
+        if q.get('passage'):
+            q['passage'] = tidy_en(q['passage'])
         q['ans'] = ans['answers'].get(q['no'])
         rg = next((r for r in ans['ranges'] if r['from'] <= q['no'] <= r['to']), None)
         q['multi'] = bool(rg and rg['kind'] == 'multi') or bool(q['ans'] and re.fullmatch(r'[A-E]{2,5}', q['ans']))
