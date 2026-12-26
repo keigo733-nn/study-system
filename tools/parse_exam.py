@@ -371,6 +371,7 @@ PAGE_TOP = re.compile(r'代號：|頁次：|[（(]?請接|全.{1,2}[張頁]|\d+[
 SECTION_NOTE = re.compile(r'複選題|單選題|每題[\d.]+分|[占佔][\d.]+分|答錯[一二兩三\d]個|得[\d.]+分|零分|選項均|未作答|各題均')   # 「二、複選題（第36題至第45題，每題3分）」這種作答說明
 GROUP_ONE = re.compile(r'^[（(]?(?:請|閱讀|依|根據)[^。]{0,16}?第(\d{1,3})題[）)]?[：:。]?$')      # 請依下文回答第34題：（一篇只問一題）
 ASK_TEXT = re.compile('[上本此全短引前]文|文[中意]|作者|這[篇段]|詩中|[本這此]詩')
+GROUP_CNT = re.compile(r'(?:下列|以下|下面|後面|接續|回答)([二兩三四五六七八九十]|\d{1,2})(?:個|道)?小?題(?!.{0,6}(?:每題|答案|計分))')
 GROUP_ONLY = re.compile(r'^[（(]?(?:請|閱讀|依|根據|以下|下列|編號|第)[^。]{0,24}?第?\d{1,3}[.．]?題?(?:至|到|～|~|－|-|—|–|、|及|與|和)第?\d{1,3}[.．]?題(?:為題組)?[：:。.]?[）)]?[：:。.]?$')
 
 
@@ -405,7 +406,12 @@ def attach_passages(rows, mcq, opt_x):
             seg = seg[1:]
         if not seg:
             continue
-        no, to, keep = mcq[k]['no'], None, []
+        no, to, keep, only = mcq[k]['no'], None, [], None
+        for p, r in zip(seg, seg[1:]):                        # 「……回答下列第56題」換行「至第57題。」：題號範圍斷在兩行
+            a, b = p[1].replace(' ', ''), r[1].replace(' ', '')
+            m = next((m for m in GROUP_NOS.finditer(a + b) if m.start() < len(a) < m.end() and int(m.group(1)) == no < int(m.group(2)) <= no + 30), None)
+            if m and re.search(r'題$|至$|到$|第\d+$', a):
+                to = int(m.group(2))
         for r in seg:
             ns = r[1].replace(' ', '')
             m = next((m for m in GROUP_NOS.finditer(ns) if int(m.group(1)) == no and no < int(m.group(2)) <= no + 30), None)
@@ -416,6 +422,9 @@ def attach_passages(rows, mcq, opt_x):
             if m:
                 to = to or int(m.group(2))
                 if GROUP_ONLY.match(ns):                      # 整行只是「請回答第…題」：不放進短文
+                    only = r if '圖' in ns else None
+                    if keep and re.search('(?:請|請?依此|請?依|根據|回答|作答|回答下列|回答以下|條件|情況)$', keep[-1][1].strip()):      # 上一行停在「請依此回答下列」：這行是同一句
+                        keep.append(r)
                     if k and len(mcq[k - 1]['opts']) < 4:     # 前一題的選項沒抓到：這行前面的文字是前一題的，不是短文
                         keep = []
                     continue
@@ -426,7 +435,14 @@ def attach_passages(rows, mcq, opt_x):
             elif GROUP_ONLY.match(ns) and GROUP_NOS.search(ns):      # 題組說明印的題號跟試卷對不起來（例如英文科自己從 1 編號）
                 continue
             keep.append(r)
+        if only and (not keep or max(len(r[1]) for r in keep) < 5):      # 「請依下圖回答第22題至第24題」：只有圖，沒有文字
+            keep = [only]
         text = join_passage(keep, right)
+        cnt = to is None and GROUP_CNT.search(''.join(r[1] for r in seg).replace(' ', ''))
+        if cnt and len(text) >= 40:                           # 「下列五題為情境實例題組」：只寫幾題，沒寫題號
+            n = int(cnt.group(1)) if cnt.group(1).isdigit() else cn2num(cnt.group(1))
+            if 2 <= n <= 10:
+                to = min(no + n - 1, mcq[-1]['no'])
         if to is None:                                        # 沒寫範圍：短文裡有空格編號就照編號
             nums = {int(n) for n in re.findall(r'(?<![\d.,:$/-])\d{1,3}(?![\d%]|[.,:]\d)', text)}
             n = no
@@ -440,7 +456,7 @@ def attach_passages(rows, mcq, opt_x):
         else:
             how = 'head'
         zh = sum('\u4e00' <= c <= '\u9fff' for c in text) > len(text) * .5 and not re.search('[\u3040-\u30ff]', text)
-        if how != 'head' and k and len(mcq[k - 1]['opts']) < 4 and (zh or len(text) < 300):   # 前一題的選項沒抓齊：這些文字多半是前一題的
+        if how != 'head' and k and len(mcq[k - 1]['opts']) < 4 and (zh or len(text) < 300 or len(re.findall('[\u4e00-\u9fff]', text)) > 60 and not re.search('[\u3040-\u30ff]', text)):   # 前一題的選項沒抓齊：這些文字多半是前一題的
             continue
         wide = sum(c > '\u2e80' for c in text) > len(text) * .5       # 日文、韓文：字少一點也算
         if to is None and (k or zh and ASK_TEXT.search(mcq[0]['q'])) and len(text) >= (60 if zh else 100 if wide else 200):   # 閱讀測驗沒寫範圍：到下一段短文為止
@@ -448,7 +464,7 @@ def attach_passages(rows, mcq, opt_x):
             to, how = (nxt - 1, 'open') if zh or nxt - no <= 6 else (None, '')
         if how == 'open' and zh and not any(ASK_TEXT.search(q['q']) for q in mcq[k:] if q['no'] <= to):   # 沒有一題提到「上文、作者」：是換頁的類科名稱，不是短文
             continue
-        if to is None or len(text) < (15 if how == 'head' and to > no and zh else 60) or how != 'head' and sum(c.isalpha() for c in text) < len(text) * .6:   # 太短，或都是數字、算式的不是短文
+        if to is None or len(text) < (15 if how == 'head' and to > no and (zh or len(re.findall('[\u4e00-\u9fff]', text)) > 9) else 60) or how != 'head' and sum(c.isalpha() for c in text) < len(text) * .6:   # 太短，或都是數字、算式的不是短文
             continue
         got = False
         for q in mcq[k:]:
@@ -500,10 +516,82 @@ def split_stem_passage(mcq):
                 by[n]['q'] = STEM_NO.sub('', by[n]['q']).strip()
 
 
+CASE = re.compile(r'(?:回答|作答|試作|完成)(?:(?:下列|以下)?第?(\d{1,3})題?(?:至|到|～|~|〜|－|-|—|–|、|及|與|和)第?(\d{1,3})題|(?:下列|以下|下面|後面|接續|後續|接下來|隨後)?的?([一二兩三四五六七八九十]|\d{1,2})(?:個|道)?(?:小|子)?問?題目?)[）)]?[：:。]?')
+CASE_FIG = re.compile(r'附圖|(?<!天)下圖|(?:下列|所附)[^，。]{0,5}圖(?!書)|如圖|右圖|左圖|上圖|圖中|附表|下表|如表|圖示|圖所示|圖例|圖為|依此X光|所見如下|結果表|所附')
+
+
+def split_case(rows, mcq, is_opt):
+    """「林先生45歲，……。請依序回答下列三題。下列何者……？」：情境敘述印在第一題的題幹裡，後面兩題就看不到了。
+    把敘述（連同「請回答下列幾題」那句）抽出來分給整組，第一題的題幹只留題目。"""
+    by = {q['no']: q for q in mcq}
+    body = sorted(r[2] for r in rows if r[0] < 400)
+    right = body[int(len(body) * .97)] if body else 0
+    for q in mcq:
+        if q.get('passage') or not q['q'] or '_i' not in q:
+            continue
+        ls = []
+        for r in rows[q['_i']:q['_o'] + 1]:                   # 題幹的每一行
+            if is_opt(r[1].strip()) and len(ls):
+                break
+            if r[0] > 400 or NOT_BODY.match(r[1].replace(' ', '')) or re.fullmatch(r'[\d、\-]{5,}', r[1].strip()):
+                continue
+            t = r[1].strip()
+            if not ls:
+                t = re.sub(r'^\d{1,3}[.．]?\s*', '', t)
+            cut = next((i for i, c in enumerate(t) if c in OPT_MARKS), None)
+            if t[:cut].strip():
+                ls.append([r[0], t[:cut].strip(), r[2]])
+            if cut is not None:
+                break
+        if not ls:
+            continue
+        if len(ls) > 1:
+            ls[0][0] = min(r[0] for r in ls[1:])
+        pos = [(i, j) for i, r in enumerate(ls) for j, c in enumerate(r[1]) if not c.isspace()]
+        flat = ''.join(ls[i][1][j] for i, j in pos)
+        m = CASE.search(flat)
+        if not m:
+            continue
+        if m.group(1):
+            n = int(m.group(2)) - int(m.group(1)) + 1 if int(m.group(1)) == q['no'] else 0
+        else:
+            n = cn2num(m.group(3)) if not m.group(3).isdigit() else int(m.group(3))
+        n = min(n, mcq[-1]['no'] - q['no'] + 1)
+        group = [by.get(k) for k in range(q['no'], q['no'] + n)]
+        if not 2 <= n <= 10 or not all(group) or any(g.get('passage') for g in group):
+            continue
+        core = re.sub(r'[（(，,]|請|試|依序|依此|依|根據|分別|就', '', flat[:m.start()])
+        end = m.end()
+        if len(core) < 6:                                     # 說明印在最前面：敘述在後面，到最後一個句點為止
+            k = flat.rfind('。', end, len(flat) - 6)
+            if k > 0:
+                end = k + 1
+            elif not CASE_FIG.search(flat[:end]) and '定義' not in core:      # 只有「請回答下列兩題」，沒有共用的敘述
+                continue
+        if len(flat) - end < 4:                               # 說明印在題目後面，分不出哪裡是敘述
+            continue
+        i, j = pos[end - 1]
+        head = [tuple(r) for r in ls[:i]] + [(ls[i][0], ls[i][1][:j + 1], ls[i][2] if j + 1 >= len(ls[i][1]) else ls[i][0] + (ls[i][2] - ls[i][0]) * (j + 1) / len(ls[i][1]))]
+        rest = [r[1] for r in ls[i + 1:]]
+        if ls[i][1][j + 1:].strip():
+            rest.insert(0, ls[i][1][j + 1:].strip())
+        stem = ''
+        for t in rest:
+            t = t.translate(str.maketrans(SUB_MARKS))
+            stem = stem + '\n' + t if stem and (t.startswith('「') or stem.endswith('」')) else glue(stem, t)
+        text = join_passage(head, right)
+        q['q'] = stem
+        for g in group:
+            g['passage'] = text
+            if CASE_FIG.search(text):
+                g['fig'] = True
+
+
 def is_full(prev, r, right):
     """上一行是不是排到滿才換行：把這一行的第一個字（西文是第一個單字，泰文沒有空格，抓 12 個字母）接上去會不會超出右邊界"""
     t = r[1].strip()
-    w = t.split(' ')[0] if _west(t[:1]) or '\u0400' <= t[:1] <= '\u04ff' else t[:12] if '\u0e00' <= t[:1] <= '\u0e7f' else t[:1]
+    b = re.match(r'[（(「『“][\x21-\x7e]+', t)               # 括號不會留在上一行的行尾：跟後面的英文字一起算
+    w = b.group() if b else re.split('[ ＿]', t)[0] if _west(t[:1]) or _hangul(t[:1] or ' ') or '\u0400' <= t[:1] <= '\u04ff' else t[:12] if '\u0e00' <= t[:1] <= '\u0e7f' else t[:1]
     return prev[2] + (r[2] - r[0]) / max(len(t), 1) * len(w) > right - 8
 
 
@@ -513,7 +601,9 @@ def join_passage(ls, right):
     if not ls:
         return out
     if len(ls) >= 3:
-        right = max(r[2] for r in ls)
+        m = max(r[2] for r in ls)
+        if m > right - 40 or sum(r[2] > m - 8 for r in ls) > 1:      # 只有一行最長、又離右邊界很遠：是條列，不是排滿換行
+            right = m
     left = min(r[0] for r in ls)
     for i, r in enumerate(ls):
         s = r[1].strip().translate(str.maketrans(SUB_MARKS))
@@ -522,12 +612,15 @@ def join_passage(ls, right):
         else:
             indent = r[0] - left > 10 and prev[0] - left < r[0] - left - 10
             hang = head and prev[0] - left < 5 and i + 1 < len(ls) and ls[i + 1][0] - left > 10   # 對話那種「第一行靠左、後面縮排」
-            if indent and (re.match(r'\d{1,3}(?!\d)', s) or hang):   # 行首是空格編號也不是新的一段
+            if indent and (re.match(r'\d{1,3}(?!\d)', s) or hang     # 行首是空格編號也不是新的一段
+                           or is_full(prev, r, right) and '\u4e00' <= prev[1].strip()[-1:] <= '\u9fff' or prev[1].strip()[-1:] in ('，', '、')):      # 上一句還沒講完：「情況：……」第二行縮排
                 indent = False
             broke = not is_full(prev, r, right)
             if broke and re.match(r'\d{1,3}(?!\d)', s) and re.search(r'[a-z,]$', prev[1].strip()):      # 空格的底線是圖，沒算進寬度
                 broke = False
             if re.match('[①-⑩]', s) and re.search('[.。?？!！]$', prev[1].strip()):      # ①②③④ 排序題：每句自己一行
+                broke = True
+            if prev[1].strip()[-1:] in ('：', ':') and re.match('[^，。：:]{1,8}[：:]', s):      # 「……如下：」後面接「甲老師：……」
                 broke = True
             head = broke or indent or bool(re.match(r'第\d+題至第?\d+題', prev[1].replace(' ', '')))      # 作答說明自己一行
             out = out + '\n' + s if head else out + ' ' + s if prev[1].endswith(' ') else glue(out, s)
@@ -638,11 +731,13 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
         else:
             cur['opts'][opt] = glue(cur['opts'][opt], s)
     attach_passages(rows, mcq, opt_x)
+    split_stem_passage(mcq)
+    split_case(rows, mcq, is_opt)
     for q in mcq:
         del q['_i'], q['_o']
-    split_stem_passage(mcq)
     for q in mcq:
         if re.search(r'附圖|下圖|如圖|右圖|左圖|上圖|圖中|附表|下表|如表', q['q'] + ''.join(q['opts'])) \
+                or re.search('附圖|此圖|(?<!天)下圖|(?:下列|所附)[^，。]{0,5}圖(?!書)|如圖|右圖|左圖|圖中', q.get('passage') or '') \
                 or any(not o.strip() for o in q['opts']) or re.search('[\ue000-\uf8ff]', q['q'] + ''.join(q['opts'])):
             q['fig'] = True                         # 有圖、選項是圖片（空白），或有讀不出來的特殊字
     return mcq
