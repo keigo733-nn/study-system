@@ -35,7 +35,7 @@ EXTRA = {'K': '…', 'L': '…', 'M': '⋮', 'l': 'ℓ', 'o': '°', 'I': '∩', 
          '\uf066': '≻', '\uf03f': '≫', '\uf083': '⇌', '\uf086': '⇌', '\uf087': '⇌', '\uf088': '⇌', '(cid:65)': 'ℓ', '(cid:68)': '°',
          '\uf024': 'ˆ', '\uf0b5': 'ˆ', '\uf0b6': 'ˆ', '\uf0b7': 'ˆ', '\uf025': '˜', '\uf026': '˙', '&': '˙', '(cid:5)': '˙'}
 EUCLID = {'L': 'ℒ', 'R': 'ℝ', '\uf069': 'ε', '\uf07b': '{'}         # Euclid Math 的花體字
-ABOVE = {'ˆ': '\u0302', '˜': '\u0303', '˙': '\u0307'}                # 印在字母正上方的記號：θ̂、P̃、V̇
+ABOVE = {'ˆ': '\u0302', '˜': '\u0303', '˙': '\u0307', '¯': '\u0304'}                # 印在字母正上方的記號：θ̂、P̃、V̇
 ARROW = {'v', 'r', 'u', '\uf072', '\uf075', '\uf076'}                             # 印在字母上面的向量箭頭
 
 FLAT = set('®™°℃*＊\'’‘′″†‡ºª”“"©ﾟ。．、，,.;；:：~～^·•#＃')      # 本來就印在上面、下面的記號：不用換
@@ -630,6 +630,9 @@ def brackets(chars, posts, lines, main):
             mid = c['base'] - .27 * c['size']
             c.update(ext=(mid - .5 * c['size'], mid + .5 * c['size']), size=main)
             tall.append(c)
+        elif c['text'] in TALL and c.get('ink') and sum(c['ink']) * c['size'] > 1.35 * main:      # Cambria Math：字級一樣，換一個比較高的括號
+            c.update(ext=(c['base'] - c['ink'][0] * c['size'], c['base'] + c['ink'][1] * c['size']), size=main)
+            tall.append(c)
     posts = sorted(posts)
     for i, (x, y0, y1) in enumerate(posts):                   # 一左一右、一樣高，中間緊貼著字，上下沒有橫線（那是表格、方框）
         if x is None or y1 - y0 > 8 * main:
@@ -864,7 +867,7 @@ def restore(chars, lines=(), roots=(), posts=(), slants=(), skews=(), rings=(), 
             twin = 'EuclidMath' in f and '\ue000' <= c['text'] <= '\uf8ff' and any(k['text'] == t and abs(k['base'] - c['base']) < 1 and abs(k['x0'] - c['x0']) < .5 * c['size'] for k in chars)
             chars[i] = dict(c, text='' if twin else t, mark='xtra' in f)      # 同一個符號疊著印兩次的，留一個
     chars = [c for c in chars if c['text']]
-    arrows = [c for c in chars if c['text'] in ARROW and 'xtra' in str(c.get('fontname'))]
+    arrows = [c for c in chars if c['text'] in ARROW and 'xtra' in str(c.get('fontname')) or c['text'] == '\u20d7']
     ids = {id(c) for c in arrows}
     chars = [c for c in chars if id(c) not in ids]
     if not chars:
