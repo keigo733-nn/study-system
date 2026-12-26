@@ -6,6 +6,7 @@
 import sys, os, re, json, glob, hashlib, datetime, unicodedata
 import pdfplumber
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from parse_exam import glue
 
 SRC_PAGE = {'職員': 'https://www.taipower.com.tw/2289/2544/2554/2556/', '僱用': 'https://www.taipower.com.tw/2289/2544/2554/2557/'}
 FOOT = re.compile(r'第\s*\d+\s*頁\s*[，,]\s*共\s*\d+\s*頁|【\s*請\s*翻\s*頁.*】|^\s*【.*作答】\s*$')
@@ -47,28 +48,59 @@ def header(lines, fname):
     return y, staff, cls, subj
 
 QRE = re.compile(r'^\[+\s*(一律(?:送分)?|[A-D#＃*]?(?:\s*[、,或]\s*[A-D])*|[^\]]{0,6})\s*\]+\s*(\d{1,2})\s*[.．、]\s*(.*)$')
+def unlines(ls):
+    """PDF 換行的幾行接回去：中文直接接，英文要補空格（不然會變成 studyin）"""
+    out = ''
+    for l in ls: out = glue(out, l.strip())
+    return tidy(out)
+
+def mostly_en(t):
+    return len(t) >= 120 and sum(c.isascii() for c in t) > len(t) * .8
+
+def split_passage(q):
+    """第二篇以後的短文緊接在前一題的 (D) 後面：把它從選項裡拿出來。回傳短文（沒有就是空字串）。
+    克漏字看有沒有下一題的空格編號，例如 (31)；閱讀測驗看後面是不是還有一大段英文"""
+    k = next((i for i, l in enumerate(q['raw']) if '(D)' in l), None)
+    rest = q['raw'][k + 1:] if k is not None else []
+    t = unlines(rest)
+    if not mostly_en(t) or not (re.search(rf"[（(]\s*{q['no'] + 1}\s*[)）]", t) or len(rest) >= 5 and len(t) >= 350): return ''
+    q['raw'] = q['raw'][:k + 1]
+    return t
+
 def parse_mcq(lines):
-    qs, cur = [], None
+    qs, cur, ctx, group = [], None, [], ''
     for l in lines:
         m = QRE.match(l.strip())
         if m:
-            cur = {'no': int(m.group(2)), 'ans': m.group(1), 'raw': [m.group(3)]}; qs.append(cur); continue
-        if cur is not None:
-            if re.match(r'^[一二三四五六七八九十]+、\S{1,12}$', l.strip()) or re.match(r'^[壹貳參肆]、', l.strip()): cur = None; continue   # 分段標題（例如「二、文法及慣用語」）
-            cur['raw'].append(l)
+            more = split_passage(qs[-1]) if qs and cur is not None else ''
+            if more: group = more
+            elif cur is None: group = unlines(ctx)                                 # 分段標題後面、題目前面的文字＝這一段的短文
+            ctx = []
+            cur = {'no': int(m.group(2)), 'ans': m.group(1), 'raw': [m.group(3)]}; qs.append(cur)
+            blanks = [int(n) for n in re.findall(r'[（(]\s*(\d{1,2})\s*[)）]', group)]
+            if cur['no'] - 1 in blanks and cur['no'] not in blanks: group = ''        # 克漏字的空格編號用完了：後面的題目不是這一篇
+            if mostly_en(group): cur['passage'] = group                            # 短文都在英文科；國文、法科的說明文字不算
+            continue
+        if re.match(r'^[一二三四五六七八九十]+、\S{1,12}$', l.strip()) or re.match(r'^[壹貳參肆]、', l.strip()):   # 分段標題（例如「二、文法及慣用語」）
+            if cur is not None or ctx: cur, ctx, group = None, [], ''
+            continue
+        if cur is None: ctx.append(l); continue
+        cur['raw'].append(l)
     out = []
     for q in qs:
         t = '\n'.join(q['raw'])
         pos = [t.find(f'({c})') for c in 'ABCD']
         if any(p < 0 for p in pos) or pos != sorted(pos):
-            out.append({'no': q['no'], 'q': tidy(t.replace('\n', '')), 'opts': [], 'ans': '', 'broken': True}); continue
-        stem = tidy(t[:pos[0]].replace('\n', ''))
+            out.append({'no': q['no'], 'q': unlines(q['raw']), 'opts': [], 'ans': '', 'broken': True}); continue
+        stem = unlines(t[:pos[0]].split('\n'))
+        psg = {'passage': q['passage']} if q.get('passage') else {}
+        if psg and not stem: stem = f'（題組第 {q["no"]} 題：依上方短文作答）'
         opts = [tidy(t[pos[i] + 3:(pos[i + 1] if i < 3 else len(t))].replace('\n', ' ')) for i in range(4)]
         a = re.sub(r'\s', '', q['ans']).replace(',', '、')
         letters = re.findall(r'[A-D]', a)
-        if '一律' in a or '送分' in a: out.append({'no': q['no'], 'q': stem, 'opts': opts, 'ans': '一律送分'}); continue
+        if '一律' in a or '送分' in a: out.append({'no': q['no'], 'q': stem, 'opts': opts, 'ans': '一律送分', **psg}); continue
         ans = '或'.join(letters) if len(letters) > 1 else (letters[0] if letters else ('#' if a else ''))
-        out.append({'no': q['no'], 'q': stem, 'opts': opts, 'ans': ans})
+        out.append({'no': q['no'], 'q': stem, 'opts': opts, 'ans': ans, **psg})
     return out
 
 def parse_essays(lines):
@@ -122,7 +154,7 @@ def build(pdf_dir, out_dir, laws_index):
             'level': lv, 'subject': subj, 'code': '', 'type': '測驗題' if mcq and not essays else ('申論題' if not mcq else '混合'), 'fixed': False,
             'classes': cls, 'source': SRC_PAGE['職員' if staff else '僱用'], 'org': '經濟部所屬事業機構甄試（台灣電力公司公告）',
             'essays': [{**e, 'refs': find(e['text'])} for e in essays],
-            'mcq': [{**({'broken': True} if q.get('broken') else {}), 'no': q['no'], 'q': q['q'], 'opts': q['opts'], 'ans': q['ans'] or '#', 'multi': False,
+            'mcq': [{**({'broken': True} if q.get('broken') else {}), **({'passage': q['passage']} if q.get('passage') else {}), 'no': q['no'], 'q': q['q'], 'opts': q['opts'], 'ans': q['ans'] or '#', 'multi': False,
                      'pts': round(100 / n, 2) if n else 0, 'refs': find(q['q'] + ' ' + ' '.join(q['opts']))} for q in mcq],
             '_file': name}
     for pid, p in papers.items():

@@ -46,15 +46,20 @@ def pdftext(path, layout=False):
 
 
 def _west(c):
-    """西文字：半形字、帶符號的拉丁字母、彎引號"""
-    return c.isascii() or '\u00c0' <= c <= '\u024f' or '\u1e00' <= c <= '\u1eff' or c in '“”‘’…'
+    """西文字：半形字、帶符號的拉丁字母、俄文字母、彎引號"""
+    return c.isascii() or '\u00c0' <= c <= '\u024f' or '\u0400' <= c <= '\u052f' or '\u1e00' <= c <= '\u1eff' or c in '“”‘’…–«»'
+
+
+def cjk(t):
+    """PDF 裡有些字是「相容字」（看起來一樣、編碼不同，例如 U+F95A 的讀）：轉回一般字"""
+    return ''.join(unicodedata.normalize('NFKC', c) if '\uf900' <= c <= '\ufaff' else c for c in t)
 
 
 def need_space(a, b):
     """PDF 換行的兩段接起來時，中間要不要補空格：中文不用；兩邊都是西文字就要，不然會變成 studyin、theCustoms"""
     if not a or not b or a[-1].isspace() or b[0].isspace() or not (_west(a[-1]) and _west(b[0])):
         return False
-    if a[-1] in '-—–/([{“‘' or b[0] in ',.;:!?)]}%”':       # 行尾是連字號（同一個字）、行首是標點
+    if a[-1] in '-—–/([{“‘«' or b[0] in ',.;:!?)]}%”»':       # 行尾是連字號（同一個字）、行首是標點
         return False
     return not re.search(r'(?:https?://|www\.)\S*$', a[-200:])   # 網址換行
 
@@ -237,14 +242,88 @@ def split_essays_by_score(txt):
     return essays
 
 
-def positioned_lines(path, img_marks=False):
-    """回傳 [(x0, 文字)]：同一基線（±4pt）的字合成一行，依 x 排序；字距過大處補空格。
+ALONE = re.compile(r'^(?:\d{1,3}[.．]?|[A-E][.．]|[' + ''.join(OPT_MARKS) + ']+)$')
+
+
+def merge_marks(rows):
+    """rows：同一頁的 [[top, [字, …]], …]。題號或選項代號單獨成一行、旁邊的文字只差幾點（字型不同，基線沒對齊）時，
+    其實是同一行：併回去再依左右排序，題目、選項才不會跑到別題去。
+    選項是分數的（代號在分數線的高度，上下都有字）不併，不然只會接到分子或分母。"""
+    order = lambda cs: sorted(cs, key=lambda c: c['x0'])
+    text = lambda r: ''.join(c['text'] for c in order(r[1]))
+    left = lambda r: min(c['x0'] for c in r[1])
+    out = []
+    for i, r in enumerate(rows):
+        t = text(r)
+        if ALONE.match(t):
+            side = [k for k in out[-1:] + rows[i + 1:i + 2] if abs(k[0] - r[0]) < 13 and not ALONE.match(text(k))]
+            near = [k for k in side if abs(k[0] - r[0]) < 8]
+            if t[0].isdigit():                                # 題號：在最左邊，文字在它右邊
+                near = [k for k in near if left(r) < 80 and left(k) > left(r) + 5]
+            elif len(side) != 1 or re.search('[' + ''.join(OPT_MARKS) + ']{2}|[' + ''.join(OPT_MARKS) + ']$', ''.join(c['text'] for c in order(r[1] + side[0][1]))):
+                near = []                                     # 上下都有字，或併起來有代號後面是空的
+            if near:
+                min(near, key=lambda k: abs(k[0] - r[0]))[1].extend(r[1])
+                continue
+        out.append(r)
+    return out
+
+
+def _word(c):
+    """單字之間會空一格的文字：西文、帶符號的拉丁字母、希臘和俄文字母，還有夾在裡面的標點"""
+    return c.isascii() or c in '“”‘’…–—«»¿¡€' or c.isalpha() and ('\u00c0' <= c <= '\u024f' or '\u0370' <= c <= '\u052f' or '\u1e00' <= c <= '\u1eff')
+
+
+def _thai(c):
+    return '\u0e01' <= c <= '\u0e5b' or '\uf700' <= c <= '\uf71a'
+
+
+def _hangul(c):
+    return '\uac00' <= c <= '\ud7a3' or '\u3131' <= c <= '\u318e'
+
+
+THAI_MARK = re.compile('[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\uf701-\uf70e\uf710-\uf71a]')     # 泰文疊在子音上下的母音、聲調
+
+
+# 舊的泰文字型把移了位置的聲調、母音放在自訂字碼：換回標準泰文
+THAI_PUA = dict(zip(range(0xf700, 0xf71b), '\u0e10\u0e34\u0e35\u0e36\u0e37\u0e48\u0e49\u0e4a\u0e4b\u0e4c\u0e48\u0e49\u0e4a\u0e4b\u0e4c\u0e0d\u0e31\u0e4d\u0e47\u0e48\u0e49\u0e4a\u0e4b\u0e4c\u0e38\u0e39\u0e3a'))
+
+
+def thai(t):
+    if not re.search('[\u0e01-\u0e5b]', t):
+        return t
+    t = t.translate(THAI_PUA)
+    return re.sub('\u0e4d([\u0e48-\u0e4b]?)\u0e32', '\\1\u0e33', re.sub('([\u0e48-\u0e4b])\u0e4d\u0e32', '\\1\u0e33', t))      # ํ＋า 是同一個字 ำ
+
+
+def read_chars(pg):
+    """一頁裡看得到的字。後面跟著真的空白字元的，記在 sp。
+    泰文的聲調和上下母音沒有寬度，只照左右位置排會跑到隔壁字去（ฟุตบอล 變成 ฟตุ บอล），跟著檔案裡前面那個子音走。"""
+    out, base, n = [], None, 0
+    for c in pg.chars:
+        if not c['text'].strip():
+            if out and abs(out[-1]['top'] - c['top']) < 4:
+                out[-1]['sp'] = True
+            continue
+        c = dict(c)
+        if base is not None and (THAI_MARK.match(c['text']) or c['text'] == '\0') and abs(base['top'] - c['top']) < 8 and abs(c['x0'] - base['x1']) < base['size']:
+            n += 1
+            c['x0'], c['x1'], c['top'] = base['x0'] + n * .001, base['x1'], base['top']
+        else:
+            base, n = (c if _thai(c['text'][0]) else None), 0
+        out.append(c)
+    return out
+
+
+def positioned_rows(path, img_marks=False):
+    """回傳 [(x0, 文字, x1)]：同一基線（±4pt）的字合成一行，依 x 排序；字距過大處補空格。x0、x1 是這行的左緣、右緣。
+    韓文、泰文換行時不一定在字的中間，行尾有真的空白就留著，接回去的時候才知道要不要空格。
     img_marks：選項符號是小圖片的試卷（例如 115 高考三級），把小圖片當成選項符號補進去。"""
     import pdfplumber
     out = []
     with pdfplumber.open(path) as pdf:
         for pg in pdf.pages:
-            chars = [c for c in pg.chars if c['text'].strip()]
+            chars = read_chars(pg)
             if img_marks:
                 for im in pg.images:
                     if 15 <= im['width'] <= 36 and 8 <= im['height'] <= 16:
@@ -257,9 +336,9 @@ def positioned_lines(path, img_marks=False):
                     rows[-1][1].append(c)
                 else:
                     rows.append([c['top'], [c]])
-            for _, cs in rows:
+            for _, cs in merge_marks(rows):
                 cs.sort(key=lambda c: c['x0'])
-                t, prev = '', None
+                t, prev, wide = '', None, []
                 for c in cs:
                     if prev is not None:
                         gap = c['x0'] - prev['x1']
@@ -268,19 +347,197 @@ def positioned_lines(path, img_marks=False):
                             pass
                         elif gap > size * 2.5:
                             t += '＿＿＿'          # 填空用的空白格
-                        elif gap > size * (0.12 if prev['text'].isascii() and c['text'].isascii() else 0.3):
-                            t += ' '
+                        elif prev['text'] in '“‘' or c['text'] in '”’':       # 引號裡面不空格
+                            t += ' ' if gap > size * .3 else ''
+                        elif gap > size * (.12 if _word(prev['text'][-1]) and _word(c['text'][0]) else .3) \
+                                or prev.get('sp') and gap > size * .05 and any(_thai(k['text'][0]) or _hangul(k['text'][0]) for k in (prev, c)):
+                            t += ' '; wide.append(prev.get('sp'))
                     t += c['text']; prev = c
-                out.append((cs[0]['x0'], t))
+                if prev.get('sp') and re.search('[\u0e01-\u0e5b\uac00-\ud7a3\uf700-\uf71a]', t) \
+                        or _hangul(t[-1]) and len(wide) > 2 and not any(wide):      # 韓文整行的空格都只是字距：換行的地方也當成空格
+                    t += ' '
+                out.append((cs[0]['x0'], thai(t), cs[-1]['x1']))
+    return out
+
+
+NOT_BODY = re.compile(r'^(代號：|頁次：|說明：|本試題為|共\d+題|※|須用2B鉛筆|不必抄題)')
+GROUP_NOS = re.compile(r'(?:第|questions?)?(\d{1,3})[.．]?(?:題|번(?:문제)?)?(?:至|到|～|~|－|-|—|–|、|及|與|和|to|through|and|에서|부터)(?:第|questions?)?(\d{1,3})(?=題|\D|$)', re.I)   # 第41題至第45題、第42～46題、Questions 41-45
+EXAM_INFO = re.compile(r'年(?:第.次)?(?:公務|特種|專門|專技|升官|高等|初等|普通)|考試試題|^考試別|^等別|^類[（(]?科|^科目|^考試時間|座號|單一選擇題|複選作答|不予計分|2B鉛筆|電子計算器|每題[\d.]+分|部分[：:（(]|^代號|^頁次|^\d+[-－]\d+$|請接.{0,3}[面頁]|^[（(](?:背面|正面)[）)]|全[一二三四五六七八九十]+[張頁]')
+PAGE_TOP = re.compile(r'代號：|頁次：|[（(]?請接|全.{1,2}[張頁]|\d+[-－]\d+$')      # 換頁的頁首、頁尾：短文可能跨頁，不當成短文的開頭
+SECTION_NOTE = re.compile(r'複選題|單選題|每題[\d.]+分|[占佔][\d.]+分|答錯[一二兩三\d]個|得[\d.]+分|零分|選項均|未作答|各題均')   # 「二、複選題（第36題至第45題，每題3分）」這種作答說明
+GROUP_ONE = re.compile(r'^[（(]?(?:請|閱讀|依|根據)[^。]{0,16}?第(\d{1,3})題[）)]?[：:。]?$')      # 請依下文回答第34題：（一篇只問一題）
+ASK_TEXT = re.compile('[上本此全短引前]文|文[中意]|作者|這[篇段]|詩中|[本這此]詩')
+GROUP_ONLY = re.compile(r'^[（(]?(?:請|閱讀|依|根據|以下|下列|編號|第)[^。]{0,24}?第?\d{1,3}[.．]?題?(?:至|到|～|~|－|-|—|–|、|及|與|和)第?\d{1,3}[.．]?題(?:為題組)?[：:。.]?[）)]?[：:。.]?$')
+
+
+def attach_passages(rows, mcq, opt_x):
+    """補上題組短文：短文一定印在前一題的選項後面、第一題的題號前面。
+    「請回答第 41 題至第 45 題」可能在短文前面或後面，也可能沒寫（看短文裡的空格編號），篇章結構也算。
+    前面已經抓到短文的題目不動；沒縮排好、黏在前一題選項後面的第一行也會拿回來。"""
+    if not mcq:
+        return
+    rows = [(r[0], re.sub('第([\ue0c6-\ue0d9])', lambda m: f'第{ord(m.group(1)) - 0xe0c5}', cjk(r[1])), r[2]) for r in rows]      # 「第⒐題」這種做成一個字的題號
+    body = sorted(r[2] for r in rows if r[0] < 400)
+    right = body[int(len(body) * .97)] if body else 0         # 右邊界
+    blocks = []
+    for k, q in enumerate(mcq):
+        if k == 0:                                            # 第一題前面：從考試名稱、注意事項的下一行算起
+            info = [i for i, r in enumerate(rows[:q['_i']]) if EXAM_INFO.search(r[1].replace(' ', '')) and not PAGE_TOP.match(r[1].replace(' ', ''))]
+            seg, prev = rows[info[-1] + 1 if info else 0:q['_i']], None
+        else:
+            seg, prev = rows[mcq[k - 1]['_o'] + 1:q['_i']], rows[mcq[k - 1]['_o']]
+        seg = [r for r in seg if re.search(r'\w|[（(]\s*[）)]', r[1]) and not EXAM_INFO.search(r[1].replace(' ', '')) and not SECTION_NOTE.search(r[1].replace(' ', '')) and not NOT_BODY.match(r[1].replace(' ', '')) and not re.fullmatch(r'[\d、\- ]{5,}', r[1].strip())
+               and not (r[0] > 400 and re.fullmatch(r'[\d\s、,，()（）\-－]+', r[1]))]
+        used = 0
+        many = prev is not None and len(re.findall('[' + ''.join(OPT_MARKS) + ']', prev[1])) > 2      # 三、四個選項排在同一行的，每個都很短，不會換行
+        while prev is not None and used < len(seg) and not many:           # 前一題最後一個選項換行的部分：上一行要排到滿才會換行，換行後對齊選項文字
+            r = seg[used]
+            if not opt_x + 5 <= r[0] <= opt_x + 25 or not is_full(prev, r, right):
+                break
+            prev = r; used += 1
+        blocks.append((k, seg[:used], seg[used:]))
+    for bi, (k, tail, seg) in enumerate(blocks):
+        if not k and seg and len(seg[0][1].strip()) < 5 and seg[0][1].strip().endswith('。'):      # 注意事項最後一行換行剩下的「分。」
+            seg = seg[1:]
+        if not seg:
+            continue
+        no, to, keep = mcq[k]['no'], None, []
+        for r in seg:
+            ns = r[1].replace(' ', '')
+            m = next((m for m in GROUP_NOS.finditer(ns) if int(m.group(1)) == no and no < int(m.group(2)) <= no + 30), None)
+            one = GROUP_ONE.match(ns)
+            if not m and one and int(one.group(1)) == no:
+                to = to or no
+                continue
+            if m:
+                to = to or int(m.group(2))
+                if GROUP_ONLY.match(ns):                      # 整行只是「請回答第…題」：不放進短文
+                    if k and len(mcq[k - 1]['opts']) < 4:     # 前一題的選項沒抓到：這行前面的文字是前一題的，不是短文
+                        keep = []
+                    continue
+                cut = re.sub(r'\s*[（(]\s*請[^（()）]*題\s*[）)]\s*$', '', r[1])
+                if not cut.strip():
+                    continue
+                r = (r[0], cut) + tuple(r[2:])
+            elif GROUP_ONLY.match(ns) and GROUP_NOS.search(ns):      # 題組說明印的題號跟試卷對不起來（例如英文科自己從 1 編號）
+                continue
+            keep.append(r)
+        text = join_passage(keep, right)
+        if to is None:                                        # 沒寫範圍：短文裡有空格編號就照編號
+            nums = {int(n) for n in re.findall(r'(?<![\d.,:$/-])\d{1,3}(?![\d%]|[.,:]\d)', text)}
+            n = no
+            while n in nums or n > no and n + 1 in nums:       # 中間可能夾一題問文意、沒有空格的
+                n += 1
+            to = n - 1 if n - 1 > no or (n - 1 == no and not mcq[k]['q']) else None
+            how = 'nums'
+            nxt = next((mcq[b[0]]['no'] for b in blocks[bi + 1:] if b[2]), mcq[-1]['no'] + 1)
+            if to and nxt - no == 5 and nxt % 5 == 1:          # 導遊、領隊外語固定五題一組（71～75、76～80），最後常是沒有空格的文意題
+                to = nxt - 1
+        else:
+            how = 'head'
+        zh = sum('\u4e00' <= c <= '\u9fff' for c in text) > len(text) * .5 and not re.search('[\u3040-\u30ff]', text)
+        if how != 'head' and k and len(mcq[k - 1]['opts']) < 4 and (zh or len(text) < 300):   # 前一題的選項沒抓齊：這些文字多半是前一題的
+            continue
+        wide = sum(c > '\u2e80' for c in text) > len(text) * .5       # 日文、韓文：字少一點也算
+        if to is None and (k or zh and ASK_TEXT.search(mcq[0]['q'])) and len(text) >= (60 if zh else 100 if wide else 200):   # 閱讀測驗沒寫範圍：到下一段短文為止
+            nxt = next((mcq[b[0]]['no'] for b in blocks[bi + 1:] if b[2]), mcq[-1]['no'] + 1)
+            to, how = (nxt - 1, 'open') if zh or nxt - no <= 6 else (None, '')
+        if how == 'open' and zh and not any(ASK_TEXT.search(q['q']) for q in mcq[k:] if q['no'] <= to):   # 沒有一題提到「上文、作者」：是換頁的類科名稱，不是短文
+            continue
+        if to is None or len(text) < (15 if how == 'head' and to > no and zh else 60) or how != 'head' and sum(c.isalpha() for c in text) < len(text) * .6:   # 太短，或都是數字、算式的不是短文
+            continue
+        got = False
+        for q in mcq[k:]:
+            if q['no'] > to or how == 'open' and zh and q['no'] > no and (not ASK_TEXT.search(q['q']) or re.search('「[^」]{15,}', q['q'])):   # 國文沒寫範圍：緊接的那題一定是，後面的要題目有提到「上文、作者」
+                break
+            if not q.get('passage'):
+                q['passage'] = text; got = True
+                if not q['q']:
+                    q['q'] = f'（題組第 {q["no"]} 題：依上方短文作答）'
+        if got and k:                                         # 前一題的最後一個選項：把黏上去的短文拿掉
+            p = mcq[k - 1]
+            if p['opts']:
+                last = rows[p['_o']][1].strip().translate(str.maketrans(SUB_MARKS))
+                m = re.split('[' + ''.join(OPT_MARKS) + ']', last) if last[:1] in OPT_MARKS or any(c in last for c in OPT_MARKS) else re.split(r'(?:^|\s+)[A-E][.．]\s*', last)
+                o = m[-1].strip()
+                for r in tail:
+                    o = glue(o, r[1].strip().translate(str.maketrans(SUB_MARKS)))
+                p['opts'][-1] = o
+
+
+STEM_NO = re.compile('^[\ue0c6-\ue0d9]')                      # 「1.」到「20.」做成一個字的題號
+IN_STEM = re.compile(r'(?:請)?(?:依|閱讀|根據)([上下])文[，,]?(?:請)?回答第(\d{1,3}|[\ue0c6-\ue0d9])題?至第(\d{1,3}|[\ue0c6-\ue0d9])題[：:。]?')
+
+
+def split_stem_passage(mcq):
+    """題號是特殊字的考卷，題組說明和整篇短文會留在第一題的題幹裡：短文分給整組，題幹只留題目"""
+    num = lambda c: int(c) if c.isdigit() else ord(c) - 0xe0c5
+    by = {q['no']: q for q in mcq}
+    for q in mcq:
+        s = cjk(q['q'])
+        m = IN_STEM.search(s)
+        if not m or q.get('passage') or num(m.group(2)) != q['no'] or not 0 < num(m.group(3)) - q['no'] <= 10:
+            continue
+        a, b = s[:m.start()], s[m.end():]
+        if m.group(1) == '下':                                 # 依下文回答：說明、短文、題號、題目
+            a, _, b = b.partition(chr(0xe0c5 + q['no']))
+        a, b = a.strip(), STEM_NO.sub('', b.strip()).strip()
+        p = by.get(q['no'] - 1)
+        if m.group(1) == '上' and p and '_cut' in p:           # 短文開頭幾行黏在前一題最後一個選項後面
+            p['opts'][-1] = p['_cut'][0]
+            for r in reversed(p['_cut'][1]):
+                a = glue(r[1].strip().translate(str.maketrans(SUB_MARKS)), a)
+        if len(a) < 30 or len(b) < 4:
+            continue
+        q['q'] = b
+        for n in range(q['no'], num(m.group(3)) + 1):
+            if n in by and not by[n].get('passage'):
+                by[n]['passage'] = a
+                by[n]['q'] = STEM_NO.sub('', by[n]['q']).strip()
+
+
+def is_full(prev, r, right):
+    """上一行是不是排到滿才換行：把這一行的第一個字（西文是第一個單字，泰文沒有空格，抓 12 個字母）接上去會不會超出右邊界"""
+    t = r[1].strip()
+    w = t.split(' ')[0] if _west(t[:1]) or '\u0400' <= t[:1] <= '\u04ff' else t[:12] if '\u0e00' <= t[:1] <= '\u0e7f' else t[:1]
+    return prev[2] + (r[2] - r[0]) / max(len(t), 1) * len(w) > right - 8
+
+
+def join_passage(ls, right):
+    """把短文的每一行接起來：排到滿才換行的接成一段，沒排滿就換行的（段落結尾、對話、書信）保留換行"""
+    out, prev, head = '', None, True                          # head：上一行是一段的第一行
+    if not ls:
+        return out
+    if len(ls) >= 3:
+        right = max(r[2] for r in ls)
+    left = min(r[0] for r in ls)
+    for i, r in enumerate(ls):
+        s = r[1].strip().translate(str.maketrans(SUB_MARKS))
+        if prev is None:
+            out = s
+        else:
+            indent = r[0] - left > 10 and prev[0] - left < r[0] - left - 10
+            hang = head and prev[0] - left < 5 and i + 1 < len(ls) and ls[i + 1][0] - left > 10   # 對話那種「第一行靠左、後面縮排」
+            if indent and (re.match(r'\d{1,3}(?!\d)', s) or hang):   # 行首是空格編號也不是新的一段
+                indent = False
+            broke = not is_full(prev, r, right)
+            if broke and re.match(r'\d{1,3}(?!\d)', s) and re.search(r'[a-z,]$', prev[1].strip()):      # 空格的底線是圖，沒算進寬度
+                broke = False
+            if re.match('[①-⑩]', s) and re.search('[.。?？!！]$', prev[1].strip()):      # ①②③④ 排序題：每句自己一行
+                broke = True
+            head = broke or indent or bool(re.match(r'第\d+題至第?\d+題', prev[1].replace(' ', '')))      # 作答說明自己一行
+            out = out + '\n' + s if head else out + ' ' + s if prev[1].endswith(' ') else glue(out, s)
+        prev = r
     return out
 
 
 def parse_mcq_by_position(path, has_essay, img_marks=False):
-    lines = positioned_lines(path, img_marks)
+    rows = positioned_rows(path, img_marks)
     if has_essay:                                   # 跳過申論部分
-        for i, (_, t) in enumerate(lines):
-            if re.search(r'(?:[乙丙丁]|[二三四])、\s*測驗', t):
-                lines = lines[i + 1:]; break
+        for i, r in enumerate(rows):
+            if re.search(r'(?:[乙丙丁]|[二三四])、\s*測驗', r[1]):
+                rows = rows[i + 1:]; break
+    lines = [(r[0], r[1]) for r in rows]
     # 選項格式一：特殊符號（多數公務人員考試）；格式二：「A.」「B.」（專技高考等）
     pua = any(t[0] in OPT_MARKS for _, t in lines)
     OPT_RE = re.compile(r'^([A-E])[.．]\s*')
@@ -293,15 +550,28 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
     opt_x = min(opt_xs)
     numbered = any(x < opt_x - 5 and re.match(r'^\d{1,3}[.．]?\s*\S', t.strip()) for x, t in lines)
     if not numbered:
-        return parse_unnumbered(lines, opt_x, is_opt, pua, OPT_RE)
+        mcq = parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE)
+        split_stem_passage(mcq)
+        for q in mcq:
+            q.pop('_cut', None)
+        return mcq
     mcq, cur, opt, expect = [], None, None, 1
     group = None                                   # 題組：{'from','to','text'}
-    def next_starts_opt(i):
-        for x2, t2 in lines[i + 1:i + 3]:
-            t2 = t2.strip()
-            if t2:
-                return is_opt(t2)
+    def real_question(i):
+        """這行真的是題目嗎：同一行就有選項，或往下先遇到選項、而不是先遇到靠左的其他文字"""
+        if any(c in lines[i][1] for c in OPT_MARKS):
+            return True
+        for x2, t2 in lines[i + 1:i + 40]:
+            s2 = t2.strip()
+            if not s2 or x2 > 400 or NOT_BODY.match(s2.replace(' ', '')) or re.fullmatch(r'[\d、\-]{5,}', s2):
+                continue
+            if is_opt(s2):
+                return True
+            if x2 < opt_x - 5:
+                return False
         return False
+    def later_real(i, n):                          # 後面還有真正的第 n 題
+        return any(x2 < opt_x - 5 and re.match(rf'^{n}(?!\d)', t2.strip()) and real_question(j) for j, (x2, t2) in enumerate(lines[i + 1:], i + 1))
     for li, (x, t) in enumerate(lines):
         s = t.strip().translate(str.maketrans(SUB_MARKS))
         gm = re.match(r'^請(?:依|閱讀)下(?:文|列短文|列文章)?.*?回答第\s*(\d+)\s*題(?:至|到|～|~|-)第?\s*(\d+)\s*題', s.replace(' ', ''))
@@ -310,22 +580,21 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
             cur = None
             continue
         ns = re.sub(r'^[①②③④⑤⑥]', '', s.replace(' ', ''))
-        if x > 400 or re.match(r'^(代號：|頁次：|說明：|本試題為|共\d+題|※|須用2B鉛筆|不必抄題)', ns) or re.fullmatch(r'[\d、\-]{5,}', s):
+        if x > 400 or NOT_BODY.match(ns) or re.fullmatch(r'[\d、\-]{5,}', s):
             continue                                # 頁首、說明文字
         if x < opt_x - 5:
             qm = re.match(r'^(\d{1,3})[.．]?\s*(.*)$', s)
             if group and qm and int(qm.group(1)) > group['to']:
                 group = None
-            # 讀題組短文時，行首剛好是空格編號（例如「26 speed」）不算題號：題號行必須帶選項或下一行就是選項
-            if qm and group is not None and cur is None and int(qm.group(1)) == expect and not (
-                    any(c in qm.group(2) for c in OPT_MARKS) or next_starts_opt(li) or not qm.group(2).strip()):
+            # 讀短文時，行首剛好是空格編號（例如「26 speed」）不算題號
+            if qm and int(qm.group(1)) == expect and not real_question(li) and later_real(li, expect):
                 qm = None
             if not qm and group is not None and (cur is None or (mcq and mcq[-1].get('passage') is not None and expect <= group['to'] and False)):
                 group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() and group['text'][-1:].isascii() or need_space(group['text'], s) else '') + s
                 continue
             if qm and int(qm.group(1)) == expect:
                 stem = qm.group(2).strip()
-                cur = {'no': expect, 'q': stem, 'opts': []}
+                cur = {'no': expect, 'q': stem, 'opts': [], '_i': li, '_o': li}   # _i、_o：題號、最後一個選項符號在第幾行
                 if pua and any(c in stem for c in OPT_MARKS):     # 題號與選項同一行（克漏字）
                     i0 = min(stem.index(c) for c in OPT_MARKS if c in stem)
                     cur['q'] = stem[:i0].strip()
@@ -348,10 +617,12 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
                 group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() or need_space(group['text'], s) else '') + s
             continue
         if pua and s[0] in OPT_MARKS:               # 一行可能有好幾個選項
+            cur['_o'] = li
             for piece in re.split('(?=[' + ''.join(OPT_MARKS) + '])', s):
                 if piece and piece[0] in OPT_MARKS:
                     cur['opts'].append(piece[1:].strip()); opt = len(cur['opts']) - 1
         elif not pua and OPT_RE.match(s) and OPT_RE.match(s).group(1) == 'ABCDE'[len(cur['opts'])]:
+            cur['_o'] = li
             for piece in re.split(r'\s+(?=[A-E][.．])', s):
                 m = OPT_RE.match(piece)
                 if m and m.group(1) == 'ABCDE'[len(cur['opts'])]:
@@ -362,6 +633,10 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
             cur['q'] = cur['q'] + '\n' + s if s.startswith('「') or cur['q'].endswith('」') else glue(cur['q'], s)
         else:
             cur['opts'][opt] = glue(cur['opts'][opt], s)
+    attach_passages(rows, mcq, opt_x)
+    for q in mcq:
+        del q['_i'], q['_o']
+    split_stem_passage(mcq)
     for q in mcq:
         if re.search(r'附圖|下圖|如圖|右圖|左圖|上圖|圖中|附表|下表|如表', q['q'] + ''.join(q['opts'])) \
                 or any(not o.strip() for o in q['opts']) or re.search('[\ue000-\uf8ff]', q['q'] + ''.join(q['opts'])):
@@ -372,9 +647,11 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
 GROUP_RE = re.compile(r'^請(?:依|閱讀)下(?:文|列短文|列文章)?.*?回答第\s*(\d+)\s*題(?:至|到|～|~|-)第?\s*(\d+)\s*題')
 
 
-def parse_unnumbered(lines, opt_x, is_opt, pua, OPT_RE):
+def parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE):
     """題號是圖片的試卷：題幹＝上一題選項之後、下一組選項之前的文字；支援題組（克漏字、閱讀測驗）。"""
     mcq, cur, opt, buf, group = [], None, None, [], None
+    body = sorted(r[2] for r in rows if r[0] < 400)
+    right, last = body[int(len(body) * .97)] if body else 0, None      # 右邊界、上一行
 
     def add_opts(s):
         nonlocal opt
@@ -399,11 +676,13 @@ def parse_unnumbered(lines, opt_x, is_opt, pua, OPT_RE):
                 out += ('' if not out or out.endswith(('-', '—')) else ' ' if t[:1].isascii() and out[-1:].isascii() or need_space(out, t) else '') + t
         return out
 
-    for x, t in lines:
+    for r in rows:
+        x, t = r[0], r[1]
         s = t.strip().translate(str.maketrans(SUB_MARKS))
         ns = re.sub(r'^[①②③④⑤⑥]', '', s.replace(' ', ''))
-        if x > 400 or re.match(r'^(代號：|頁次：|說明：|本試題為|共\d+題|※|須用2B鉛筆|不必抄題)', ns) or re.fullmatch(r'[\d、\-]{5,}', s):
+        if x > 400 or NOT_BODY.match(ns) or re.fullmatch(r'[\d、\-]{5,}', s):
             continue
+        prev, last = last, r
         gm = GROUP_RE.match(ns)
         if gm:
             group = {'from': int(gm.group(1)), 'to': int(gm.group(2)), 'text': None}
@@ -437,6 +716,8 @@ def parse_unnumbered(lines, opt_x, is_opt, pua, OPT_RE):
             cur['opts'][opt] = glue(cur['opts'][opt], s)            # 選項換行
             continue
         if cur is not None and opt is not None and len(cur['opts']) >= 4 and x > opt_x + 2 and not buf:
+            if '_cut' in cur or prev is not None and not is_full(prev, r, right):     # 上一行沒排滿就換行：可能是下一題的短文，先記著
+                cur.setdefault('_cut', (cur['opts'][opt], []))[1].append(r)
             cur['opts'][opt] = glue(cur['opts'][opt], s)            # 最後一個選項換行
             continue
         buf.append((x, s))
