@@ -547,7 +547,7 @@ def mark_figures(rows, mcq, art):
 
 
 def positioned_rows(path, img_marks=False, art=None):
-    """回傳 [(x0, 文字, x1)]：同一基線（±4pt）的字合成一行，依 x 排序；字距過大處補空格。x0、x1 是這行的左緣、右緣。
+    """回傳 [(x0, 文字, x1, 頁, 上緣, 下緣, 每個字的位置)]：同一基線（±4pt）的字合成一行，依 x 排序；字距過大處補空格。x0、x1 是這行的左緣、右緣。
     韓文、泰文換行時不一定在字的中間，行尾有真的空白就留著，接回去的時候才知道要不要空格。
     img_marks：選項符號是小圖片的試卷（例如 115 高考三級），把小圖片當成選項符號補進去。
     art：給一個清單的話，把每一頁畫了什麼放進去（mark_figures 用）。"""
@@ -574,7 +574,7 @@ def positioned_rows(path, img_marks=False, art=None):
                     rows.append([c['top'], [c]])
             for _, cs in merge_marks(rows):
                 cs.sort(key=lambda c: c['x0'])
-                t, prev, wide = '', None, []
+                t, prev, wide, at = '', None, [], []
                 for c in cs:
                     if prev is not None:
                         gap = c['x0'] - prev['x1']
@@ -591,12 +591,22 @@ def positioned_rows(path, img_marks=False, art=None):
                                 or prev.get('sp') and gap > size * .05 and any(_thai(k['text'][0]) or _hangul(k['text'][0]) for k in (prev, c)) \
                                 or prev.get('sp') and gap > -size * .2 and _word(prev['text'][-1]) and _word(c['text'][0]) and any(k['text'][0].isalpha() and not k['text'][0].isascii() for k in (prev, c)):      # 帶符號的字母換了字型、字寬算不準：看真的空白字元
                             t += ' '; wide.append(prev.get('sp'))
+                    at.append((len(t), c['x0'], prev['x1'] if prev else None, c['size']))
                     t += c['text']; prev = c
                 if prev.get('sp') and re.search('[\u0e01-\u0e5b\uac00-\ud7a3\uf700-\uf71a]', t) \
                         or _hangul(t[-1]) and len(wide) > 2 and not any(wide):      # 韓文整行的空格都只是字距：換行的地方也當成空格
                     t += ' '
-                out.append((cs[0]['x0'], thai(t), cs[-1]['x1'], pg.page_number, min(c['top'] for c in cs), max(c['top'] + c['size'] for c in cs)))
-    return out
+                out.append((cs[0]['x0'], thai(t), cs[-1]['x1'], pg.page_number, min(c['top'] for c in cs), max(c['top'] + c['size'] for c in cs), at if thai(t) == t else None))
+    return drop_corner(out)
+
+
+CORNER = re.compile(r'[\d\s、，,\-－–−‒—~～|｜∣│]+')
+
+
+def drop_corner(rows):
+    """每頁上方角落印著「代號：50140 ｜ 51140」「頁次：4－3」：中間那幾行（其他代號、一條直線）不是題目，不然會接在上一頁最後一個選項後面"""
+    foot = [r for r in rows if r[1].replace(' ', '').startswith('頁次：')]
+    return [r for r in rows if not (CORNER.fullmatch(r[1]) and any(f[3] == r[3] and 0 < f[4] - r[4] < 75 and -8 <= r[0] - f[0] < 110 for f in foot))]
 
 
 NOT_BODY = re.compile(r'^(代號：|頁次：|說明：|本試題為|本測驗試題為|共\d+題|※|須用2B鉛筆|不必抄題)')
@@ -912,6 +922,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
     if not numbered:
         mcq = parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE)
         split_stem_passage(mcq)
+        by_column(rows, mcq)
         for q in mcq:
             q.pop('_cut', None)
         return unmark(mcq)
@@ -965,10 +976,11 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
                 continue
             if qm and int(qm.group(1)) == expect:
                 stem = qm.group(2).strip()
-                cur = {'no': expect, 'q': stem, 'opts': [], '_i': li, '_o': li, '_l': ''}   # _i、_o：題號、最後一個選項符號在第幾行；_l：選項代號
+                cur = {'no': expect, 'q': stem, 'opts': [], '_i': li, '_o': li, '_l': '', '_r': []}   # _i、_o：題號、最後一個選項符號在第幾行；_l：選項代號
                 if pua and any(c in stem for c in OPT_MARKS):     # 題號與選項同一行（克漏字）
                     i0 = min(stem.index(c) for c in OPT_MARKS if c in stem)
                     cur['q'] = stem[:i0].strip()
+                    cur['_r'].append(li)
                     for piece in re.split('(?=[' + ''.join(OPT_MARKS) + '])', stem[i0:]):
                         if piece and piece[0] in OPT_MARKS:
                             cur['opts'].append(piece[1:].strip()); cur['_l'] += OPT_MARKS[piece[0]]
@@ -990,7 +1002,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
                 group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() or need_space(group['text'], s) else '') + s
             continue
         if pua and s[0] in OPT_MARKS:               # 一行可能有好幾個選項
-            cur['_o'] = li
+            cur['_o'] = li; cur['_r'].append(li)
             for piece in re.split('(?=[' + ''.join(OPT_MARKS) + '])', s):
                 if piece and piece[0] in OPT_MARKS:
                     cur['opts'].append(piece[1:].strip()); opt = len(cur['opts']) - 1; cur['_l'] += OPT_MARKS[piece[0]]
@@ -1011,6 +1023,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
     attach_passages(rows, mcq, opt_x)
     split_stem_passage(mcq)
     split_case(rows, mcq, is_opt)
+    by_column(rows, mcq)
     mark_figures(rows, mcq, art)
     for q in mcq:
         del q['_i'], q['_o'], q['_l']
@@ -1022,6 +1035,56 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
                 or any(not o.strip() for o in q['opts']) or re.search('[\ue000-\uf8ff]', q['q'] + ''.join(q['opts'])):
             q['fig'] = True                         # 有圖、選項是圖片（空白），或有讀不出來的特殊字、收不成一行的算式
     return unmark(mcq)
+
+
+def by_column(rows, mcq):
+    """選項排成兩欄、四欄，一個選項又不只一行（會計分錄、程式、條列）：(A)(B) 下面那一行，左半是 A 的、右半是 B 的，不是都接在 B 後面。
+    照左右位置接回自己的選項；所有的字要跟原本抓到的一樣，只是換個選項，對不起來就不動。"""
+    sub = str.maketrans(SUB_MARKS)
+    bare = lambda t: re.sub(r'[\s＿]', '', t.translate(sub))
+    body = sorted(r[2] for r in rows if r[0] < 400)
+    right = body[int(len(body) * .97)] if body else 0
+    for q in mcq:
+        R = q.pop('_r', [])
+        if not all(rows[i][6] for i in R):
+            continue
+        marks = [[(n, x) for n, x, _, _ in rows[i][6] if rows[i][1][n] in OPT_MARKS] for i in R]
+        if max(map(len, marks), default=0) < 2 or sum(map(len, marks)) != len(q['opts']):
+            continue
+        new, old, ok = [], [], True
+        for a, (i, ms) in enumerate(zip(R, marks)):
+            t = rows[i][1]; cols = []; edge = {}               # edge：每一欄目前這一行排到哪裡
+            for (n, x), (n2, x2) in zip(ms, ms[1:] + [(len(t), 1e4)]):
+                cols.append((x, len(new))); edge[len(new)] = max([c[1] + c[3] for c in rows[i][6] if x <= c[1] < x2])
+                new.append(t[n + 1:n2].strip().translate(sub)); old.append(bare(new[-1]))
+            for j in range(i + 1, R[a + 1] if a + 1 < len(R) else len(rows)):
+                x, t, x1, at = rows[j][0], rows[j][1], rows[j][2], rows[j][6]; b = bare(t)
+                if not b or x > 400 or not bare(q['opts'][len(old) - 1]).startswith(old[-1] + b):      # 頁首、說明文字；最後一個選項後面的短文
+                    if a + 1 < len(R) and b and x <= 400 and not NOT_BODY.match(b) and not re.fullmatch(r'[\d、\-]{5,}', b):
+                        ok = False
+                    if a + 1 < len(R):
+                        continue
+                    break
+                old[-1] += b
+                k = [0]
+                for cx, _ in cols[1:]:                         # 每一欄從這一行的第幾個字開始：欄的分界前面要有空，不然是整行的字
+                    n = next((n for n, c in enumerate(at or []) if c[1] >= cx - 5), None)
+                    k.append(n)
+                wrap = len(cols) > 1 and k[1] is None and rows[j - 1][2] > right - 18 and x < cols[0][0] + 25      # 上一行排到右邊界：是最後一個選項換行
+                if at is None or len(cols) < 2 or wrap or any(n and at[n][1] - at[n][2] < .8 * at[n][3] for n in k[1:]):
+                    new[-1] = glue(new[-1], t.strip().translate(sub))
+                    continue
+                end, lim = len(at), right + 12
+                for (cx, o), n in reversed(list(zip(cols, k))):
+                    if n is not None and n < end:
+                        piece = t[at[n][0]:at[end][0] if end < len(at) else len(t)].strip('＿ ').translate(sub)
+                        if piece:                              # 沒排滿就換行的（借、貸各一行）：空一格
+                            new[o] = glue(new[o] + ('' if edge[o] > lim - 1.8 * at[n][3] or not new[o] or new[o][-1] == ' ' else ' '), piece)
+                            edge[o] = at[end - 1][1] + at[end - 1][3]
+                        end = n
+                    lim = cx
+        if ok and new != q['opts'] and sorted(bare(''.join(new))) == sorted(bare(''.join(q['opts']))) and any(bare(m) != bare(o) for m, o in zip(new, q['opts'])):
+            q['opts'] = new
 
 
 TURN = re.compile(r'\s*[（(]請(?:接背面|接第?.{1,3}頁|續背面|翻頁)[）)](?:\s*\d{2,3}\s*年.{0,60}(?:考試|全一張).{0,20})?\s*$')   # 印在頁尾、接在最後一個選項後面的字
@@ -1095,7 +1158,7 @@ def parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE):
                 out += ('' if not out or out.endswith(('-', '—')) else ' ' if t[:1].isascii() and out[-1:].isascii() or need_space(out, t) else '') + t
         return out
 
-    for r in rows:
+    for ri, r in enumerate(rows):
         x, t = r[0], r[1]
         s = t.strip().translate(str.maketrans(SUB_MARKS))
         ns = re.sub(r'^[①②③④⑤⑥]', '', s.replace(' ', ''))
@@ -1123,12 +1186,13 @@ def parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE):
                             k = max([i for i, (bx, _) in enumerate(buf) if bx >= opt_x - 2] or [0])
                             group['text'], stem_ls = join(buf[:k]), buf[k:]
                     passage = group['text']
-                cur = {'no': no, 'q': join(stem_ls) if stem_ls else '', 'opts': []}
+                cur = {'no': no, 'q': join(stem_ls) if stem_ls else '', 'opts': [], '_r': []}
                 if passage:
                     cur['passage'] = passage
                     if not cur['q']:
                         cur['q'] = f'（題組第 {no} 題：依上方短文作答）'
                 mcq.append(cur); buf, opt = [], None
+            cur['_r'].append(ri)
             add_opts(s)
             continue
         if cur is not None and opt is not None and len(cur['opts']) < 4 and x > opt_x + 2 and not buf:
