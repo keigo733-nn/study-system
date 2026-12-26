@@ -21,6 +21,7 @@ def lines_of(path):
     with pdfplumber.open(path) as pdf:
         txt = '\n'.join((p.extract_text() or '') for p in pdf.pages)
     txt = ''.join(unicodedata.normalize('NFKC', c) if '\uf900' <= c <= '\ufaff' else c for c in txt)   # 相容字（例如 U+F9D0「類」）轉回一般字
+    txt = txt.translate({0xf081 + i: chr(0x2460 + i) for i in range(10)})                                         # Wingdings 字型的 ①～⑩
     out = []
     for l in txt.split('\n'):
         if not l.strip() or FOOT.search(l): continue
