@@ -324,6 +324,7 @@ def positioned_rows(path, img_marks=False):
     with pdfplumber.open(path) as pdf:
         for pg in pdf.pages:
             chars = read_chars(pg)
+            real = sum(1 for c in chars if c.get('sp')) > 20      # 這一頁的空格是真的空白字元（不是只靠字距）
             if img_marks:
                 for im in pg.images:
                     if 15 <= im['width'] <= 36 and 8 <= im['height'] <= 16:
@@ -349,8 +350,11 @@ def positioned_rows(path, img_marks=False):
                             t += '＿＿＿'          # 填空用的空白格
                         elif prev['text'] in '“‘' or c['text'] in '”’':       # 引號裡面不空格
                             t += ' ' if gap > size * .3 else ''
+                        elif real and not prev.get('sp') and re.search('(?:^|[^A-Za-z\u00c0-\u024f\u1e00-\u1eff])[\u00c0-\u024f\u1e00-\u1eff]$', t) and t[-1].isupper() and c['text'].islower():
+                            pass                      # 字首的 Ú、Ä、Ç 換了另一種字型，後面的字距是假的（Ú nicamente）
                         elif gap > size * (.12 if _word(prev['text'][-1]) and _word(c['text'][0]) else .3) \
-                                or prev.get('sp') and gap > size * .05 and any(_thai(k['text'][0]) or _hangul(k['text'][0]) for k in (prev, c)):
+                                or prev.get('sp') and gap > size * .05 and any(_thai(k['text'][0]) or _hangul(k['text'][0]) for k in (prev, c)) \
+                                or prev.get('sp') and gap > -size * .2 and _word(prev['text'][-1]) and _word(c['text'][0]) and any(k['text'][0].isalpha() and not k['text'][0].isascii() for k in (prev, c)):      # 帶符號的字母換了字型、字寬算不準：看真的空白字元
                             t += ' '; wide.append(prev.get('sp'))
                     t += c['text']; prev = c
                 if prev.get('sp') and re.search('[\u0e01-\u0e5b\uac00-\ud7a3\uf700-\uf71a]', t) \
