@@ -67,9 +67,14 @@ def _west(c):
     return c.isascii() or '\u00c0' <= c <= '\u024f' or '\u0400' <= c <= '\u052f' or '\u1e00' <= c <= '\u1eff' or c in '“”‘’…–«»'
 
 
+# 看起來一樣、電腦當成不同字的：相容字（U+F95A 的讀）、部首（⽤、⻑）
+SAME = {a: n for a in (*range(0xf900, 0xfb00), *range(0x2f00, 0x2fe0), *range(0x2e80, 0x2f00)) for n in [unicodedata.normalize('NFKC', chr(a))] if len(n) == 1 and n != chr(a)}
+SAME.update({0x2ec4: '西', 0x2ed1: '長', 0x2ea0: '民', 0x2ed8: '青', 0x2edd: '食', 0x2ee4: '鬼', 0x2ec6: '角', 0x2ec1: '虎'})
+
+
 def cjk(t):
-    """PDF 裡有些字是「相容字」（看起來一樣、編碼不同，例如 U+F95A 的讀）：轉回一般字"""
-    return ''.join(unicodedata.normalize('NFKC', c) if '\uf900' <= c <= '\ufaff' else c for c in t)
+    """PDF 裡有些字看起來一樣、編碼不同：轉回一般字，不然搜尋和法條比對會漏掉"""
+    return t.translate(SAME)
 
 
 def need_space(a, b):
@@ -102,6 +107,9 @@ def unwrap(t):
 
 def tidy_en(t):
     """英文裡的彎引號在 PDF 是全形字，看起來有空，實際上沒有空格：the word“fire”means、students’ability"""
+    t = cjk(t)
+    if 'ㄧ' in t and not re.search('[\u3105-\u3126\u3128\u3129ˊˇˋ˙]|注音|韻母|聲母|[母子介元輔]音|發音|國語|語音|音標|構音|音節', t):
+        t = re.sub('(?<=[\u4e00-\u9fff])ㄧ(?=[\u4e00-\u9fff])', '一', t)      # 用注音的ㄧ打的「一」
     t = re.sub(r'(?<=[A-Za-z,;:])(?=“[A-Za-z])', ' ', t)
     t = re.sub(r'(?<=[A-Za-z,.?!]”)(?=[A-Za-z])', ' ', t)
     return re.sub(r'\b([A-Za-z]{2,}s’)(?=[A-Za-z]{3,})', r'\1 ', t)

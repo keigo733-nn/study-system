@@ -20,7 +20,7 @@ import argparse, csv, gzip, hashlib, io, json, os, re, sys, tempfile, time, urll
 from collections import OrderedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parse_exam import build_paper, build_law_matcher, PARSER_VERSION, REFS_VERSION, ESSAY_FIX, HAS_SCORE
+from parse_exam import build_paper, build_law_matcher, cjk, PARSER_VERSION, REFS_VERSION, ESSAY_FIX, HAS_SCORE
 
 UA = 'Mozilla/5.0 (study-system exam bank; contact via repository issues)'
 
@@ -79,6 +79,8 @@ def load_papers(csv_path, since):
             # 答案只從「試題網址相同」的那一列拿：同科目不同類科（例如藥師、藥師（二））可能是不同的試卷
             if a and r['試題網址'].strip() == p['q_url'] and (not p['a_url'] or q_param(a, 't') == 'M'):   # 有更正答案就用更正版
                 p['a_url'], p['fixed'] = a, q_param(a, 't') == 'M'
+    for p in papers.values():                          # 科目名稱裡看起來一樣的字換成一般字；放在編號算完之後，試卷編號才不會變
+        p['subject'] = cjk(p['subject'])
     return list(papers.values())
 
 
