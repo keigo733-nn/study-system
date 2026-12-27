@@ -295,8 +295,9 @@ def read(rows, glue, tidy, marks, figs=None):
     if not full(out):                                         # 有一題的配分讀不出來，被併到前一題去了：照順序切，加起來剛好 100 分就用
         G = heads(rows, True)
         more = cut(G) if G != H else out
-        if G != H and full(more):
-            H, out = G, more
+        a, b = (scores([e['text'] for e in k]) for k in (out, more))
+        if G != H and (full(more) or len(G) > len(H) and b.count(None) == 1 and sum(k or 0 for k in a) <= sum(k or 0 for k in b) < 100):
+            H, out = G, more                                  # 或只有一題沒印配分
     return tidy(join(rows[:H[0][0]], right, glue, marks)) if H[0][0] else '', out
 
 
@@ -322,7 +323,8 @@ def points(t):
     a = [int(x) for x in PART.findall(t)]
     b = [int(x) for x in WHOLE.findall(t)]
     c = [int(x) for x in LEAD.findall(t)]
-    return sum(a) if a else sum(b) if b else sum(c) if c else None
+    d = [int(m[1]) for m in re.findall(r'[（(]([^（()）]*?)(\d+)\s*分\s*[）)]', t) if '每' not in m[0]]      # （約 150 字，25 分）
+    return sum(a) if a else sum(b) if b else sum(c) if c else sum(d) if d else None
 
 
 def scores(texts):
@@ -374,6 +376,8 @@ def neat(t):
 
 def finish(t, tidy_en):
     """上架前的小整理"""
+    if '⑥' in t and '㈦' in t and '⑦' not in t:              # 同一串編號，第七個以後是另一種字：寫成一樣的
+        t = t.translate(dict(zip(map(ord, '㈦㈧㈨㈩'), '⑦⑧⑨⑩')))
     out = []
     for l in t.split('\n'):
         l = tidy_en((unicodedata.normalize('NFC', l) if re.search('[\u0302-\u0305]', l) else l).strip())
