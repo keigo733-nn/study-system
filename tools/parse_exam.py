@@ -11,8 +11,10 @@
   mcq:    [{no, q, opts:[A,B,C,D], ans, refs}] }
 refs = 題目中出現的法條，例如 {"q":"行政程序法102", "law":"行政程序法", "art":"102"}
 """
-import json, re, subprocess, sys, unicodedata
+import json, os, re, subprocess, sys, unicodedata
 
+import pdf_layout as layout
+from pdf_layout import BAR, ROW
 from pdf_math import HARD, SCRIPT, drawing, restore
 
 # 解析程式版本：改版後，先前解析失敗的試卷會自動重試
@@ -20,7 +22,8 @@ PARSER_VERSION = 10         # 8：加上試題／答案檔交叉比對；9：答
 ESSAY_FIX = 1               # 申論題切題改版時加 1：已上架、而且可能受影響的申論試卷會重新解析
 REFS_VERSION = 3            # 法條辨識改版時加 1：已上架的試卷會用存好的文字重新辨識（不用重新下載）
 
-SUB_MARKS = {'\ue129': '①', '\ue12a': '②', '\ue12b': '③', '\ue12c': '④', '\ue12d': '⑤', '\ue12e': '⑥', '\ue12f': '⑦', '\ue130': '⑧', '\ue131': '⑨', '\ue132': '⑩'}   # 子題、注意事項的圈號
+SUB_MARKS = {'\ue129': '①', '\ue12a': '②', '\ue12b': '③', '\ue12c': '④', '\ue12d': '⑤', '\ue12e': '⑥', '\ue12f': '⑦', '\ue130': '⑧', '\ue131': '⑨', '\ue132': '⑩',
+             '\ue133': '⑪', '\ue134': '⑫', '\ue135': '⑬', '\ue136': '⑭', '\ue137': '⑮'}   # 子題、注意事項的圈號
 
 EUDC = {chr(0xe000 + i): chr(0x2460 + i) for i in range(20)}            # 自造字的 ①～⑳
 # 考選部的自造字（罕用字、甲乙丙丁、箭頭）：照考卷上印的樣子一個一個認的。空的是不印東西的控制字
@@ -31,8 +34,9 @@ GAIJI = dict(zip(''.join(map(chr, (
     0xef84, 0xf616, 0xe511, 0xeecd, 0xe4b6, 0xeec1, 0xe2b9, 0xefb0, 0xe9b4, 0xeee7, 0xf0e0, 0xf0cd, 0xf044, 0xf0c1, 0xf0c2, 0xf0c7, 0xf06c, 0xf09f, 0x89, 0x84))),
     '酶鈎鈎脇国疱苷腭嵴髎牀迹効若骶瘻鞕贗㾦眦峯脲銹吡㿉衂骺䪼叙𩩲㿗陞彙㿌蟎蒽醌凃癯縧堦俥窰皋腈憹痹尫麯疎妬郄稉祕冗鼈寘䯒廣涵䐢滇縝椶隙皶㿠䘌硓𧿹→×⇆ℑℜ＋●•‰„'))
 GAIJI.update({chr(0xe1c0 + i): f'({c})' for i, c in enumerate('甲乙丙丁')}, **{chr(0xe1c6 + i): f'({c})' for i, c in enumerate('甲乙丙丁')},
-             **{chr(0xe18c + i): f'({c})' for i, c in enumerate('ABCDE')}, **{chr(0xe1a6 + i): f'({c})' for i, c in enumerate('abcde')},
-             **{chr(0xe0c6 + i): f'{i + 1}.' for i in range(20)}, **dict.fromkeys('\uf082\uf8f8\uf6b1\uf020\uf87d\x81\x8d\x8e\x8f', ''))
+             **{chr(0xe18c + i): f'({c})' for i, c in enumerate('ABCDE')}, **{chr(0xe1a6 + i): f'({c})' for i, c in enumerate('abcdefgh')},
+             **{chr(0xe0c6 + i): f'{i + 1}.' for i in range(20)}, **{chr(0xe063 + i): chr(0x2474 + i) for i in range(12)}, **{'\ue929': '裡', '\ueb61': '熵', '\ue489': '𦬸', '\uf096': '·', '\uf09e': '·'},
+             **dict.fromkeys('\uf082\uf8f8\uf6b1\uf020\uf87d\x81\x8d\x8e\x8f', ''))
 OPT_MARKS = {'': 'A', '': 'B', '': 'C', '': 'D', '': 'E'}
 CN = {'零': 0, '〇': 0, '一': 1, '二': 2, '兩': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9}
 
@@ -77,7 +81,14 @@ def need_space(a, b):
     return not re.search(r'(?:https?://|www\.)\S*$', a[-200:])   # 網址換行
 
 
+def in_table(a, b):
+    """a 的最後一行、或 b 是表格的一列：中間要換行"""
+    return b.startswith(ROW) or a.rsplit('\n', 1)[-1].startswith(ROW)
+
+
 def glue(a, b):
+    if a and in_table(a, b):
+        return a + '\n' + b
     return a + (' ' if need_space(a, b) else '') + b
 
 
@@ -196,13 +207,29 @@ def parse_questions(path):
             e['score'] = sc[0]
         if re.search(r'(?<![（(\d])\d+\s*分[）)]', e['text']):   # 子題文字是圖片，只剩「15 分）」
             e['broken'] = True
-    meta['essays'] = essays
+    meta['essays'] = reread_essays(path, essays, bool(mcq)) if essays else essays
     meta['mcq'] = mcq
     return meta
 
 
 HAS_SCORE = re.compile(r'[（(]\s*\d+\s*分\s*[）)]')
 ASKS = re.compile(r'[？?]|試問|試述|試說明|試分析|試論|試就|請(?:問|說明|分析|論|回答|附理由|就|依)')
+
+
+def reread_essays(path, essays, mixed=False):
+    """申論題照字印的位置重讀一次：算式的符號、上下標、表格放回原位，換頁的頁首、頁尾不混進題目。切得沒有比較好、或讀的時候出錯，就用原本的"""
+    try:
+        import pdfplumber
+        import essay_layout as EL
+        fix_circled()
+        with pdfplumber.open(path) as pdf:
+            pages = [page_data(pg) for pg in pdf.pages]
+        got = EL.questions(pages, rows_of(pages, False, []), glue, tidy_en, str.maketrans({**SUB_MARKS, **GAIJI, **EUDC}), mixed)
+        if got and EL.choose(essays, got[1]):
+            return [{**e, **({'_mk': next((o['_mk'] for o in essays if o['no'] == e['no'] and '_mk' in o), EL.numeral(e['no']))} if any('_mk' in o for o in essays) else {})} for e in EL.build(essays, *got, tidy_en)]
+    except Exception as e:                                    # 沒裝 pdfplumber、檔案怪怪的：不影響原本的結果
+        print('申論重讀失敗，用原本的文字：', os.path.basename(str(path)), repr(e)[:120])
+    return essays
 
 
 def merge_appendix(essays):
@@ -315,22 +342,28 @@ def thai(t):
 def _glyphs():
     """檔案沒寫是什麼字、只有字型裡的編號：{字型: {編號: (字, 上緣, 下緣)}}。上下緣是放大的括號實際的高度（字級的倍數，從基線算）"""
     m, az = {}, 'abcdefghijklmnopqrstuvwxyz'
-    for a, t in ((1775, az.upper() + az), (1827, az.upper() + az), (2009, 'αβγδεζηθικλμνξοπρσςτυφχψω∂ϵ'), (2191, 'ijk'), (2778, '1'), (2868, '0123456789+−='), (2911, az), (2937, 'ΑΒΓ'), (2998, '∞'),
-                 (3002, az.upper() + az), (3080, 'αβγδεζηθικλμνξοπρσςτυφχψω∂'), (3116, '0123456789+−='), (3299, 'x'), (3338, 'λ'), (4593, '′'), (1747, '⎧⎨⎩⎪')):
+    for a, t in ((1775, az.upper() + az), (1827, az.upper() + az), (2009, 'αβγδεζηθικλμνξοπρσςτυφχψω∂ϵ'), (2036, 'ϑϰϕϱϖ'), (2183, az), (2235, 'αβγδεζηθικλμνξοπρσςτυφχψω'), (2288, 'V'), (2745, 'αβγδεζηθικλμνξοπρσςτυφχψω'),
+                 (4, az.upper()), (131, az), (882, '0123456789'), (3159, az), (3250, az.upper() + az), (2778, '1'), (2868, '0123456789+−='), (2885, az.upper() + az), (2937, 'ΑΒΓ'), (2976, 'π'), (2998, '∞'),
+                 (3002, az.upper() + az), (3080, 'αβγδεζηθικλμνξοπρσςτυφχψω∂'), (3116, '0123456789+−='), (3338, 'λ'), (4593, '′'), (1741, '⎡⎢⎣⎤⎥⎦⎧⎨⎩⎪'), (3397, '+−±×'), (3404, '='), (3408, '>'), (3505, '∫'), (4662, '˙')):
         m.update((a + i, (c,)) for i, c in enumerate(t))
     m.update(dict.fromkeys((3364, 3365), ('¯',)), **{})
-    m.update(dict.fromkeys((3548, 3549, 3552, 3553, 4632), ('ˆ',)))
+    m.update(dict.fromkeys((3548, 3549, 3552, 3553, 3554, 3555, 4632), ('ˆ',)))
     m.update(dict.fromkeys((1318, 3377, 4652), ('\u20d7',)))      # 蓋在字母上的向量箭頭
     for t, a in (('[', 3427), (']', 3431), ('(', 3435), (')', 3439)):
         for i, (u, d) in enumerate(((.88, .32), (1.26, .71), (1.75, 1.2), (2.41, 1.84))):
             m[a + i] = (t, u, d)
-    m.update({3416: ('/',), 3420: ('{', 1.26, .71), 3421: ('{', 1.75, 1.2), 3459: ('⌈',), 3463: ('⌉',), 3493: ('√',), 3533: ('∑',), 3627: ('|',), 4670: ('[',), 4671: (']',),
-              4672: ('(', 1.1, .54), 4673: (')', 1.1, .54), 4674: ('[', 1.1, .54), 4675: (']', 1.1, .54), 4676: ('{', 1.1, .54), 4677: ('}', 1.1, .54), 4684: ('(', 2.12, 1.58), 4685: (')', 2.12, 1.58)})
+    m.update({k: (v,) for k, v in {481: ',', 484: '.', 512: '/', 521: '·', 573: 'α', 574: 'β', 580: 'η', 581: 'θ', 586: 'μ', 588: 'ξ', 592: 'σ', 596: 'φ', 600: 'ω', 817: '~', 932: '/', 936: '%', 942: '·', 953: '°', 954: 'ℓ', 955: '∞',
+                                   958: '√', 959: 'Δ', 963: '∑', 1372: '→', 1500: '°', 1517: '∬', 1553: '≒', 2298: 'h', 2302: 'm', 2308: 't', 2312: 'x', 3409: '≤', 3410: '≥', 3495: '√', 3544: '\u030c', 4663: '\u0308'}.items()})
+    m.update({3415: ('/',), 3416: ('/',), 3420: ('{', 1.26, .71), 3421: ('{', 1.75, 1.2), 3459: ('⌈',), 3463: ('⌉',), 3493: ('√',), 3533: ('∑',), 3627: ('|',), 4666: ('(',), 4667: (')',), 4670: ('[',), 4671: (']',),
+              4672: ('(', 1.1, .54), 4673: (')', 1.1, .54), 4674: ('[', 1.1, .54), 4675: (']', 1.1, .54), 4676: ('{', 1.1, .54), 4677: ('}', 1.1, .54), 4678: ('(', 1.56, .99), 4679: (')', 1.56, .99), 4684: ('(', 2.12, 1.58), 4685: (')', 2.12, 1.58),
+              4686: ('[', 2.12, 1.55), 4687: (']', 2.12, 1.55), 4688: ('{', 2.13, 1.56)})
     one = lambda d: {k: (v,) for k, v in d.items()}
     tone = one({201 + i: chr(0xe48 + i) for i in range(5)})       # 移了位置的泰文聲調
-    return {'CambriaMath': m, 'Cambria': one({3409: '≤'}), 'FreesiaUPC': tone, 'FreesiaUPCBold': tone, 'FreesiaUPC,Bold': tone, 'AngsanaNew': tone,
-            'Wingdings-Regular': one({198: '→', 131: '▪', 57: '✓', 47: '☹', 82: '↕'}), 'Wingdings': one({198: '→', 122: '●', 132: '■', 82: '↕'}), 'Wingdings2': one({133: '□', 175: '×'}), 'Wingdings3': one({39: '⇆', 168: '→', 82: '↕'}),
-            'Symbol': one({176: '°'}), 'MingLiU': one({0: '□', 1: ' '}), 'PMingLiU-ExtB': one({183: '′', 9770: '彙', 19490: '𤩝', 27414: '臼', 30659: '衡', 34098: '轉'}),
+    return {'CambriaMath': m, 'Cambria': one({1284: 'ϕ', 1671: '⋈', 1672: '⋉', 3409: '≤'}), 'FreesiaUPC': tone, 'FreesiaUPCBold': tone, 'FreesiaUPC,Bold': tone, 'AngsanaNew': tone,
+            'Wingdings-Regular': one({198: '→', 131: '▪', 57: '✓', 47: '☹', 82: '↕', 120: '·', 122: '●', 197: '←', 206: '→', **{99 + i: chr(0x2460 + i) for i in range(10)}, **{110 + i: chr(0x2776 + i) for i in range(10)}}),
+            'Wingdings': one({198: '→', 122: '●', 132: '■', 82: '↕', 138: '◆', 190: '➢', 197: '←'}), 'Wingdings2': one({53: '☑', 133: '□', 175: '×'}),
+            'Wingdings3': one({39: '⇆', 168: '→', 82: '↕', 5: '→', 85: '△', 108: '→', 128: '→', 132: '→'}), 'MTExtra': one({34: '⋯', 35: '⋮', 68: '°', 71: '\u20d7', 72: '\u20d7'}), 'MT-Extra': one({0: '·'}),
+            'Symbol': one({176: '°', 190: '⎯', 209: '∇', 215: '·'}), 'MingLiU': one({0: '□', 1: ' '}), 'PMingLiU-ExtB': one({183: '′', 9770: '彙', 19490: '𤩝', 27414: '臼', 30659: '衡', 34098: '轉'}),
             'Gulim': one(dict(zip((                           # 韓文字型印的漢字
                           32633, 32646, 32650, 32651, 32661, 32678, 32683, 32707, 32708, 32736, 32737, 32746, 32923, 33178, 33203, 33610, 33704, 33752, 33885, 33906,
                           33952, 33959, 34465, 34478, 34499, 34505, 34541, 34543, 34549, 34564, 34581, 34608, 34615, 34619, 34627, 34631, 34648, 34690, 34726, 34804,
@@ -340,13 +373,23 @@ def _glyphs():
 
 
 GLYPHS = _glyphs()
+# 符號字型讀出來是自訂字碼（U+F000 起）：{字型: {字碼: 字}}
+DINGBATS = {'Wingdings': {**{chr(0xf080 + i): '⓪①②③④⑤⑥⑦⑧⑨⑩'[i] for i in range(11)}, **{chr(0xf08b + i): '⓿❶❷❸❹❺❻❼❽❾❿'[i] for i in range(11)}, '\uf0a4': '⊙', '\uf0a7': '▪', '\uf0a8': '□', '\uf0d8': '➢', '\uf0df': '←', '\uf0e0': '→', '\uf0f0': '⇨', '\uf0fc': '✓'},
+            'Wingdings2': {'\uf050': '✓', '\uf052': '☑', '\uf098': '●', '\uf09a': '○', '\uf0a3': '□', '\uf0ce': '×', '\uf0dd': '＊'}, 'Wingdings3': {'\uf022': '→', '\uf072': '△'}}
+
+
+# Times New Roman 字型裡的編號：英文字母、標點是 ASCII 碼減 29；越南文字母從 1188 開始照順序排
+TIMES = {**{i: chr(i + 29) for i in range(4, 98)}, **{1188 + i: chr(0x1ea0 + i) for i in range(90)},
+         **dict(zip((105, 106, 107, 109, 112, 114, 116, 117, 121, 122, 123, 126, 131, 148, 200, 238, 255, 259, 264, 304, 305, 306, 458, 525, 533, 537, 540, 541, 545, 550, 1131, 1133), 'áàâãéêíìóòôú°≤Á×đăĐεστũΩβθλμρωơư'))}
 
 
 def fix_circled():
     """細明體、新細明體的 ①～⑩、Batang 的韓文字：有些檔案寫錯對照表，①②③④ 讀出來全是同一個字。字型裡的編號是固定的，照編號更正。
     對照表寫成 0 的字（泰文聲調）等於沒寫：留下編號，read_chars 再查 GLYPHS"""
     from pdfminer.cmapdb import CMapDB
+    from pdfminer.pdfdevice import PDFTextDevice
     from pdfminer.pdffont import PDFCIDFont, PDFUnicodeNotDefined
+    from pdfminer.utils import translate_matrix
     real, table = PDFCIDFont.to_unichr, PDFCIDFont.get_cmap_from_spec
     if hasattr(real, 'circled'):
         return
@@ -366,10 +409,31 @@ def fix_circled():
         if 'Batang' in name and 0x1e56 <= cid <= 0x49f9:         # 韓文字：有些檔案的對照表寫錯，好幾個字都變成同一個（105 年韓語整份）。編號固定，照編號算
             return chr(cid + 0x8daa)
         t = real(self, cid)
-        if t == '\0':
+        if t == '\0' or not t.strip() and cid != 3 and blank(self):
+            if t != '\0' and 'Times' in name and cid in TIMES:
+                return TIMES[cid]
             raise PDFUnicodeNotDefined(None, cid)
         return t
 
+    def blank(self):                                         # 有些檔案的對照表把每個字都寫成空白（103、106 年用 Word 打的算式）：不能信，照字型裡的編號查
+        if not hasattr(self, 'all_blank'):
+            m = list((getattr(self.unicode_map, 'cid2unichr', None) or {}).values())
+            self.all_blank = len(m) > 2 and sum(not v.strip() for v in m) > .5 * len(m)
+        return self.all_blank
+
+    def render_string_horizontal(self, seq, matrix, pos, font, fontsize, scaling, charspace, wordspace, rise, dxscale, *rest):
+        x, y = pos                                             # 設了字距的，每一段最後一個字後面也要加（pdfminer 漏了，同一行後面的字會全部往左跑）
+        for obj in seq:
+            if isinstance(obj, (int, float)):
+                x -= obj * dxscale
+                continue
+            for cid in font.decode(obj):
+                x += self.render_char(translate_matrix(matrix, (x, y)), font, fontsize, scaling, rise, cid, *rest) + charspace
+                if cid == 32 and wordspace:
+                    x += wordspace
+        return x, y
+
+    PDFTextDevice.render_string_horizontal = render_string_horizontal
     to_unichr.circled = True
     PDFCIDFont.to_unichr = to_unichr
     PDFCIDFont.get_cmap_from_spec = get_cmap_from_spec
@@ -419,18 +483,36 @@ def pictured(pg, chars=()):
     return out
 
 
+def doubled(chars):
+    """同一串字錯開一點點印了兩次（用來加粗、做陰影）：第二次印的那些字（id）"""
+    seen, hit = {}, []
+    for c in chars:
+        t = c['text']
+        if not t.strip():
+            continue
+        same = seen.setdefault((t, round(c['size'])), [])
+        p = next((p for p in reversed(same[-60:]) if abs(p['x0'] - c['x0']) < .45 * min(c['x1'] - c['x0'], c['size']) and abs(p['top'] - c['top']) < .3 * c['size']), None)
+        if p is None:
+            same.append(c)
+        else:
+            hit.append((c, round((c['x0'] - p['x0']) * 2), round((c['top'] - p['top']) * 2)))
+    far = [(dx, dy) for c, dx, dy in hit if c['text'].isalnum()]
+    near = lambda dx, dy: sum(abs(dx - a) <= 1 and abs(dy - b) <= 1 for a, b in far)
+    return {id(c) for c, dx, dy in hit if near(dx, dy) > 2}
+
+
 def read_chars(pg):
     """一頁裡看得到的字。後面跟著真的空白字元的，記在 sp。
     泰文的聲調和上下母音沒有寬度，只照左右位置排會跑到隔壁字去（ฟุตบอล 變成 ฟตุ บอล），跟著檔案裡前面那個子音走。"""
-    out, gaps, base, n, seen = [], [], None, 0, {}
+    out, gaps, base, n, seen, twice = [], [], None, 0, {}, doubled(pg.chars)
     for c in pg.chars:
-        if 'ZWAdobe' in c['fontname']:                        # 看不見的標記：上標前後各一個 P、下標前後各一個 B
+        if id(c) in twice or 'ZWAdobe' in c['fontname']:                        # 看不見的標記：上標前後各一個 P、下標前後各一個 B
             continue
         same = seen.setdefault((c['text'], round(c['size'])), [])
         if c['text'].strip() and any(abs(x - c['x0']) < .09 * c['size'] and abs(y - c['top']) < .09 * c['size'] for x, y in same):      # 同一個字在同一個位置印了兩次（檔案改過、加粗）：只留一個
             continue
         same.append((c['x0'], c['top']))
-        glyph = (GLYPHS.get(c['fontname'].split('+')[-1]) or {}).get(int(c['text'][5:-1])) if c['text'].startswith('(cid:') else None
+        glyph = (GLYPHS.get(c['fontname'].split('+')[-1].replace(' ', '')) or {}).get(int(c['text'][5:-1])) if c['text'].startswith('(cid:') else None
         if glyph:
             c = dict(c, text=glyph[0], ink=glyph[1:])
         if not c['text'].strip():
@@ -438,6 +520,11 @@ def read_chars(pg):
             if out and abs(out[-1]['top'] - c['top']) < 4:
                 out[-1]['sp'] = True
             continue
+        if '\uf000' <= c['text'][0] <= '\uf0ff':
+            font = c['fontname'].split('+')[-1]
+            c = dict(c, text=DINGBATS.get(re.sub('[^A-Za-z0-9]|Regular', '', font), {}).get(c['text'], c['text']))
+            if c['text'][0] >= '\uf000' and re.search('MingLiU|DFKai|KaiU', font):      # 中文字型裡沒有這個字，印出來是空的或一個方框
+                continue
         c = dict(c, text=EUDC.get(c['text'], c['text']))
         if base is not None and (THAI_MARK.match(c['text']) or c['text'] == '\0') and abs(base['top'] - c['top']) < 8 and abs(c['x0'] - base['x1']) < base['size']:
             n += 1
@@ -528,7 +615,7 @@ def mark_figures(rows, mcq, art):
                 own, nxt = rows[q['_i']:j], rows[j]
         pics = slant = curve = shape = 0
         for no in range(own[0][3], (nxt or own[-1])[3] + 1):
-            wide, high, im, sl, cu, sh = art[no - 1]
+            wide, high, im, sl, cu, sh, lab = art[no - 1]
             here = [r for r in own if r[3] == no]
             top = min(r[4] for r in here) - 4 if no == own[0][3] else 0      # 換頁了：圖常常印在下一頁最上面，選項的前面
             if nxt and nxt[3] == no:
@@ -537,6 +624,7 @@ def mark_figures(rows, mcq, art):
                 low = high - 40                               # 後面還有題目：到這一頁的底
             else:
                 low = max(r[5] for r in here) + 4
+            pics += sum(top <= y <= low for y in lab)           # 圖上的字拿掉了
             pics += sum(1 for w, h, y in im if top <= y <= low and min(w, h) >= 3 and (w, h) not in mark and not (w > .9 * wide and h > .6 * high))
             slant += sum(top <= y <= low for y in sl)
             curve += sum(top <= y <= low for y in cu)
@@ -546,57 +634,93 @@ def mark_figures(rows, mcq, art):
             q['fig'] = True
 
 
+def page_data(pg):
+    """一頁的字、圖片、畫的線"""
+    chars, art = read_chars(pg), artwork(pg)
+    said, G = getattr(pg, 'said', ()), []
+    for o in pg.lines + pg.curves:
+        path = o.get('path') or [('m', o['pts'][0])] + [('l', p) for p in o['pts'][1:]]
+        G.append(('l' if o['object_type'] == 'line' else 'c', bool(o.get('stroke')), bool(o.get('fill')), o.get('linewidth') or 0, path))
+    for o in pg.rects:
+        G.append(('r', bool(o.get('stroke')), bool(o.get('fill')), o.get('linewidth') or 0, (o['x0'], o['top'], o['x1'], o['bottom']), o.get('non_stroking_color') if o.get('fill') else None))
+    I = [(im['x0'], im['top'], im['x1'], im['bottom'], (im['x0'], im['top']) in said) for im in pg.images]
+    return {'n': pg.page_number, 'w': pg.width, 'h': pg.height, 'chars': chars, 'G': G, 'I': I, 'art': art}
+
+
 def positioned_rows(path, img_marks=False, art=None):
-    """回傳 [(x0, 文字, x1, 頁, 上緣, 下緣, 每個字的位置)]：同一基線（±4pt）的字合成一行，依 x 排序；字距過大處補空格。x0、x1 是這行的左緣、右緣。
-    韓文、泰文換行時不一定在字的中間，行尾有真的空白就留著，接回去的時候才知道要不要空格。
-    img_marks：選項符號是小圖片的試卷（例如 115 高考三級），把小圖片當成選項符號補進去。
-    art：給一個清單的話，把每一頁畫了什麼放進去（mark_figures 用）。"""
+    """把考卷讀成一行一行，見 rows_of"""
     import pdfplumber
     fix_circled()
-    out = []
     with pdfplumber.open(path) as pdf:
-        for pg in pdf.pages:
-            chars = read_chars(pg)
-            if art is not None:
-                art.append(artwork(pg))
-            real = sum(1 for c in chars if c.get('sp')) > 20      # 這一頁的空格是真的空白字元（不是只靠字距）
-            if img_marks:
-                for im in pg.images:
-                    if 15 <= im['width'] <= 36 and 8 <= im['height'] <= 16:
-                        chars.append({'text': next(iter(OPT_MARKS)), 'x0': im['x0'], 'x1': im['x1'],
-                                      'top': im['top'] + 1, 'size': im['height']})
-            chars = sorted(chars, key=lambda c: (c['top'], c['x0']))
-            rows = []
-            for c in chars:
-                if rows and c['top'] - rows[-1][0] <= 4:
-                    rows[-1][1].append(c)
-                else:
-                    rows.append([c['top'], [c]])
-            for _, cs in merge_marks(rows):
-                cs.sort(key=lambda c: c['x0'])
-                t, prev, wide, at = '', None, [], []
-                for c in cs:
-                    if prev is not None:
-                        gap = c['x0'] - prev['x1']
-                        size = max(prev['size'], 1)
-                        if c['text'] in OPT_MARKS or c.get('stick') == 1 or prev.get('stick') == 2:      # 上標、下標跟主人之間不空格
-                            pass
-                        elif gap > size * 2.5:
-                            t += '＿＿＿'          # 填空用的空白格
-                        elif prev['text'] in '“‘' or c['text'] in '”’':       # 引號裡面不空格
-                            t += ' ' if gap > size * .3 else ''
-                        elif real and not prev.get('sp') and re.search('(?:^|[^A-Za-z\u00c0-\u024f\u1e00-\u1eff])[\u00c0-\u024f\u1e00-\u1eff]$', t) and t[-1].isupper() and c['text'].islower():
-                            pass                      # 字首的 Ú、Ä、Ç 換了另一種字型，後面的字距是假的（Ú nicamente）
-                        elif gap > size * (.12 if _word(prev['text'][-1]) and _word(c['text'][0]) else .3) \
-                                or prev.get('sp') and gap > size * .05 and any(_thai(k['text'][0]) or _hangul(k['text'][0]) for k in (prev, c)) \
-                                or prev.get('sp') and gap > -size * .2 and _word(prev['text'][-1]) and _word(c['text'][0]) and any(k['text'][0].isalpha() and not k['text'][0].isascii() for k in (prev, c)):      # 帶符號的字母換了字型、字寬算不準：看真的空白字元
-                            t += ' '; wide.append(prev.get('sp'))
-                    at.append((len(t), c['x0'], prev['x1'] if prev else None, c['size']))
-                    t += c['text']; prev = c
-                if prev.get('sp') and re.search('[\u0e01-\u0e5b\uac00-\ud7a3\uf700-\uf71a]', t) \
-                        or _hangul(t[-1]) and len(wide) > 2 and not any(wide):      # 韓文整行的空格都只是字距：換行的地方也當成空格
-                    t += ' '
-                out.append((cs[0]['x0'], thai(t), cs[-1]['x1'], pg.page_number, min(c['top'] for c in cs), max(c['top'] + c['size'] for c in cs), at if thai(t) == t else None))
+        return rows_of([page_data(pg) for pg in pdf.pages], img_marks, art)
+
+
+def common_marks(art):
+    """每個選項前面都有的小圖片：選項代號"""
+    size = [(w, h) for a in art for w, h, _ in a[2]]
+    return {(w, h) for w, h in set(size) if w <= 40 and h <= 24 and sum(abs(w - a) <= 2 and abs(h - b) <= 2 for a, b in size) >= 24}
+
+
+def rows_of(pages, img_marks=False, art=None):
+    """回傳 [(x0, 文字, x1, 頁, 上緣, 下緣, 每個字的位置)]：同一基線（±4pt）的字合成一行，依 x 排序；字距過大處補空格。x0、x1 是這行的左緣、右緣。
+    韓文、泰文換行時不一定在字的中間，行尾有真的空白就留著，接回去的時候才知道要不要空格。
+    附圖上的字不放進來；格線畫出來的表格一列一行。
+    img_marks：選項符號是小圖片的試卷（例如 115 高考三級），把小圖片當成選項符號補進去。
+    art：給一個清單的話，把每一頁畫了什麼放進去（mark_figures 用）。"""
+    out = []
+    layout.analyse(pages, common_marks([P['art'] for P in pages]))
+    for P in pages:
+        if art is not None:
+            art.append(P['art'] + ([((r['y0'] + r['y1']) / 2) for r in P.get('label', ())],))
+        real = sum(1 for c in P['chars'] if c.get('sp')) > 20      # 這一頁的空格是真的空白字元（不是只靠字距）
+        tabs, used = layout.table_rows(P, glue)
+        chars = [c for c in P['chars'] if id(c) not in used and id(c) not in P['drop']]
+        if img_marks:
+            for x0, y0, x1, y1, _ in P['I']:
+                if 15 <= x1 - x0 <= 36 and 8 <= y1 - y0 <= 16:
+                    chars.append({'text': next(iter(OPT_MARKS)), 'x0': x0, 'x1': x1, 'top': y0 + 1, 'size': y1 - y0})
+        hs = P['strokes'][0]
+        chars = sorted(chars, key=lambda c: (c['top'], c['x0']))
+        rows = []
+        for c in chars:
+            if rows and c['top'] - rows[-1][0] <= 4:
+                rows[-1][1].append(c)
+            else:
+                rows.append([c['top'], [c]])
+        page = []
+        for _, cs in merge_marks(rows):
+            cs.sort(key=lambda c: c['x0'])
+            t, prev, wide, at = '', None, [], []
+            for c in cs:
+                line = False
+                if prev is not None:
+                    gap = c['x0'] - prev['x1']
+                    size = max(prev['size'], 1)
+                    if c['text'] in OPT_MARKS or c.get('stick') == 1 or prev.get('stick') == 2:      # 上標、下標跟主人之間不空格
+                        pass
+                    elif gap > size * 2.5:
+                        t += '＿＿＿'          # 填空用的空白格
+                        y = c.get('base', c['top'] + .8 * c['size'])
+                        line = any(min(k[1], c['x0']) - max(k[0], prev['x1']) > .4 * gap and k[0] > prev['x1'] - 3 * size and k[1] < c['x0'] + 3 * size and -2 < k[2] - y < .5 * size for k in hs)      # 空格有畫底線（表格的框線比空格長得多）
+                    elif prev['text'] in '“‘' or c['text'] in '”’':       # 引號裡面不空格
+                        t += ' ' if gap > size * .3 else ''
+                    elif real and not prev.get('sp') and re.search('(?:^|[^A-Za-z\u00c0-\u024f\u1e00-\u1eff])[\u00c0-\u024f\u1e00-\u1eff]$', t) and t[-1].isupper() and c['text'].islower():
+                        pass                      # 字首的 Ú、Ä、Ç 換了另一種字型，後面的字距是假的（Ú nicamente）
+                    elif gap > size * (.12 if _word(prev['text'][-1]) and _word(c['text'][0]) else .3) \
+                            or prev.get('sp') and gap > size * .05 and any(_thai(k['text'][0]) or _hangul(k['text'][0]) for k in (prev, c)) \
+                            or prev.get('sp') and gap > -size * .2 and _word(prev['text'][-1]) and _word(c['text'][0]) and any(k['text'][0].isalpha() and not k['text'][0].isascii() for k in (prev, c)):      # 帶符號的字母換了字型、字寬算不準：看真的空白字元
+                        t += ' '; wide.append(prev.get('sp'))
+                at.append((len(t), c['x0'], prev['x1'] if prev else None, c['size'], line))
+                t += c['text']; prev = c
+            if prev.get('sp') and re.search('[\u0e01-\u0e5b\uac00-\ud7a3\uf700-\uf71a]', t) \
+                    or _hangul(t[-1]) and len(wide) > 2 and not any(wide):      # 韓文整行的空格都只是字距：換行的地方也當成空格
+                t += ' '
+            page.append((cs[0]['x0'], thai(t), cs[-1]['x1'], P['n'], min(c['top'] for c in cs), max(c['top'] + c['size'] for c in cs), at if thai(t) == t else None))
+        for x0, cells, x1, y0, y1 in tabs:
+            page.append((min(x0, 300), layout.as_text(cells), x1, P['n'], y0 + 2, y1 - 2, None))
+        if tabs:
+            page.sort(key=lambda r: r[4])
+        out += page
     return drop_corner(out)
 
 
@@ -860,7 +984,7 @@ def join_passage(ls, right):
             if indent and (re.match(r'\d{1,3}(?!\d)', s) or hang     # 行首是空格編號也不是新的一段
                            or is_full(prev, r, right) and '\u4e00' <= prev[1].strip()[-1:] <= '\u9fff' or prev[1].strip()[-1:] in ('，', '、')):      # 上一句還沒講完：「情況：……」第二行縮排
                 indent = False
-            broke = not is_full(prev, r, right)
+            broke = not is_full(prev, r, right) or s[:1] == ROW or prev[1][:1] == ROW
             if broke and re.match(r'\d{1,3}(?!\d)', s) and re.search(r'[a-z,]$', prev[1].strip()):      # 空格的底線是圖，沒算進寬度
                 broke = False
             if re.match('[①-⑩]', s) and re.search('[.。?？!！]$', prev[1].strip()):      # ①②③④ 排序題：每句自己一行
@@ -918,6 +1042,8 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
     if not opt_xs:
         return []
     opt_x = min(opt_xs)
+    rows = layout.loose(rows, opt_x, is_opt, glue, lambda t: bool(NOT_BODY.match(t) or re.fullmatch(r'[\d、\-]{5,}', t) or re.match('(?:考試別|等別|類科組?|科目|考試時間)[：:]', t)))
+    lines = [(r[0], r[1]) for r in rows]
     numbered = any(x < opt_x - 5 and re.match(r'^\d{1,3}[.．]?\s*\S', t.strip()) for x, t in lines)
     if not numbered:
         mcq = parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE)
@@ -972,7 +1098,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
             if qm and int(qm.group(1)) == expect and not real_question(li) and later_real(li, expect):
                 qm = None
             if group is not None and cur is None and (not qm or int(qm.group(1)) != expect and not re.fullmatch(r'\d+', s)):      # 短文的行首也會是數字（2.7 degrees、13 existing、24-year-old）
-                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() and group['text'][-1:].isascii() or need_space(group['text'], s) else '') + s
+                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else '\n' if in_table(group['text'], s) else ' ' if s[:1].isascii() and group['text'][-1:].isascii() or need_space(group['text'], s) else '') + s
                 continue
             if qm and int(qm.group(1)) == expect:
                 stem = qm.group(2).strip()
@@ -999,7 +1125,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
             continue
         if cur is None:
             if group is not None:                  # 題組短文內容
-                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else ' ' if s[:1].isascii() or need_space(group['text'], s) else '') + s
+                group['text'] += ('' if not group['text'] or group['text'].endswith(('-', '—')) else '\n' if in_table(group['text'], s) else ' ' if s[:1].isascii() or need_space(group['text'], s) else '') + s
             continue
         if pua and s[0] in OPT_MARKS:               # 一行可能有好幾個選項
             cur['_o'] = li; cur['_r'].append(li)
@@ -1032,7 +1158,7 @@ def parse_mcq_by_position(path, has_essay, img_marks=False):
         if re.search(r'附圖|下圖|如圖|右圖|左圖|上圖|圖中|附表|下表|如表|如照片|照片箭[頭號]|箭[頭號]所[指示]|[此這]張心電圖', q['q'] + ''.join(q['opts'])) \
                 or re.match('圖示(?!法|比例|化)', q['q']) \
                 or re.search('附圖|此圖|(?<!天)下圖|(?:下列|所附)[^，。]{0,5}圖(?!書)|如圖|右圖|左圖|圖中', q.get('passage') or '') \
-                or any(not o.strip() for o in q['opts']) or re.search('[\ue000-\uf8ff]', q['q'] + ''.join(q['opts'])):
+                or any(not o.strip() for o in q['opts']) or re.search('[\ue000-\uf8ff]', (q['q'] + ''.join(q['opts'])).replace(ROW, '')):
             q['fig'] = True                         # 有圖、選項是圖片（空白），或有讀不出來的特殊字、收不成一行的算式
     return unmark(mcq)
 
@@ -1048,7 +1174,7 @@ def by_column(rows, mcq):
         R = q.pop('_r', [])
         if not all(rows[i][6] for i in R):
             continue
-        marks = [[(n, x) for n, x, _, _ in rows[i][6] if rows[i][1][n] in OPT_MARKS] for i in R]
+        marks = [[(k[0], k[1]) for k in rows[i][6] if rows[i][1][k[0]] in OPT_MARKS] for i in R]
         if max(map(len, marks), default=0) < 2 or sum(map(len, marks)) != len(q['opts']):
             continue
         new, old, ok = [], [], True
@@ -1112,7 +1238,7 @@ def unmark(mcq):
         gaiji(q)
 
     def tidy(s):
-        s = lost.sub('□', s.replace(HARD, ''))
+        s = lost.sub('□', s.replace(HARD, '').replace(ROW, ''))
         return unicodedata.normalize('NFC', s) if re.search('[\u0302-\u0305]', s) else s
 
     for q in mcq:
@@ -1120,7 +1246,9 @@ def unmark(mcq):
         if HARD in t or lost.search(t):
             q['fig'] = True
         q['q'] = tidy(q['q'])
-        q['opts'] = [tidy(o) for o in q['opts']]
+        q['opts'] = [tidy(re.sub(f'\\s*\\n?{ROW}', ' ／ ', o).strip(' ／').replace(BAR, '　') if ROW in o else o) for o in q['opts']]
+        if q.get('fig'):                                      # 選項頭尾的大空格是圖的位置
+            q['opts'] = [re.sub('^(?:＿＿＿)+|(?:＿＿＿)+$', '', o).strip() for o in q['opts']]
         if q.get('passage'):
             q['passage'] = tidy(q['passage'])
     return mcq
@@ -1152,7 +1280,7 @@ def parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE):
     def join(ls):
         out = ''
         for _, t in ls:
-            if out and (t.startswith('「') or out.endswith('」')):
+            if out and (t.startswith('「') or out.endswith('」') or in_table(out, t)):
                 out += '\n' + t
             else:
                 out += ('' if not out or out.endswith(('-', '—')) else ' ' if t[:1].isascii() and out[-1:].isascii() or need_space(out, t) else '') + t

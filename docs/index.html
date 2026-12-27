@@ -2352,12 +2352,14 @@ const L = __M["laws"];
 /* ---------- 題型判斷：問錯／問對／單題卡 ---------- */
 const NEG = /(?:錯誤|不正確|有誤|不適當|不妥|最不適當|非屬|並非|不屬於|不包括|不符|為非|不得|不可|不能|無法|NOT|not true|incorrect|false)/i;
 const POS = /(?:正確|適當|適切|妥當|符合|為是|true|correct)/i;
+/* 題幹最後一句問話：最後幾行是表格的，往上找到有中文的那一行 */
+function askLine(t) { const L = t.split('\n'); return L.filter(l => !l.includes('｜') && /[一-鿿]/.test(l)).pop() || L[L.length - 1]; }
 function classify(q) {
   const letters = (q.ans || '').replace(/[^A-E]/g, '');
   if (!letters || /送分|一律給分/.test(q.ans) || q.broken) return 'card';
   const avg = q.opts.reduce((a, o) => a + o.length, 0) / Math.max(1, q.opts.length);
   if (avg < 8) return 'card';
-  const stem = q.q.split('\n').pop().slice(-50);
+  const stem = askLine(q.q).slice(-50);
   if (NEG.test(stem)) return 'neg';
   if (POS.test(stem)) return 'pos';
   return 'card';
@@ -2485,7 +2487,7 @@ function pointLi(p) {
   return `<li class="pt${quiz ? ' q' : ''}"><span class="pmark">${mark}</span><div class="pbody">${ask('判斷：這句對還是錯？錯的話，正確說法是什麼？')}<div class="pq">${esc(p.text)}</div>${verdict}${todo}</div>${src}${del}</li>`;
 }
 
-__M["points"] = { get classify() { return classify; }, get truths() { return truths; }, get all() { return all; }, get add() { return add; }, get forArticle() { return forArticle; }, get forQuestion() { return forQuestion; }, get mount() { return mount; }, get unmount() { return unmount; } };
+__M["points"] = { get classify() { return classify; }, get askLine() { return askLine; }, get truths() { return truths; }, get all() { return all; }, get add() { return add; }, get forArticle() { return forArticle; }, get forQuestion() { return forQuestion; }, get mount() { return mount; }, get unmount() { return unmount; } };
 })();
 /* ===== qmeta.js ===== */
 (() => {
@@ -3417,7 +3419,7 @@ async function openHarvest(box) {
   let rows = '';
   if (kind === 'card') {
     const ansText = letters ? letters.split('').map(k => q.opts['ABCDE'.indexOf(k)]).filter(Boolean).join('／') : '（本題一律給分）';
-    rows = `<label class="hvrow"><input type="checkbox" class="hvchk" data-card="1" checked><span class="hvtxt"><b>${esc(q.q.split('\n').pop())}</b><br>→ ${esc(ansText)}</span></label>
+    rows = `<label class="hvrow"><input type="checkbox" class="hvchk" data-card="1" checked><span class="hvtxt"><b>${esc(P.askLine(q.q))}</b><br>→ ${esc(ansText)}</span></label>
       <input class="hvfix" data-card="1" placeholder="用一句話記住它（選填），例如：委辦事項→向委辦機關訴願">`;
   } else {
     rows = q.opts.map((o, i) => {
@@ -3458,7 +3460,7 @@ async function openHarvest(box) {
     const concept = QM.splitTags(box.querySelector('.hvcon').value)[0] || '', subject = QM.subjOf(p.subject);
     if (kind === 'card') {
       const ansText = letters ? letters.split('').map(k => q.opts['ABCDE'.indexOf(k)]).filter(Boolean).join('／') : '';
-      list.push({ kind: 'card', text: q.q.split('\n').pop(), answer: ansText, fix: box.querySelector('.hvfix').value.trim(), artId, lawName, concept, subject, src });
+      list.push({ kind: 'card', text: P.askLine(q.q), answer: ansText, fix: box.querySelector('.hvfix').value.trim(), artId, lawName, concept, subject, src });
     } else {
       box.querySelectorAll('.hvchk:checked').forEach(c => {
         const k = c.dataset.k, fx = box.querySelector(`.hvfix[data-k="${k}"]`);

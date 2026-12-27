@@ -27,12 +27,20 @@ SYMBOL = {chr(0xf000 + a): b for a, b in {
     0xa1: 'ϒ', 0xa2: '′', 0xa3: '≤', 0xa4: '/', 0xa5: '∞', 0xa6: 'ƒ', 0xab: '↔', 0xac: '←', 0xad: '↑', 0xae: '→', 0xaf: '↓', 0xb0: '°', 0xb1: '±', 0xb2: '″', 0xb3: '≥', 0xb4: '×', 0xb5: '∝',
     0xb6: '∂', 0xb7: '•', 0xb8: '÷', 0xb9: '≠', 0xba: '≡', 0xbb: '≈', 0xbc: '…', 0xc4: '⊗', 0xc5: '⊕', 0xc6: '∅', 0xc7: '∩', 0xc8: '∪', 0xc9: '⊃', 0xca: '⊇', 0xcb: '⊄', 0xcc: '⊂', 0xcd: '⊆',
     0xce: '∈', 0xcf: '∉', 0xd0: '∠', 0xd1: '∇', 0xd2: '®', 0xd3: '©', 0xd4: '™', 0xd5: '∏', 0xd6: '√', 0xd7: '·', 0xd8: '¬', 0xd9: '∧', 0xda: '∨', 0xdb: '⇔', 0xdc: '⇐', 0xdd: '⇑', 0xde: '⇒', 0xdf: '⇓',
-    0xe1: '⟨', 0xe5: '∑', 0xf1: '⟩', 0xf2: '∫'}.items()}
+    0xe1: '⟨', 0xe5: '∑', 0xf1: '⟩', 0xf2: '∫', 0x60: '¯', 0xbe: '⎯'}.items()}
+SYMBOL['\uf8e7'] = '⎯'                                      # 長箭頭的橫線：另一種編號
 SYMBOL.update(zip(map(chr, range(0xf8eb, 0xf8ff)), '⎛⎜⎝⎡⎢⎣⎧⎨⎩⎪⎮⎞⎟⎠⎤⎥⎦⎫⎬⎭'))      # 高括號的零件：另一種編號
+
+# 有些檔案的 Symbol 字型沒附對照表，讀出來是同一個編號的英文字母、標點：10 W 其實是 10 Ω、s 是 σ、ﬁ 是 →。長得一樣的（A、B、M…）不用換
+RAW = dict(zip("’@CDFGJLPQRSUVWXY^abcdefghijklmnpqrstuvwxyz¡¢£⁄¥«‹›ﬁﬂ–†‡·¶‚„”»˜¯˘˙¨˚¸˝˛ˇ—ÆŁØŒºæłøœß",
+               '∋≅ΧΔΦΓϑΛΠΘΡΣΥςΩΞΨ⊥αβχδεφγηιϕκλμνπθρστυϖωξψζϒ′≤/∞↔←↑→↓±″≥×∂÷≠≡≈⊗⊕∅∩∪⊇⊄⊆∈∉∠⟨⎝⎡⎢⎣⟩⎠⎤⎥⎦'))
+RAW_SIGN = re.compile('[A-Za-z¢£¥ﬁﬂ¶‡†„»«‹›]')               # 出現這些字，表示這個字型沒附對照表
 
 # 數學編輯器的 MT Extra 字型：讀出來是英文字母，印出來是別的符號
 EXTRA = {'K': '…', 'L': '…', 'M': '⋮', 'l': 'ℓ', 'o': '°', 'I': '∩', 'U': '∪', 'i': '·', '\uf04b': '…', '\uf04c': '…', '\uf04d': '⋮', '\uf06c': 'ℓ', '\uf06f': '°', '\uf0d1': '∮', '\uf053': '∢', '\uf0a1': 'ℝ',
          '\uf066': '≻', '\uf03f': '≫', '\uf083': '⇌', '\uf086': '⇌', '\uf087': '⇌', '\uf088': '⇌', '(cid:65)': 'ℓ', '(cid:68)': '°',
+         '\uf03d': '≪', '\uf040': '≜', '\uf052': '∡', '\uf056': '△', '\uf068': 'ℏ', '\uf080': '⇄', '\uf0d2': '∯', '\uf0b0': '˜', '\uf029': 'ˆ', '\uf0bc': '⌒',
+         **dict.fromkeys(('\uf031', '\uf032', '\uf033', '\uf034', '\uf07b'), ''),      # 橫的大括號（算式下面標 A、B、C）的零件
          '\uf024': 'ˆ', '\uf0b5': 'ˆ', '\uf0b6': 'ˆ', '\uf0b7': 'ˆ', '\uf025': '˜', '\uf026': '˙', '&': '˙', '(cid:5)': '˙'}
 EUCLID = {'L': 'ℒ', 'R': 'ℝ', '\uf069': 'ε', '\uf07b': '{'}         # Euclid Math 的花體字
 ABOVE = {'ˆ': '\u0302', '˜': '\u0303', '˙': '\u0307', '¯': '\u0304'}                # 印在字母正上方的記號：θ̂、P̃、V̇
@@ -812,6 +820,67 @@ def level(chars, main):
                     c.update(top=best[1]['top'], base=best[1]['base'])
 
 
+def rails(chars):
+    """反應式的長箭頭：一節一節的橫線（⎯）接一個箭頭，上面、下面印著小小的速率常數、反應條件 → 「A ─(k₁)→ B」"""
+    if not any(c['text'] == '⎯' for c in chars):
+        return chars
+    runs = []
+    for c in sorted((c for c in chars if c['text'] in '⎯→←↔'), key=lambda c: (round(c['base'] / 2), c['x0'])):
+        r = next((r for r in runs if abs(r[0]['base'] - c['base']) < 1.6 and -c['size'] < c['x0'] - max(k['x1'] for k in r) < 1.1 * c['size']), None)
+        z = r and max(k['x1'] for k in r)
+        if r and not any(z - 1 < (k['x0'] + k['x1']) / 2 < c['x0'] + 1 and abs(k['base'] - c['base']) < .3 * c['size'] and k['text'] not in '⎯→←↔' for k in chars):      # A→I→P：中間夾著字的是兩個箭頭
+            r.append(c)
+        else:
+            runs.append([c])
+    runs = [r for r in runs if any(c['text'] == '⎯' for c in r) and any(c['text'] != '⎯' for c in r)]
+    ids = {id(c) for r in runs for c in r}
+    rail = [(min(c['x0'] for c in r), max(c['x1'] for c in r), r[0]['base'], max(c['size'] for c in r)) for r in runs]
+    small, notes, gone = [], {}, set()
+    for x0, x1, y, S in rail:
+        small += [c for c in chars if id(c) not in ids and x0 <= (c['x0'] + c['x1']) / 2 <= x1 and c['size'] < 1.07 * S and .15 * S < abs(c['base'] - y) < 1.5 * S and not any(k is c for k in small)]
+    groups = []
+    for c in sorted(small, key=lambda c: c['x0']):            # 同一個標示的字：k 和右下角的 1
+        g = next((g for g in groups if c['x0'] - max(k['x1'] for k in g) < .6 * c['size'] and any(abs(k['base'] - c['base']) < .6 * max(k['size'], c['size']) for k in g)), None)
+        if g:
+            g.append(c)
+        else:
+            groups.append([c])
+    for g in groups:
+        a, b, m = min(c['x0'] for c in g), max(c['x1'] for c in g), {id(c) for c in g}
+        mid = median([c['base'] - .3 * c['size'] for c in g])
+        k = min((k for k, (x0, x1, y, S) in enumerate(rail) if x0 <= (a + b) / 2 <= x1), key=lambda k: abs(mid - rail[k][2] + .25 * rail[k][3]), default=None)
+        if k is None or abs(mid - rail[k][2] + .25 * rail[k][3]) > 1.15 * rail[k][3]:
+            continue
+        if any(id(c) not in m and id(c) not in ids and c['size'] > 1.07 * max(n['size'] for n in g) and -.3 * c['size'] < a - c['x1'] < .25 * c['size'] and abs(c['base'] - g[0]['base']) < .7 * c['size'] for c in chars):      # 別的字的上標、下標
+            continue
+        if max(c['size'] for c in g) > .92 * rail[k][3] and any(id(c) not in m and id(c) not in ids and max(a - c['x1'], c['x0'] - b) < 1.5 * c['size'] and min(abs(c['base'] - n['base']) for n in g) < .3 * c['size'] for c in chars):      # 上一行、下一行的字
+            continue
+        notes.setdefault(k, []).append((mid, a, inline([c for c in scripts([dict(c) for c in g], max(c['size'] for c in g)) if c['text']])))
+        gone |= m
+    face = [(bool(re.search('[←↔]', t)), bool(re.search('[→↔]', t))) for t in (''.join(c['text'] for c in r) for r in runs)]
+    pair = {}                                                 # 上面一條往右、下面一條往左：可逆反應
+    for a, (x0, x1, y, S) in enumerate(rail):
+        for b, (u0, u1, v, _) in enumerate(rail):
+            if face[a] == (False, True) and face[b] == (True, False) and abs(y - v) < .9 * S and min(x1, u1) - max(x0, u0) > .6 * min(x1 - x0, u1 - u0) and b not in pair.values():
+                pair[a] = b
+    for a, b in pair.items():
+        up, low = (a, b) if rail[a][2] < rail[b][2] else (b, a)
+        note = ['，'.join(t for m, _, t in sorted(notes.get(k, []), key=lambda n: n[1])) for k in (up, low)]
+        first = min(runs[a] + runs[b], key=lambda c: c['x0'])
+        first.update(text='⇄' + (f'({note[0]}／{note[1]})' if all(note) else f'({note[0] or note[1]})' if any(note) else ''), x0=min(rail[a][0], rail[b][0]), x1=max(rail[a][1], rail[b][1]), base=max(rail[a][2], rail[b][2]))
+        first['top'] = first['base'] - .8 * first['size']; first['bottom'] = first['base'] + .2 * first['size']
+        gone |= {id(c) for c in runs[a] + runs[b] if c is not first}
+    for k, r in enumerate(runs):
+        if k in pair or k in pair.values():
+            continue
+        left, right = face[k]
+        up = [t for m, a, t in sorted(notes.get(k, []), key=lambda n: n[1]) if m < rail[k][2] - .25 * rail[k][3]]
+        note = '，'.join([t for t in (' '.join(up), ' '.join(t for m, a, t in sorted(notes.get(k, []), key=lambda n: n[1]) if m >= rail[k][2] - .25 * rail[k][3])) if t])
+        r[0].update(text=('←' if left else '─') + f'({note})' + ('→' if right else '─') if note else '↔' if left and right else '←' if left else '→', x0=rail[k][0], x1=rail[k][1])
+        gone |= {id(c) for c in r[1:]}
+    return [c for c in chars if id(c) not in gone]
+
+
 def marks(chars, rings=()):
     """印在字母正上方的記號（θ̂、P̃、V̇）、疊在 ∫ 上面的圓圈（∮）：併進那個字；好幾段拼起來的 ⇌ 收成一個"""
     for m in [c for c in chars if c['text'] in ABOVE or c['text'] == '∮' and c.get('mark')]:
@@ -860,10 +929,12 @@ def marks(chars, rings=()):
 
 def restore(chars, lines=(), roots=(), posts=(), slants=(), skews=(), rings=(), blanks=()):
     """一頁的字（text size x0 x1 top bottom base）、畫出來的橫線、根號、直線 → 上標、下標、分數、根號都放回原位的字"""
+    raw = {f for f in (str(c.get('fontname')) for c in chars if RAW_SIGN.fullmatch(c['text'])) if 'Symbol' in f and 'Segoe' not in f}
     for i, c in enumerate(chars):
         f = str(c.get('fontname'))
         t = (SYMBOL if 'Symbol' in f else EXTRA if 'xtra' in f else EUCLID if 'EuclidMath' in f else {}).get(c['text'])
-        if t:
+        t = RAW.get(c['text']) if t is None and f in raw else t
+        if t is not None:
             twin = 'EuclidMath' in f and '\ue000' <= c['text'] <= '\uf8ff' and any(k['text'] == t and abs(k['base'] - c['base']) < 1 and abs(k['x0'] - c['x0']) < .5 * c['size'] for k in chars)
             chars[i] = dict(c, text='' if twin else t, mark='xtra' in f)      # 同一個符號疊著印兩次的，留一個
     chars = [c for c in chars if c['text']]
@@ -881,6 +952,7 @@ def restore(chars, lines=(), roots=(), posts=(), slants=(), skews=(), rings=(), 
     for c in chars:
         common[round(c['size'], 1)] = common.get(round(c['size'], 1), 0) + 1
     main = max(common, key=common.get)                        # 這一頁內文的字級
+    chars = rails(chars)
     for x0, x1, y0, y1 in slants:                             # 畫成斜線的除號：1/2
         b = y1 - .2 * main
         tiny = [c for c in chars if c['size'] <= .88 * main and .55 * main < c['size'] and abs(c['base'] - y1 + .2 * main) < .25 * main and min(abs(x0 - c['x1']), abs(c['x0'] - x1)) < .25 * main and c['text'].isalnum()]
@@ -918,7 +990,7 @@ def restore(chars, lines=(), roots=(), posts=(), slants=(), skews=(), rings=(), 
     hard += [c for c in chars if '\0' in c['text'] or '(cid:' in c['text']]      # 字型沒寫是什麼字
     hard += arrows                                            # 向量的箭頭放不進文字
     for c in hard:
-        live = c if any(k is c for k in chars) else min(chars, key=lambda k: abs(k['base'] - c['base']) + abs(k['x0'] - c['x0']) * .2)
+        live = c if any(k is c for k in chars) else min(chars, key=lambda k: abs(k['base'] - c['base']) + abs(k['x0'] - c.get('x0', k['x0'])) * .2)
         if HARD not in live['text']:
             live['text'] += HARD
     gaps = {}
