@@ -102,7 +102,9 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;font-size:.9r
 /* 骨架 */
 .shell{display:grid;grid-template-columns:184px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;padding:18px 12px;border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:2px}
-.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;color:inherit;text-decoration:none}
+.mlogo{display:none}
+.brand:focus-visible,.mlogo:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:9px}
 .seal{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#E0592A;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.15rem}
 .brand-t{font-weight:700;letter-spacing:.06em}
 .nav-a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:var(--ink);text-decoration:none;min-height:44px}
@@ -359,6 +361,7 @@ details summary{cursor:pointer;color:var(--sub);margin-bottom:8px}
   .shell{grid-template-columns:1fr}
   .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:4px;border-right:0;border-top:1px solid var(--line);z-index:40}
   .brand,.cd{display:none}
+  .mlogo{display:flex;flex:none}.mlogo .logo{width:36px;height:36px}.mlogo+h1{margin-right:auto}
   .nav-a{flex-direction:column;gap:0;padding:6px 4px;font-size:.7rem;flex:1}
   .view{padding:16px 14px 90px}
   .sess-head{display:none}
@@ -1291,7 +1294,7 @@ body[data-page=today] #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 <body>
 <div class="shell">
   <nav class="side no-print" aria-label="主選單">
-    <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" class="logo-bg"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" class="logo-paper"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" class="logo-line"/></svg><span class="brand-t">白紙六法</span></div>
+    <a class="brand" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" title="到白紙系列首頁（開新分頁）"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" class="logo-bg"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" class="logo-paper"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" class="logo-line"/></svg><span class="brand-t">白紙六法</span></a>
     <a class="nav-a" data-page="home" href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7 M5 10v10h5v-6h4v6h5V10"/></svg><span>今天</span></a>
     <a class="nav-a" data-page="notes" href="#notes"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>筆記</span></a>
     <a class="nav-a" data-page="laws" href="#laws"><svg viewBox="0 0 24 24"><path d="M12 3v18 M5 7h14 M5 7l-3 7a3 3 0 0 0 6 0z M19 7l-3 7a3 3 0 0 0 6 0z M8 21h8"/></svg><span>法條</span></a>
@@ -2659,8 +2662,9 @@ function rptLeft() {
   try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + new Date().toISOString().slice(0, 10); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.24.0・2026-12-24';
+window.LIUFA_VERSION = '0.24.1・2026-12-29';
 window.LIUFA_LOG = [
+  ['12/29', ['左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，做到一半的題目和模擬考不會中斷；手機版的「今天」頁左上角也放了 LOGO','要回六法首頁，按選單的「今天」']],
   ['12/24', ['首頁「今天的份」多一顆「開始」：複習、新條文、弱點、考古題排成一串，一題一題做到底，做到一半可以先停；當天的份量固定，做完會打勾','國文、行政學、會計這些沒有條文的考科，也會排進今天的份，每天輪流','今天的題目會先抓好，搭捷運沒訊號也做得完；訊號很差時，打開也不會卡在空白頁','考試日期接上官方考試行事曆：選好類組就自動帶入，考完了直接選下一場；報名期間會在首頁提醒','從白紙書房過來刷題，直接看到第一題，不用再挑試卷；考古題頁也多了「直接刷題」','複習和錯題本變快；備份檔只留你自己的資料，從 3MB 變成幾十 KB','首頁和設定頁重新整理；電腦版的法條可以帶到白紙打字當文章練']],
   ['12/23', ['從白紙書房的「默寫・刷題」計時中過來刷題，這段做了幾題、答錯哪些會自動帶回書房：結算時題數已經填好，錯題直接進盲點清單。畫面下方會有一條「來自白紙書房」，按「回書房」就回去']],
   ['12/22', ['介面整理：首頁「今天的份」放大成主卡，倒數天數和進度一眼看到；兩週日曆在手機上改成一週一排','手機底部選單的待複習數字移到圖示右上角；考點頁的內容不再被擠成窄窄一欄；考古題分頁排成一條','選擇題的 A、B、C、D 放進圓圈，答對答錯更好認；下拉選單、勾選框統一樣式']],
@@ -6427,7 +6431,7 @@ async function mount(view) {
   const hide = await db.getSetting('onboardHidden', false);
   const showGuide = doneN < steps.length && !hide;
   const firstTodo = steps.findIndex(x => !x.done);
-  view.innerHTML = `<header class="page-h"><h1>今天</h1><span class="ph-date">${dateStr().replace(/-/g, '/')}（${wd(dateStr())}）${n != null && n >= 0 ? `<span class="ph-cd">・距離${esc(s.examName || '考試')}還有 <b class="cd-inline">${n}</b> 天</span>` : ''}</span></header>
+  view.innerHTML = `<header class="page-h"><a class="mlogo" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" title="到白紙系列首頁（開新分頁）" aria-label="白紙系列首頁">${$('.side .logo')?.outerHTML || ''}</a><h1>今天</h1><span class="ph-date">${dateStr().replace(/-/g, '/')}（${wd(dateStr())}）${n != null && n >= 0 ? `<span class="ph-cd">・距離${esc(s.examName || '考試')}還有 <b class="cd-inline">${n}</b> 天</span>` : ''}</span></header>
     <section class="card plan-main" id="hPlan" hidden></section>
     <div id="hSafe"></div>
     ${showGuide ? `<section class="card guide">
