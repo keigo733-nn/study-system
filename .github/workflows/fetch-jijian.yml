@@ -41,10 +41,12 @@ jobs:
         id: cmp
         run: |
           git clone -q --depth 1 --branch jijian-raw "https://github.com/${{ github.repository }}.git" "$RUNNER_TEMP/old" || mkdir -p "$RUNNER_TEMP/old"
-          old=$(ls "$RUNNER_TEMP/old" | grep -ci '\.pdf$' || true)
-          new=$(ls "$RUNNER_TEMP/raw" | grep -ci '\.pdf$' || true)
-          echo "上次 $old 份，這次 $new 份"
-          if [ "$new" -lt $(( old * 9 / 10 )) ]; then echo "::warning::這次比上次少太多，可能沒抓完，先不更新"; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # 換版的時候官方會同時放新、舊兩份，舊的過一陣子撤掉，檔案數本來就會變少；所以比的是有幾個職類級別（檔名前 6 碼）
+          count() { ls "$1" | grep -i '\.pdf$' | cut -c1-6 | sort -u | wc -l | tr -d ' '; }
+          old=$(count "$RUNNER_TEMP/old")
+          new=$(count "$RUNNER_TEMP/raw")
+          echo "上次 $old 個職類級別，這次 $new 個"
+          if [ "$new" -lt $(( old * 9 / 10 )) ]; then echo "::error::這次只抓到 $new 個職類級別，上次有 $old 個，可能沒抓完，先不更新"; exit 1; fi
           if diff -rq -x .git -x manifest.json "$RUNNER_TEMP/old" "$RUNNER_TEMP/raw" >/dev/null; then echo "題庫沒有變動"; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "go=1" >> "$GITHUB_OUTPUT"
       - name: 推到 jijian-raw 分支
