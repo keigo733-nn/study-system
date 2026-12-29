@@ -1,17 +1,19 @@
-# 一次性檢查：GitHub 連不連得到考畢試題查詢平臺、網頁長什麼樣子。用完整個分支刪掉
-name: 檢查清單來源（一次性）
+# 一次性檢查：重抓有更正的官方答案檔，核對備註有沒有讀對。只在這個分支跑，不碰網站
+name: 核對更正答案（一次性）
 on:
   push:
     branches: [probe-list]
+    paths: ['probe/get.py']
 permissions:
   contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 tools/update_list.py --csv data/ExamQandA_Csv.csv.gz --full 2>&1 | tee log.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          python3 -u probe/get.py
           git config user.name "exam-bot"; git config user.email "exam-bot@users.noreply.github.com"
-          git add -A; git commit -q -m "檢查結果"; git push -q
+          git add probe; git commit -q -m "官方更正答案的文字"; git push -q
