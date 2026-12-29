@@ -10,3 +10,4 @@ for pid,u,_ in json.load(open('probe/list2.json')):
         except Exception as e: why=str(e)[:80]; time.sleep(3)
     else: bad[pid]=why
 print('失敗',bad)
+# 第二批：題目文字不見的 15 份
