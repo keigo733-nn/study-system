@@ -55,11 +55,13 @@
 ---
 
 ## 試卷清單會自動更新
-每次排程都會先到政府資料開放平台下載考選部的最新清單（https://data.gov.tw/dataset/170565），不用設定。
-下載不到、或內容不完整，就沿用原本那一份；連續 21 天都沒有成功，那次執行會顯示失敗，GitHub 會寄信通知。
+每次排程都會先看考選部的「考畢試題查詢平臺」（https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx）有沒有新的考試，
+每天再把最近的考試重看一遍，補上更正答案。不用設定。讀不到、或筆數對不起來，就沿用原本那一份；
+連續 21 天都沒有成功，那次執行會顯示失敗，GitHub 會寄信通知。
 
-考選部哪天換了下載網址：專案的 **Settings → Secrets and variables → Actions → Variables → New repository variable**，
-Name 填 `CSV_URL`，Value 貼上新的下載連結（資料集頁面的 CSV 按鈕按右鍵 → 複製連結網址），儲存就好。
+有整份清單的下載連結（政府資料開放平臺 https://data.gov.tw/dataset/170565 ）想優先用它：專案的
+**Settings → Secrets and variables → Actions → Variables → New repository variable**，Name 填 `CSV_URL`，Value 貼上連結。
+（目前放那份檔案的主機，GitHub 連不進去，所以平常不用它。）
 
 ---
 

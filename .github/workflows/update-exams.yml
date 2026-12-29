@@ -28,10 +28,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           pip install -q pdfplumber scikit-learn   # scikit-learn：推定「這題在考哪一條」
 
-      - name: 更新考選部清單（下載不到、或不完整，就沿用舊清單）
+      - name: 更新考選部清單（從考畢試題查詢平臺看有沒有新的考試、更正答案；讀不到就沿用舊清單）
         env:
-          CSV_URL: ${{ vars.CSV_URL }}      # 不用設定；考選部哪天換了網址，才需要在這裡填新的
-        run: python3 tools/update_list.py --csv data/ExamQandA_Csv.csv.gz --url "$CSV_URL"
+          CSV_URL: ${{ vars.CSV_URL }}      # 不用設定；有整份清單的下載網址才需要填
+          FULL: ${{ github.event_name == 'workflow_dispatch' && '--full' || '' }}
+        run: python3 tools/update_list.py --csv data/ExamQandA_Csv.csv.gz --url "$CSV_URL" $FULL
 
       - name: 抓題與解析（每次最多 290 分鐘，跑不完下次接著跑）
         run: |
