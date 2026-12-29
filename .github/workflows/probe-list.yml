@@ -1,0 +1,26 @@
+# 一次性檢查：GitHub 連不連得到考畢試題查詢平臺、網頁長什麼樣子。用完整個分支刪掉
+name: 檢查清單來源（一次性）
+on:
+  push:
+    branches: [probe-list]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; UA="Mozilla/5.0 (study-system exam bank; contact via repository issues)"
+          for u in https://wwwc.moex.gov.tw/main/Exam/wHandExamQandA_CSV.ashx https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx; do
+            curl -sS -A "$UA" --connect-timeout 20 -m 60 -o /dev/null -w "$u %{http_code} %{size_download} %{time_total}s %{remote_ip}\n" "$u" >> out/hosts.txt 2>&1 || true
+          done
+          curl -sS -A "$UA" --connect-timeout 20 -m 60 -o out/index.html "https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" || true
+          for e in 115200 115190 114190 114200 115080 115180 115170 115010 114170; do
+            y=$((1911 + ${e:0:3})); curl -sS -A "$UA" --connect-timeout 20 -m 120 -o "out/$e.html" -w "$e %{http_code} %{size_download} %{time_total}s\n" "https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=$y&e=$e" >> out/hosts.txt 2>&1 || true
+            sleep 2
+          done
+          cat out/hosts.txt; gzip -9 out/*.html
+          git config user.name "exam-bot"; git config user.email "exam-bot@users.noreply.github.com"
+          git add out; git commit -q -m "檢查結果"; git push -q
