@@ -133,6 +133,9 @@
 | `tools/build_offline.py` | 把網站版包回「資料全包在裡面」的單一 HTML（下載版，file:// 直接打開） |
 | `.github/workflows/build-offline.yml` | 下載版自動打包，放在 Releases 的「offline」頁 |
 | `docs/exams/` | 自動產生的題庫（不要手動修改）；`artfreq.json` 是每條法條考過幾次 |
+| `docs/exams/s/` | 題目搜尋的索引，題庫更新時由 `tools/build_search.py` 自動補上；要整份重做：`python3 tools/build_search.py docs/exams --full` |
+| `docs/exams/units/` | 行政學每一題屬於哪個單元 |
+| `docs/exams/fixes.json` | 許願板的「改正過的題目」：改好一題就加一筆，不用動 index.html。`d` 日期、`pid` 試卷編號、`no` 題號（申論用負數，整份試卷用 0）、`was` 原本錯在哪、`by` 是 `user`（考生回報）或 `self`（自己查到） |
 
 ## 網站版和下載版
 

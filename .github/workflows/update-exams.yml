@@ -40,6 +40,9 @@ jobs:
             --out docs/exams --minutes 290 --sleep 1   # 留時間給統計（約 8 分鐘）
           touch docs/.nojekyll
 
+      - name: 類科頁和 sitemap（內容沒變的頁不會動；失敗不擋題庫）
+        run: python3 tools/pages.py || echo "::warning::類科頁這次沒有更新"
+
       - name: 存回專案（GitHub Pages 會自動更新網站）
         run: |
           git config user.name "exam-bot"

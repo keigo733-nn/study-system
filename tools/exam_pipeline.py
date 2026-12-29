@@ -337,6 +337,15 @@ def backfill_answer_links(out_dir, papers, state):
         print(f'已補上官方答案連結：{n} 份')
 
 
+def search_index(out):
+    """題目搜尋的索引跟著題庫更新：只做新的、改過的試卷。做不成也不要擋住題庫，下次再做"""
+    try:
+        import build_search
+        build_search.main(out)
+    except Exception as e:
+        print('::warning::題目搜尋的索引這次沒有更新：', e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--csv', required=True)
@@ -479,7 +488,7 @@ def main():
     json.dump(state, open(state_path, 'w', encoding='utf-8'), ensure_ascii=False)
     stale = a.only_law and any(f[:-5] not in {p['id'] for p in papers} for f in os.listdir(os.path.join(a.out, 'p')))
     if done == 0 and not stale and not refs_changed and os.path.exists(os.path.join(a.out, 'index.json')) and freq_current(a.out):
-        print('沒有新的試卷，題庫不變'); return
+        print('沒有新的試卷，題庫不變'); search_index(a.out); return
     total = write_index(a.out, papers, state)
     if a.only_law:                                 # 清掉不在題庫裡的試卷檔（非法科），網站容量才會變小
         keep = {p['id'] for p in papers if state.get(p['id'], {}).get('status') == 'ok'}
@@ -503,6 +512,7 @@ def main():
     if fail:
         rep += ['## 本次失敗', ''] + [f'- {p["year"]} {p["exam"][:30]}｜{p["subject"][:30]}：{why}' for p, why in fail[:200]]
     open(os.path.join(a.out, 'report.md'), 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
+    search_index(a.out)
     print('\n'.join(rep[:5]))
 
 
