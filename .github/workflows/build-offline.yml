@@ -1,0 +1,42 @@
+# 白紙六法「下載版」：把網站版 docs/index.html ＋ docs/bundle/ 的內建資料包回單一個 HTML（file:// 直接打開也能用），
+# 壓成 zip 放到 GitHub Releases 的「offline」頁。Releases 的檔案不算在 git 歷史裡，不會讓專案變大。
+# 什麼時候跑：index.html 或 bundle 有改就自動跑；也可以在 Actions 頁按 Run workflow。
+# 下載網址（固定）：https://github.com/keigo733-nn/study-system/releases/tag/offline
+name: 下載版打包
+on:
+  push:
+    branches: [main]
+    paths: ['docs/index.html', 'docs/bundle/**', 'tools/build_offline.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: offline-zip
+  cancel-in-progress: true
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            docs/bundle
+            tools/build_offline.py
+          sparse-checkout-cone-mode: false
+      - name: 包成單一檔
+        run: python3 tools/build_offline.py docs "$RUNNER_TEMP/白紙六法.html" --zip
+      - name: 放到 Releases（offline）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          z=$(ls "$RUNNER_TEMP"/白紙六法_*.zip)
+          ver=$(basename "$z" .zip); ver=${ver#白紙六法_}
+          cp "$z" "$RUNNER_TEMP/liufa-offline-$ver.zip"
+          notes="白紙六法下載版 $ver：解壓縮後，用瀏覽器（建議 Chrome）直接打開「白紙六法.html」。內建法規和題庫，離線也能用；連上網路時會自動抓最新的法規和考古題。"
+          gh release view offline >/dev/null 2>&1 || gh release create offline --title "白紙六法下載版" --notes "$notes"
+          for a in $(gh release view offline --json assets -q '.assets[].name'); do gh release delete-asset offline "$a" -y; done
+          gh release upload offline "$RUNNER_TEMP/liufa-offline-$ver.zip#白紙六法_$ver.zip"
+          gh release edit offline --title "白紙六法下載版 $ver" --notes "$notes"
+          echo "已上傳 白紙六法_$ver.zip"

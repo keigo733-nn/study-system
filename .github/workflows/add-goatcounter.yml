@@ -1,0 +1,31 @@
+name: add-goatcounter
+# 一次性：在白紙六法（docs/index.html、docs/demo.html）加上 GoatCounter 匿名瀏覽人數統計。已經加過就不會重複加。
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: insert snippet
+        run: |
+          python3 - <<'PY'
+          import json
+          for f, name in [('docs/index.html', '白紙六法'), ('docs/demo.html', '白紙六法（示範版）')]:
+              s = open(f, encoding='utf-8').read()
+              if 'goatcounter' in s:
+                  print(f, 'already has it'); continue
+              assert s.count('</head>') == 1, f
+              snip = ('<script>window.goatcounter={path:%s}</script>\n'
+                      '<script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</head>') % json.dumps(name, ensure_ascii=False)
+              open(f, 'w', encoding='utf-8').write(s.replace('</head>', snip, 1))
+              print(f, 'added')
+          PY
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html docs/demo.html
+          git diff --cached --quiet || git commit -m "六法：加上 GoatCounter 匿名瀏覽人數統計"
+          git push
