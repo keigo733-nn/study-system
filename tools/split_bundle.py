@@ -33,13 +33,35 @@ LOADER = r"""<script id="bzLoader">
     gz(cfg.exam).then(function (t) { put('examdata', 'application/json', t); })
   ];
   if (window.DEMO && cfg.seed) jobs.push(gz(cfg.seed).then(function (t) { put('demoseed', 'application/json', t); }));
+  /* 程式要等整個網頁都收完才能跑。內建資料存過以後很快就讀好，網頁本身卻可能還在下載；太早跑會拿到只有半截的程式，畫面就一直停在「正在打開」 */
+  var parsed = new Promise(function (ok) { if (document.readyState !== 'loading') ok(); else document.addEventListener('DOMContentLoaded', ok); });
+  var SLOW = '今天開得比較慢。等太久的話可以重新載入，你的作答和筆記都還在。';
+  function ask(t) {                                  // 還在「正在打開」的畫面：說明一下，給一顆重新載入的按鈕
+    var m = document.getElementById('bootMsg'); if (!m || document.getElementById('bootRe')) return;
+    var d = document.createElement('div'), b = document.createElement('button'); d.id = 'bootRe'; d.style.marginTop = '1.4em'; d.textContent = t;
+    b.type = 'button'; b.className = 'btn primary'; b.textContent = '重新載入'; b.style.cssText = 'display:block;margin:.8em auto 0'; b.onclick = function () { location.reload(); };
+    d.appendChild(b); m.appendChild(d);
+  }
+  setTimeout(function () { ask(SLOW); }, 25000);
+  function again() {                                 // 網頁下載到一半斷線：自動再載入一次，還是不行就請使用者按
+    var n = 9; try { n = +sessionStorage.getItem('bootTry') || 0; sessionStorage.setItem('bootTry', n + 1); } catch (e) {}
+    if (n < 1) location.reload(); else ask('網頁只下載到一半就斷線了。你的作答和筆記都還在。');
+  }
+  var last = -1, same = 0, watch = setInterval(function () {   // 斷線時瀏覽器不會通知：8 秒都沒有再收到東西，就當作斷了
+    if (document.readyState !== 'loading') return clearInterval(watch);
+    var n = document.getElementsByTagName('*').length; document.querySelectorAll('script[type="text/x-liufa"]').forEach(function (s) { n += s.textContent.length; });
+    if (n !== last) { last = n; same = 0; } else if (++same >= 8) { clearInterval(watch); again(); }
+  }, 1000);
   function run() {
+    if (!document.getElementById('bzEnd')) return again();
+    try { sessionStorage.removeItem('bootTry'); } catch (e) {}
+    setTimeout(function () { ask(SLOW); }, 10000);
     document.querySelectorAll('script[type="text/x-liufa"]').forEach(function (s) {
       var n = document.createElement('script'); n.textContent = s.textContent; s.replaceWith(n);
     });
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
   }
-  Promise.all(jobs.map(function (p) { return p.catch(function (e) { console.warn('內建資料載入失敗，改用線上資料', e); }); })).then(run);
+  Promise.all(jobs.map(function (p) { return p.catch(function (e) { console.warn('內建資料載入失敗，改用線上資料', e); }); })).then(function () { return parsed; }).then(run);
 })();
 </script>"""
 

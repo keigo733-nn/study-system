@@ -1405,13 +1405,35 @@ p:has(>#fSetMine){grid-column:1/-1;flex-basis:100%}
     gz(cfg.exam).then(function (t) { put('examdata', 'application/json', t); })
   ];
   if (window.DEMO && cfg.seed) jobs.push(gz(cfg.seed).then(function (t) { put('demoseed', 'application/json', t); }));
+  /* 程式要等整個網頁都收完才能跑。內建資料存過以後很快就讀好，網頁本身卻可能還在下載；太早跑會拿到只有半截的程式，畫面就一直停在「正在打開」 */
+  var parsed = new Promise(function (ok) { if (document.readyState !== 'loading') ok(); else document.addEventListener('DOMContentLoaded', ok); });
+  var SLOW = '今天開得比較慢。等太久的話可以重新載入，你的作答和筆記都還在。';
+  function ask(t) {                                  // 還在「正在打開」的畫面：說明一下，給一顆重新載入的按鈕
+    var m = document.getElementById('bootMsg'); if (!m || document.getElementById('bootRe')) return;
+    var d = document.createElement('div'), b = document.createElement('button'); d.id = 'bootRe'; d.style.marginTop = '1.4em'; d.textContent = t;
+    b.type = 'button'; b.className = 'btn primary'; b.textContent = '重新載入'; b.style.cssText = 'display:block;margin:.8em auto 0'; b.onclick = function () { location.reload(); };
+    d.appendChild(b); m.appendChild(d);
+  }
+  setTimeout(function () { ask(SLOW); }, 25000);
+  function again() {                                 // 網頁下載到一半斷線：自動再載入一次，還是不行就請使用者按
+    var n = 9; try { n = +sessionStorage.getItem('bootTry') || 0; sessionStorage.setItem('bootTry', n + 1); } catch (e) {}
+    if (n < 1) location.reload(); else ask('網頁只下載到一半就斷線了。你的作答和筆記都還在。');
+  }
+  var last = -1, same = 0, watch = setInterval(function () {   // 斷線時瀏覽器不會通知：8 秒都沒有再收到東西，就當作斷了
+    if (document.readyState !== 'loading') return clearInterval(watch);
+    var n = document.getElementsByTagName('*').length; document.querySelectorAll('script[type="text/x-liufa"]').forEach(function (s) { n += s.textContent.length; });
+    if (n !== last) { last = n; same = 0; } else if (++same >= 8) { clearInterval(watch); again(); }
+  }, 1000);
   function run() {
+    if (!document.getElementById('bzEnd')) return again();
+    try { sessionStorage.removeItem('bootTry'); } catch (e) {}
+    setTimeout(function () { ask(SLOW); }, 10000);
     document.querySelectorAll('script[type="text/x-liufa"]').forEach(function (s) {
       var n = document.createElement('script'); n.textContent = s.textContent; s.replaceWith(n);
     });
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
   }
-  Promise.all(jobs.map(function (p) { return p.catch(function (e) { console.warn('內建資料載入失敗，改用線上資料', e); }); })).then(run);
+  Promise.all(jobs.map(function (p) { return p.catch(function (e) { console.warn('內建資料載入失敗，改用線上資料', e); }); })).then(function () { return parsed; }).then(run);
 })();
 </script>
 <script type="text/x-liufa">window.BANK_URL = "https://keigo733-nn.github.io/study-system/exams/";</script>
@@ -2902,8 +2924,9 @@ function rptLeft() {
   try { const k = 'rpt:' + __M['util'].dateStr(); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + __M['util'].dateStr(); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.27.1・2026-12-29';
+window.LIUFA_VERSION = '0.27.2・2026-12-29';
 window.LIUFA_LOG = [
+  ['12/29 晚上', ['修好：有時候打開會一直停在「正在打開白紙六法…」，要重新整理才進得去。網路斷掉或太慢的時候，也會出現「重新載入」的按鈕']],
   ['12/29 下午 4 點 45 分', ['申論題：326 份考卷補回漏掉的題目、把黏在一起的切開，配分寫錯的也改好；2,216 份沒標配分的補上配分','有些考卷的申論題號會跟著變。你以前寫過的申論會自己跟到對的題目，「我寫過的」也會換成現在的題號，不用做任何事']],
   ['12/29 下午 3 點 40 分', ['功能說明：打「同步」「錯題」「字太小」這樣的字，就查得到功能在哪裡、怎麼用，按「帶我去」直接到那個地方。電腦版在左邊選單，手機在「今天」頁最下面和設定頁最上面']],
   ['12/29 下午 3 點', ['搜尋題目：考古題頁最上面，打題目裡的字就找得到那一題，貼上整題也可以；點開直接作答，也能到原卷看是第幾題','中華電信：近年試題沒有公開，改用同科目的考選部試題來練。考古題頁的「全部考試」選單，和選類組的選單裡都有','保留年度：在設定頁選一年先不碰，六法自己出題都會跳過，考前再到「模擬考」拿出來真的考一次。自己點開那一年的試卷，會先問一聲','行政學的「公務情境題」旁邊多一個小提示：這是考選部 115 年起，在高考三級和地方特考三等試行的新題型','行政學分好單元了：考古題頁多一個「單元」，33 個單元挑一個就能一題一題練，也看得到近 5 年哪些單元最常考、你自己哪個單元最弱。行政學、行政學概要、行政學大意都有','行政學的題目作答後，下面會標出是哪個單元，做筆記時單元名稱會先帶好；弱點地圖、每日一練和直接刷題，也會照單元先出你比較弱的','單元是白紙六法照考選部命題大綱自己分的，覺得哪一題分錯，按「這題有問題？回報」','每個類科有自己的一頁：考哪幾科、歷屆試題、常考法條，按一下就把整個類科帶進來開始練','修正：選地方特考、離島特考、身心障礙特考、原住民族特考的類科時，會多帶入另一種考試的共同科目（例如地方特考多一科「基礎能力測驗」）。已經設好的人，到設定頁重新選一次類科就會更正','設定頁的「回報與建議」改叫「許願板」：想要什麼、遇到什麼問題都寫在這裡。做好的願望、改正過的題目，也會列在板子上','初考法學大意的舊法題，作答後會直接寫現在要選哪個、依據哪一條，條號點開就能看。101 到 115 年 1,050 題都對過條文，23 題的答案跟當年不一樣；沒把握的只寫改了什麼，不寫選哪個','修過法但答案沒變的 34 題，不再跳「答案可能已不同」，改成「修過法，答案沒變」','927 題的更正答案改對了，12/29 下午已經先換上：官方在同一份考卷更正兩題以上時，網站原本會多收別題的答案。做過的試卷，對錯會照新的答案重算；已經收進錯題本的不會自己拿掉']],
@@ -3125,7 +3148,7 @@ async function loadPaper0(id) {
   const base = await bankUrl();
   if (base) {
     try {
-      const r = await tfetch(base + (bankDir(id) ? bankDir(id) + '/p/' : 'p/') + id + '.json');
+      const r = await tfetch(base + (bankDir(id) ? bankDir(id) + '/p/' : 'p/') + id + '.json', { cache: 'no-cache' });   // 剛更新題庫的十分鐘內，瀏覽器可能還留著舊的那一份
       if (r.status === 404 && IDX && IDX._src === 'online' && !IDX.papers.some(x => x[0] === id)) {
         await db.setSetting('paper:' + id, null);           // 題庫已下架這份（例如答案配錯），舊的存檔也不要用
         throw Object.assign(new Error('這份試卷已從題庫下架（檢查時發現題目或答案有問題）'), { gone: true });
@@ -9870,5 +9893,6 @@ __M["app"] = {  };
 })();
 /* ==BZ-BIG-JS-END== */
 </script>
+<i id="bzEnd" hidden></i>
 </body>
 </html>
