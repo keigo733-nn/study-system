@@ -18,7 +18,7 @@ from pdf_layout import BAR, ROW
 from pdf_math import HARD, SCRIPT, drawing, restore
 
 # 解析程式版本：改版後，先前解析失敗的試卷會自動重試
-PARSER_VERSION = 10         # 8：加上試題／答案檔交叉比對；9：答案檔科目被截斷或黏著類科名稱時也能配對（只重試先前失敗的）；10：題目後面附的參考法條不再被切成另一題
+PARSER_VERSION = 11         # 11：申論題裡列出 A. B. C. 的項目不再當成選擇題；8：加上試題／答案檔交叉比對；9：答案檔科目被截斷或黏著類科名稱時也能配對（只重試先前失敗的）；10：題目後面附的參考法條不再被切成另一題
 ESSAY_FIX = 1               # 申論題切題改版時加 1：已上架、而且可能受影響的申論試卷會重新解析
 REFS_VERSION = 3            # 法條辨識改版時加 1：已上架的試卷會用存好的文字重新辨識（不用重新下載）
 
@@ -133,7 +133,7 @@ def strip_page_headers(text):
     return '\n'.join(out)
 
 
-def parse_questions(path):
+def parse_questions(path, essay_only=False):
     raw = pdftext(path)
     head = re.sub(r'[ \u3000]', '', raw[:1500])
     meta = {}
@@ -165,7 +165,10 @@ def parse_questions(path):
     essay_txt = text[start:end] if i_essay else ''
     mcq_txt = text[i_mcq.end():] if i_mcq else ''
     if not i_essay and not i_mcq:          # 純測驗或純申論的試卷
-        if any(c in text for c in OPT_MARKS) or len(re.findall(r'(?m)^\s*[A-D][.．]', text)) >= 8 \
+        # 官方清單說是申論題、也真的有「一、」和配分：題目裡列出 A. B. C. 或 (A)(B)(C) 的項目，不是選擇題的選項
+        if essay_only and re.search(r'(?m)^\s*一、', text) and re.search(r'[（(]\s*\d+\s*分\s*[）)]', text):
+            essay_txt = text
+        elif any(c in text for c in OPT_MARKS) or len(re.findall(r'(?m)^\s*[A-D][.．]', text)) >= 8 \
                 or (re.search(r'選擇題', head) and not re.search(r'(?m)^\s*一、', text)):
             mcq_txt = text
         else:
@@ -1354,6 +1357,33 @@ def parse_unnumbered(rows, opt_x, is_opt, pua, OPT_RE):
     return mcq
 
 
+def answer_notes(note):
+    """更正答案的備註 → {題號: 答案}。例如「第3題一律給分，第5題答A或B者均給分，第9題答C給分。」
+
+    每一題只看自己那一句：從「第 N 題」到下一個「第 N 題」為止。不能用逗號切，因為「除未作答者不給分外，其餘均給分」中間也有逗號，
+    而且全形逗號轉成半形以後會切不開（以前就是這樣，前面的題會混進後面題的答案）。"""
+    note = re.sub(r'\s+', '', unicodedata.normalize('NFKC', note))
+    out, refs = {}, list(re.finditer(r'第0*(\d{1,3})題', note))
+    wait = []                                               # 「第2題、第5題一律給分」：前面的題號後面沒有說明，跟下一題同一句
+    for i, m in enumerate(refs):
+        clause = note[m.end():refs[i + 1].start() if i + 1 < len(refs) else len(note)]
+        wait.append(int(m.group(1)))
+        if not re.search(r'[A-E]|給分', clause):
+            continue
+        groups = re.findall(r'[A-E]+', clause)
+        if not groups:                                      # 一律給分、除未作答者不給分外其餘均給分
+            a = '送分'
+        elif '複選' in clause:                              # 複選題要整組對，例如「複選ADE或複選AE給分」
+            a = '或'.join(dict.fromkeys(groups))
+        else:                                               # 單選題「答A或B或AB者均給分」：選 A 或選 B 都算對
+            one = [g for g in groups if len(g) == 1]
+            a = '或'.join(dict.fromkeys(one or groups))
+        for n in wait:
+            out[n] = a
+        wait = []
+    return out
+
+
 def parse_answers(path):
     t = unicodedata.normalize('NFKC', pdftext(path, layout=True))   # 全形 Ｂ、＃ → B、#
     info = {}
@@ -1390,19 +1420,9 @@ def parse_answers(path):
                     break
     # 「#」＝有更正，內容在備註，例如「第6題一律給分」「第12題答A或B者均給分」
     nm = list(re.finditer(r'備\s*註\s*[:：]', t))          # 取最後一個「備註：」，避開「詳見備註」
-    note = re.sub(r'\s+', '', t[nm[-1].end():]) if nm else ''
-    for n, a in list(ans.items()):
-        if '#' not in a:
-            continue
-        m = re.search(r'第0*' + str(n) + r'題([^，；。]*)', note)
-        clause = m.group(1) if m else ''
-        letters = re.findall(r'[A-E]', clause)
-        if '一律給分' in clause or '均給分' in clause and not letters:
-            ans[n] = '送分'
-        elif letters:
-            ans[n] = '或'.join(dict.fromkeys(letters))
-        else:
-            ans[n] = '送分' if clause else '#'
+    notes = answer_notes(t[nm[-1].end():]) if nm else {}
+    for n in [n for n, a in ans.items() if '#' in a]:
+        ans[n] = notes.get(n, '#')
     info['answers'] = ans
     info['ranges'] = []
     for kind, label in (('single', '單選'), ('multi', '複選')):
@@ -1477,10 +1497,10 @@ def check_pair(paper, ans, expect_subject=None, expect_year=None):
     return '答案檔沒有試題代號也沒有科目名稱，無法確認是同一份試題'
 
 
-def build_paper(qpdf, apdf, find, expect_subject=None, expect_year=None):
+def build_paper(qpdf, apdf, find, expect_subject=None, expect_year=None, essay_only=False):
     """解析一份試卷（apdf 可為 None：純申論）。回傳 (paper, problems)。problems 為空代表通過檢查。
-    expect_subject：官方清單上的科目名稱，答案檔沒印試題代號時用來確認配對。"""
-    paper = parse_questions(qpdf)
+    expect_subject：官方清單上的科目名稱，答案檔沒印試題代號時用來確認配對。essay_only：官方清單上是申論題，也沒有答案檔。"""
+    paper = parse_questions(qpdf, essay_only)
     ans = parse_answers(apdf) if apdf else {'answers': {}, 'ranges': []}
     problems = []
     if apdf and paper['mcq']:
@@ -1526,6 +1546,8 @@ def build_paper(qpdf, apdf, find, expect_subject=None, expect_year=None):
     paper.pop('codes', None)
     if not paper['mcq'] and not paper['essays']:
         problems.append('解析不出任何題目（可能是掃描檔）')
+    if essay_only and any(re.search(r'\(A\)\s*\(A\)\s*\(A\)', e['text']) for e in paper['essays']):
+        problems.append('題目裡的 (A)(B)(C) 代號在 PDF 裡都是同一個字，分不出來')
     return paper, problems
 
 

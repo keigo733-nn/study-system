@@ -393,8 +393,8 @@ def main():
             return True
         if not same_answer(st.get('a_url') or '', p['a_url']):          # 答案網址變了（例如公布更正答案）
             return True
-        if st['status'] == 'missing':              # 考選部連續多次沒有給 PDF：不再嘗試
-            return False
+        if st['status'] == 'missing':              # 考選部連續多次沒有給 PDF：舊的不再嘗試，今年和去年的每 14 天再看一次（可能晚點才放）
+            return p['year'] >= time.gmtime().tm_year - 1912 and time.time() - st.get('ts', 0) > 14 * 86400
         if st['status'] == 'net':                  # 之前下載有問題：重試
             return True
         if st['status'] == 'fail' and st.get('pv', 1) < PARSER_VERSION:   # 解析程式改版 → 自動重試
@@ -436,7 +436,7 @@ def main():
                 has_a = bool(p['a_url'])
                 if has_a:
                     fetch(p['a_url'], af, a.mock_dir); time.sleep(0 if a.mock_dir else a.sleep)
-                paper, problems = build_paper(qf, af if has_a else None, find, p['subject'], p['year'])
+                paper, problems = build_paper(qf, af if has_a else None, find, p['subject'], p['year'], p['type'] == '申論題' and not has_a)
                 if p['type'] == '申論題' and not paper['essays'] and not problems:
                     problems.append('申論題卻解析不出題目')
                 if problems:
@@ -455,7 +455,7 @@ def main():
                         print('連續 30 份下載失敗，這次先停'); break
                     continue
                 nf = (prev.get('nf', 0) + 1) if '不是 PDF' in str(e) else 0
-                state[p['id']] = {'status': 'missing' if nf >= 3 else 'net', 'a_url': p['a_url'], 'nf': nf, 'why': str(e)[:200]}
+                state[p['id']] = {'status': 'missing' if nf >= 3 else 'net', 'a_url': p['a_url'], 'nf': nf, 'why': str(e)[:200], 'ts': int(time.time())}
                 if '不是 PDF' in str(e):
                     streak = 0                         # 單份沒有檔案，不代表被擋
                 print(f'  ⚠ 下載問題 {p["id"]}｜{p["subject"][:20]}：{str(e)[:220]}')
@@ -496,7 +496,7 @@ def main():
            f'- 本次處理 {done} 份：成功 {ok_n}、解析失敗 {len(fail)}、下載問題 {net_fail}（下載問題下次會自動重試）',
            f'- 題庫目前共 {total} 份試卷；清單中還有 {remain} 份待處理',
            f'- 累計解析失敗 {len(all_fail)} 份（不會上架；解析程式改版後會自動重試）',
-           f'- 考選部沒有提供 PDF 的試卷 {missing} 份（連續 3 次都下載不到，已不再嘗試）',
+           f'- 考選部沒有提供 PDF 的試卷 {missing} 份（連續 3 次都下載不到；今年和去年的每 14 天再試一次）',
            f'- 已上架試卷還有 {unchecked} 份等待重新檢查（試題／答案交叉比對）；本次重新檢查後下架 {len(pulled)} 份', '']
     if pulled:
         rep += ['## 重新檢查後下架', ''] + [f'- {p["year"]} {p["exam"][:30]}｜{p["subject"][:30]}：{why}' for p, why in pulled[:200]] + ['']
