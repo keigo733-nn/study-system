@@ -1338,6 +1338,26 @@ p:has(>#fSetMine){grid-column:1/-1;flex-basis:100%}
 .hd-set{margin-bottom:14px}.hd-set select{max-width:100%}
 .hd-l li>div:first-child{flex:1 1 140px}
 .fixl{list-style:none;margin:8px 0;padding:0}.fixl li{padding:10px 0;border-top:1px solid var(--line)}.fixl p{margin:2px 0 0;overflow-wrap:anywhere}#fxS{max-width:100%;margin:4px 0}
+/* 功能說明 */
+.hp-top{padding:14px 18px;margin-bottom:14px}.hp-top p{margin:10px 0 0}
+.hp-try{margin:0 0 12px;flex-wrap:wrap;overflow:visible}
+.hp-g{padding:0;margin-top:10px}
+.hp-g>summary{position:relative;margin:0;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 40px 14px 18px;cursor:pointer;list-style:none}
+.hp-g>summary h2{margin:0;font-size:1.05rem;flex:none}
+.hp-g>summary::-webkit-details-marker,.hp-i>summary::-webkit-details-marker{display:none}
+.hp-gl,.hp-r{padding:0 18px 6px}.hp-r{padding-top:2px}
+.hp-i{border-top:1px solid var(--line)}.hp-r .hp-i:first-child{border-top:0}
+.hp-i>summary{display:block;position:relative;margin:0;color:var(--ink);padding:12px 26px 12px 0;cursor:pointer;list-style:none;line-height:1.6}
+.hp-i>summary b{display:block}.hp-i>summary span{font-size:.88rem;color:var(--sub)}
+.hp-i>summary::after,.hp-g>summary::after{content:"";position:absolute;right:6px;top:20px;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hp-g>summary::after{right:24px;top:22px}.hp-g[open]>summary::after,.hp-i[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+.hp-b{padding:0 0 14px}.hp-b p{margin:0 0 10px;line-height:1.8}
+.hp-o{margin-top:12px;padding:12px 18px}.hp-o p{margin:4px 0}
+.hp-o2{margin:14px 4px 0;line-height:2}.hp-o2 a{margin-left:10px;white-space:nowrap}
+.hp-hit{outline:3px solid var(--seal);outline-offset:4px;border-radius:8px;scroll-margin-top:16px}
+@media (max-width:700px){.nav-a[data-page=help]{display:none}.hp-top{padding:12px 14px}.hp-g>summary{padding:13px 36px 13px 14px}.hp-g>summary::after{right:20px}.hp-gl,.hp-r,.hp-o{padding-left:14px;padding-right:14px}}
+@media print{.hp-top,.hp-o,.hp-o2{display:none}}
+.set-nav a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <script>window.goatcounter={path:window.DEMO?"白紙六法（示範版）":"白紙六法"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1356,6 +1376,7 @@ p:has(>#fSetMine){grid-column:1/-1;flex-basis:100%}
     <a class="nav-a" data-page="points" href="#points"><svg viewBox="0 0 24 24"><path d="M4 5h4 M4 12h4 M4 19h4 M11 5h9 M13 12h7 M13 19h7 M11 5v14"/></svg><span>考點</span></a>
     <a class="nav-a" data-page="print" href="#print"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5 M5 8h14v9h-2 M7 14h10v7H7z M5 17H5"/></svg><span>列印</span></a>
     <a class="nav-a" data-page="settings" href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"/></svg><span>設定</span></a>
+    <a class="nav-a" data-page="help" href="#help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2.1 M12 17.2v.1"/></svg><span>功能說明</span></a>
     <div class="cd" id="cd"></div>
   </nav>
   <main id="view" class="view"><div id="bootMsg" style="max-width:30em;margin:18vh auto 0;padding:0 20px;text-align:center;line-height:1.8;opacity:.85">
@@ -2256,7 +2277,7 @@ async function drawFixes(box) {
 async function mount(view, p) {
   const s = await settings();
   view.innerHTML = `<header class="page-h"><h1>設定與備份</h1></header>
-  <nav class="hints set-nav" aria-label="設定分類">${[['secExam', '我的考試'], ['syncCard', '手機、電腦同步'], ['secBak', '備份'], ['secLook', '畫面'], ...(window.__report?.enabled() ? [['secFb', '許願板']] : []), ['secSrs', '白紙系列'], ['secVer', '更新紀錄']].map(([i, t]) => `<button type="button" class="chip" data-sec="${i}">${t}</button>`).join('')}</nav>
+  <nav class="hints set-nav" aria-label="設定分類"><a class="chip" href="#help">功能說明</a>${[['secExam', '我的考試'], ['syncCard', '手機、電腦同步'], ['secBak', '備份'], ['secLook', '畫面'], ...(window.__report?.enabled() ? [['secFb', '許願板']] : []), ['secSrs', '白紙系列'], ['secVer', '更新紀錄']].map(([i, t]) => `<button type="button" class="chip" data-sec="${i}">${t}</button>`).join('')}</nav>
   <section class="card" id="secExam">
     <h2>我的考試</h2>
     <div class="wide" id="sClass"></div>
@@ -2304,6 +2325,7 @@ async function mount(view, p) {
   ${window.__report?.enabled() ? `<section class="card" id="secFb">
     <h2>許願板</h2>
     <p class="small">六法少了什麼、哪裡不好用，寫一張貼給館長，只有館長看得到。適合六法、做得到的，做好會列在下面，更新紀錄也會標上「考生許願」。</p>
+    <p class="small"><a href="#help">先查查看，六法是不是已經有了 →</a></p>
     <div class="form"><label class="wide">我想要<textarea id="fbIdea" rows="3" placeholder="例如：希望可以只練某一章的題目"></textarea></label>
       <label class="wide">我遇到問題<textarea id="fbBug" rows="3" placeholder="例如：法條頁的目錄點了沒反應"></textarea></label>
       <label class="wide">你的 email（選填，想收到回覆再留）<input id="fbEmail" type="email"></label></div>
@@ -2871,8 +2893,9 @@ function rptLeft() {
   try { const k = 'rpt:' + __M['util'].dateStr(); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + __M['util'].dateStr(); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.26.0・2026-12-29';
+window.LIUFA_VERSION = '0.27.0・2026-12-29';
 window.LIUFA_LOG = [
+  ['12/29 下午 3 點 40 分', ['功能說明：打「同步」「錯題」「字太小」這樣的字，就查得到功能在哪裡、怎麼用，按「帶我去」直接到那個地方。電腦版在左邊選單，手機在「今天」頁最下面和設定頁最上面']],
   ['12/29 下午 3 點', ['搜尋題目：考古題頁最上面，打題目裡的字就找得到那一題，貼上整題也可以；點開直接作答，也能到原卷看是第幾題','中華電信：近年試題沒有公開，改用同科目的考選部試題來練。考古題頁的「全部考試」選單，和選類組的選單裡都有','保留年度：在設定頁選一年先不碰，六法自己出題都會跳過，考前再到「模擬考」拿出來真的考一次。自己點開那一年的試卷，會先問一聲','行政學的「公務情境題」旁邊多一個小提示：這是考選部 115 年起，在高考三級和地方特考三等試行的新題型','行政學分好單元了：考古題頁多一個「單元」，33 個單元挑一個就能一題一題練，也看得到近 5 年哪些單元最常考、你自己哪個單元最弱。行政學、行政學概要、行政學大意都有','行政學的題目作答後，下面會標出是哪個單元，做筆記時單元名稱會先帶好；弱點地圖、每日一練和直接刷題，也會照單元先出你比較弱的','單元是白紙六法照考選部命題大綱自己分的，覺得哪一題分錯，按「這題有問題？回報」','每個類科有自己的一頁：考哪幾科、歷屆試題、常考法條，按一下就把整個類科帶進來開始練','修正：選地方特考、離島特考、身心障礙特考、原住民族特考的類科時，會多帶入另一種考試的共同科目（例如地方特考多一科「基礎能力測驗」）。已經設好的人，到設定頁重新選一次類科就會更正','設定頁的「回報與建議」改叫「許願板」：想要什麼、遇到什麼問題都寫在這裡。做好的願望、改正過的題目，也會列在板子上','初考法學大意的舊法題，作答後會直接寫現在要選哪個、依據哪一條，條號點開就能看。101 到 115 年 1,050 題都對過條文，23 題的答案跟當年不一樣；沒把握的只寫改了什麼，不寫選哪個','修過法但答案沒變的 34 題，不再跳「答案可能已不同」，改成「修過法，答案沒變」','927 題的更正答案改對了，12/29 下午已經先換上：官方在同一份考卷更正兩題以上時，網站原本會多收別題的答案。做過的試卷，對錯會照新的答案重算；已經收進錯題本的不會自己拿掉']],
   ['12/29 下午', ['手機、電腦同步不會再互相蓋掉：同一則筆記兩邊都改過，兩份都留著；已經答對的錯題、清掉的作答，不會又跑回來','同時開兩個分頁，設定、每日一練、筆記不會互相蓋掉；裝置空間滿了、紀錄存不進去，會馬上提醒你備份','考古題清單恢復自動更新：之前停在 11/23，新的試卷和官方更正答案之後會自己加進來','101 份申論、作文卷補回漏掉或黏在一起的大題','條文已經修正、但還沒施行的，會標出來提醒你','「考過幾次」更準：法規全文修正以前的舊條號，不再算到現在同一號的條文上，另外列出來','模擬考做到一半離開或重新整理，回來可以接著做；按上一頁會回到剛才的地方，不會離開網站','晚上的深色風格：螢光筆畫的字、紙本筆記的標題、考過幾次的數字都看得清楚了','很快連點兩個分頁，畫面不會跑錯；網頁開著過了半夜十二點，「今天的份」會換成新的一天','網頁標題和介紹改成大家會搜的「國考題庫」「刷題」「線上測驗」，用搜尋比較找得到；第一次來的人，一打開就看得到這裡可以做什麼']],
   ['12/29', ['左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，做到一半的題目和模擬考不會中斷；手機版的「今天」頁左上角也放了 LOGO','要回六法首頁，按選單的「今天」']],
@@ -3135,6 +3158,7 @@ async function mount(v, param) {
     if (param.view === 'essays') view = 'essays';
     if (param.view === 'units') { view = 'units'; unitAt = param.unit || ''; }
     if (param.view === 'cht') view = 'cht';
+    if (param.view === 'list') view = 'list';                          // 功能說明：直接到試卷清單
     if (param.find) { view = 'find'; findQ = param.find; }
     if (param.paper) { view = 'paper'; paper = { id: param.paper }; if (+param.no) mixPart = 'all'; }
   }
@@ -7273,7 +7297,7 @@ async function mount(view) {
         <li><b>整理</b>：同一個主題收了好幾點，就寫成一篇筆記，用「#民184」把條文貼在旁邊。這篇筆記就是考前要看的東西，可以直接列印。</li>
         <li><b>複習</b>：每天打開先做「複習」，系統會挑你快忘記的題目。</li>
       </ol>
-      <p class="muted small">工具負責找資料、排時間；理解和記憶要靠你自己動手寫。看懂不等於記得，寫下來、隔幾天再考自己一次，才會真的留在腦子裡。</p></details></section>
+      <p class="muted small">工具負責找資料、排時間；理解和記憶要靠你自己動手寫。看懂不等於記得，寫下來、隔幾天再考自己一次，才會真的留在腦子裡。</p></details><p class="small hp-in"><a href="#help">找不到某個功能？打字查 →</a></p></section>
     ${__M['series'].line()}`;
   $('#gHide')?.addEventListener('click', async () => { await db.setSetting('onboardHidden', true); mount(view); });
   $$('[data-sample]').forEach(b => b.onclick = openSample);
@@ -9149,6 +9173,210 @@ addEventListener('hashchange', arrive);
 arrive(); if (sid && rec()) { draw(); send(); }
 __M["sfback"] = { pack, url, back, active: () => !!(sid && rec()) };
 })();
+/* ===== help.js ===== */
+(() => {
+// 功能說明：打字就查得到功能在哪裡、怎麼用，按「帶我去」直接到那個地方。
+// 加新功能、改按鈕名稱的時候，記得一起改下面的清單。
+//   t 名稱　k 考生可能會打的說法（空格分開）　w 在哪裡　h 怎麼用
+//   go 帶去哪一頁　at 到了以後捲到哪裡　pk 列印版型　must 直接打開必讀 100 條　here 就在這個畫面上的東西　pc 只有電腦版有　rep 可以回報的時候才列
+const { $, $$, esc } = __M["util"];
+const SITE = 'https://keigo733-nn.github.io/study-system/';
+const GROUPS = [['go', '開始準備', '今天的份、選類科、考試日期'], ['do', '做題目', '搜尋題目、刷題、錯題本、模擬考'], ['law', '查法條、讀法條', '查條文、必讀 100 條、默寫'], ['note', '筆記和卡片', '寫筆記、收考點、填空卡片'], ['rev', '複習', '今日複習、弱點地圖'], ['prt', '列印', '考前筆記、錯題卷、存成 PDF'],
+  ['dev', '手機、電腦、備份', '同步、備份、加到主畫面'], ['look', '畫面', '深色、大字、頁寬'], ['fb', '許願、回報、更新', '許願板、改正過的題目、更新紀錄']];
+const LIST = {
+  go: [
+    { t: '今天的份', k: '今天要讀什麼 每天 讀書計畫 進度 排程 先停 開始', w: '「今天」頁最上面', h: '按「開始今天的份」，要複習的、新條文、比較弱的章節和考古題會排成一串，一題一題做。做到一半可以按「先停」，回來接著做。考前最後兩週只複習，不排新的。', go: '#home', at: '#hPlan,.guide' },
+    { t: '選考試類組、換類科', k: '考科 科目 類組 類科 等級 換考試 設定考試 帶入科目 高考 普考 初考 特考 地特', w: '設定頁「我的考試」', h: '選好等級和類科，按「帶入考科」，科目就會自動填好。之後的今天的份、每日一練、模擬考都照這個類科出題。換類科以後，做過的題目和筆記都還在。', go: '#settings?sec=secExam' },
+    { t: '考試日期和倒數', k: '考期 倒數 剩幾天 還有幾天 行事曆 報名 考試時間 哪一天考', w: '設定頁「考哪一場」', h: '點你要考的那一場，日期會自動帶入，「今天」頁就會倒數。快到報名時間，「今天的份」也會提醒。', go: '#settings', at: '#sCal' },
+    { t: '各類科考古題頁', k: '考哪幾科 考什麼 類科介紹 應試科目 考試科目 歷屆試題', w: '考古題頁最上面，搜尋框下面', h: '每個類科一頁，列出考哪幾科、歷屆試題和常考法條，按一下就能把整個類科帶進來開始練。', go: SITE + 'c/', btn: '打開各類科考古題' },
+    { t: '讀書紀錄、連續天數', k: '紀錄 統計 打卡 讀了幾天 這兩週 月曆 做了幾題', w: '「今天」頁「這兩週」', h: '看得到這兩週每天做了幾題、之後每天有幾題要複習。點一天，會列出那天做了什麼。', go: '#home', at: '#hStrip' },
+    { t: '不用註冊、免費', k: '註冊 登入 帳號 密碼 會員 付費 要錢 價格 多少錢 收費', w: '整個網站都是', h: '白紙六法免費，不用註冊，也沒有帳號密碼。做題紀錄和筆記只存在你自己的裝置，要換裝置請用「手機、電腦同步」或「備份」。' },
+  ],
+  do: [
+    { t: '搜尋題目', k: '找題目 查題目 關鍵字 貼題目 哪一年考過 題庫搜尋 出處', w: '考古題頁最上面', h: '打題目裡的字，或把整題貼上，就找得到那一題和它的出處，點開可以直接作答。想找兩個詞，中間空一格。', go: '#exam?view=list', at: '.fs-home' },
+    { t: '找某一年的試卷', k: '歷屆試題 年度 考卷 試卷 篩選 只看我的 某一科', w: '考古題頁「試卷」', h: '用年度、考試、科目名稱來篩選，點一份就能直接作答。勾「只看我的類組」，就只列出你要考的。', go: '#exam?view=list', at: '.filters' },
+    { t: '直接刷題', k: '刷題 隨機 練習 一題一題 快速 挑題', w: '「今天」頁「想多做一點」，考古題頁也有', h: '不用挑試卷，題目一題一題出，先出你比較弱和沒做過的。上面可以換科目。', go: '#today?subject=' },
+    { t: '每日一練', k: '每天幾題 固定題數 做完題庫 掃完 一輪 進度 天天練', w: '考古題頁「每日一練」', h: '選一科，決定每天做幾題，這科歷屆的選擇題會排成固定的順序，每天往下做，做過的不重複。「更多設定」裡可以改成在哪一天以前做完。', go: '#exam?view=daily' },
+    { t: '做一題對一題，或交卷才對', k: '練功模式 實戰模式 看答案 對答案 計時 限時 交卷 解答', w: '考古題頁「每日一練」，每次開始前', h: '「練功模式」做一題就看答案；「實戰模式」全部做完，按「交卷」才一起對。下面可以選不計時、計時或限時。', go: '#exam?view=daily' },
+    { t: '行政學照單元練', k: '單元 章節 分類 主題 行政學 範圍 行政學概要 行政學大意', w: '考古題頁「單元」', h: '行政學分成 33 個單元，挑一個就能一題一題練，也看得到哪些單元最常考、你哪個單元最弱。', go: '#exam?view=units' },
+    { t: '錯題本', k: '錯題 做錯 答錯 重做 再練一次 錯的題目 移除錯題', w: '考古題頁「錯題本」', h: '答錯的題目會自動收進來。按「再練一次」重新作答，答對就會移出去。', go: '#exam?view=wrong' },
+    { t: '自己組一份模擬考', k: '模擬考 模考 測驗 計時 限時 考試模式 成績 進步曲線 隨機出題', w: '考古題頁「模擬考」', h: '選科目、題數、年度和時間，按「開始模擬考」。交卷才一起批改，成績會記下來，做到一半離開也能回來接著寫。', go: '#exam?view=mock' },
+    { t: '整份試卷計時考', k: '模擬考 計時 整份 整張 考場 交卷 真的考一次', w: '打開一份試卷，標題下面', h: '在考古題頁點一份試卷，選好時間，按「▶ 模擬考」。作答時不顯示對錯，交卷才對答案。', go: '#exam?view=list', at: '#pl', btn: '去挑一份試卷' },
+    { t: '保留一年，考前再做', k: '保留 保留年度 留一年 沒做過的考卷 考前模擬 不要出 跳過', w: '設定頁「保留一年，考前當模擬考」', h: '選一年先不碰，六法自己出題都會跳過那一年，搜尋題目時也先不列。準備好了，到考古題頁「模擬考」一份一份拿出來考。', go: '#settings?sec=secHold' },
+    { t: '作文、申論練習', k: '作文 申論 稿紙 國文 寫作 短文 爭點 手寫 字數', w: '考古題頁「作文・申論」', h: '抽一題，用國考試卷的格式寫。寫完可以對照題目提到的條文，存成筆記，或匯出 PDF。', go: '#exam?view=essays' },
+    { t: '官方答案和原始試卷', k: '官方 答案 PDF 更正答案 考選部 附圖 圖片 看不到圖 送分', w: '作答以後，那一題下面的「對照官方」', h: '點「試題 PDF」或「答案 PDF」，會打開考選部原本的檔案。有圖的題目，題目旁邊也有連結。', go: '#today?subject=', btn: '做一題看看' },
+    { t: '修過法的舊題', k: '舊法 舊法題 修法 過時 答案不一樣 新法 現在的答案', w: '作答以後，那一題下面', h: '題目考的條文後來修過，會提醒你是哪一條、哪天修的。初考法學大意的舊題，還會寫現在要選哪個。', go: '#exam?paper=102010-0201&no=29', btn: '看一題例子' },
+    { t: '公務情境試題', k: '情境題 新題型 115 行政學 高考三級 地特三等', w: '行政學申論卷的題目上面', h: '考選部從 115 年起，在高考三級和地方特考三等的行政學出這種新題型。題目上面有小標示，點一下會說明。', go: '#exam?paper=115080-0303&no=2', btn: '看一題例子' },
+    { t: '題目或答案有錯', k: '回報 錯誤 勘誤 答案錯 題目錯 有問題 檢舉 怪怪的', w: '作答以後，那一題下面的「這題有問題？回報」', h: '寫下哪裡怪怪的就能送出，會自動附上是哪一題。館長會核對官方 PDF 再修正。', go: '#today?subject=', btn: '做一題看看', rep: 1 },
+    { t: '中華電信', k: '電信 中華電 國營 招考', w: '考古題頁「全部考試」選單，選類組的選單也有', h: '中華電信近年的試題沒有公開，這裡用同科目的考選部試題來練。選你要考的類別就能開始。', go: '#exam?view=cht' },
+    { t: '郵局、台電、中油等國營事業', k: '郵局 中華郵政 郵政 台電 中油 台糖 台水 經濟部 國營 國營事業 內勤 外勤', w: '考古題頁「全部考試」選單', h: '在「全部考試」選單往下找「中華郵政（郵局）」或「經濟部所屬事業」。國營事業只收法律、管理和共同科目。', go: '#exam?view=list', at: '#fLevel' },
+    { t: '用鍵盤作答', k: '鍵盤 快捷鍵 快速鍵 按鍵 數字鍵', w: '電腦上的「今天的份」和「直接刷題」', h: '按 1 到 5 或 A 到 E 選答案，再按 Enter 或 → 到下一題。', go: '#today?subject=' },
+  ],
+  law: [
+    { t: '查條文', k: '法條 法律 條號 民184 法規 查詢 法典 全文 六法', w: '法條頁最上面', h: '打簡稱加條號，例如「民184」「刑訴159-1」，直接跳到那一條。只打「勞基」就看整部法。題目裡的條號，點一下也看得到條文。', go: '#laws', at: '#lf' },
+    { t: '釋字、憲判字', k: '釋字 大法官 解釋文 憲法法庭 判決 理由書 憲判字', w: '法條頁最上面', h: '打「釋字603」或「113憲判8」。只打「釋字」或「憲判字」，會列出全部。', go: '#laws?q=釋字603', btn: '看釋字 603' },
+    { t: '法律小辭典', k: '辭典 字典 名詞 解釋 看不懂 白話 定義 意思 專有名詞 虛線', w: '題目和條文裡，有虛線底線的詞', h: '點一下就有白話解釋。在法條頁打「辭典」，可以看全部名詞。不想看到虛線，在設定頁「畫面」可以關掉。', go: '#laws?q=辭典' },
+    { t: '這一條考過幾次', k: '考過幾次 次數 常考 重要 頻率 熱度 機率 出題 冷門', w: '每一條條文下面', h: '寫著考過幾次、哪幾年考、哪些考試考過，也可以直接練考過這一條的題目。整部法的目錄，顏色越深越常考。', go: '#laws?q=民法第184條', at: '#artFreq', btn: '看民法 184 條' },
+    { t: '必讀 100 條', k: '必讀 重點條文 最常考 100條 一百條 先讀哪些 沒時間 近年變熱 跨考試', w: '法條頁「我的必讀 100 條」', h: '照你的類組，挑出考過最多次的 100 條，看得到哪些還沒練過、哪些做錯過。按「▶ 練這 100 條」就能直接做考過的題目。', go: '#laws', at: '#mustHot', must: 1 },
+    { t: '數字專練', k: '數字 期間 天數 幾天 幾日 幾年 幾個月 背數字 日期 年限', w: '必讀 100 條的清單上面', h: '按「數字專練」，只挖條文裡的期間和數字來考你。按「有忘記」的，隔天會再排給你默寫。', go: '#laws', at: '#mustHot', must: 1 },
+    { t: '列舉條文排行、列舉默寫', k: '列舉 款 下列何者非屬 清單 幾款 各款', w: '法條頁「列舉條文排行」', h: '有「一、二、三款」的條文，照常考的程度排好。點進去按「列舉默寫」，試試看能不能一款一款寫出來。', go: '#laws', at: '#enHot' },
+    { t: '新修法', k: '修法 修正 新法 最近修正 修正日期 還沒施行 施行', w: '法條頁「新修法 × 常考」', h: '近兩年修過、考古題又常考的條文，優先看這些。已經修正、還沒施行的條文會另外標出來。', go: '#laws', at: '#amHot' },
+    { t: '白紙默寫', k: '默寫 挖空 填空 背條文 背法條 記條文', w: '每一條條文下面的「✎ 白紙默寫」', h: '期間、數字、得、應會挖空，先自己想，再點空格看答案。寫完按「有忘記」，隔天會再排給你默寫一次。', go: '#laws?q=行政程序法第128條', at: '.cloze-bar', btn: '用一條試試' },
+    { t: '閱讀模式', k: '閱讀 片尾 聚光 捲動 專心 速讀 讀條文 自動捲 全螢幕', w: '每一章的「📖 閱讀模式」，每一條的「📖 從這條讀」', h: '「片尾」會像電影片尾一樣慢慢往上捲，「聚光」一次只亮一小塊。速度可以自己調，讀完可以接著默寫。', go: '#laws?q=民法&ch=1', at: '[data-read]', btn: '看民法第一章' },
+    { t: '一章一章讀', k: '章節 目錄 整部法 一章 練這一章 某一章 範圍', w: '法條頁，查一部法的名稱', h: '打「民法」會看到目錄，點一章就能讀整章的條文，也能練這一章考過的題目。', go: '#laws?q=民法' },
+    { t: '哪些條文還沒碰過', k: '缺漏 我的缺漏 沒讀過 沒練過 漏掉 還沒讀', w: '法規目錄上面的「我的缺漏」', h: '把考過的條文分成錯過、沒碰過、做對，常考又還沒碰過的排在前面。', go: '#laws?q=民法', at: '.tocmode', btn: '看民法的' },
+    { t: '考點字上色', k: '顏色 上色 標色 紅字 重點字 關掉顏色', w: '條文上面或下面的「考點字上色」', h: '期間和數字、應、得、不得，各標不同的顏色，一眼就看得到考點。覺得太花，按一下就關掉。', go: '#laws?q=行政程序法第128條', at: '.cloze-bar', btn: '用一條試試' },
+    { t: '拿條文練打字', k: '打字 練打字 電腦作答 司法官 律師 打條文', w: '電腦版，每一條條文下面的「⌨ 練打字」', h: '會打開白紙打字，用這一條當文章來練。司法官、律師第二試是用電腦打申論。', go: '#laws?q=民法第184條', at: '.ty-b', btn: '看民法 184 條', pc: 1 },
+  ],
+  note: [
+    { t: '寫筆記，自動貼條文', k: '筆記 寫筆記 整理 貼條文 #民184 引用法條 井字號', w: '筆記頁', h: '按「＋ 新筆記」。在筆記裡打「#民184」再按 Enter，條文會自動貼在旁邊。寫的時候會自動存。', go: '#notes' },
+    { t: '範例筆記', k: '範例 不會寫 怎麼寫筆記 參考', w: '「今天」頁「看範例筆記」', h: '不知道筆記怎麼寫，先看一篇寫好的。看完可以照著改成自己的。', go: '#home', at: '#hNotes' },
+    { t: '螢光筆、粗體、小標題', k: '螢光筆 畫線 畫重點 粗體 標題 格式 編輯', w: '寫筆記時上面那一排按鈕', h: '選取文字，按「螢」畫螢光筆，按「B」變粗體，按「標」變小標題。粗體的字會變成填空卡。', go: '#notes', at: '.ed-tools' },
+    { t: '在題目上做筆記', k: '題目筆記 收成 收成筆記 考點 這題筆記 記錄 做筆記', w: '作答以後，那一題下面的「✎ 做筆記」', h: '可以把選項收成考點，法科會自動歸到法條底下；也可以用自己的話寫重點。寫過筆記的題目會排進複習。', go: '#today?subject=', btn: '做一題看看' },
+    { t: '考點綱要和自測', k: '考點 綱要 重點整理 自測 考自己 觀念', w: '考點頁', h: '你收過的考點，會照法典的順序排好。按「自測」，先自己想一想再看答案。', go: '#points' },
+    { t: '填空卡片', k: '卡片 背誦卡 閃卡 單字卡 填空 anki 練卡片 背', w: '卡片頁', h: '筆記裡的粗體，或用【】括起來的字，會自動變成填空卡，照快忘記的時間排給你練。', go: '#cards' },
+  ],
+  rev: [
+    { t: '今日複習', k: '複習 忘記 間隔 遺忘曲線 1天 3天 7天 14天 30天 什麼時候複習', w: '複習頁', h: '答錯和寫過筆記的題目，會在 1、3、7、14、30 天後再考你一次。答對往後延，答錯從頭來。', go: '#review' },
+    { t: '弱點地圖', k: '弱點 最弱 答對率 正確率 哪一章 不熟 分析', w: '複習頁「弱點地圖」', h: '把做過的題目照章節算答對率。答對率低、題數又多的那一章，最值得回去讀。', go: '#review', at: '#rvWeak' },
+    { t: '容易搞混的條文', k: '易混 搞混 混淆 比較 對照 很像 分不清楚 差別', w: '複習頁「易混條文對照」', h: '常在同一題一起出現的兩條，並排放在一起，不一樣的字會標顏色。', go: '#review', at: '#rvConf' },
+    { t: '為什麼會錯', k: '錯因 原因 粗心 記混 觀念不懂 統計', w: '答錯以後點原因，複習頁「錯因統計」看結果', h: '答錯時點一下是觀念不懂、記混了、粗心看錯還是沒讀過，累積起來就看得出自己常錯在哪裡。', go: '#review', at: '#rvCause' },
+  ],
+  prt: [
+    { t: '列印、存成 PDF', k: '印 列印 印出來 紙本 PDF 講義 影印 存檔 下載', w: '電腦在左邊選單「列印」，手機從這裡進去', h: '有七種版型可以選。想存成 PDF，在列印視窗的「目的地」選「另存為 PDF」。', go: '#print' },
+    { t: '考前筆記', k: '考前 總整理 考前一天 最後複習 講義 整本', w: '列印頁「考前筆記」', h: '把你收的考點、題目筆記和錯題，照法典順序整理成一本，考前一天印出來看。', go: '#print', pk: 'examday' },
+    { t: '把錯題印成考卷', k: '印錯題 錯題卷 印考卷 紙本錯題', w: '列印頁「錯題卷」', h: '錯題本會排成一份考卷，答案和你的筆記附在最後。', go: '#print', pk: 'wrongs' },
+    { t: '印條文、印默寫卷', k: '印法條 印條文 默寫卷 法典 熱度版 康乃爾 背誦卡 整理表', w: '列印頁「法典・考試熱度版」「默寫卷」', h: '可以印整部法或某一章，每條標出考過幾次；默寫卷會把期間、數字、得、應挖空，解答在最後。', go: '#print', pk: 'lawbook' },
+  ],
+  dev: [
+    { t: '手機、電腦同步', k: '同步 同步碼 換手機 換電腦 兩台 平板 搬資料 資料不見 另一台 跨裝置 雲端', w: '設定頁「手機、電腦同步」', h: '在第一台按「開始同步」，會拿到一組同步碼；在另一台的同一個地方輸入這組碼，兩邊的紀錄和筆記就會合在一起，不用註冊。同步碼就是鑰匙，請記下來，不要給別人。', go: '#settings?sec=syncCard' },
+    { t: '備份和還原', k: '備份 還原 匯出 匯入 存檔 清除 資料不見 換電腦 下載備份 刪除紀錄', w: '設定頁「備份」', h: '按「下載備份檔」存一份。換裝置或資料不見的時候，按「從備份檔還原」就拿得回來。', go: '#settings?sec=secBak' },
+    { t: '加到手機主畫面', k: '主畫面 桌面 安裝 app 下載 捷徑 圖示 加入主畫面', w: '用手機打開設定頁，「備份」那一區的下面', h: '加到主畫面以後，點圖示就能打開，像 App 一樣全螢幕。照你的手機廠牌寫好步驟了。', go: '#settings', at: '#sHome,#secBak' },
+    { t: '沒有網路的時候', k: '離線 斷網 沒網路 飛航 捷運 流量 網路慢', w: '不用設定', h: '打開過一次以後，沒有網路也能打開，條文都查得到，最近做過的試卷也還在。搜尋題目和沒開過的試卷，要有網路。' },
+    { t: '從白紙書房過來刷題', k: '書房 白紙書房 計時 讀書室 自習室 帶回書房', w: '設定頁「把考科帶到白紙書房」', h: '考科可以帶到白紙書房。在書房計時的時候過來刷題，做了幾題、錯了哪些，會自動帶回書房。', go: '#settings', at: '#sToSf' },
+  ],
+  look: [
+    { t: '換風格、深色畫面', k: '深色 夜間 暗色 黑色 配色 顏色 主題 風格 背景 太亮 聖誕 護眼', w: '設定頁「畫面」', h: '有晨光、夜讀館、牛皮紙等風格。選「自動切換」，白天亮、晚上暗。', go: '#settings?sec=secLook' },
+    { t: '大字畫面', k: '字太小 大字 放大 縮放 字體 字型 看不清楚 老花 高對比 眼睛', w: '配色按鈕 🎨 裡的「大字畫面」', h: '選黑底黃字或白底黑字，字會放大，對比也拉到最高。', here: '.sk-btn', btn: '打開配色選單' },
+    { t: '頁面寬度', k: '頁寬 寬度 版面 太寬 太窄 電腦版', w: '電腦版左下角的「頁寬」', h: '拖曳滑桿就能調整，雙擊會回到標準寬度。', here: '.wctl', btn: '看看在哪裡' },
+  ],
+  fb: [
+    { t: '許願板', k: '許願 建議 意見 回饋 回報 想要 聯絡 館長 功能 沒有 客服', w: '設定頁「許願板」', h: '六法少了什麼、哪裡不好用，寫一張貼給館長，只有館長看得到。做好的願望會列在板子上。', go: '#settings?sec=secFb', rep: 1 },
+    { t: '改正過的題目', k: '改正 勘誤 更正 改過的題目 答案改了', w: '設定頁「許願板」下面', h: '網站原本放錯、後來改好的題目都列在這裡，可以照科目找。', go: '#settings', at: '#fbFix', rep: 1 },
+    { t: '更新紀錄和版本', k: '更新 新功能 版本 改了什麼 最新', w: '設定頁「更新紀錄」', h: '每次更新做了什麼，都有日期。畫面跟說明不一樣的時候，重新整理一次就會換成最新版。', go: '#settings?sec=secVer' },
+    { t: '題目和法條從哪裡來', k: '資料來源 出處 可信 官方 正確 多久更新 自動更新 新試題', w: '設定頁最下面「資料來源」', h: '法條來自全國法規資料庫，考古題來自考選部等官方公告，每一題都附官方 PDF。有修法或新試題，會自動更新。', go: '#settings', at: '#secVer + .card' },
+    { t: '白紙系列其他工具', k: '白紙書房 白紙技檢 白紙打字 白紙手邊 白紙履歷 行事曆 薪資 試算 其他網站', w: '設定頁「白紙系列」', h: '讀書計時、技能檢定、打字練習、考試行事曆、薪資試算，都在這裡。', go: '#settings?sec=secSrs' },
+  ],
+};
+const TRY = ['同步', '錯題', '保留', '字太小', '列印'];
+
+/* ---------- 找：名稱、別的說法、說明都算；打一整句也可以 ---------- */
+const nm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[\s,.;:?!#()[\]{}"'~、，。；：？！「」『』（）【】・×▶✎📖⌨／/]/g, '');
+const FILL = /請問|我想要|我想|想要|怎麼樣|怎麼|怎樣|如何|可不可以|能不能|可以|在哪裡|在哪|哪裡|哪邊|有沒有|的功能|功能|是什麼|什麼是|到底|幫我|使用|用法|嗎|呢|呀|啊|的$/g;
+let ITEMS = null;
+function items() {
+  if (ITEMS) return ITEMS;
+  const rep = !!window.__report?.enabled(); ITEMS = [];
+  for (const [g] of GROUPS) for (const x of LIST[g]) if (!x.rep || rep) ITEMS.push({ ...x, g, i: ITEMS.length, N: nm(x.t), W: x.k.split(' ').map(nm).filter(Boolean), B: nm(x.w + x.h) });
+  return ITEMS;
+}
+const grams = s => s.length < 2 ? [s] : Array.from({ length: s.length - 1 }, (_, i) => s.slice(i, i + 2));
+/** 一個詞跟一項功能有多合：整個一樣最高，再來是名稱、別的說法、說明；都沒有就看有多少字是合的 */
+function fit(x, t) {
+  if (x.N === t || x.W.includes(t)) return 100;
+  if (x.N.includes(t)) return 85;
+  if (x.W.some(w => w.includes(t))) return 70;
+  if (x.B.includes(t)) return t.length > 1 ? 40 : 15;
+  if (t.length < 2) return 0;
+  const on = new Array(t.length).fill(0), all = [x.N, ...x.W];
+  for (const w of x.W) if (w.length > 1) for (let p = t.indexOf(w); p >= 0; p = t.indexOf(w, p + 1)) for (let k = 0; k < w.length; k++) on[p + k] = 2;
+  grams(t).forEach((g, p) => { if (g.length > 1 && all.some(a => a.includes(g))) { on[p] ||= 1; on[p + 1] ||= 1; } });
+  const c = on.filter(Boolean).length / t.length, full = on.filter(v => v === 2).length / t.length;
+  return c >= .5 ? 30 * c + 25 * full : 0;
+}
+function find(raw) {
+  const cut = s => { const a = nm(s), b = a.replace(FILL, ''); return b || a; };
+  const ts = String(raw || '').split(/\s+/).map(cut).filter(Boolean); if (!ts.length) return [];
+  const got = items().map(x => { const f = ts.map(t => fit(x, t)); return { x, s: f.every(Boolean) ? f.reduce((a, b) => a + b, 0) / f.length : 0, any: Math.max(...f) }; });
+  let out = got.filter(o => o.s); if (!out.length) out = got.filter(o => o.any >= 40).map(o => ({ ...o, s: o.any }));        // 分開的幾個詞湊不到同一項：有一個很合的也列
+  out.sort((a, b) => b.s - a.s || a.x.i - b.x.i);
+  const top = out[0]?.s || 0; return out.filter(o => o.s >= Math.min(40, top) && o.s >= top * .38).slice(0, 12).map(o => o.x);
+}
+
+/* ---------- 畫面 ---------- */
+const vis = s => $$(s).find(e => e.getClientRects().length);
+const btn = x => {
+  if (x.here) return vis(x.here) ? `<button type="button" class="btn small primary" data-here="${x.i}">${x.btn}</button>` : '';
+  if (!x.go || x.pc && innerWidth < 701) return '';
+  return `<a class="btn small primary" href="${esc(x.go)}"${x.must ? ' data-must' : ''} data-hi="${x.i}">${x.btn || '帶我去'}</a>`;
+};
+const row = (x, open) => `<details class="hp-i"${open ? ' open' : ''}><summary><b>${esc(x.t)}</b><span>${esc(x.w)}</span></summary><div class="hp-b"><p>${esc(x.h)}</p>${btn(x)}</div></details>`;
+let qT = null;
+const keep = v => { clearTimeout(qT); qT = setTimeout(() => { if (document.body.dataset.page === 'help') try { history.replaceState(history.state, '', '#help' + (v ? '?q=' + encodeURIComponent(v) : '')); } catch (e) {} }, 300); };
+function draw(raw) {
+  const v = raw.trim(), out = $('#hpL'), st = $('#hpSt'); if (!out) return;
+  if (!v || !nm(v)) {
+    st.textContent = `打字就會列出來，也可以照分類找。共 ${items().length} 項。`;
+    out.innerHTML = `<div class="hints hp-try">${TRY.map(t => `<button type="button" class="chip" data-t="${t}">${t}</button>`).join('')}</div>` +
+      GROUPS.map(([g, t, d]) => { const xs = items().filter(x => x.g === g); return `<details class="card hp-g"><summary><h2>${t}</h2><span class="muted small">${d}，共 ${xs.length} 項</span></summary><div class="hp-gl">${xs.map(x => row(x)).join('')}</div></details>`; }).join('');
+    $$('[data-t]', out).forEach(b => b.onclick = () => { $('#hpQ').value = b.dataset.t; draw(b.dataset.t); keep(b.dataset.t); });
+    return;
+  }
+  const xs = find(v), e = encodeURIComponent(v.slice(0, 100));
+  st.textContent = xs.length ? `找到 ${xs.length} 項。` : '找不到這個功能。換個說法試試，或看看下面。';
+  const wish = window.__report?.enabled(), a = `#exam?find=${e}`, l = `#laws?q=${e}`, w = '#settings?sec=secFb', k = esc(v.slice(0, 30));
+  const other = xs.length ? `<p class="small hp-o2"><span class="muted">不是在找功能？</span><a href="${a}">搜尋題目</a><a href="${l}">查法條</a>${wish ? `<a href="${w}">到許願板告訴館長</a>` : ''}</p>`
+    : `<div class="card hp-o"><p><b>你是不是要找題目或法條？</b></p><p><a href="${a}">用「${k}」搜尋題目 →</a></p><p><a href="${l}">用「${k}」查法條 →</a></p>${wish ? `<p><a href="${w}">六法還沒有這個功能？到許願板告訴館長 →</a></p>` : ''}</div>`;
+  out.innerHTML = (xs.length ? `<div class="card hp-r">${xs.map((x, i) => row(x, i === 0)).join('')}</div>` : '') + other;
+}
+async function mount(view, param) {
+  const q = typeof param === 'string' ? param : param?.q || '';
+  view.innerHTML = `<header class="page-h"><h1>功能說明</h1></header>
+    <div class="card hp-top"><form class="fs-form hp-f" role="search"><input id="hpQ" type="search" value="${esc(q)}" placeholder="例如：同步、錯題、字太小" aria-label="找功能" autocomplete="off" enterkeyhint="search" maxlength="100"></form>
+      <p class="small muted" id="hpSt" aria-live="polite"></p></div><div id="hpL"></div>`;
+  const inp = $('#hpQ'); draw(q);
+  const go = () => { draw(inp.value); keep(inp.value.trim()); };
+  inp.oninput = e => { if (!e.isComposing) go(); };                       // 注音還在選字的時候不找，選好再找
+  inp.addEventListener('compositionend', go);
+  $('.hp-f').onsubmit = e => { e.preventDefault(); go(); inp.blur(); };
+  if (!q && matchMedia('(hover:hover)').matches) inp.focus({ preventScroll: true });       // 電腦直接可以打字；手機不要自己跳出鍵盤
+}
+function unmount() { clearTimeout(qT); }
+
+/* ---------- 帶我去：換頁以後捲到那個地方，框一下 ---------- */
+let seekT = null;
+function flash(el) { $$('.hp-hit').forEach(x => x.classList.remove('hp-hit')); el.classList.add('hp-hit'); setTimeout(() => el.classList.remove('hp-hit'), 2600); }
+function seek(sel) {
+  clearInterval(seekT); let n = 0, el = null, ok = 0, at = null; const ev = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  const stop = () => { clearInterval(seekT); ev.forEach(t => removeEventListener(t, stop)); };
+  ev.forEach(t => addEventListener(t, stop, { passive: true }));
+  seekT = setInterval(() => {                                            // 內容是分批畫出來的：等它出現，畫好以後再對準一次
+    if (++n > 60) return stop();
+    const pg = document.body.dataset.page; if (pg === 'help') return; if (pg !== (at ??= pg)) return stop();       // 又換到別頁：不找了
+    const e = sel.split(',').map(s => vis(s) || $$(s).find(d => d.closest('details:not([open])'))).find(Boolean); if (!e) return;       // 收在摺疊裡的也算，等一下幫他打開
+    for (let d = e.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])')) d.open = true;
+    const inner = e.querySelector(':scope > details.fold:not([open])'); if (inner && !el) inner.open = true;
+    if (e !== el) { el = e; ok = 0; flash(e); e.scrollIntoView({ block: 'start' }); return; }
+    const y = scrollY; e.scrollIntoView({ block: 'start' }); ok = Math.abs(scrollY - y) > 4 ? 0 : ok + 1;       // 上面的內容還在長：再對準一次，穩了才停
+    if (ok > 12) stop();
+  }, 120);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('[data-hi]'), h = e.target.closest?.('[data-here]');
+  if (h) {
+    const el = vis(items()[+h.dataset.here].here); if (!el) return;
+    if (el.matches('.sk-btn')) { setTimeout(() => el.click(), 0); return; }
+    el.scrollIntoView({ block: 'nearest' }); flash(el); return;
+  }
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  clearInterval(seekT);                                                 // 上一次還沒對準完的不要了
+  const x = items()[+a.dataset.hi];
+  if (x.pk) try { sessionStorage.setItem('printPreset', JSON.stringify({ kind: x.pk })); } catch (err) {}
+  const at = x.pk ? `.kind:has(input[value="${x.pk}"])` : x.at || (/\?sec=(\w+)$/.exec(x.go) || [])[1]?.replace(/^/, '#'); if (at) seek(at);
+});
+
+__M["help"] = { mount, unmount, find, items };
+})();
 /* ===== app.js ===== */
 (() => {
 // 主程式：側邊導覽、分頁切換、離開前存檔
@@ -9167,7 +9395,7 @@ const { loadIndex } = __M["laws"];
 const { settings, saveSettings } = __M["settings"];
 const { dateStr, daysBetween, esc, toast } = __M["util"];
 
-const PAGES = { home, notes, laws: lawpage, exam, review, cards, points, print, settings: settingsPage, today: __M["today"] };
+const PAGES = { home, notes, laws: lawpage, exam, review, cards, points, print, settings: settingsPage, help: __M["help"], today: __M["today"] };
 const NAV = { today: 'home' };                       // 「今天的份」的作答畫面，選單上算在「今天」
 let current = null;
 
@@ -9182,7 +9410,7 @@ async function go(name, param) {
   current = PAGES[name];
   $$('.nav-a').forEach(a => a.classList.toggle('on', a.dataset.page === (NAV[name] || name)));
   document.body.dataset.page = name;
-  if (parseHash(location.hash)[0] !== name || (location.hash !== '#' + name && !['laws', 'exam', 'today'].includes(name))) history.replaceState(null, '', '#' + name);   // 法條、試卷留著後面那一段：重新整理、按上一頁都回得來
+  if (parseHash(location.hash)[0] !== name || (location.hash !== '#' + name && !['laws', 'exam', 'today', 'help'].includes(name))) history.replaceState(null, '', '#' + name);   // 法條、試卷留著後面那一段：重新整理、按上一頁都回得來
   const root = $('#view'), y0 = history.state?.y;
   root.scrollTop = 0; window.scrollTo(0, 0);
   review.badge(); cards.badge();
