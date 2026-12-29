@@ -154,7 +154,15 @@ def parse_questions(path):
     essays, mcq = [], []
     i_mcq = re.search(r'(?:[乙丙丁]|[二三四])、\s*測驗(?:題)?(?:部分)?\s*[：:（(\n]', text)
     i_essay = re.search(r'(?:[甲乙]|[一二])、\s*(?:申論|作文|公文|翻譯)(?:題)?(?:部分)?\s*[：:（(\n]', text)
-    essay_txt = text[i_essay.end(): i_mcq.start() if i_mcq else len(text)] if i_essay else ''
+    end = i_mcq.start() if i_mcq else len(text)
+    # 「甲、作文與公文部分」：大標題寫了兩種題型，上面那行會跳過它，把「一、作文：（60 分）」當成大標題，第一題就不見了
+    big = re.search(r'甲、(?!\s*測驗)[^\n：:（(]{2,14}部分\s*[：:（(\n]', text[:end])
+    if big and (not i_essay or big.start() < i_essay.start()):
+        i_essay = big
+    start = i_essay.end() if i_essay else 0
+    if i_essay and i_essay.group().startswith('一') and re.search(r'\n\s*二、', text[start:end]):
+        start = i_essay.start()                    # 沒有大標題，「一、作文」自己就是第一題
+    essay_txt = text[start:end] if i_essay else ''
     mcq_txt = text[i_mcq.end():] if i_mcq else ''
     if not i_essay and not i_mcq:          # 純測驗或純申論的試卷
         if any(c in text for c in OPT_MARKS) or len(re.findall(r'(?m)^\s*[A-D][.．]', text)) >= 8 \
@@ -209,8 +217,11 @@ def parse_questions(path):
         mcq = parse_mcq_by_position(path, has_essay=bool(i_essay))
     for e in essays:                               # 配分：子題分數加總
         sc = [int(x) for x in re.findall(r'[（(](\d+)\s*分[）)]', e['text'])]
+        tot = re.search(r'[（(][^（()）]*共\s*(\d+)\s*分\s*[）)]', e['text'])
         if len(sc) > 1:
-            e['score'] = sum(sc)
+            e['score'] = sum(sc) if sum(sc) <= 100 else sc[-1]     # 考績「乙等（79 分）」這種不是配分
+        elif not sc and not e.get('score') and tot:  # 「每小題 10 分，共 30 分」
+            e['score'] = int(tot.group(1))
         elif len(sc) == 1 and not e.get('score'):    # 配分在題目中間（後面還接著參考法條）
             e['score'] = sc[0]
         if re.search(r'(?<![（(\d])\d+\s*分[）)]', e['text']):   # 子題文字是圖片，只剩「15 分）」
@@ -220,7 +231,7 @@ def parse_questions(path):
     return meta
 
 
-HAS_SCORE = re.compile(r'[（(]\s*\d+\s*分\s*[）)]')
+HAS_SCORE = re.compile(r'[（(]\s*(?:(?:每\s*[小子]?\s*題|各|共|合計)[^（()）]{0,25}?)?\d+\s*分\s*[）)]')     # （25 分）、（每小題 5 分，共 25 分）
 ASKS = re.compile(r'[？?]|試問|試述|試說明|試分析|試論|試就|請(?:問|說明|分析|論|回答|附理由|就|依)')
 
 

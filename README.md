@@ -54,13 +54,12 @@
 
 ---
 
-## 選用：讓清單也自動更新
-考選部的清單每次考試後會增加新的試卷。設定一次下載連結，排程就會自動拿最新清單：
-1. 到政府資料開放平台的資料集頁面（https://data.gov.tw/dataset/170565），在 CSV 下載按鈕上**按右鍵 → 複製連結網址**
-2. 專案的 **Settings → Secrets and variables → Actions → Variables → New repository variable**
-3. Name 填 `CSV_URL`，Value 貼上剛剛的連結，儲存
+## 試卷清單會自動更新
+每次排程都會先到政府資料開放平台下載考選部的最新清單（https://data.gov.tw/dataset/170565），不用設定。
+下載不到、或內容不完整，就沿用原本那一份；連續 21 天都沒有成功，那次執行會顯示失敗，GitHub 會寄信通知。
 
-沒設定的話，就沿用目前這份清單（到 115 年為止）。
+考選部哪天換了下載網址：專案的 **Settings → Secrets and variables → Actions → Variables → New repository variable**，
+Name 填 `CSV_URL`，Value 貼上新的下載連結（資料集頁面的 CSV 按鈕按右鍵 → 複製連結網址），儲存就好。
 
 ---
 

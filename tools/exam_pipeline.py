@@ -20,7 +20,7 @@ import argparse, csv, gzip, hashlib, io, json, os, re, sys, tempfile, time, urll
 from collections import OrderedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parse_exam import build_paper, build_law_matcher, cjk, PARSER_VERSION, REFS_VERSION, ESSAY_FIX, HAS_SCORE
+from parse_exam import build_paper, parse_answers, build_law_matcher, cjk, PARSER_VERSION, REFS_VERSION, ESSAY_FIX, HAS_SCORE
 
 UA = 'Mozilla/5.0 (study-system exam bank; contact via repository issues)'
 
@@ -115,6 +115,27 @@ def fetch(url, dest, mock_dir=None, tries=3):
         except Exception as e:
             last = e; time.sleep(3 * (i + 1))
     raise last if isinstance(last, DownloadError) else DownloadError(f'下載失敗：{last}')
+
+
+def same_answer(a, b):
+    """兩個答案網址是不是同一份。只看「版本（標準／更正）、考試、科目」，網址的主機或類科代號不同不算改過。"""
+    return a == b or (bool(a) == bool(b) and [q_param(a, k) for k in ('t', 'code', 's')] == [q_param(b, k) for k in ('t', 'code', 's')])
+
+
+def new_answers_only(old, ans):
+    """考選部公布更正答案：題目照舊（之前核對、更正過的文字都留著），只換答案。題號對不上就回傳 False，改走整份重新解析。"""
+    if not old.get('mcq') or set(ans['answers']) != {q['no'] for q in old['mcq']}:
+        return False
+    for q in old['mcq']:
+        a = ans['answers'][q['no']]
+        if not a or any('ABCDE'.index(c) >= max(4, len(q['opts'])) for c in re.findall(r'[A-E]', a)):
+            return False
+    for q in old['mcq']:
+        q['ans'] = ans['answers'][q['no']]
+        rg = next((r for r in ans['ranges'] if r['from'] <= q['no'] <= r['to']), None)
+        if rg:
+            q['multi'] = rg['kind'] == 'multi' or bool(re.fullmatch(r'[A-E]{2,5}', q['ans'])); q['pts'] = rg['pts']
+    return True
 
 
 def compact(p, paper):
@@ -334,6 +355,10 @@ def main():
     state_path = os.path.join(a.out, 'state.json')
     state = json.load(open(state_path, encoding='utf-8')) if os.path.exists(state_path) else {}
     papers = load_papers(a.csv, a.since)
+    listed, live = {p['id'] for p in papers}, [k for k, s in state.items() if s.get('status') == 'ok']
+    lost = [k for k in live if k not in listed]
+    if len(lost) > max(50, len(live) // 100):        # 清單不完整：照著做會讓已上架的試卷從題庫消失，先停下來
+        print(f'::error::清單少了 {len(lost)} 份已上架的試卷，可能不完整，這次不更新題庫'); sys.exit(1)
     if a.only_law:
         is_law = law_subject_test(a.laws)
         n0 = len(papers); papers = [p for p in papers if is_law(p['subject'])]
@@ -366,7 +391,7 @@ def main():
             return False
         if not st:
             return True
-        if st.get('a_url') != p['a_url']:          # 答案網址變了（例如公布更正答案）
+        if not same_answer(st.get('a_url') or '', p['a_url']):          # 答案網址變了（例如公布更正答案）
             return True
         if st['status'] == 'missing':              # 考選部連續多次沒有給 PDF：不再嘗試
             return False
@@ -396,6 +421,17 @@ def main():
             done += 1
             qf, af = os.path.join(tmp, 'q.pdf'), os.path.join(tmp, 'a.pdf')
             try:
+                st0, f0 = state.get(p['id'], {}), os.path.join(a.out, 'p', p['id'] + '.json')
+                if st0.get('status') == 'ok' and p['a_url'] and not same_answer(st0.get('a_url') or '', p['a_url']) and os.path.exists(f0):
+                    fetch(p['a_url'], af, a.mock_dir); time.sleep(0 if a.mock_dir else a.sleep)
+                    old = json.load(open(f0, encoding='utf-8'))
+                    if new_answers_only(old, parse_answers(af)):
+                        old['answer'], old['fixed'] = p['a_url'], p['fixed']
+                        with open(f0, 'w', encoding='utf-8') as f:
+                            json.dump(old, f, ensure_ascii=False, separators=(',', ':'))
+                        st0['a_url'] = p['a_url']; ok_n += 1; streak = 0
+                        print(f'  更正答案 {p["id"]}｜{p["subject"][:20]}：題目不動，只換答案')
+                        continue
                 fetch(p['q_url'], qf, a.mock_dir); time.sleep(0 if a.mock_dir else a.sleep)
                 has_a = bool(p['a_url'])
                 if has_a:

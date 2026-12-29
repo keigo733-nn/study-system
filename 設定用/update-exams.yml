@@ -28,16 +28,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           pip install -q pdfplumber scikit-learn   # scikit-learn：推定「這題在考哪一條」
 
-      - name: 更新考選部清單（有設定 CSV_URL 才會更新，失敗就沿用舊清單）
-        if: ${{ vars.CSV_URL != '' }}
+      - name: 更新考選部清單（下載不到、或不完整，就沿用舊清單）
         env:
-          CSV_URL: ${{ vars.CSV_URL }}
-        run: |
-          if curl -fsSL --retry 3 -o /tmp/list.csv "$CSV_URL" && head -c 300 /tmp/list.csv | grep -q "考試年度"; then
-            gzip -9 -c /tmp/list.csv > data/ExamQandA_Csv.csv.gz && echo "清單已更新"
-          else
-            echo "清單下載失敗，沿用舊清單"
-          fi
+          CSV_URL: ${{ vars.CSV_URL }}      # 不用設定；考選部哪天換了網址，才需要在這裡填新的
+        run: python3 tools/update_list.py --csv data/ExamQandA_Csv.csv.gz --url "$CSV_URL"
 
       - name: 抓題與解析（每次最多 290 分鐘，跑不完下次接著跑）
         run: |
@@ -58,3 +52,6 @@ jobs:
             echo "推送衝突，重試 $i"; sleep 20
           done
           echo "::error::推送失敗 5 次，這次的成果沒有存回專案，下次排程會重做"; exit 1
+
+      - name: 清單太久沒有更新成功，就顯示失敗（GitHub 會寄信通知）
+        run: python3 tools/update_list.py --csv data/ExamQandA_Csv.csv.gz --alarm

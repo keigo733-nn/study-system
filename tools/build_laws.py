@@ -10,7 +10,7 @@
   （https://law.moj.gov.tw/api/ch/law/json 或 /xml，回傳 zip，內含英文欄位的 JSON/XML）。
 資料來源：全國法規資料庫（https://law.moj.gov.tw/），政府資料開放授權條款-第1版
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys, time
 import xml.etree.ElementTree as ET
 
 # 常用簡稱 → 法規全名。只在全名確實存在於資料中時才會寫入目錄。
@@ -72,7 +72,7 @@ def expand(spec):
             else: out += [a, b]
         else: out.append(part)
     return out
-def parse_hist(hist, since=20180101):
+def parse_hist(hist, since=20120101):          # 題庫從民國 101 年開始：之後的修正都要知道，才能提醒「這題是舊法」
     """沿革 → [[YYYYMMDD, ['條號', …] 或 '*'（全文修正）], …]，新的在後；只留 since 之後的"""
     text = re.sub(r'\s+', '', hist or '')
     out = []
@@ -228,6 +228,27 @@ def order_list(path):
     return out
 
 
+def content_hash(full):
+    """條文內容的指紋（跟網頁 laws.js 的 artHash 同一套算法）。官方有時改了條文文字、異動日期卻沒變，靠這個才看得出來。"""
+    t = re.sub(r'\s+', '', '\n'.join(x for a in full['arts'] for x in [a['no'], *a['lines']]))
+    h, u = 0x811c9dc5, t.encode('utf-16-le')
+    for i in range(0, len(u), 2):
+        h = ((h ^ (u[i] | u[i + 1] << 8)) * 16777619) & 0xffffffff
+    s = ''
+    while h:
+        h, r = divmod(h, 36); s = '0123456789abcdefghijklmnopqrstuvwxyz'[r] + s
+    return s or '0'
+
+
+def extra(entry, full):
+    """目錄多記兩樣：h＝內容指紋；eff＝[最後生效日期, 官方註記]（只有還有條文沒施行的法規才有，99991231＝施行日期未定）"""
+    entry['h'] = content_hash(full)
+    eff = (full.get('eff') or '').strip()
+    if re.fullmatch(r'\d{8}', eff) and eff > time.strftime('%Y%m%d') and not full.get('x'):
+        entry['eff'] = [eff, re.sub(r'\s+', '', full.get('effNote') or '')[:400]]
+    return entry
+
+
 def plain_name(n):
     """「都市計畫法臺灣省施行細則（89.12.29 訂定）」→「都市計畫法臺灣省施行細則」"""
     return re.sub(r'[（(][^（）()]*[）)]$', '', n).strip()
@@ -285,7 +306,7 @@ def add_orders(index, names, out):
         am = parse_hist(full.get('hist', ''))
         if am:
             entry['am'] = am
-        index.append(entry)
+        index.append(extra(entry, full))
         names[n] = entry
         added += 1
     print(f'命令：收錄 {added} 部（清單 {len(wanted)} 部）')
@@ -309,8 +330,8 @@ def main(src, out):
         entry['cnt'] = len(full['arts'])
         am = parse_hist(full['hist'])
         if am:
-            entry['am'] = am                      # [[YYYYMMDD, [條號…] 或 '*'], …]（2018 年以後）
-        index.append(entry)
+            entry['am'] = am                      # [[YYYYMMDD, [條號…] 或 '*'], …]（2012 年以後）
+        index.append(extra(entry, full))
         names[meta['n']] = entry
     add_orders(index, names, out)
     alias_map = {}
@@ -324,6 +345,7 @@ def main(src, out):
         'source': '全國法規資料庫（https://law.moj.gov.tw/）',
         'laws': index,
         'alias': alias_map,
+        'v': hashlib.md5(json.dumps(index, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8],   # 目錄有任何不同，網頁就會換新的
     }
     # --bundle：另外把同一 pcode 前三碼的法規合成一檔（檔案數少，適合不能放上千個檔案的空間）
     if '--bundle' in sys.argv:
