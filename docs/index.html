@@ -1681,6 +1681,14 @@ function splitNote(l, r, base) {
   const old = tl < tr ? l : r; if (plainOf(old) === '|') return null;
   return { ...old, id: old.id + '~' + tOf(old).toString(36), title: (old.title || '（未命名）') + '（另一台裝置改的）' };
 }
+/* 申論紀錄裡存著當時的題目（q）。考卷的題目會補回來、切開，第幾題會跟著變，所以看是不是同一題要看題目內容，不能只看題號 */
+const qBare = t => (t || '').replace(/^[\s\S]{0,150}?不予計分。/, '').replace(/^\s*[②③]?\s*請以[藍黑][\s\S]{0,40}?作答。/, '').replace(/^\s*[一二三四五六七八九十]+、/, '').normalize('NFKC').replace(/[^\p{L}\p{N}]/gu, '');
+const qHead = t => qBare(t).slice(0, 28);
+/** 題目開頭（a）有幾成出現在 b 裡（0～1），每 6 個字一段一段比，換行、標點、表格重排都不影響 */
+function qHas(a, b) { if (a.length < 6) return a && b.includes(a) ? 1 : 0; let n = 0, ok = 0; for (let i = 0; i + 6 <= a.length; i += 2) { n++; if (b.includes(a.slice(i, i + 6))) ok++; } return ok / n; }
+const sameQ = (a, b) => { const x = qHead(a), y = qHead(b); return x.length < 10 || y.length < 10 || Math.max(qHas(x, qBare(b)), qHas(y, qBare(a))) >= .4; };
+/** 題號那一格已經放了別題的紀錄時，另外取一個鍵：試卷~題目開頭的短碼:-題號。兩台裝置算出來一樣，合併才對得起來 */
+const altKey = r => { let h = 5381; for (const c of qHead(r.q)) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return `${r.paper}~${h.toString(36)}:${r.no}`; };
 /** 合併：把外來資料（備份檔或另一台裝置）併進本機，不會蓋掉本機比較新的資料。回傳 {changed, removed} */
 async function mergeAll(data, base) {
   if (!data || data.app !== 'study') throw new Error('這不是本系統的資料');
@@ -1693,7 +1701,8 @@ async function mergeAll(data, base) {
     const key = STORES[s], local = new Map((await all(s)).map(v => [v[key], v]));
     for (const r of data[s] || []) {
       const k = r?.[key]; if (k == null || (s === 'kv' && (KV_LOCAL.test(k) || k === '_tomb'))) continue;
-      const l = local.get(k), m = l ? mergeRec(s, l, r) : r;
+      const l = local.get(k), two = l && s === 'qmeta' && l.kind === 'essay' && r.kind === 'essay' && !sameQ(l.q, r.q), m = !l ? r : two ? (mergeRec(s, l, r).q === r.q ? r : l) : mergeRec(s, l, r);
+      if (two) { const o = m === l ? r : l, c = { ...o, k: altKey(o) }; if (!local.has(c.k) && !(data[s] || []).some(x => x.k === c.k) && !tomb['qmeta|' + c.k]) { writes.push([s, c]); changed++; } }   // 兩台寫的是不同的題目：兩份都留
       if (l && s === 'notes') { const c = splitNote(l, r, base); if (c && !local.has(c.id) && !(data[s] || []).some(x => x.id === c.id) && !tomb['notes|' + c.id]) { writes.push([s, c]); changed++; } }
       if ((tomb[s + '|' + k] || 0) >= tOf(m) && tOf(m)) continue;         // 已經在某台刪掉了
       if (!l || JSON.stringify(m) !== JSON.stringify(l)) { writes.push([s, m, l, r]); changed++; }
@@ -1753,7 +1762,7 @@ async function copyBackup() {
   await markBackup();
 }
 
-__M["db"] = { get keysOf() { return keysOf; }, get persistent() { return persistent; }, get get() { return get; }, get put() { return put; }, get del() { return del; }, get all() { return all; }, get clear() { return clear; }, get getSetting() { return getSetting; }, get mergeDaily() { return mergeDaily; }, get setSetting() { return setSetting; }, get exportAll() { return exportAll; }, get importAll() { return importAll; }, get mergeAll() { return mergeAll; }, get exportSync() { return exportSync; }, get markBackup() { return markBackup; }, get backupStatus() { return backupStatus; }, get downloadBackup() { return downloadBackup; }, get copyBackup() { return copyBackup; } };
+__M["db"] = { get qBare() { return qBare; }, get qHead() { return qHead; }, get qHas() { return qHas; }, get altKey() { return altKey; }, get keysOf() { return keysOf; }, get persistent() { return persistent; }, get get() { return get; }, get put() { return put; }, get del() { return del; }, get all() { return all; }, get clear() { return clear; }, get getSetting() { return getSetting; }, get mergeDaily() { return mergeDaily; }, get setSetting() { return setSetting; }, get exportAll() { return exportAll; }, get importAll() { return importAll; }, get mergeAll() { return mergeAll; }, get exportSync() { return exportSync; }, get markBackup() { return markBackup; }, get backupStatus() { return backupStatus; }, get downloadBackup() { return downloadBackup; }, get copyBackup() { return copyBackup; } };
 })();
 /* ===== sync.js ===== */
 (() => {
@@ -2893,8 +2902,9 @@ function rptLeft() {
   try { const k = 'rpt:' + __M['util'].dateStr(); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + __M['util'].dateStr(); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.27.0・2026-12-29';
+window.LIUFA_VERSION = '0.27.1・2026-12-29';
 window.LIUFA_LOG = [
+  ['12/29 傍晚', ['申論題：326 份考卷補回漏掉的題目、把黏在一起的切開，配分寫錯的也改好；2,216 份沒標配分的補上配分','有些考卷的申論題號會跟著變。你以前寫過的申論會自己跟到對的題目，「我寫過的」也會換成現在的題號，不用做任何事']],
   ['12/29 下午 3 點 40 分', ['功能說明：打「同步」「錯題」「字太小」這樣的字，就查得到功能在哪裡、怎麼用，按「帶我去」直接到那個地方。電腦版在左邊選單，手機在「今天」頁最下面和設定頁最上面']],
   ['12/29 下午 3 點', ['搜尋題目：考古題頁最上面，打題目裡的字就找得到那一題，貼上整題也可以；點開直接作答，也能到原卷看是第幾題','中華電信：近年試題沒有公開，改用同科目的考選部試題來練。考古題頁的「全部考試」選單，和選類組的選單裡都有','保留年度：在設定頁選一年先不碰，六法自己出題都會跳過，考前再到「模擬考」拿出來真的考一次。自己點開那一年的試卷，會先問一聲','行政學的「公務情境題」旁邊多一個小提示：這是考選部 115 年起，在高考三級和地方特考三等試行的新題型','行政學分好單元了：考古題頁多一個「單元」，33 個單元挑一個就能一題一題練，也看得到近 5 年哪些單元最常考、你自己哪個單元最弱。行政學、行政學概要、行政學大意都有','行政學的題目作答後，下面會標出是哪個單元，做筆記時單元名稱會先帶好；弱點地圖、每日一練和直接刷題，也會照單元先出你比較弱的','單元是白紙六法照考選部命題大綱自己分的，覺得哪一題分錯，按「這題有問題？回報」','每個類科有自己的一頁：考哪幾科、歷屆試題、常考法條，按一下就把整個類科帶進來開始練','修正：選地方特考、離島特考、身心障礙特考、原住民族特考的類科時，會多帶入另一種考試的共同科目（例如地方特考多一科「基礎能力測驗」）。已經設好的人，到設定頁重新選一次類科就會更正','設定頁的「回報與建議」改叫「許願板」：想要什麼、遇到什麼問題都寫在這裡。做好的願望、改正過的題目，也會列在板子上','初考法學大意的舊法題，作答後會直接寫現在要選哪個、依據哪一條，條號點開就能看。101 到 115 年 1,050 題都對過條文，23 題的答案跟當年不一樣；沒把握的只寫改了什麼，不寫選哪個','修過法但答案沒變的 34 題，不再跳「答案可能已不同」，改成「修過法，答案沒變」','927 題的更正答案改對了，12/29 下午已經先換上：官方在同一份考卷更正兩題以上時，網站原本會多收別題的答案。做過的試卷，對錯會照新的答案重算；已經收進錯題本的不會自己拿掉']],
   ['12/29 下午', ['手機、電腦同步不會再互相蓋掉：同一則筆記兩邊都改過，兩份都留著；已經答對的錯題、清掉的作答，不會又跑回來','同時開兩個分頁，設定、每日一練、筆記不會互相蓋掉；裝置空間滿了、紀錄存不進去，會馬上提醒你備份','考古題清單恢復自動更新：之前停在 11/23，新的試卷和官方更正答案之後會自己加進來','101 份申論、作文卷補回漏掉或黏在一起的大題','條文已經修正、但還沒施行的，會標出來提醒你','「考過幾次」更準：法規全文修正以前的舊條號，不再算到現在同一號的條文上，另外列出來','模擬考做到一半離開或重新整理，回來可以接著做；按上一頁會回到剛才的地方，不會離開網站','晚上的深色風格：螢光筆畫的字、紙本筆記的標題、考過幾次的數字都看得清楚了','很快連點兩個分頁，畫面不會跑錯；網頁開著過了半夜十二點，「今天的份」會換成新的一天','網頁標題和介紹改成大家會搜的「國考題庫」「刷題」「線上測驗」，用搜尋比較找得到；第一次來的人，一打開就看得到這裡可以做什麼']],
@@ -5440,11 +5450,32 @@ const RATE = [['ok', '寫得出來'], ['part', '漏了一些'], ['none', '想不
 const RATE_NAME = Object.fromEntries(RATE);
 const CN = n => '一二三四五六七八九十'[n - 1] || n;
 const keyOf = (pid, no) => QM.key(pid, -no);
-const getRec = (pid, no) => QM.get(pid, -no);
+const labelOf = (p, e, comp) => `${p.year} ${p.level || ''} ${(p.subject || '').replace(/[（(].*$/, '')} ${comp ? '作文' : '申論'}第${CN(e.no)}題`.replace(/\s+/g, ' ');
+/* 寫過的申論認題目，不認題號：考卷補回漏掉的題目、把黏在一起的切開以後，第幾題會跟著變。
+   紀錄裡存著當時的題目（q），拿開頭去找現在是哪一題。紀錄本身不搬、不改，所以同步、備份、還原都不受影響。 */
+const BARE = new WeakMap(), bareOf = p => { let v = BARE.get(p); if (!v) BARE.set(p, v = (p.essays || []).map(e => ({ all: db.qBare((e.passage || '') + e.text), top: db.qBare(e.text).slice(0, 60) }))); return v; };
+function essayOf(p, r) {
+  const es = p.essays || [], same = es.findIndex(e => e.no === -r.no), h = db.qHead(r.q); if (h.length < 10) return es[same] || null;
+  const sc = bareOf(p).map(b => db.qHas(h, b.all) + db.qHas(h, b.top) / 2); let i = same;
+  sc.forEach((x, j) => { if (x >= .6 && x >= (i < 0 ? 0 : i === same ? sc[same] + .35 : sc[i] + .01)) i = j; });
+  return es[i] || null;
+}
+/** 2026/12/29 題號變過的試卷：新寫的一律用題目短碼當鍵，才不會跟舊題號寫的撞在一起 */
+const RENO = new Set('102090-2210 102170-0408 103100-0401 103120-0218 103140-1704 103140-1705 103180-1105 104030-0303 104080-1303 104080-1307 104080-1312 104100-0203 104120-0214 104120-0219 104170-0512 105140-1705 105150-1404 105180-1007 106030-0203 106110-0203 106111-0203 106180-1301 106190-2602 107090-1312 107110-0203 107150-1206 107150-1803 108020-0301 108090-1304 108090-1807 108110-0203 108110-0205 108110-1201 108130-0215 108150-1801 109030-0301 109090-0209 110060-0401 110060-0603 110111-0602 110111-1201 110140-0201 111030-0206 111190-1505 112130-0201 112130-0216 112190-0712 112200-1701 113080-0107 113100-0101 114140-0501 115050-0401 115080-0107'.split(' '));
+const recsOf = async pid => (await QM.all()).filter(r => r.kind === 'essay' && r.paper === pid);
+/** 這一題寫過的（可能不只一份：以前切成兩題的，現在是同一題），有內容的、最近寫的排前面 */
+const mineOf = (p, e, recs) => recs.filter(r => essayOf(p, r) === e).sort((a, b) => !!(b.text || b.full) - !!(a.text || a.full) || (b.updated || 0) - (a.updated || 0));
+async function getRec(p, e) {
+  const l = mineOf(p, e, await recsOf(p.id)), r = l[0]; if (!r) return null;
+  if (-r.no !== e.no) r.label = labelOf(p, e, r.comp);
+  Object.defineProperty(r, 'more', { value: l.filter(x => x.text || x.full).length - 1, configurable: true }); return r;
+}
 async function ensure(p, e) {
-  return (await getRec(p.id, e.no)) || { k: keyOf(p.id, e.no), kind: 'essay', paper: p.id, no: -e.no, subject: QM.subjOf(p.subject),
-    label: `${p.year} ${p.level || ''} ${(p.subject || '').replace(/[（(].*$/, '')} 申論第${CN(e.no)}題`.replace(/\s+/g, ' '),
+  const old = await getRec(p, e); if (old) return old;
+  const r = { k: keyOf(p.id, e.no), kind: 'essay', paper: p.id, no: -e.no, subject: QM.subjOf(p.subject), label: labelOf(p, e),
     q: e.text.length > 400 ? e.text.slice(0, 400) + '…' : e.text, text: '', attempts: [], review: null, created: Date.now() };
+  if (RENO.has(p.id) || await QM.get(p.id, -e.no)) r.k = db.altKey(r);            // 這個題號可能放著別題的紀錄（另一台還沒更新的裝置也算）：不要蓋掉
+  return r;
 }
 function schedule(rec, ok) {                      // 跟選擇題同一套間隔：想得起來就往後延，想不起來從明天開始
   const today = dateStr();
@@ -5477,8 +5508,8 @@ const block = (pid, no) => `<div class="essay-tools" data-pid="${esc(pid)}" data
 async function bind(root) {
   for (const box of $$('.essay-tools', root)) {
     if (box.dataset.bound) continue; box.dataset.bound = 1;
-    try { const { p, e } = await getPE(box); if (e && isComp(p, e)) box.dataset.comp = 1; } catch (err) {}
-    bar(box, await getRec(box.dataset.pid, +box.dataset.no));
+    let r = null; try { const { p, e } = await getPE(box); if (e && isComp(p, e)) box.dataset.comp = 1; if (e) r = await getRec(p, e); } catch (err) {}
+    bar(box, r);
     let jump = ''; try { jump = sessionStorage.getItem('essayJump') || ''; } catch (err) {}
     const [jp, jm] = jump.split('|');
     if (jp && jp === box.dataset.pid + ':' + box.dataset.no) {
@@ -5493,14 +5524,14 @@ function bar(box, rec) {
   if (box.dataset.comp) {
     const l = rec?.attempts?.length ? rec.attempts[rec.attempts.length - 1] : null;
     box.innerHTML = `<div class="row ebar"><button type="button" class="btn primary ew-go" data-ew>✎ 用稿紙寫<small>國考作文試卷</small></button>
-      <span class="muted small">${l ? `上次 ${l.t.slice(5).replace('-', '/')} 寫了 ${l.n} 字・${l.m} 分鐘` : rec?.text ? '有寫到一半的稿子' : '練格式：抄題、分段空兩格、控制字數'}</span></div>`;
+      <span class="muted small">${l ? `上次 ${l.t.slice(5).replace('-', '/')} 寫了 ${l.n} 字・${l.m} 分鐘` : rec?.text ? '有寫到一半的稿子' : '練格式：抄題、分段空兩格、控制字數'}</span>${rec?.more > 0 ? `<span class="muted small">這一題還有 ${rec.more} 份以前寫的，在「我寫過的」看得到</span>` : ''}</div>`;
     $('[data-ew]', box).onclick = () => openComp(box);
     return;
   }
   const last = rec?.attempts?.length ? rec.attempts[rec.attempts.length - 1] : null;
   const fl = rec?.fullAt ? `・整題 ${rec.fullAt.slice(5).replace('-', '/')} 寫了 ${countChars(rec.full || '')} 字` : '';
   box.innerHTML = `<div class="row ebar"><button type="button" class="btn primary ew-go" data-ew>✎ 寫爭點<small>5 分鐘列架構</small></button><button type="button" class="btn primary ew-go ew-full" data-efull>✎ 練整題<small>國考申論試卷・寫完整答案</small></button>
-    ${last || fl ? `<span class="muted small">${last ? `上次 ${last.t.slice(5).replace('-', '/')} 寫過爭點・自評「${RATE_NAME[last.r] || '未評'}」${rec.review && !rec.review.done ? `・${esc(QM.nextText(rec))}` : ''}` : ''}${fl}</span>` : '<span class="muted small">先列爭點、依據、結論；有時間再用試卷寫完整答案</span>'}</div>`;
+    ${last || fl ? `<span class="muted small">${last ? `上次 ${last.t.slice(5).replace('-', '/')} 寫過爭點・自評「${RATE_NAME[last.r] || '未評'}」${rec.review && !rec.review.done ? `・${esc(QM.nextText(rec))}` : ''}` : ''}${fl}</span>` : '<span class="muted small">先列爭點、依據、結論；有時間再用試卷寫完整答案</span>'}${rec?.more > 0 ? `<span class="muted small">這一題還有 ${rec.more} 份以前寫的，在「我寫過的」看得到</span>` : ''}</div>`;
   $('[data-efull]', box).onclick = () => open(box, 'full');
   $('[data-ew]', box).onclick = () => open(box);
 }
@@ -5565,7 +5596,7 @@ async function open(box, mode) {
   $('[data-epdf2]', box).onclick = () => printSheet(p, e, 'essay', ta.value);
   const clk = setInterval(() => { const el = $('[data-clock]', box); if (!el) return clearInterval(clk); const s = (Date.now() - t0) / 1000; el.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; el.classList.toggle('late', s > 300); }, 1000);
   if (!full) $('[data-etpl]', box).onclick = () => { const s = ta.selectionStart; ta.setRangeText((ta.value && !ta.value.endsWith('\n') ? '\n' : '') + TEMPLATE, s, ta.selectionEnd, 'end'); ta.focus(); ta.oninput(); };
-  $('[data-eclose]', box).onclick = async () => { clearInterval(clk); ro.disconnect(); put(); if (ta.value.trim()) await QM.save(rec); bar(box, ta.value.trim() ? rec : await getRec(p.id, e.no)); };
+  $('[data-eclose]', box).onclick = async () => { clearInterval(clk); ro.disconnect(); put(); if (ta.value.trim()) await QM.save(rec); bar(box, ta.value.trim() ? rec : await getRec(p, e)); };
   $('[data-echeck]', box).onclick = async () => {
     put(); await QM.save(rec);
     if (!ta.value.trim()) { toast(full ? '先寫一點再對照' : '先寫一點爭點再對照'); ta.focus(); return; }
@@ -5738,7 +5769,7 @@ async function openComp(box) {
     if (lines.length === 1 || !lines[1].startsWith('　　')) lines.splice(1, lines.length > 1 && !lines[1].trim() ? 1 : 0, '　　');
     ta.value = lines.join('\n'); const pos = ta.value.indexOf('\n') + 3; ta.setSelectionRange(pos, pos); ta.focus(); ta.dispatchEvent(new Event('input'));
   });
-  $('[data-eclose]', box).onclick = async () => { stop(); rec.text = ta.value; if (rec.text.trim()) await QM.save(rec); bar(box, rec.text.trim() ? rec : await getRec(p.id, e.no)); };
+  $('[data-eclose]', box).onclick = async () => { stop(); rec.text = ta.value; if (rec.text.trim()) await QM.save(rec); bar(box, rec.text.trim() ? rec : await getRec(p, e)); };
   $('[data-cpdf]', box).onclick = () => printSheet(p, e, 'comp', ta.value);
   $('[data-cdone]', box).onclick = async () => {
     rec.text = ta.value;
@@ -5816,7 +5847,7 @@ async function toNote(p, e, rec, text = rec.text, full) {
 /* ---------- 複習頁 ---------- */
 function reviewBlock(x) {
   const r = x.r, last = r.attempts?.[r.attempts.length - 1];
-  return `<div class="exq essay-rv" data-k="${esc(r.k)}"><div class="rv-src">${esc(r.label)} <span class="badge gray">申論</span></div>
+  return `<div class="exq essay-rv" data-k="${esc(r.k)}"><div class="rv-src">${esc(x.e.no === -r.no || !x.p ? r.label : labelOf(x.p, x.e, r.comp))} <span class="badge gray">申論</span></div>
     <div class="pre"><b class="qn">${CN(x.e.no)}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(x.e.text)) : esc(x.e.text)}</div>
     ${x.done ? `<p class="small">✓ 已複習・${esc(QM.nextText(r))}</p>` : `<p class="muted small">先在心裡（或紙上）列出爭點、要用的條文和結論，再翻開上次寫的對照。</p>
     <button type="button" class="btn small" data-reveal>翻開我上次寫的</button>
@@ -5917,17 +5948,17 @@ async function drawPick(card) {
 async function randomOne(card) {
   const rows = await pickRows(pk), res = $('[data-pkres]', card);
   if (!rows.length) return;
-  const done = new Set((await QM.all()).filter(r => r.kind === 'essay').map(r => r.paper + ':' + (-r.no)));
+  const all = (await QM.all()).filter(r => r.kind === 'essay'), wrote = (p, e) => mineOf(p, e, all.filter(r => r.paper === p.id)).length > 0;
   res.innerHTML = '<p class="muted small">抽題中…</p>';
   for (let t = 0; t < 8; t++) {
     const r = rows[Math.floor(Math.random() * rows.length)];
     let p; try { p = await EX.loadPaper(r[0]); } catch (err) { continue; }
     let es = (p.essays || []).filter(e => pk.kind === 'comp' ? isComp(p, e) : !isComp(p, e));
-    const fresh = es.filter(e => !done.has(p.id + ':' + e.no)); if (fresh.length) es = fresh;
+    const fresh = es.filter(e => !wrote(p, e)); if (fresh.length) es = fresh;
     if (!es.length) continue;
     const e = es[Math.floor(Math.random() * es.length)], comp = pk.kind === 'comp';
     const lab = `${p.year || ''} ${p.level || ''} ${nrm(p.subject)}・第${CN(e.no)}題${e.score ? `（${e.score}分）` : ''}`.replace(/\s+/g, ' ');
-    res.innerHTML = `<div class="pk-q"><div class="small muted">${esc(lab)}${done.has(p.id + ':' + e.no) ? '・寫過' : ''}</div>
+    res.innerHTML = `<div class="pk-q"><div class="small muted">${esc(lab)}${wrote(p, e) ? '・寫過' : ''}</div>
       <div class="pk-t">${esc(e.text)}</div>
       <div class="row">${comp ? '<button type="button" class="btn primary" data-pkw="ew">✎ 展開來寫</button>'
         : '<button type="button" class="btn primary" data-pkw="ew">✎ 寫爭點<small>5 分鐘</small></button><button type="button" class="btn primary ew-full" data-pkw="full">✎ 練整題</button>'}
@@ -5975,10 +6006,10 @@ async function mine(out) {
   const list = recs.filter(r => hubF === 'all' || (hubF === 'comp' ? r.comp : !r.comp));
   const day = r => { const d = new Date(r.updated || r.created || Date.now()); return `${d.getMonth() + 1}/${d.getDate()}`; };
   const item = r => {
-    const no = -r.no, last = (r.attempts || []).slice(-1)[0];
+    const last = (r.attempts || []).slice(-1)[0];
     const parts = r.comp ? [['text', `作文 ${countChars(r.text)} 字`]]
       : [r.text?.trim() ? ['text', `寫爭點 ${countChars(r.text)} 字`] : null, r.full?.trim() ? ['full', `練整題 ${countChars(r.full)} 字`] : null].filter(Boolean);
-    return `<li class="eh-item" data-pid="${esc(r.paper)}" data-no="${no}">
+    return `<li class="eh-item" data-k="${esc(r.k)}">
       <div class="eh-top"><span class="eh-tag${r.comp ? ' comp' : ''}">${r.comp ? '作文' : '申論'}</span><b class="eh-l">${esc(r.label || '')}</b><span class="muted small">${day(r)}</span></div>
       <div class="muted small eh-q">${esc((r.q || '').slice(0, 90))}${(r.q || '').length > 90 ? '…' : ''}</div>
       <div class="row eh-act">${parts.map(([f, t]) => `<button type="button" class="btn small" data-ehview="${f}">看「${t}」</button>`).join('')}
@@ -5993,7 +6024,13 @@ async function mine(out) {
       <ul class="eh-list">${list.map(item).join('') || '<li class="muted pad">這一類還沒有寫過。</li>'}</ul>`
     : `<p class="muted pad">還沒有寫過作文或申論。用上面的「隨機抽一題」，或打開有申論題的考古題按「✎ 寫爭點」「✎ 練整題」「展開來寫」，寫過的都會記在這裡。</p>`}</div>`;
   $$('[data-ehf]', out).forEach(b => b.onclick = () => { hubF = b.dataset.ehf; mine(out); });
-  const recOf = li => recs.find(r => r.paper === li.dataset.pid && -r.no === +li.dataset.no);
+  const recOf = li => recs.find(r => r.k === li.dataset.k);
+  (async () => {                                     // 題號變過的：標題換成現在的題號（一份一份看，不擋畫面）
+    for (const li of $$('.eh-item', out)) {
+      const r = recOf(li); let p; try { p = await EX.loadPaper(r.paper); } catch (e) { continue; } if (!li.isConnected) return;
+      const e = essayOf(p, r); if (e && e.no !== -r.no) { r.label = labelOf(p, e, r.comp); $('.eh-l', li).textContent = r.label; }
+    }
+  })();
   $$('[data-ehview]', out).forEach(b => b.onclick = () => {
     const li = b.closest('.eh-item'), r = recOf(li), box = $('.eh-text', li), f = b.dataset.ehview;
     if (!box.hidden && box.dataset.f === f) { box.hidden = true; return; }
@@ -6002,19 +6039,19 @@ async function mine(out) {
   $$('[data-ehpdf]', out).forEach(b => b.onclick = async () => {
     const li = b.closest('.eh-item'), r = recOf(li);
     b.disabled = true;
-    try { const p = await EX.loadPaper(r.paper), e = p.essays.find(x => x.no === -r.no); if (!e) throw new Error('找不到原題');
+    try { const p = await EX.loadPaper(r.paper), e = essayOf(p, r); if (!e) throw new Error('找不到原題');
       printSheet(p, e, r.comp ? 'comp' : 'essay', r[b.dataset.ehpdf]); }
     catch (err) { toast('載入原題失敗：' + (err.message || err)); }
     b.disabled = false;
   });
-  $$('[data-ehgo]', out).forEach(b => b.onclick = () => {
-    const li = b.closest('.eh-item');
-    try { sessionStorage.setItem('essayJump', li.dataset.pid + ':' + li.dataset.no); } catch (err) {}
-    location.hash = '#exam?paper=' + encodeURIComponent(li.dataset.pid);
+  $$('[data-ehgo]', out).forEach(b => b.onclick = async () => {
+    const r = recOf(b.closest('.eh-item')); let no = -r.no; try { no = essayOf(await EX.loadPaper(r.paper), r)?.no || no; } catch (err) {}
+    try { sessionStorage.setItem('essayJump', r.paper + ':' + no); } catch (err) {}
+    location.hash = '#exam?paper=' + encodeURIComponent(r.paper);
   });
 }
 
-__M["essay"] = { block, bind, reviewBlock, bindReview, hub };
+__M["essay"] = { block, bind, reviewBlock, bindReview, hub, essayOf };
 })();
 /* ===== qsearch.js ===== */
 (() => {
@@ -8491,7 +8528,7 @@ async function load() {
     const r = await QM.get(...splitKey(k)); if (!r) return null;
     try {
       const p = await loadPaper(r.paper);
-      if (r.no < 0) { const e = p.essays.find(x => x.no === -r.no); return e ? { r, p, e } : null; }   // 申論題（寫爭點）
+      if (r.no < 0) { const e = __M['essay'].essayOf(p, r); return e ? { r, p, e } : null; }   // 申論題（寫爭點）
       const q = p.mcq.find(x => x.no === r.no); return q ? { r, p, q } : null;
     } catch (e) { return { r, err: e.message }; }
   }))).filter(Boolean);
@@ -8800,7 +8837,7 @@ async function build(s, today, sig) {
 let got = '';
 function prefetch() {
   if (!PLAN || got === PLAN.d + PLAN.sig || !navigator.onLine || navigator.connection?.saveData) return; got = PLAN.d + PLAN.sig;
-  const P = PLAN, ks = [...P.rv, ...[...P.arts, P.weak, ...(P.oth || []), P.extra].flatMap(x => x ? goodOf(x).slice(0, x.need + 3) : [])].filter(k => !(k in P.a)), ids = [...new Set(ks.map(k => split(k)[0]))];
+  const P = PLAN, ks = [...P.rv, ...[...P.arts, P.weak, ...(P.oth || []), P.extra].flatMap(x => x ? goodOf(x).slice(0, x.need + 3) : [])].filter(k => !(k in P.a)), ids = [...new Set(ks.map(k => split(k)[0].split('~')[0]))];
   setTimeout(async () => { for (let i = 0; i < ids.length; i += 4) await Promise.all(ids.slice(i, i + 4).map(id => EX.loadPaper(id).catch(() => {}))); }, 1500);
 }
 async function save() {
@@ -9021,10 +9058,10 @@ async function show(st) {
   const me = S, gone = () => S !== me;
   if (st.t === 'art') return showArt(st);
   if (st.t === 'cz') return showCz(st);
-  const [pid, no] = split(st.k), p = await EX.loadPaper(pid); if (gone()) return true;
+  const [pid, no] = split(st.k), p = await EX.loadPaper(pid.split('~')[0]); if (gone()) return true;
   const src = `${esc(p.year)} ${esc(p.level || '')} ${esc(norm(p.subject))} 第 ${Math.abs(no)} 題`;
   if (no < 0) {                                            // 寫過的申論題：翻開上次寫的對照
-    const e = p.essays.find(x => x.no === -no), r = await QM.get(pid, no); if (gone()) return true; if (!e || !r) throw Object.assign(new Error('找不到這一題'), { gone: true });
+    const r = await QM.get(pid, no), e = r && __M['essay'].essayOf(p, r); if (gone()) return true; if (!e || !r) throw Object.assign(new Error('找不到這一題'), { gone: true });
     S.cur = { st, p }; const paint = done => { out.innerHTML = __M['essay'].reviewBlock({ r, p, e, done }); if (done) { foot(NEXT); bindNext(); } else { foot('<button type="button" class="btn ghost" data-s>先跳過</button>'); bindNext(); } };
     paint(false); __M['essay'].bindReview(out, () => { paint(true); head(st); }); head(st); top(); return true;
   }
