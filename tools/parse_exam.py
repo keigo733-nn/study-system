@@ -1497,6 +1497,29 @@ def check_pair(paper, ans, expect_subject=None, expect_year=None):
     return '答案檔沒有試題代號也沒有科目名稱，無法確認是同一份試題'
 
 
+def balance_scores(essays, mcq_pts):
+    """整份加起來不是 100 分時，換一種讀法再加一次：「（10分，需有計算過程）」「（列舉5項，10分）」「（各6分，③8分）」。
+    每一題只在讀得出別的分數時才換，而且要剛好湊成 100、只有一種湊法，才會改。"""
+    if not essays or sum(e['score'] or 0 for e in essays) + mcq_pts == 100:
+        return
+    from itertools import product
+    cand = []
+    for e in essays:
+        t = re.sub(r'(?<=\d)\s+(?=分)', '', e['text'])
+        c = {e['score'], sum(int(x) for x in re.findall(r'(\d+)分', t))}
+        n = 0
+        for g in re.findall(r'[（(]([^（()）]*\d+分[^（()）]*)[）)]', t):
+            m = re.search(r'共計?(\d+)分', g)
+            n += int(m.group(1)) if m else int(re.findall(r'(\d+)分', g)[-1])
+        cand.append([x for x in c | {n} if x and x <= 100] or [None])
+    if len(essays) > 12 or any(None in c for c in cand):
+        return
+    ok = [x for x in product(*cand) if sum(x) + mcq_pts == 100]
+    if len(set(ok)) == 1:
+        for e, x in zip(essays, ok[0]):
+            e['score'] = x
+
+
 def build_paper(qpdf, apdf, find, expect_subject=None, expect_year=None, essay_only=False):
     """解析一份試卷（apdf 可為 None：純申論）。回傳 (paper, problems)。problems 為空代表通過檢查。
     expect_subject：官方清單上的科目名稱，答案檔沒印試題代號時用來確認配對。essay_only：官方清單上是申論題，也沒有答案檔。"""
@@ -1548,6 +1571,7 @@ def build_paper(qpdf, apdf, find, expect_subject=None, expect_year=None, essay_o
         problems.append('解析不出任何題目（可能是掃描檔）')
     if essay_only and any(re.search(r'\(A\)\s*\(A\)\s*\(A\)', e['text']) for e in paper['essays']):
         problems.append('題目裡的 (A)(B)(C) 代號在 PDF 裡都是同一個字，分不出來')
+    balance_scores(paper['essays'], sum(q.get('pts') or 0 for q in paper['mcq']) if paper['mcq'] else 0)
     return paper, problems
 
 
