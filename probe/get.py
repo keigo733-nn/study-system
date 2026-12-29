@@ -11,3 +11,4 @@ for pid,u,_ in json.load(open('probe/list2.json')):
     else: bad[pid]=why
 print('失敗',bad)
 # 第二批：題目文字不見的 15 份
+# 第三批 7 份
