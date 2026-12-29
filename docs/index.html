@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="白紙六法">
 <link rel="manifest" href="manifest.webmanifest">
-<title>白紙六法｜國考題庫・歷屆考古題＋法條（高普考・特考・初考）</title>
-<meta name="description" content="國考題庫：歷屆考古題＋法條，高普考、地方特考、司法特考、初考、專技考試，民國 101 年起的考選部試題，每一條法條都看得到考過幾次。法條自動更新、題目裡的條號點了就看得到、每日一練、申論與作文練習、錯題複習。免費、沒有廣告、不用註冊，資料只存在自己的裝置。">
-<meta property="og:title" content="白紙六法｜國考題庫・歷屆考古題＋法條（高普考・特考・初考）">
-<meta property="og:description" content="每一條法條，都看得到它考過幾次。免費、沒有廣告、不用註冊。">
+<title>國考題庫免費刷題｜高普考、特考、初考考古題＋法條｜白紙六法</title>
+<meta name="description" content="國考題庫線上測驗、免費刷題：高普考、地方特考、司法特考、初考、專技考試的歷屆考古題，收錄民國 101 年起的考選部試題。題目裡的條號點了就看得到法條，每一條都標出考過幾次。還有每日一練、模擬考、申論與作文練習、錯題複習。沒有廣告、不用註冊，資料只存在自己的裝置。">
+<meta property="og:title" content="國考題庫免費刷題｜高普考、特考、初考考古題＋法條｜白紙六法">
+<meta property="og:description" content="國考歷屆考古題線上刷題，每一條法條都看得到它考過幾次。免費、沒有廣告、不用註冊。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keigo733-nn.github.io/study-system/">
 <link rel="canonical" href="https://keigo733-nn.github.io/study-system/">
@@ -1324,7 +1324,9 @@ body[data-page=today] #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
     <div class="cd" id="cd"></div>
   </nav>
   <main id="view" class="view"><div id="bootMsg" style="max-width:30em;margin:18vh auto 0;padding:0 20px;text-align:center;line-height:1.8;opacity:.85">
-<div style="font-size:1.25rem;font-weight:700;margin-bottom:6px">正在打開白紙六法…</div>
+<h1 style="font-size:1.35rem;margin:0 0 6px">國考題庫＋法條，免費線上刷題</h1>
+<p style="margin:0 0 1.6em">高普考、特考、初考、專技考試的歷屆考古題都能直接線上刷題，題目裡的條號點了就看得到法條，每一條都標出考過幾次。免費、不用註冊。</p>
+<div style="font-size:1.05rem;font-weight:700;margin-bottom:6px">正在打開白紙六法…</div>
 <div style="font-size:.92rem">第一次打開要下載整套法典和題庫目錄（約 5MB），<br>網路慢的時候可能要等半分鐘。之後再打開就快很多。</div></div></main>
 </div>
 <div id="pop" class="pop no-print" hidden></div>
@@ -2797,9 +2799,9 @@ function rptLeft() {
   try { const k = 'rpt:' + __M['util'].dateStr(); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + __M['util'].dateStr(); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.25.0・2026-12-29';
+window.LIUFA_VERSION = '0.25.1・2026-12-29';
 window.LIUFA_LOG = [
-  ['12/29 下午', ['手機、電腦同步不會再互相蓋掉：同一則筆記兩邊都改過，兩份都留著；已經答對的錯題、清掉的作答，不會又跑回來','同時開兩個分頁，設定、每日一練、筆記不會互相蓋掉；裝置空間滿了、紀錄存不進去，會馬上提醒你備份','考古題清單恢復自動更新：之前停在 11/23，新的試卷和官方更正答案之後會自己加進來','101 份申論、作文卷補回漏掉或黏在一起的大題','條文已經修正、但還沒施行的，會標出來提醒你','「考過幾次」更準：法規全文修正以前的舊條號，不再算到現在同一號的條文上，另外列出來','模擬考做到一半離開或重新整理，回來可以接著做；按上一頁會回到剛才的地方，不會離開網站','晚上的深色風格：螢光筆畫的字、紙本筆記的標題、考過幾次的數字都看得清楚了','很快連點兩個分頁，畫面不會跑錯；網頁開著過了半夜十二點，「今天的份」會換成新的一天']],
+  ['12/29 下午', ['手機、電腦同步不會再互相蓋掉：同一則筆記兩邊都改過，兩份都留著；已經答對的錯題、清掉的作答，不會又跑回來','同時開兩個分頁，設定、每日一練、筆記不會互相蓋掉；裝置空間滿了、紀錄存不進去，會馬上提醒你備份','考古題清單恢復自動更新：之前停在 11/23，新的試卷和官方更正答案之後會自己加進來','101 份申論、作文卷補回漏掉或黏在一起的大題','條文已經修正、但還沒施行的，會標出來提醒你','「考過幾次」更準：法規全文修正以前的舊條號，不再算到現在同一號的條文上，另外列出來','模擬考做到一半離開或重新整理，回來可以接著做；按上一頁會回到剛才的地方，不會離開網站','晚上的深色風格：螢光筆畫的字、紙本筆記的標題、考過幾次的數字都看得清楚了','很快連點兩個分頁，畫面不會跑錯；網頁開著過了半夜十二點，「今天的份」會換成新的一天','網頁標題和介紹改成大家會搜的「國考題庫」「刷題」「線上測驗」，用搜尋比較找得到；第一次來的人，一打開就看得到這裡可以做什麼']],
   ['12/29', ['左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，做到一半的題目和模擬考不會中斷；手機版的「今天」頁左上角也放了 LOGO','要回六法首頁，按選單的「今天」']],
   ['12/24', ['首頁「今天的份」多一顆「開始」：複習、新條文、弱點、考古題排成一串，一題一題做到底，做到一半可以先停；當天的份量固定，做完會打勾','國文、行政學、會計這些沒有條文的考科，也會排進今天的份，每天輪流','今天的題目會先抓好，搭捷運沒訊號也做得完；訊號很差時，打開也不會卡在空白頁','考試日期接上官方考試行事曆：選好類組就自動帶入，考完了直接選下一場；報名期間會在首頁提醒','從白紙書房過來刷題，直接看到第一題，不用再挑試卷；考古題頁也多了「直接刷題」','複習和錯題本變快；備份檔只留你自己的資料，從 3MB 變成幾十 KB','首頁和設定頁重新整理；電腦版的法條可以帶到白紙打字當文章練']],
   ['12/23', ['從白紙書房的「默寫・刷題」計時中過來刷題，這段做了幾題、答錯哪些會自動帶回書房：結算時題數已經填好，錯題直接進盲點清單。畫面下方會有一條「來自白紙書房」，按「回書房」就回去']],
@@ -6657,6 +6659,7 @@ async function mount(view) {
     <div id="hSafe"></div>
     ${showGuide ? `<section class="card guide">
       <div class="guide-h"><h2>${doneN ? '新手五步驟' : '第一次用？從這裡開始'}</h2><span class="muted small">${doneN}/${steps.length}</span></div>
+      ${doneN ? '' : '<p class="small">高普考、特考、初考、專技考試的歷屆考古題都能直接線上刷題，題目裡的條號點了就看得到法條，每一條都標出考過幾次。免費、不用註冊。</p>'}
       <div class="gbar"><i style="width:${doneN / steps.length * 100}%"></i></div>
       <ol class="gsteps">${steps.map((x, i) => `<li class="${x.done ? 'done' : i === firstTodo ? 'next' : ''}">
         <span class="gnum">${x.done ? '✓' : i + 1}</span>
