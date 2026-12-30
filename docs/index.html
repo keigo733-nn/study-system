@@ -773,6 +773,9 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
 .cloze-bar [hidden]{display:none!important}
 .oldlaw{margin:8px 0;padding:10px 12px;border-radius:var(--r-sm);background:color-mix(in oklab,#E0A030 14%,transparent);border-left:4px solid #D98E04;font-size:.9rem;line-height:1.7}
 .oldlaw b{display:block;color:#A86400;margin-bottom:2px}.oldlaw .lawchip{cursor:pointer}
+.hsh{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-left-width:4px;border-radius:var(--r-sm);font-size:.92rem;line-height:1.7}.hsh-b-off{border-left-color:var(--no)}.hsh-b-chg{border-left-color:#D98E04}.hsh-b-on{border-left-color:var(--ok)}
+.hsh .badge{margin-left:4px}.hsh>summary{cursor:pointer;min-height:32px}.hsh-n{color:var(--sub);font-size:.86rem;line-height:1.6;margin:2px 0;overflow-wrap:anywhere}.hsh-d{font-weight:600}.hsh-s{margin:6px 0;line-height:1.7}.hsh-off{color:var(--no);font-weight:500}.hsh-o>summary{cursor:pointer;padding:6px 0;min-height:32px}.hsh-x p{margin:0 0 8px}.hsh-l{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0}.hsh-l a{padding:4px 0}
+.hsh-hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.hsh-hd h2{margin:0;font-size:1.2rem;line-height:1.5}.jyi-list .hsh-t{align-self:center}:root .badge.hsh-t-off{background:var(--no-soft);color:var(--no);font-weight:700}:root .badge.hsh-t-chg{background:light-dark(#FFF1D6,#3D2E10);color:light-dark(#7A4800,#F2B450)}
 :root .oldlaw.ok{background:none;border:1px solid var(--line);border-left-width:4px}:root .oldlaw.ok b{color:var(--ink)}
 .wm-bar{display:inline-block;width:90px;height:8px;border-radius:99px;background:color-mix(in oklab,var(--line) 70%,transparent);vertical-align:middle;margin:0 6px;overflow:hidden}
 .wm-bar i{display:block;height:100%;border-radius:99px}.wm-bar i.lo{background:#C0392B}.wm-bar i.mid{background:#D98E04}.wm-bar i.hi{background:#2E8B57}
@@ -1575,7 +1578,7 @@ async function freeCache() {
 const get = (s, k) => req(s, 'readonly', os => os ? os.get(k) : mem[s].get(k)).then(v => v ?? null);
 /* 同步／合併用：每筆使用者資料寫入時記下修改時間 _t；刪除時留下「墓碑」，合併時才不會被另一台裝置的舊資料救回來 */
 const SYNC_STORES = ['logs', 'notes', 'kv', 'answers', 'points', 'qmeta'];
-const KV_LOCAL = /^(?:paper:|jyi:|dict:|dictIndex$|bankIndex$|artfreq$|jyiIndex$|xpData$|lastBackup$|backupSnooze$|iosHintOff$|sync[A-Z]|lawIdx|calData$|paperUse$|oldlaw$|unitmap$)/;   // 快取和這台裝置自己的設定：不同步
+const KV_LOCAL = /^(?:paper:|jyi:|dict:|dictIndex$|bankIndex$|artfreq$|jyiIndex$|xpData$|lastBackup$|backupSnooze$|iosHintOff$|sync[A-Z]|lawIdx|calData$|paperUse$|oldlaw$|letters$|unitmap$)/;   // 快取和這台裝置自己的設定：不同步
 const isUserRec = (s, k) => SYNC_STORES.includes(s) && !(s === 'kv' && (KV_LOCAL.test(k) || k === '_tomb'));
 const dirty = () => dispatchEvent(new Event('dbdirty'));
 /* 同時開兩個分頁：這邊存了什麼，通知另一個分頁重新讀，才不會拿舊的資料蓋回去 */
@@ -1603,7 +1606,7 @@ async function setSetting(k, v) { return put('kv', { k, v }); }
 const keysOf = p => req('kv', 'readonly', os => os ? os.getAllKeys(IDBKeyRange.bound(p, p + '\uffff')) : [...mem.kv.keys()].filter(k => k.startsWith(p))).then(v => v || []);
 
 // 完整備份（不含法條、題庫、統計的快取，那是公共資料，隨時可重新下載。以前連題庫目錄都包進去，一份 3MB，手機複製不動）
-const PUBLIC = /^(?:paper:|jyi:|dict:|dictIndex$|bankIndex$|artfreq$|jyiIndex$|xpData$|lawIdx|calData$|paperUse$|oldlaw$|unitmap$)/;
+const PUBLIC = /^(?:paper:|jyi:|dict:|dictIndex$|bankIndex$|artfreq$|jyiIndex$|xpData$|lawIdx|calData$|paperUse$|oldlaw$|letters$|unitmap$)/;
 async function exportAll() {
   return { app: 'study', version: 1, exported: new Date().toISOString(),
     logs: await all('logs'), notes: await all('notes'), kv: (await all('kv')).filter(v => !PUBLIC.test(v.k) && !/^sync[A-Z]/.test(v.k)), answers: await all('answers'), points: await all('points'), qmeta: await all('qmeta') };
@@ -2923,8 +2926,9 @@ function rptLeft() {
   try { const k = 'rpt:' + __M['util'].dateStr(); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + __M['util'].dateStr(); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.27.5・2026-12-30';
+window.LIUFA_VERSION = '0.27.6・2026-12-30';
 window.LIUFA_LOG = [
+  ['12/30 下午 1 點 40 分', ['考過的函釋：題目考到某一則函釋，作答後下面就看得到官方原文、有沒有停止適用、官網連結；申論題點開「這題考的函釋」就有','法條頁打「函釋」看全部 44 則，打關鍵字或字號也找得到。只收考古題真的考過、又找得到官方原文的，不寫詳解']],
   ['12/30 中午', ['初考法學大意 3 題舊法題查清楚了：108 年第 20 題（記一大過的救濟）作答後會寫現在要選 B 復審；104 年第 16 題和 109 年第 22 題（行政訴訟的審級）答案沒變，還是三級二審，不再跳提醒']],
   ['12/30', ['許願板：白紙系列每一個工具都有了。要許願的是別的工具，設定頁的許願板下面有連結過去','許願板貼上第一個做好的願望：國營題庫']],
   ['12/29 下午 5 點 45 分', ['修好：有時候打開會一直停在「正在打開白紙六法…」，要重新整理才進得去。網路斷掉或太慢的時候，也會出現「重新載入」的按鈕']],
@@ -3521,7 +3525,7 @@ function qBlock(q, pick, cur, opts = {}) {
       return `<button type="button" class="opt ${cls}" data-k="${k}"${pick ? ' disabled' : ''}><b>${k}</b><span>${esc(o)}</span>${cls === 'missed' ? `<em>${q.multi ? '正確答案・漏選' : '正確答案'}</em>` : ''}</button>`; }).join('')}
     ${q.multi && !pick ? `<button type="button" class="btn submit"${cur ? '' : ' disabled'}>送出（已選 ${cur.split('').join('、') || '無'}）</button>` : ''}
     ${pick ? `<div class="after"><div class="verdict ${ok ? 'ok' : 'no'}">${/^[#＃]$/.test(q.ans || '') ? '官方對這題公布了更正答案，系統沒有讀到內容，請點下方「答案 PDF」看備註' : /送分|一律給分/.test(q.ans) ? '✓ 本題一律給分（更正答案）' : ok ? '✓ 答對' + (/或/.test(q.ans) ? `（更正答案：${esc(q.ans)} 皆給分）` : '') : `✗ 答錯，你選 ${pick}，正確答案是 ${esc(q.ans)}`}</div>${officialLinks(opts.pid || paper.id)}${chips(q.refs, q, opts.pid)}<div class="refrow un-ph" data-k="${esc((opts.pid || paper.id) + ':' + q.no)}" hidden></div>` : ''}
-    ${pick ? `<div class="oldlaw-ph" data-k="${esc((opts.pid || paper.id) + ':' + q.no)}" data-a="${esc(q.ans || '')}"></div>` : ''}
+    ${pick ? `<div class="oldlaw-ph" data-k="${esc((opts.pid || paper.id) + ':' + q.no)}" data-a="${esc(q.ans || '')}"></div>${__M['letters'].ph(opts.pid || paper.id, q.no)}` : ''}
     ${pick ? QM.block(opts.pid || paper.id, q.no, !ok) : ''}
     ${opts.extra || ''}
     ${pick ? `<div class="hvbox" data-pid="${esc(opts.pid || paper.id)}" data-no="${q.no}"><button type="button" class="btn small hvopen">✎ 收成筆記</button></div></div>` : ''}
@@ -3697,7 +3701,7 @@ function drawPaper() {
       <div class="mixchips">${[...(P.eng ? [['law', '只做法科（去掉英文）']] : []), ...P.parts.map(([n, qs]) => [n, `只做${n}（${qs.length}）`]), ['all', `全部 ${paper.mcq.length} 題`]].map(([k, t]) => `<button type="button" class="chip${(mixPart === k || (k === 'law' && !P.eng && false)) || (k === 'all' && !P.eng && mixPart === 'law') ? ' on' : ''}" data-mix="${esc(k)}"${inMock ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div></div>` : ''}
     </div>${inMock ? '' : mockReport()}`;
   if (paper.essays.length && !inMock) html += (() => { const comp = /^\s*國文|作文/.test(paper.subject || '') || paper.essays.some(e => /為題|作文一篇|文長|字數/.test(e.text)); const n = paper.essays.length;
-      return `<details class="essays"${paper.mcq.length ? '' : ' open'}><summary class="es-sum${comp ? ' comp' : ''}"><span class="es-ic" aria-hidden="true">✍</span><span class="es-t"><h2 class="sec">${comp ? '作文' : '申論題'} ${n} 題</h2><span class="es-d">${comp ? '用國考作文試卷格式寫：抄題、分段空兩格、控制字數，一次練到' : '用國考申論試卷列出爭點、依據、結論，五分鐘練一題答題架構'}</span></span><span class="es-btn"><span class="es-open">展開來寫 ▾</span><span class="es-close">收起 ▴</span></span></summary>`; })() + paper.essays.map(e => `<div class="exq">${e.passage ? `<details class="passage" open><summary>共同引文</summary><div class="pre">${esc(e.passage)}</div></details>` : ''}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${e.broken ? `<div class="fignote">這題有部分文字是圖片，系統讀不到${paper.source ? `，<a href="${esc(paper.source)}" target="_blank" rel="noopener">開啟原始試卷 PDF ↗</a>` : ''}</div>` : ''}${chips(e.refs)}${__M['essay'] ? __M['essay'].block(paper.id, e.no) : ''}</div>`).join('') + '</details>';
+      return `<details class="essays"${paper.mcq.length ? '' : ' open'}><summary class="es-sum${comp ? ' comp' : ''}"><span class="es-ic" aria-hidden="true">✍</span><span class="es-t"><h2 class="sec">${comp ? '作文' : '申論題'} ${n} 題</h2><span class="es-d">${comp ? '用國考作文試卷格式寫：抄題、分段空兩格、控制字數，一次練到' : '用國考申論試卷列出爭點、依據、結論，五分鐘練一題答題架構'}</span></span><span class="es-btn"><span class="es-open">展開來寫 ▾</span><span class="es-close">收起 ▴</span></span></summary>`; })() + paper.essays.map(e => `<div class="exq">${e.passage ? `<details class="passage" open><summary>共同引文</summary><div class="pre">${esc(e.passage)}</div></details>` : ''}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${e.broken ? `<div class="fignote">這題有部分文字是圖片，系統讀不到${paper.source ? `，<a href="${esc(paper.source)}" target="_blank" rel="noopener">開啟原始試卷 PDF ↗</a>` : ''}</div>` : ''}${chips(e.refs)}${__M['letters'].ph(paper.id, -e.no)}${__M['essay'] ? __M['essay'].block(paper.id, e.no) : ''}</div>`).join('') + '</details>';
   let last = null, lastPassage = null;
   let lastPart = null;
   const pk = q => inMock ? undefined : picks[q.no], cur = q => inMock ? (mock.ans[q.no] || pending[q.no] || '') : (pending[q.no] || '');
@@ -4105,7 +4109,7 @@ function practice(box, items, meta) {
       const head = `<div class="rv-src">${esc(p.year)} ${esc(p.level || '')} ${esc(p.subject.replace(/[（(].*$/, ''))}</div>`;
       if (x.no < 0) {
         const e = p.essays.find(e => e.no === -x.no); if (!e) continue;
-        html.push(`<div class="exq">${head}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${__M['essay'] ? __M['essay'].block(p.id, e.no) : '<div class="muted small">申論題：自己先擬答，再對照筆記或教科書。</div>'}</div>`);
+        html.push(`<div class="exq">${head}<div class="pre"><b class="qn">${'一二三四五六七八九十'[e.no - 1] || e.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(e.text)) : esc(e.text)}</div>${__M['letters'].ph(p.id, -e.no)}${__M['essay'] ? __M['essay'].block(p.id, e.no) : '<div class="muted small">申論題：自己先擬答，再對照筆記或教科書。</div>'}</div>`);
         continue;
       }
       const q = p.mcq.find(q => q.no === x.no); if (!q) continue;
@@ -4349,7 +4353,7 @@ async function fillOld(root = document) {
   }
 }
 let fillT = 0;
-new MutationObserver(() => { clearTimeout(fillT); fillT = setTimeout(() => fillOld(), 120); }).observe(document.documentElement, { childList: true, subtree: true });
+new MutationObserver(() => { clearTimeout(fillT); fillT = setTimeout(() => { fillOld(); __M['letters']?.fill(); }, 120); }).observe(document.documentElement, { childList: true, subtree: true });
 
 /* ---------- 共用：一題考的是哪些條文（有標明的優先，沒有才用推定的） ---------- */
 function refsOf(rev, key) {
@@ -5240,6 +5244,92 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop && !po
 })();
 async function setOn(x) { on = !!x; await db.setSetting('dictMark', on); if (!on) $$('.dterm').forEach(s => s.replaceWith(s.textContent)); else { $$('[data-dmk]').forEach(e => delete e.dataset.dmk); mark(document.getElementById('view')); } }
 __M["dict"] = { index, one, find, mountTerm, mountList, setOn, get on() { return on; } };
+})();
+/* ===== letters.js ===== */
+(() => {
+// 考過的函釋：考古題真的考過的函、令、書函，放官方原文、有沒有停止適用、官網連結。不寫詳解。
+// 資料在 exams/letters.json（跟試卷放同一個地方），加一則只要換那個檔，不用動這裡：
+//   o 機關　d 日期（民國，7 碼或 6 碼）　w 字號　k 函／令／書函　t 在講什麼　x 原文（一段一格）　p 只有節錄的話，從哪裡抄的
+//   st on 沒有停止適用／chg 後來有變／off 已經不能用　s 狀態說明　sl [[名稱, 網址]] 狀態的依據　jy [釋字號次]
+//   u 官方網址　un 官方網站名稱　q 考過的題目（"試卷id:題號"，申論是負的題號）；checked 是查狀態的日期
+const db = __M["db"], { $, $$, esc } = __M["util"];
+let D = null, dP = null;
+function load() {
+  if (D) return Promise.resolve(D);
+  return dP ??= (async () => {
+    const EX = __M["exam"], base = await EX.bankUrl(), el = document.getElementById('letterdata');
+    const c = await db.getSetting('letters', null) || (el ? JSON.parse(el.textContent) : null); let late = false;
+    const net = (base ? EX.tfetch(base + 'letters.json', { cache: 'no-cache' }) : Promise.reject(new Error('offline')))
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => { if (!d?.items) throw new Error('letters.json'); D = ready(d); db.setSetting('letters', d); if (late) { for (const ph of $$('.hsh-ph[data-done]')) delete ph.dataset.done; fill(); } return D; });
+    const d = await Promise.race([net, new Promise(r => setTimeout(r, c ? 1500 : 3000))]).catch(() => null);
+    late = !d; return d || (c && ready(c));
+  })().catch(() => null).finally(() => { dP = null; });
+}
+const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[\s「」（）()、，。:：第號]/g, '');
+function ready(d) {
+  const by = {}; for (const x of d.items) for (const k of x.q) (by[k] ??= []).push(x);
+  return { ...d, by, hay: d.items.map(x => norm([x.o, x.w, x.k, x.t, x.s, dateTxt(x.d), ...x.x].join('|'))) };
+}
+const dateTxt = d => `${+d.slice(0, -4)} 年 ${+d.slice(-4, -2)} 月 ${+d.slice(-2)} 日`;
+const name = x => `${x.w}${x.k}`, idOf = x => x.w.match(/\d{4,}/g).pop();
+const ST = { on: ['沒有停止適用', ' ok'], chg: ['後來有變', ''], off: ['已經不能用', ''] };
+const tag = x => `<span class="badge${ST[x.st][1]} hsh-t hsh-t-${x.st}">${ST[x.st][0]}</span>`;
+const go = q => dispatchEvent(new CustomEvent('openlaw', { detail: q }));
+const J = () => __M['jyi'], rich = t => J() ? J().linkify(esc(t)) : esc(t);
+const ext = (n, u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`;
+const status = x => `<p class="hsh-s hsh-${x.st}">${rich(x.s)}</p>`;
+const text = x => `<div class="lawtext jyitext hsh-x">${x.p ? `<p class="muted small">這是節錄：${esc(x.p)}，不是全文。</p>` : ''}${x.x.map(p => `<p>${rich(p)}</p>`).join('')}</div>`;
+const links = x => `<div class="hsh-l small">${ext(x.p ? '這段文字的官方出處：' + x.un : '官方原文：' + x.un, x.u)}${(x.sl || []).map(l => ext(l[0], l[1])).join('')}</div>`;
+/** 題目下面的那一塊：選擇題作答後直接看得到狀態；申論先收著，免得還沒寫就看到 */
+function box(x, essay) {
+  const head = `<b>這題考的函釋</b> ${tag(x)}`, body = `<div class="hsh-n">${esc(x.o)} ${dateTxt(x.d)}<br>${esc(name(x))}</div><div class="hsh-d">${esc(x.t)}</div>${status(x)}<details class="hsh-o"><summary>看原文${x.p ? '（節錄）' : ''}</summary>${text(x)}</details>${links(x)}`;
+  return essay ? `<details class="hsh hsh-b-${x.st}"><summary>${head}</summary>${body}</details>` : `<div class="hsh hsh-b-${x.st}"><div>${head}</div>${body}</div>`;
+}
+const ph = (pid, no) => `<div class="hsh-ph" data-k="${esc(pid + ':' + no)}"></div>`;
+async function fill(root = document) {
+  const L = $$('.hsh-ph:not([data-done])', root); if (!L.length) return;
+  for (const b of L) b.dataset.done = '1';
+  const d = await load(); if (!d) return;
+  for (const b of L) { const xs = d.by[b.dataset.k]; if (xs) b.innerHTML = xs.map(x => box(x, /:-/.test(b.dataset.k))).join(''); }
+}
+/* ---------- 法條頁：打「函釋」看全部，打「函釋 肖像」或字號找一則 ---------- */
+const NONE = '<div class="card"><p class="muted">函釋資料目前載入不到（可能離線）。</p></div>';
+const GROUP = [['公務員', /銓敘部/], ['勞動、就業', /勞動部|勞工委員會/], ['稅', /財政部/], ['內政、戶政、建築、警察', /內政部/], ['衛生', /衛生|疫情/], ['其他', /./]];
+/** 打進來的字是不是在找函釋：回傳要找的字（'' 是全部），不是就回傳 null */
+function ask(raw) {
+  const s = raw.normalize('NFKC'), m = s.match(/^(?:考過的)?(?:行政)?(?:函釋|解釋令函|解釋函令|函令)(?:[\s:]+(.+))?$/);
+  return m ? (m[1] || '').trim() : /字第?\s*\d{4,}|^\d{9,12}\s*號?[函令]?$/.test(s) ? s : null;
+}
+const find = (d, q) => { const ws = q.split(/\s+/).map(norm).filter(Boolean), num = (q.normalize('NFKC').match(/\d{5,}/g) || []).pop();
+  const hit = d.items.filter((x, i) => ws.every(w => d.hay[i].includes(w))); const byNo = num ? d.items.filter(x => norm(x.w).includes(num)) : []; return byNo.length ? byNo : hit; };
+async function has(q) { const d = await load(); return !!d && norm(q).length > 1 && find(d, q).length > 0; }
+async function mount(out, q) {
+  out.innerHTML = '<p class="muted">載入函釋…</p>';
+  const d = await load(); if (!out.isConnected) return; if (!d) { out.innerHTML = NONE; return; }
+  const xs = q ? find(d, q) : d.items;
+  if (q && xs.length === 1) return page(out, d, xs[0]);
+  const li = x => `<li><button type="button" class="linkbtn strong" data-h="${idOf(x)}">${esc(x.t)}</button>${tag(x)}<span class="fq-c">考 ${x.q.length} 題</span><span class="jyi-i">${esc(x.o)} ${dateTxt(x.d)} ${esc(name(x))}</span></li>`;
+  const left = new Set(xs), secs = GROUP.map(([n, re]) => { const g = [...left].filter(x => re.test(x.o)); g.forEach(x => left.delete(x)); return [n, g.sort((a, b) => b.q.length - a.q.length || b.d.padStart(7, '0').localeCompare(a.d.padStart(7, '0')))]; }).filter(x => x[1].length);
+  out.innerHTML = `<article class="card lawcard"><div class="crumb">考過的函釋</div>
+    <p class="muted small">${q ? xs.length ? `「${esc(q)}」找到 ${xs.length} 則。` : `沒有「${esc(q)}」。這裡只收考古題考過的 ${d.items.length} 則，其他函釋請到機關網站查。` : `考古題考過、又找得到官方原文的函釋，共 ${d.items.length} 則。有些已經不能用了，背之前先看標示。`}${q ? ' <button type="button" class="linkbtn" data-all>看全部</button>' : ''}</p>
+    ${secs.map(([n, g]) => `<h3 class="jyi-h">${n}（${g.length} 則）</h3><ul class="jyi-list">${g.map(li).join('')}</ul>`).join('')}
+    ${foot(d)}</article>`;
+  $$('[data-h]', out).forEach(b => b.onclick = () => go('函釋 ' + b.dataset.h)); if ($('[data-all]', out)) $('[data-all]', out).onclick = () => go('函釋');
+}
+const foot = d => `<p class="muted small">原文照官方網站抄錄，只調整分段，六法不寫詳解。有沒有停止適用，是民國 ${dateTxt(`${+d.checked.slice(0, 4) - 1911}${d.checked.slice(4)}`)}查的；正式內容以機關網站為準。</p>`;
+async function page(out, d, x) {
+  out.innerHTML = `<article class="card lawcard jyicard"><div class="crumb"><button type="button" class="linkbtn" data-all>考過的函釋</button></div>
+    <div class="hsh-hd"><h2>${esc(x.t)}</h2>${tag(x)}</div><div class="hsh-n">${esc(x.o)}　民國 ${dateTxt(x.d)}<br>${esc(name(x))}</div>
+    ${status(x)}${(x.jy || []).length && J() ? `<div class="refrow">相關解釋：${x.jy.map(J().chip).join('')}</div>` : ''}
+    <h3 class="jyi-h">原文${x.p ? '（節錄）' : ''}</h3>${text(x)}${links(x)}
+    <h3 class="jyi-h">考過這一則的題目（${x.q.length} 題）</h3><ul class="jyi-list" data-qs></ul>${foot(d)}</article>`;
+  $('[data-all]', out).onclick = () => go('函釋');
+  const idx = await __M["exam"].bankIndex().catch(() => null), ul = $('[data-qs]', out); if (!ul) return;
+  ul.innerHTML = [...x.q].sort((a, b) => b.localeCompare(a)).map(k => { const [p, no] = k.split(':'), r = idx?.papers.find(y => y[0] === p), e = r && idx.exams[r[1]], lv = r && (r[7] && idx.levels ? r[7].map(i => idx.levels[i]).join('、') : e[3]);
+    return `<li><a href="#exam?paper=${esc(p)}&no=${no}">${r ? `${esc(e[1])} ${esc(lv || '')} ${esc(r[2].replace(/[（(].*$/, ''))}` : +p.slice(0, 3) + ' 年的試卷'}</a><span class="muted">${no < 0 ? `申論第${'一二三四五六七八九十'[-no - 1] || -no}題` : `第 ${no} 題`}</span></li>`; }).join('');
+}
+__M["letters"] = { ph, fill, ask, has, mount };
 })();
 /* ===== mock.js ===== */
 (() => {
@@ -6266,7 +6356,7 @@ async function toggle(d, o) {
   const x = $('.fs-x', d), b = $('.fs-b', d); b.setAttribute('aria-expanded', !!o.open); d.classList.toggle('on', !!o.open); x.hidden = !o.open; if (!o.open) { x.innerHTML = ''; return; }
   const go = `<p class="fs-go"><a href="${link(o)}">到原卷看這一題 →</a></p>`;
   const draw = async () => {
-    if (o.no < 0) { x.innerHTML = `<div class="exq"><div class="pre"><b class="qn">${CN[-o.no - 1] || -o.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(o.x.text)) : esc(o.x.text)}</div>${__M['essay'] ? __M['essay'].block(o.pid, -o.no) : ''}</div>` + go; __M['essay']?.bind(x).catch(() => {}); return; }
+    if (o.no < 0) { x.innerHTML = `<div class="exq"><div class="pre"><b class="qn">${CN[-o.no - 1] || -o.no}、</b>${__M['jyi'] ? __M['jyi'].linkify(esc(o.x.text)) : esc(o.x.text)}</div>${__M['letters'].ph(o.pid, o.no)}${__M['essay'] ? __M['essay'].block(o.pid, -o.no) : ''}</div>` + go; __M['essay']?.bind(x).catch(() => {}); return; }
     const rec = await db.get('answers', o.pid); x.innerHTML = EX.qBlock(o.x, rec?.picks?.[o.no], EX.pendingOf(o.pid, o.no), { pid: o.pid, src: o.p.source, passageOpen: true }) + go; EX.bindAnswer(x, draw);
   };
   await draw();
@@ -7877,11 +7967,12 @@ async function mount(view, param) {
       <input id="lq" placeholder="民184、刑訴159-1、勞基、釋字603、辭典 比例原則" aria-label="輸入法條或釋字">
       <button class="btn primary" type="submit">查詢</button>
     </form>
-    <div class="hints">${['民184', '刑訴159-1', '憲23', '行程102', '勞基', '釋字603', '113憲判8', '辭典 比例原則'].map(x => `<button type="button" class="chip" data-q="${x}">${x}</button>`).join('')}<button type="button" class="chip chip-how" id="lHow" aria-expanded="false">？還可以這樣搜</button></div>
+    <div class="hints">${['民184', '刑訴159-1', '憲23', '行程102', '勞基', '釋字603', '113憲判8', '函釋', '辭典 比例原則'].map(x => `<button type="button" class="chip" data-q="${x}">${x}</button>`).join('')}<button type="button" class="chip chip-how" id="lHow" aria-expanded="false">？還可以這樣搜</button></div>
     <div class="card howto" id="lHowBox" hidden><h3>法條頁可以這樣搜</h3><ul class="howl">
       ${[['民184、刑訴159-1、憲23', '法規簡稱＋條號，直接跳到那一條'], ['民法第一百八十四條第2項', '中文條號、項、款也可以'], ['勞基、行程', '只打法規名稱：看整部法規的目錄'],
          ['釋字', '全部 813 號大法官解釋，可依考題數排序'], ['釋字603', '某一號解釋的解釋文、理由書、考過的題目'],
          ['憲判字', '111 年起的憲法法庭判決目錄'], ['113憲判8', '某一號憲法法庭判決'],
+         ['函釋', '考古題考過的函釋：官方原文、有沒有停止適用、考過的題目'], ['函釋 肖像', '用關鍵字或字號找某一則函釋'],
          ['辭典', '法律小辭典：1,895 個名詞的白話解釋'], ['辭典 比例原則', '某個名詞的解釋（直接打「比例原則」也可以）']]
         .map(([q, d]) => `<li><button type="button" class="linkbtn strong" data-q="${q.split('、')[0]}">${q}</button><span class="muted small">${d}</span></li>`).join('')}</ul></div>
     <div id="lout"></div>
@@ -8001,13 +8092,14 @@ async function runQuery(raw) {
   if (__M['jyi'] && /^(?:司法院)?(?:大法官)?(?:釋字|解釋|大法官解釋|司法院解釋)$/.test(raw)) return __M['jyi'].mountJyiList(out);
   const xm = raw.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(/^(?:憲法法庭)?\s*(\d{3})\s*(?:年度?)?\s*憲判(?:字)?\s*(?:第)?\s*(\d+)\s*(?:號)?\s*(?:判決)?$/);
   if (xm && __M['jyi']) { out.scrollIntoView?.({ block: 'nearest' }); return __M['jyi'].mountXp(out, `${+xm[1]}-${+xm[2]}`); }
+  const hq = __M['letters'].ask(raw); if (hq !== null) { out.scrollIntoView?.({ block: 'nearest' }); return __M['letters'].mount(out, hq); }
   out.innerHTML = '<p class="muted">載入中…</p>';
   let r; try { r = await L.lookup(raw); } catch (e) { out.innerHTML = '<div class="card err">載入失敗，請確認網路。</div>'; return; }
   if (r.cands) {
     out.innerHTML = `<div class="card">「${esc(raw)}」符合多部法規，是哪一部？<ul class="sugg">${r.cands.map(c => `<li><button type="button" class="linkbtn" data-n="${esc(c.n)}">${esc(c.n)}</button></li>`).join('')}</ul></div>`;
     $$('[data-n]', out).forEach(b => b.onclick = () => run(b.dataset.n + (L.parseQuery(raw).art || ''))); return;
   }
-  if (r.err) { if (__M['dict'] && await __M['dict'].find(raw)) return __M['dict'].mountTerm(out, raw); out.innerHTML = `<div class="card err">${esc(r.err)}</div>`; return; }
+  if (r.err) { if (__M['dict'] && await __M['dict'].find(raw)) return __M['dict'].mountTerm(out, raw); if (await __M['letters'].has(raw)) return __M['letters'].mount(out, raw); out.innerHTML = `<div class="card err">${esc(r.err)}</div>`; return; }
   if (r.lawOnly) return toc(r.law);
   art(r.law, r.idx, r.para, r.item);
 }
@@ -9276,6 +9368,7 @@ const LIST = {
   law: [
     { t: '查條文', k: '法條 法律 條號 民184 法規 查詢 法典 全文 六法', w: '法條頁最上面', h: '打簡稱加條號，例如「民184」「刑訴159-1」，直接跳到那一條。只打「勞基」就看整部法。題目裡的條號，點一下也看得到條文。', go: '#laws', at: '#lf' },
     { t: '釋字、憲判字', k: '釋字 大法官 解釋文 憲法法庭 判決 理由書 憲判字', w: '法條頁最上面', h: '打「釋字603」或「113憲判8」。只打「釋字」或「憲判字」，會列出全部。', go: '#laws?q=釋字603', btn: '看釋字 603' },
+    { t: '考過的函釋', k: '函釋 解釋令 函令 令函 書函 字號 停止適用 銓敘部 財政部 勞動部 內政部 工程會 行政規則', w: '作答以後那一題下面，法條頁也能搜', h: '考古題考過的函釋，放官方原文、官網連結，也會標出已經不能用的。在法條頁打「函釋」看全部，打「函釋 肖像」或字號找某一則。', go: '#laws?q=函釋', btn: '看考過的函釋' },
     { t: '法律小辭典', k: '辭典 字典 名詞 解釋 看不懂 白話 定義 意思 專有名詞 虛線', w: '題目和條文裡，有虛線底線的詞', h: '點一下就有白話解釋。在法條頁打「辭典」，可以看全部名詞。不想看到虛線，在設定頁「畫面」可以關掉。', go: '#laws?q=辭典' },
     { t: '這一條考過幾次', k: '考過幾次 次數 常考 重要 頻率 熱度 機率 出題 冷門', w: '每一條條文下面', h: '寫著考過幾次、哪幾年考、哪些考試考過，也可以直接練考過這一條的題目。整部法的目錄，顏色越深越常考。', go: '#laws?q=民法第184條', at: '#artFreq', btn: '看民法 184 條' },
     { t: '必讀 100 條', k: '必讀 重點條文 最常考 100條 一百條 先讀哪些 沒時間 近年變熱 跨考試', w: '法條頁「我的必讀 100 條」', h: '照你的類組，挑出考過最多次的 100 條，看得到哪些還沒練過、哪些做錯過。按「▶ 練這 100 條」就能直接做考過的題目。', go: '#laws', at: '#mustHot', must: 1 },
