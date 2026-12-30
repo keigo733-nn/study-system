@@ -2356,7 +2356,7 @@ async function mount(view, p) {
   ${window.__report?.enabled() ? `<section class="card" id="secFb">
     <h2>許願板</h2>
     <p class="small">六法少了什麼、哪裡不好用，寫一張貼給館長，只有館長看得到。適合六法、做得到的，做好會列在下面，更新紀錄也會標上「考生許願」。</p>
-    <p class="small"><a href="#help">先查查看，六法是不是已經有了 →</a></p>
+    <p class="small"><a href="#help">先查查看，六法是不是已經有了 →</a>　<a href="https://keigo733-nn.github.io/wish/" target="_blank" rel="noopener">要許願的是別的白紙工具 →</a></p>
     <div class="form"><label class="wide">我想要<textarea id="fbIdea" rows="3" placeholder="例如：希望可以只練某一章的題目"></textarea></label>
       <label class="wide">我遇到問題<textarea id="fbBug" rows="3" placeholder="例如：法條頁的目錄點了沒反應"></textarea></label>
       <label class="wide">你的 email（選填，想收到回覆再留）<input id="fbEmail" type="email"></label></div>
@@ -2442,14 +2442,13 @@ async function mount(view, p) {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'email 格式好像不對；不想留可以空白'; return; }
     $('#fbSend').disabled = true; msg.textContent = fbShots.length ? '上傳截圖中…' : '送出中…';
     try {
-      let shotLine = '', shotFail = false;
-      if (fbShots.length) {
-        try { await window.__report.shots({ bug, idea, email }, fbShots); shotLine = `【截圖】${fbShots.length} 張（到白紙書房「我的 → 館長收件匣」查看）`; }
-        catch (e) { shotFail = true; shotLine = `【截圖】${fbShots.length} 張，但上傳失敗（${e.message || e}）`; }
-      }
+      let shotLine = '', shotFail = false, kept = false, n = fbShots.length;   // 每一張都存進書房的「館長收件匣」，跟白紙系列許願板同一個地方；信照樣寄
+      try { await Promise.race([window.__report.shots({ bug, idea, email }, fbShots), new Promise((_, no) => setTimeout(() => no(new Error('連線太慢')), n ? 45000 : 15000))]); kept = true; shotLine = n ? `【截圖】${n} 張（到白紙書房「我的 → 館長收件匣」查看）` : ''; }
+      catch (e) { shotFail = n > 0; shotLine = n ? `【截圖】${n} 張，但上傳失敗（${e.message || e}）` : '（這一張沒有存進館長收件匣，只有這封信）'; }
       msg.textContent = '送出中…';
-      await window.__report.send(`白紙六法許願板：${idea ? '許願' : ''}${bug && idea ? '＋' : ''}${bug ? '問題' : ''}`,
+      const mailed = window.__report.send(`白紙六法許願板：${idea ? '許願' : ''}${bug && idea ? '＋' : ''}${bug ? '問題' : ''}`,
         [bug && `【遇到的問題】\n${bug}`, idea && `【許願】\n${idea}`, `【聯絡信箱】${email || '未提供'}`, shotLine, `【裝置】${navigator.userAgent.slice(0, 160)}（${innerWidth}x${innerHeight}）`], email);
+      await (kept ? mailed.catch(() => {}) : mailed);      // 收件匣存好了，信沒寄成也算送到
       $('#fbBug').value = ''; $('#fbIdea').value = ''; fbShots = []; drawShots();
       msg.textContent = shotFail ? '文字已經送出了，但截圖沒傳上去，可以晚點再試一次。' : '收到了，謝謝你！館長會看到。做好的話，會出現在更新紀錄。';
     } catch (e) { msg.textContent = e.message; }
@@ -2924,8 +2923,9 @@ function rptLeft() {
   try { const k = 'rpt:' + __M['util'].dateStr(); return RPT_MAX - (+localStorage.getItem(k) || 0); } catch (e) { return RPT_MAX; }
 }
 function rptCount() { try { const k = 'rpt:' + __M['util'].dateStr(); localStorage.setItem(k, (+localStorage.getItem(k) || 0) + 1); } catch (e) {} }
-window.LIUFA_VERSION = '0.27.2・2026-12-29';
+window.LIUFA_VERSION = '0.27.3・2026-12-30';
 window.LIUFA_LOG = [
+  ['12/30', ['許願板：白紙系列每一個工具都有了。要許願的是別的工具，設定頁的許願板下面有連結過去']],
   ['12/29 下午 5 點 45 分', ['修好：有時候打開會一直停在「正在打開白紙六法…」，要重新整理才進得去。網路斷掉或太慢的時候，也會出現「重新載入」的按鈕']],
   ['12/29 下午 4 點 45 分', ['申論題：326 份考卷補回漏掉的題目、把黏在一起的切開，配分寫錯的也改好；2,216 份沒標配分的補上配分','有些考卷的申論題號會跟著變。你以前寫過的申論會自己跟到對的題目，「我寫過的」也會換成現在的題號，不用做任何事']],
   ['12/29 下午 3 點 40 分', ['功能說明：打「同步」「錯題」「字太小」這樣的字，就查得到功能在哪裡、怎麼用，按「帶我去」直接到那個地方。電腦版在左邊選單，手機在「今天」頁最下面和設定頁最上面']],
@@ -2975,7 +2975,7 @@ async function sendReport(subject, lines, email) {
   if (!r.ok) throw new Error('沒有送出成功，請檢查網路後再試一次');
   rptCount();
 }
-/* 截圖：跟白紙書房共用同一個 Firebase 資料庫，存在 feedback／feedbackImages，館長在書房的「館長收件匣」看 */
+/* 許願和截圖：跟白紙書房、白紙系列許願板共用同一個 Firebase 資料庫，存在 feedback／feedbackImages，館長在書房的「館長收件匣」看 */
 const FB_CONFIG = { apiKey: 'AIzaSyB1LsbiaculA_vJQhet-wvXD5UNKfeMsxE', authDomain: 'baizhi-shufang.firebaseapp.com', projectId: 'baizhi-shufang', appId: '1:588185513582:web:3c7e49d153b2fcbf59807f' };
 let fbConn = null;
 function fbConnect() {                               // 有截圖才連線，平常不載入 Firebase
@@ -9321,7 +9321,7 @@ const LIST = {
     { t: '頁面寬度', k: '頁寬 寬度 版面 太寬 太窄 電腦版', w: '電腦版左下角的「頁寬」', h: '拖曳滑桿就能調整，雙擊會回到標準寬度。', here: '.wctl', btn: '看看在哪裡' },
   ],
   fb: [
-    { t: '許願板', k: '許願 建議 意見 回饋 回報 想要 聯絡 館長 功能 沒有 客服', w: '設定頁「許願板」', h: '六法少了什麼、哪裡不好用，寫一張貼給館長，只有館長看得到。做好的願望會列在板子上。', go: '#settings?sec=secFb', rep: 1 },
+    { t: '許願板', k: '許願 建議 意見 回饋 回報 想要 聯絡 館長 功能 沒有 客服 其他白紙工具', w: '設定頁「許願板」', h: '六法少了什麼、哪裡不好用，寫一張貼給館長，只有館長看得到。做好的願望會列在板子上。', go: '#settings?sec=secFb', rep: 1 },
     { t: '改正過的題目', k: '改正 勘誤 更正 改過的題目 答案改了', w: '設定頁「許願板」下面', h: '網站原本放錯、後來改好的題目都列在這裡，可以照科目找。', go: '#settings', at: '#fbFix', rep: 1 },
     { t: '更新紀錄和版本', k: '更新 新功能 版本 改了什麼 最新', w: '設定頁「更新紀錄」', h: '每次更新做了什麼，都有日期。畫面跟說明不一樣的時候，重新整理一次就會換成最新版。', go: '#settings?sec=secVer' },
     { t: '題目和法條從哪裡來', k: '資料來源 出處 可信 官方 正確 多久更新 自動更新 新試題', w: '設定頁最下面「資料來源」', h: '法條來自全國法規資料庫，考古題來自考選部等官方公告，每一題都附官方 PDF。有修法或新試題，會自動更新。', go: '#settings', at: '#secVer + .card' },
