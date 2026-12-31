@@ -1,0 +1,675 @@
+{
+ "_說明": "一年公布一次、日程是 PDF 的考試，對過官方日程之後寫在這裡。官網換新年度時，排程會開 issue 通知，再請 Claude 加新的一年。",
+ "checked": "2026-12-31",
+ "exams": [
+  {
+   "id": "gy-gsat-116",
+   "org": "gsat",
+   "y": 116,
+   "name": "學測（學科能力測驗）",
+   "group": "升學",
+   "signup": {
+    "from": "2026-10-27",
+    "to": "2026-11-10",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-01-22",
+    "to": "2027-01-24"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.ceec.edu.tw/",
+   "keywords": [
+    "學測",
+    "大學",
+    "高三",
+    "升學",
+    "大考"
+   ],
+   "rank": 9,
+   "stages": [
+    {
+     "label": "公布試場分配表",
+     "from": "2027-01-05",
+     "to": "2027-01-05"
+    },
+    {
+     "label": "公布成績",
+     "from": "2027-02-25",
+     "to": "2027-02-25"
+    },
+    {
+     "label": "申請成績複查",
+     "from": "2027-02-26",
+     "to": "2027-03-04"
+    }
+   ],
+   "note": "116 學年度"
+  },
+  {
+   "id": "gy-ast-116",
+   "org": "ast",
+   "y": 116,
+   "name": "分科測驗（以前的指考）",
+   "group": "升學",
+   "signup": {
+    "from": "2027-06-03",
+    "to": "2027-06-15",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-07-10",
+    "to": "2027-07-11"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.ceec.edu.tw/",
+   "keywords": [
+    "分科",
+    "指考",
+    "指定科目考試",
+    "大學",
+    "高三",
+    "升學",
+    "大考"
+   ],
+   "rank": 9,
+   "stages": [
+    {
+     "label": "公布試場分配表",
+     "from": "2027-07-06",
+     "to": "2027-07-06"
+    },
+    {
+     "label": "寄發成績單",
+     "from": "2027-07-29",
+     "to": "2027-07-29"
+    },
+    {
+     "label": "申請成績複查",
+     "from": "2027-07-29",
+     "to": "2027-08-03"
+    }
+   ],
+   "note": "116 學年度"
+  },
+  {
+   "id": "gy-cap-116",
+   "org": "cap",
+   "y": 116,
+   "name": "國中教育會考",
+   "group": "升學",
+   "signup": {
+    "from": "2027-03-04",
+    "to": "2027-03-06"
+   },
+   "exam": {
+    "from": "2027-05-15",
+    "to": "2027-05-16"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://cap.rcpet.edu.tw/",
+   "keywords": [
+    "會考",
+    "國中",
+    "國三",
+    "基測",
+    "升學"
+   ],
+   "rank": 9,
+   "stages": [
+    {
+     "label": "公布成績",
+     "from": "2027-06-04",
+     "to": "2027-06-04"
+    }
+   ],
+   "note": "應屆國中生由學校集體報名"
+  },
+  {
+   "id": "gy-tve-116",
+   "org": "tve",
+   "y": 116,
+   "name": "四技二專統測",
+   "group": "升學",
+   "signup": {
+    "from": "2026-12-09",
+    "to": "2026-12-21",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-04-24",
+    "to": "2027-04-25"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.tcte.edu.tw/",
+   "keywords": [
+    "統測",
+    "四技",
+    "二專",
+    "高職",
+    "技專",
+    "升學"
+   ],
+   "rank": 9,
+   "stages": [],
+   "note": "116 學年度"
+  },
+  {
+   "id": "gy-gept-a2-lr-20270109",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 聽讀",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2026-10-05",
+    "to": "2026-11-20"
+   },
+   "exam": {
+    "from": "2027-01-09",
+    "to": "2027-01-09"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-a2-sw-20270320",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 說寫",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-01-04",
+    "to": "2027-01-21"
+   },
+   "exam": {
+    "from": "2027-03-20",
+    "to": "2027-03-21"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-a2-lr-20270613",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 聽讀",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-03-15",
+    "to": "2027-04-29"
+   },
+   "exam": {
+    "from": "2027-06-13",
+    "to": "2027-06-13"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-a2-sw-20270911",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 說寫",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-06-15",
+    "to": "2027-07-19"
+   },
+   "exam": {
+    "from": "2027-09-11",
+    "to": "2027-09-12"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-a2-lr-20271030",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 聽讀",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-07-05",
+    "to": "2027-09-01"
+   },
+   "exam": {
+    "from": "2027-10-30",
+    "to": "2027-10-30"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-lr-20270130",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀、一日考",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2026-10-20",
+    "to": "2026-11-23"
+   },
+   "exam": {
+    "from": "2027-01-30",
+    "to": "2027-01-30"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-sw-20270417",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 說寫",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-01-29",
+    "to": "2027-03-05"
+   },
+   "exam": {
+    "from": "2027-04-17",
+    "to": "2027-04-18"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-lr-20270508",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-02-01",
+    "to": "2027-03-12"
+   },
+   "exam": {
+    "from": "2027-05-08",
+    "to": "2027-05-08"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-sw-20270717",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 說寫",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-04-26",
+    "to": "2027-05-28"
+   },
+   "exam": {
+    "from": "2027-07-17",
+    "to": "2027-07-17"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-lr-20270814",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-05-10",
+    "to": "2027-06-14"
+   },
+   "exam": {
+    "from": "2027-08-14",
+    "to": "2027-08-14"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-lr-20271106",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-07-26",
+    "to": "2027-09-14"
+   },
+   "exam": {
+    "from": "2027-11-06",
+    "to": "2027-11-06"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-sw-20271113",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 說寫",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-08-16",
+    "to": "2027-09-20"
+   },
+   "exam": {
+    "from": "2027-11-13",
+    "to": "2027-11-14"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b2-lr-20270522",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 聽讀、一日考",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-02-22",
+    "to": "2027-03-29"
+   },
+   "exam": {
+    "from": "2027-05-22",
+    "to": "2027-05-22"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b2-sw-20270731",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 說寫",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-05-31",
+    "to": "2027-06-23"
+   },
+   "exam": {
+    "from": "2027-07-31",
+    "to": "2027-07-31"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b2-lr-20270925",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 聽讀",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-06-01",
+    "to": "2027-07-26"
+   },
+   "exam": {
+    "from": "2027-09-25",
+    "to": "2027-09-25"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b2-sw-20270925",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 說寫",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-06-21",
+    "to": "2027-08-09"
+   },
+   "exam": {
+    "from": "2027-09-25",
+    "to": "2027-09-25"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b2-sw-20271218",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 說寫",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-10-12",
+    "to": "2027-11-11"
+   },
+   "exam": {
+    "from": "2027-12-18",
+    "to": "2027-12-18"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-c1-lr-20270731",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 高級 聽讀",
+   "group": "語言",
+   "series": "gept-高級",
+   "signup": {
+    "from": "2027-05-10",
+    "to": "2027-06-14"
+   },
+   "exam": {
+    "from": "2027-07-31",
+    "to": "2027-07-31"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-c1-sw-20271211",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 高級 說寫",
+   "group": "語言",
+   "series": "gept-高級",
+   "signup": {
+    "from": "2027-08-23",
+    "to": "2027-10-12"
+   },
+   "exam": {
+    "from": "2027-12-11",
+    "to": "2027-12-11"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  }
+ ]
+}

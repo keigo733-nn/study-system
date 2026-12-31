@@ -11,9 +11,183 @@
   "taipower": "2026-12-31",
   "taisugar": "2026-12-31",
   "moea": "2026-12-31",
-  "tabf": "2026-12-31"
+  "tabf": "2026-12-31",
+  "toeic": "2026-12-31",
+  "watch": "2026-12-31"
  },
  "exams": [
+  {
+   "id": "gy-gept-a2-lr-20270109",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 聽讀",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2026-10-05",
+    "to": "2026-11-20"
+   },
+   "exam": {
+    "from": "2027-01-09",
+    "to": "2027-01-09"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-lr-20270130",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀、一日考",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2026-10-20",
+    "to": "2026-11-23"
+   },
+   "exam": {
+    "from": "2027-01-30",
+    "to": "2027-01-30"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gsat-116",
+   "org": "gsat",
+   "y": 116,
+   "name": "學測（學科能力測驗）",
+   "group": "升學",
+   "signup": {
+    "from": "2026-10-27",
+    "to": "2026-11-10",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-01-22",
+    "to": "2027-01-24"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.ceec.edu.tw/",
+   "keywords": [
+    "學測",
+    "大學",
+    "高三",
+    "升學",
+    "大考"
+   ],
+   "rank": 9,
+   "stages": [
+    {
+     "label": "公布試場分配表",
+     "from": "2027-01-05",
+     "to": "2027-01-05"
+    },
+    {
+     "label": "公布成績",
+     "from": "2027-02-25",
+     "to": "2027-02-25"
+    },
+    {
+     "label": "申請成績複查",
+     "from": "2027-02-26",
+     "to": "2027-03-04"
+    }
+   ],
+   "note": "116 學年度"
+  },
+  {
+   "id": "gy-toeic-s-20270110",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2026-11-16",
+    "to": "2027-01-04"
+   },
+   "exam": {
+    "from": "2027-01-10",
+    "to": "2027-01-10"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-01-25",
+     "to": "2027-01-25"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20270131",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2026-11-20",
+    "to": "2027-01-15"
+   },
+   "exam": {
+    "from": "2027-01-31",
+    "to": "2027-01-31"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-01-18",
+     "to": "2027-01-25"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-02-19",
+     "to": "2027-02-19"
+    }
+   ],
+   "found": "2026-12-31"
+  },
   {
    "org": "post",
    "y": 116,
@@ -77,6 +251,175 @@
    "found": "2026-12-31"
   },
   {
+   "id": "gy-tve-116",
+   "org": "tve",
+   "y": 116,
+   "name": "四技二專統測",
+   "group": "升學",
+   "signup": {
+    "from": "2026-12-09",
+    "to": "2026-12-21",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-04-24",
+    "to": "2027-04-25"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.tcte.edu.tw/",
+   "keywords": [
+    "統測",
+    "四技",
+    "二專",
+    "高職",
+    "技專",
+    "升學"
+   ],
+   "rank": 9,
+   "stages": [],
+   "note": "116 學年度"
+  },
+  {
+   "id": "gy-toeic-l-20270221",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2026-12-11",
+    "to": "2027-02-05"
+   },
+   "exam": {
+    "from": "2027-02-21",
+    "to": "2027-02-21"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-02-08",
+     "to": "2027-02-15"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-03-08",
+     "to": "2027-03-08"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20270307",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2026-12-25",
+    "to": "2027-02-19"
+   },
+   "exam": {
+    "from": "2027-03-07",
+    "to": "2027-03-07"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-02-22",
+     "to": "2027-03-01"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-03-19",
+     "to": "2027-03-19"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-s-20270221",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2026-12-28",
+    "to": "2027-02-15"
+   },
+   "exam": {
+    "from": "2027-02-21",
+    "to": "2027-02-21"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-03-09",
+     "to": "2027-03-09"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-a2-sw-20270320",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 說寫",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-01-04",
+    "to": "2027-01-21"
+   },
+   "exam": {
+    "from": "2027-03-20",
+    "to": "2027-03-21"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
    "id": "gy-taipower-116",
    "org": "taipower",
    "y": 116,
@@ -118,6 +461,40 @@
    "found": "2026-12-31"
   },
   {
+   "id": "gy-toeic-s-20270307",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-01-11",
+    "to": "2027-03-01"
+   },
+   "exam": {
+    "from": "2027-03-07",
+    "to": "2027-03-07"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-03-22",
+     "to": "2027-03-22"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
    "id": "gy-taisugar-116",
    "org": "taisugar",
    "y": 116,
@@ -153,6 +530,45 @@
    "found": "2026-12-31"
   },
   {
+   "id": "gy-toeic-l-20270328",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-01-15",
+    "to": "2027-03-12"
+   },
+   "exam": {
+    "from": "2027-03-28",
+    "to": "2027-03-28"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-03-15",
+     "to": "2027-03-22"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-04-13",
+     "to": "2027-04-13"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
    "id": "gy-post-116",
    "org": "post",
    "y": 116,
@@ -178,6 +594,1215 @@
    "rank": 1,
    "note": "正取 1,908 名、備取 924 名",
    "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-b1-sw-20270417",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 說寫",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-01-29",
+    "to": "2027-03-05"
+   },
+   "exam": {
+    "from": "2027-04-17",
+    "to": "2027-04-18"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-lr-20270508",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-02-01",
+    "to": "2027-03-12"
+   },
+   "exam": {
+    "from": "2027-05-08",
+    "to": "2027-05-08"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-l-20270418",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-02-03",
+    "to": "2027-04-02"
+   },
+   "exam": {
+    "from": "2027-04-18",
+    "to": "2027-04-18"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-04-05",
+     "to": "2027-04-12"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-05-03",
+     "to": "2027-05-03"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-s-20270411",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-02-15",
+    "to": "2027-04-01"
+   },
+   "exam": {
+    "from": "2027-04-11",
+    "to": "2027-04-11"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-04-26",
+     "to": "2027-04-26"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-b2-lr-20270522",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 聽讀、一日考",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-02-22",
+    "to": "2027-03-29"
+   },
+   "exam": {
+    "from": "2027-05-22",
+    "to": "2027-05-22"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-cap-116",
+   "org": "cap",
+   "y": 116,
+   "name": "國中教育會考",
+   "group": "升學",
+   "signup": {
+    "from": "2027-03-04",
+    "to": "2027-03-06"
+   },
+   "exam": {
+    "from": "2027-05-15",
+    "to": "2027-05-16"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://cap.rcpet.edu.tw/",
+   "keywords": [
+    "會考",
+    "國中",
+    "國三",
+    "基測",
+    "升學"
+   ],
+   "rank": 9,
+   "stages": [
+    {
+     "label": "公布成績",
+     "from": "2027-06-04",
+     "to": "2027-06-04"
+    }
+   ],
+   "note": "應屆國中生由學校集體報名"
+  },
+  {
+   "id": "gy-gept-a2-lr-20270613",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 聽讀",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-03-15",
+    "to": "2027-04-29"
+   },
+   "exam": {
+    "from": "2027-06-13",
+    "to": "2027-06-13"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-s-20270509",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-03-15",
+    "to": "2027-05-03"
+   },
+   "exam": {
+    "from": "2027-05-09",
+    "to": "2027-05-09"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-05-24",
+     "to": "2027-05-24"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20270530",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-03-19",
+    "to": "2027-05-14"
+   },
+   "exam": {
+    "from": "2027-05-30",
+    "to": "2027-05-30"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-05-17",
+     "to": "2027-05-24"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-06-14",
+     "to": "2027-06-14"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-s-20270606",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-04-12",
+    "to": "2027-05-31"
+   },
+   "exam": {
+    "from": "2027-06-06",
+    "to": "2027-06-06"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-06-22",
+     "to": "2027-06-22"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20270627",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-04-16",
+    "to": "2027-06-11"
+   },
+   "exam": {
+    "from": "2027-06-27",
+    "to": "2027-06-27"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-06-14",
+     "to": "2027-06-21"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-07-09",
+     "to": "2027-07-09"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-b1-sw-20270717",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 說寫",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-04-26",
+    "to": "2027-05-28"
+   },
+   "exam": {
+    "from": "2027-07-17",
+    "to": "2027-07-17"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b1-lr-20270814",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-05-10",
+    "to": "2027-06-14"
+   },
+   "exam": {
+    "from": "2027-08-14",
+    "to": "2027-08-14"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-c1-lr-20270731",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 高級 聽讀",
+   "group": "語言",
+   "series": "gept-高級",
+   "signup": {
+    "from": "2027-05-10",
+    "to": "2027-06-14"
+   },
+   "exam": {
+    "from": "2027-07-31",
+    "to": "2027-07-31"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-s-20270704",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-05-10",
+    "to": "2027-06-28"
+   },
+   "exam": {
+    "from": "2027-07-04",
+    "to": "2027-07-04"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-07-19",
+     "to": "2027-07-19"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20270725",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-05-14",
+    "to": "2027-07-09"
+   },
+   "exam": {
+    "from": "2027-07-25",
+    "to": "2027-07-25"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-07-12",
+     "to": "2027-07-19"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-08-06",
+     "to": "2027-08-06"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-b2-sw-20270731",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 說寫",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-05-31",
+    "to": "2027-06-23"
+   },
+   "exam": {
+    "from": "2027-07-31",
+    "to": "2027-07-31"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b2-lr-20270925",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 聽讀",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-06-01",
+    "to": "2027-07-26"
+   },
+   "exam": {
+    "from": "2027-09-25",
+    "to": "2027-09-25"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-ast-116",
+   "org": "ast",
+   "y": 116,
+   "name": "分科測驗（以前的指考）",
+   "group": "升學",
+   "signup": {
+    "from": "2027-06-03",
+    "to": "2027-06-15",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-07-10",
+    "to": "2027-07-11"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.ceec.edu.tw/",
+   "keywords": [
+    "分科",
+    "指考",
+    "指定科目考試",
+    "大學",
+    "高三",
+    "升學",
+    "大考"
+   ],
+   "rank": 9,
+   "stages": [
+    {
+     "label": "公布試場分配表",
+     "from": "2027-07-06",
+     "to": "2027-07-06"
+    },
+    {
+     "label": "寄發成績單",
+     "from": "2027-07-29",
+     "to": "2027-07-29"
+    },
+    {
+     "label": "申請成績複查",
+     "from": "2027-07-29",
+     "to": "2027-08-03"
+    }
+   ],
+   "note": "116 學年度"
+  },
+  {
+   "id": "gy-toeic-l-20270815",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-06-04",
+    "to": "2027-07-30"
+   },
+   "exam": {
+    "from": "2027-08-15",
+    "to": "2027-08-15"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-08-02",
+     "to": "2027-08-09"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-08-27",
+     "to": "2027-08-27"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-s-20270801",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-06-07",
+    "to": "2027-07-26"
+   },
+   "exam": {
+    "from": "2027-08-01",
+    "to": "2027-08-01"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-08-16",
+     "to": "2027-08-16"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-a2-sw-20270911",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 說寫",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-06-15",
+    "to": "2027-07-19"
+   },
+   "exam": {
+    "from": "2027-09-11",
+    "to": "2027-09-12"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-gept-b2-sw-20270925",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 說寫",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-06-21",
+    "to": "2027-08-09"
+   },
+   "exam": {
+    "from": "2027-09-25",
+    "to": "2027-09-25"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-l-20270829",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-06-22",
+    "to": "2027-08-13"
+   },
+   "exam": {
+    "from": "2027-08-29",
+    "to": "2027-08-29"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-08-16",
+     "to": "2027-08-23"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-09-10",
+     "to": "2027-09-10"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-a2-lr-20271030",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 初級 聽讀",
+   "group": "語言",
+   "series": "gept-初級",
+   "signup": {
+    "from": "2027-07-05",
+    "to": "2027-09-01"
+   },
+   "exam": {
+    "from": "2027-10-30",
+    "to": "2027-10-30"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-s-20270905",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-07-12",
+    "to": "2027-08-30"
+   },
+   "exam": {
+    "from": "2027-09-05",
+    "to": "2027-09-05"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-09-21",
+     "to": "2027-09-21"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20270926",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-07-20",
+    "to": "2027-09-10"
+   },
+   "exam": {
+    "from": "2027-09-26",
+    "to": "2027-09-26"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-09-13",
+     "to": "2027-09-20"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-10-12",
+     "to": "2027-10-12"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-b1-lr-20271106",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 聽讀",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-07-26",
+    "to": "2027-09-14"
+   },
+   "exam": {
+    "from": "2027-11-06",
+    "to": "2027-11-06"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-s-20271003",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-08-09",
+    "to": "2027-09-24"
+   },
+   "exam": {
+    "from": "2027-10-03",
+    "to": "2027-10-03"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-10-19",
+     "to": "2027-10-19"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-b1-sw-20271113",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中級 說寫",
+   "group": "語言",
+   "series": "gept-中級",
+   "signup": {
+    "from": "2027-08-16",
+    "to": "2027-09-20"
+   },
+   "exam": {
+    "from": "2027-11-13",
+    "to": "2027-11-14"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-l-20271031",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-08-20",
+    "to": "2027-10-15"
+   },
+   "exam": {
+    "from": "2027-10-31",
+    "to": "2027-10-31"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-10-18",
+     "to": "2027-10-25"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-11-12",
+     "to": "2027-11-12"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-c1-sw-20271211",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 高級 說寫",
+   "group": "語言",
+   "series": "gept-高級",
+   "signup": {
+    "from": "2027-08-23",
+    "to": "2027-10-12"
+   },
+   "exam": {
+    "from": "2027-12-11",
+    "to": "2027-12-11"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
+  },
+  {
+   "id": "gy-toeic-s-20271107",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-09-13",
+    "to": "2027-11-01"
+   },
+   "exam": {
+    "from": "2027-11-07",
+    "to": "2027-11-07"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-11-22",
+     "to": "2027-11-22"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20271128",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-09-17",
+    "to": "2027-11-12"
+   },
+   "exam": {
+    "from": "2027-11-28",
+    "to": "2027-11-28"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-11-15",
+     "to": "2027-11-22"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2027-12-10",
+     "to": "2027-12-10"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-l-20271219",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 聽讀",
+   "group": "語言",
+   "signup": {
+    "from": "2027-10-08",
+    "to": "2027-12-03"
+   },
+   "exam": {
+    "from": "2027-12-19",
+    "to": "2027-12-19"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-l",
+   "stages": [
+    {
+     "label": "追加報名（要加錢）",
+     "from": "2027-12-06",
+     "to": "2027-12-13"
+    },
+    {
+     "label": "網路查成績",
+     "from": "2028-01-04",
+     "to": "2028-01-04"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-toeic-s-20271205",
+   "org": "toeic",
+   "y": 116,
+   "name": "多益 TOEIC 說寫",
+   "group": "語言",
+   "signup": {
+    "from": "2027-10-11",
+    "to": "2027-11-29"
+   },
+   "exam": {
+    "from": "2027-12-05",
+    "to": "2027-12-05"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dates/",
+   "keywords": [
+    "多益",
+    "TOEIC",
+    "英文",
+    "英語"
+   ],
+   "rank": 1,
+   "series": "toeic-s",
+   "stages": [
+    {
+     "label": "網路查成績",
+     "from": "2027-12-20",
+     "to": "2027-12-20"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-gept-b2-sw-20271218",
+   "org": "gept",
+   "y": 116,
+   "name": "全民英檢 中高級 說寫",
+   "group": "語言",
+   "series": "gept-中高級",
+   "signup": {
+    "from": "2027-10-12",
+    "to": "2027-11-11"
+   },
+   "exam": {
+    "from": "2027-12-18",
+    "to": "2027-12-18"
+   },
+   "tentative": false,
+   "auto": false,
+   "source": "https://www.gept.org.tw/",
+   "keywords": [
+    "英檢",
+    "全民英檢",
+    "GEPT",
+    "英文",
+    "英語"
+   ],
+   "rank": 9
   },
   {
    "id": "gy-tqa-116-1",
@@ -601,6 +2226,26 @@
    "last": null
   },
   {
+   "org": "hslc",
+   "name": "高中英聽",
+   "source": "https://www.ceec.edu.tw/",
+   "group": "升學",
+   "keywords": [
+    "英聽",
+    "英語聽力測驗",
+    "升學"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-09-03",
+     "2026-09-10"
+    ],
+    "exam": "2026-10-17",
+    "more": "第二次 11/4～11/10 報名，12/12 考試"
+   }
+  },
+  {
    "org": "krtc",
    "name": "高雄捷運 徵才（單一職缺，不定期）",
    "source": "https://corp.krtc.com.tw/News/recruit",
@@ -701,5 +2346,11 @@
    ],
    "exam": null
   }
+ },
+ "watch": {
+  "ceec": "https://www.ceec.edu.tw/files/file_pool/1/0q215601929252011195/116%e5%ad%b8%e5%b9%b4%e5%ba%a6%e7%b0%a1%e7%ab%a0.pdf",
+  "cap": "documents/116學年度國中教育會考及全國高級中等學校與專科學校五年制適性入學重要日程表.pdf",
+  "gept": "2027",
+  "tve": "116"
  }
 }

@@ -1,0 +1,185 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//baizhi//exam calendar//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:白紙行事曆：升學考試
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:gy-gsat-116-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261027
+DTEND;VALUE=DATE:20261028
+SUMMARY:116 年 學測（學科能力測驗）　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.ceec.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.ceec.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:學測（學科能力測驗） 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gsat-116-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261110
+DTEND;VALUE=DATE:20261111
+SUMMARY:116 年 學測（學科能力測驗）　報名截止（下午 5 
+ 點）
+DESCRIPTION:報名前請看官方公告：https://www.ceec.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.ceec.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:學測（學科能力測驗） 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gsat-116-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:116 年 學測（學科能力測驗）　考試
+DESCRIPTION:報名前請看官方公告：https://www.ceec.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.ceec.edu.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-tve-116-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:116 年 四技二專統測　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.tcte.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.tcte.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:四技二專統測 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-tve-116-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:116 年 四技二專統測　報名截止（下午 5 點）
+DESCRIPTION:報名前請看官方公告：https://www.tcte.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.tcte.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:四技二專統測 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-tve-116-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270426
+SUMMARY:116 年 四技二專統測　考試
+DESCRIPTION:報名前請看官方公告：https://www.tcte.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.tcte.edu.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-cap-116-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:116 年 國中教育會考　開始報名
+DESCRIPTION:報名前請看官方公告：https://cap.rcpet.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://cap.rcpet.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國中教育會考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-cap-116-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:116 年 國中教育會考　報名截止
+DESCRIPTION:報名前請看官方公告：https://cap.rcpet.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://cap.rcpet.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國中教育會考 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-cap-116-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270517
+SUMMARY:116 年 國中教育會考　考試
+DESCRIPTION:報名前請看官方公告：https://cap.rcpet.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://cap.rcpet.edu.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-ast-116-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:116 年 分科測驗（以前的指考）　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.ceec.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.ceec.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:分科測驗（以前的指考） 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-ast-116-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:116 年 分科測驗（以前的指考）　報名截止（下午
+  5 點）
+DESCRIPTION:報名前請看官方公告：https://www.ceec.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.ceec.edu.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:分科測驗（以前的指考） 報名截止（下午 5 點
+ ）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-ast-116-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270712
+SUMMARY:116 年 分科測驗（以前的指考）　考試
+DESCRIPTION:報名前請看官方公告：https://www.ceec.edu.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.ceec.edu.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

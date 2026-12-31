@@ -1,0 +1,827 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//baizhi//exam calendar//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:白紙行事曆：全民英檢
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20270109-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261006
+SUMMARY:116 年 全民英檢 初級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20270109-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:116 年 全民英檢 初級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20270109-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:116 年 全民英檢 初級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270130-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:116 年 全民英檢 中級 聽讀、一日考　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀、一日考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270130-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261124
+SUMMARY:116 年 全民英檢 中級 聽讀、一日考　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀、一日考 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270130-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:116 年 全民英檢 中級 聽讀、一日考　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-sw-20270320-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:116 年 全民英檢 初級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-sw-20270320-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:116 年 全民英檢 初級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-sw-20270320-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:116 年 全民英檢 初級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20270417-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:116 年 全民英檢 中級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20270417-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:116 年 全民英檢 中級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20270417-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270419
+SUMMARY:116 年 全民英檢 中級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270508-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:116 年 全民英檢 中級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270508-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:116 年 全民英檢 中級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270508-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:116 年 全民英檢 中級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-lr-20270522-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:116 年 全民英檢 中高級 聽讀、一日考　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 聽讀、一日考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-lr-20270522-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:116 年 全民英檢 中高級 聽讀、一日考　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 聽讀、一日考 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-lr-20270522-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:116 年 全民英檢 中高級 聽讀、一日考　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20270613-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:116 年 全民英檢 初級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20270613-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:116 年 全民英檢 初級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20270613-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:116 年 全民英檢 初級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20270717-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:116 年 全民英檢 中級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20270717-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:116 年 全民英檢 中級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20270717-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:116 年 全民英檢 中級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270814-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:116 年 全民英檢 中級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270814-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:116 年 全民英檢 中級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20270814-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:116 年 全民英檢 中級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-c1-lr-20270731-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:116 年 全民英檢 高級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 高級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-c1-lr-20270731-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:116 年 全民英檢 高級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 高級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-c1-lr-20270731-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:116 年 全民英檢 高級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20270731-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:116 年 全民英檢 中高級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20270731-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+SUMMARY:116 年 全民英檢 中高級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20270731-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:116 年 全民英檢 中高級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-lr-20270925-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:116 年 全民英檢 中高級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-lr-20270925-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:116 年 全民英檢 中高級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-lr-20270925-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:116 年 全民英檢 中高級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-sw-20270911-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:116 年 全民英檢 初級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-sw-20270911-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:116 年 全民英檢 初級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-sw-20270911-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270913
+SUMMARY:116 年 全民英檢 初級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20270925-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:116 年 全民英檢 中高級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20270925-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:116 年 全民英檢 中高級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20270925-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:116 年 全民英檢 中高級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20271030-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:116 年 全民英檢 初級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20271030-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:116 年 全民英檢 初級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 初級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-a2-lr-20271030-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:116 年 全民英檢 初級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20271106-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:116 年 全民英檢 中級 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20271106-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:116 年 全民英檢 中級 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-lr-20271106-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:116 年 全民英檢 中級 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20271113-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:116 年 全民英檢 中級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20271113-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:116 年 全民英檢 中級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b1-sw-20271113-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271115
+SUMMARY:116 年 全民英檢 中級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-c1-sw-20271211-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
+SUMMARY:116 年 全民英檢 高級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 高級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-c1-sw-20271211-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:116 年 全民英檢 高級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 高級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-c1-sw-20271211-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:116 年 全民英檢 高級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20271218-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:116 年 全民英檢 中高級 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20271218-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:116 年 全民英檢 中高級 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:全民英檢 中高級 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-gept-b2-sw-20271218-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+SUMMARY:116 年 全民英檢 中高級 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.gept.org.tw/\n白
+ 紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://www.gept.org.tw/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

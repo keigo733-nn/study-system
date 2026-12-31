@@ -6,7 +6,7 @@
 """
 import datetime as dt, json, os, re, sys, urllib.request
 CAL = 'https://keigo733-nn.github.io/calendar/'
-FILES = {'公務': ('gongwu', '國考（公務人員）'), '專技': ('zhuanji', '國考（專技人員）'), '國營': ('guoying', '國營招考'), '銀行': ('bank', '公股銀行招考'), '捷運': ('metro', '捷運招考'), '教師': ('teacher', '教師考試'), '技檢': ('jijian', '技能檢定')}
+FILES = {'公務': ('gongwu', '國考（公務人員）'), '專技': ('zhuanji', '國考（專技人員）'), '國營': ('guoying', '國營招考'), '銀行': ('bank', '公股銀行招考'), '捷運': ('metro', '捷運招考'), '教師': ('teacher', '教師考試'), '技檢': ('jijian', '技能檢定'), '升學': ('school', '升學考試'), 'toeic': ('toeic', '多益'), 'gept': ('gept', '全民英檢')}
 SPLIT = ('普考', '高考三級')
 
 def esc(s): return re.sub(r'([\\;,])', r'\\\1', str(s)).replace('\n', '\\n')
@@ -22,7 +22,7 @@ def fold(line):
 def events(e):
     s, gy = e.get('signup') or {}, e['group'] in ('國營', '銀行', '捷運'); L = []
     if s.get('from'):
-        end = s.get('close') or (0 if gy or e['group'] == '教師' else 17); L.append(('s', '開始報名', s['from'], s['from']))
+        end = s.get('close') or (0 if gy or e['group'] in ('教師', '升學', '語言') else 17); L.append(('s', '開始報名', s['from'], s['from']))
         if s['to'] != s['from']: L.append(('t', '報名截止' + {17: '（下午 5 點）', 24: '（半夜 12 點）'}.get(end, ''), s['to'], s['to']))
     own = [x for x in e.get('stages') or [] if x['label'] in SPLIT]; x = e.get('exam') or {}
     if own: L += [('x' + str(i), o['label'] + ' 考試', o['from'], o['to']) for i, o in enumerate(own)]
@@ -55,7 +55,7 @@ def main(src, out):
     stamp = max([G.get('updated') or '2026-12-31'] + [f['updated'] for f in files]).replace('-', '') + 'T000000Z'
     old = (dt.date.today() - dt.timedelta(120)).isoformat()
     for g, (fn, name) in FILES.items():
-        L = [e for e in exams if (e['group'] == g or g in e.get('also', [])) and max([d for _, _, _, d in events(e)] or ['']) >= old]
+        L = [e for e in exams if (e['group'] == g or g in e.get('also', []) or e.get('org') == g) and max([d for _, _, _, d in events(e)] or ['']) >= old]
         if not files and g in ('公務', '專技', '技檢'): continue                     # 沒讀到國考資料，不要蓋成空的
         t = ics(name, L, stamp); p = os.path.join(out, fn + '.ics'); print(f'{name}：{len(L)} 場')
         if not os.path.exists(p) or re.sub('DTSTAMP.*', '', open(p, encoding='utf-8', newline='').read()) != re.sub('DTSTAMP.*', '', t):

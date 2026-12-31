@@ -1,0 +1,1284 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//baizhi//exam calendar//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:白紙行事曆：多益
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:gy-toeic-s-20270110-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270110-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270110-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270131-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270131-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270131-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270221-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270221-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270221-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270307-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270307-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270307-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270221-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270221-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270221-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270307-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270307-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270307-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270328-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270328-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270328-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270418-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270418-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270418-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270411-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270411-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270411-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270509-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270509-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270509-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270530-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270530-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270530-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270606-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270606-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270606-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270627-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270627-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270627-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270704-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270704-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270704-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270725-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270725-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270725-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270815-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270815-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270815-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270801-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270801-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270801-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270829-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270829-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270829-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270905-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270905-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20270905-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270926-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270926-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20270926-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271003-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271003-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271003-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271031-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271031-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271031-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271107-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271107-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271107-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271108
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271128-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271128-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271128-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271219-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:116 年 多益 TOEIC 聽讀　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271219-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:116 年 多益 TOEIC 聽讀　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 聽讀 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-l-20271219-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:116 年 多益 TOEIC 聽讀　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ listening-reading/registration/test-dates/\n白紙行事曆：https://ke
+ igo733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/listening-reading/registration/test-da
+ tes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271205-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:116 年 多益 TOEIC 說寫　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271205-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271130
+SUMMARY:116 年 多益 TOEIC 說寫　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:多益 TOEIC 說寫 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-toeic-s-20271205-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:116 年 多益 TOEIC 說寫　考試
+DESCRIPTION:報名前請看官方公告：https://www.toeic.com.tw/toeic/
+ speaking-writing/registration/test-dates/\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.toeic.com.tw/toeic/speaking-writing/registration/test-dat
+ es/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

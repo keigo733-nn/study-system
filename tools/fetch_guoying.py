@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """國營、公股銀行、捷運招考：到官網找新的招考公告 → docs/guoying/exams.json（考試行事曆的「國營」「公股銀行」「捷運」讀這一份）
 
-用法：python3 fetch_guoying.py --out docs/guoying/exams.json --only post,cht,list,metro,news,teacher （GitHub 雲端連得上的）
+用法：python3 fetch_guoying.py --out docs/guoying/exams.json --only post,cht,list,metro,news,teacher,toeic,watch （GitHub 雲端連得上的）
       python3 fetch_guoying.py --out docs/guoying/exams.json --only taipower,moea,tabf,taisugar （會擋國外連線，用自己的 Mac）
 
 來源
@@ -12,6 +12,8 @@
   moea     經濟部所屬事業機構新進職員甄試網站（台電、中油、台水、台糖聯招）
   cht      中華電信徵才頁，只收要筆試的「基層從業人員遴選」
   news     台酒、中油、台水、台鐵、港務、農田水利、外貿協會：各自官網的徵才公告（台糖擋國外連線，另外放在 taisugar，用 Mac）
+  toeic    多益官網的公開測驗日期表（聽讀、說寫）
+  watch    學測、分科、會考、統測、全民英檢：一年公布一次、都是 PDF，日期對過後寫在 tools/yearly_exams.json；這裡只盯官網的日程檔有沒有換，換了就通知
   teacher  教師資格考試網站（各縣市的教師甄試太分散，只放全國教師選聘網的連結）
   metro    臺北、新北、桃園、臺中捷運的甄試網站（高雄捷運是單一職缺零星招，只放連結）
 
@@ -61,6 +63,13 @@ ORGS = {
     'tmrt': org('捷運', '臺中捷運 新進人員甄試', 'https://recruit.tmrt.com.tw/recruit', '中捷 台中捷運', L(115, '2026-11-13', '2026-11-26', None)),
     'tqa': org('教師', '教師資格考試', 'https://tqa.rcpet.edu.tw/TEA_Exam/TEA01.aspx', '教檢 教師檢定 教資 教資考 教師甄試 教甄'),
     'tsn': org('教師', '各縣市教師甄試（多在 4～7 月，各縣市自己辦）', 'https://tsn.moe.edu.tw/', '教甄 教師甄選 國小教師 國中教師 高中教師 代理教師'),
+    'toeic': org('語言', '多益 TOEIC', 'https://www.toeic.com.tw/toeic/listening-reading/registration/test-dates/', '多益 TOEIC 英文 英語'),
+    'gept': org('語言', '全民英檢 GEPT', 'https://www.gept.org.tw/', '英檢 全民英檢 GEPT 英文 英語'),
+    'gsat': org('升學', '學測', 'https://www.ceec.edu.tw/', '學科能力測驗 大學 升學'),
+    'ast': org('升學', '分科測驗（以前的指考）', 'https://www.ceec.edu.tw/', '指考 分科 大學 升學'),
+    'hslc': org('升學', '高中英聽', 'https://www.ceec.edu.tw/', '英聽 英語聽力測驗 升學', dict(L(115, '2026-09-03', '2026-09-10', '2026-10-17'), more='第二次 11/4～11/10 報名，12/12 考試')),
+    'cap': org('升學', '國中教育會考', 'https://cap.rcpet.edu.tw/', '會考 國三 升學'),
+    'tve': org('升學', '四技二專統測', 'https://www.tcte.edu.tw/', '統測 四技二專 升學'),
     'krtc': org('捷運', '高雄捷運 徵才（單一職缺，不定期）', 'https://corp.krtc.com.tw/News/recruit', '高捷 輕軌'),
 }
 BANK = [('bot', r'^(?:臺灣|台灣)銀行'), ('land', r'土地銀行'), ('tcb', r'合作金庫'), ('first', r'第一(?:商業)?銀行'), ('hncb', r'華南(?:商業)?銀行'), ('chb', r'彰化(?:商業)?銀行'), ('mega', r'兆豐'), ('tbb', r'(?:臺灣|台灣)(?:中小)?企(?:業)?銀')]
@@ -318,6 +327,36 @@ def src_teacher(fetch=get):
         out.append(entry('tqa', f'tqa-{y}-{n}', y, f'教師資格考試 第 {n} 次', ORGS['tqa']['source'], sign if shown == d else None, d))
     return out
 
+def src_toeic(fetch=get):
+    out = []; D1 = r'(20\d\d/\d\d/\d\d)'
+    for kind, label in (('listening-reading', '聽讀'), ('speaking-writing', '說寫')):
+        url = f'https://www.toeic.com.tw/toeic/{kind}/registration/test-dates/'; t = text(fetch(url)); n = 0
+        for m in re.finditer(r'(20\d\d)\s+(\d\d)\s*/\s*(\d\d)\s+' + D1 + r'\s*~\s*' + D1 + r'(?:\s+' + D1 + r'\s*~\s*' + D1 + r')?\s+' + D1 + r'\s+' + D1 + r'\s*~', t):
+            x, a, b = dt.date(int(m[1]), int(m[2]), int(m[3])), rocdate(m[4]), rocdate(m[5])
+            if not (a <= b < x): continue
+            e = entry('toeic', f'toeic-{kind[:1]}-{x:%Y%m%d}', x.year - 1911, f'多益 TOEIC {label}', url, (a, b), x); e['series'] = 'toeic-' + kind[:1]; n += 1
+            e['stages'] = ([{'label': '追加報名（要加錢）', 'from': rocdate(m[6]).isoformat(), 'to': rocdate(m[7]).isoformat()}] if m[6] else []) + [{'label': '網路查成績', 'from': rocdate(m[9]).isoformat(), 'to': rocdate(m[9]).isoformat()}]
+            out.append(e)
+        if not n: raise RuntimeError(f'多益{label}日期表跟以前不一樣')
+    return out
+
+WATCH = {'ceec': ('大考中心考試簡章（學測、分科測驗、英聽）', 'https://www.ceec.edu.tw/', r'href="([^"]*%e5%ad%b8%e5%b9%b4%e5%ba%a6%e7%b0%a1%e7%ab%a0\.pdf)"'), 'cap': ('國中教育會考重要日程表', 'https://cap.rcpet.edu.tw/', r'href="([^"]*重要日程表\.pdf)"'),
+         'gept': ('全民英檢測驗日程', 'https://www.gept.org.tw/', r'(20\d\d)年測驗日期'), 'tve': ('四技二專統測日期', 'https://www.tcte.edu.tw/', r'(\d{3}學年度四技二專統一入學測驗(?:報名自|簡章)[^<]{0,40})')}
+SIG = {}; CHANGED = []
+def src_watch(fetch=get):
+    bad = []
+    for k, (name, url, rx) in WATCH.items():
+        try:
+            m = re.findall(rx, urllib.parse.unquote(fetch(url)) if k == 'cap' else fetch(url), re.I)
+            if not m: raise RuntimeError('頁面跟以前不一樣')
+            sig = ' '.join(sorted(set(x.strip() for x in m)))[:400]
+            if k == 'tve': sig = ' '.join(sorted(set(re.findall(r'(\d{3})學年度', sig))))
+            if SIG.get(k) and SIG[k] != sig: CHANGED.append((name, url))
+            SIG[k] = sig
+        except Exception as e: bad.append(name); print(f'::warning::{name}這次沒有讀到：{e}')
+    if len(bad) >= 3: raise RuntimeError('官網大多連不上')
+    return []
+
 def src_metro(fetch=get):
     out = []; bad = []
     def trtc():
@@ -336,7 +375,7 @@ def src_metro(fetch=get):
     if len(bad) >= 3: raise RuntimeError('、'.join(bad) + ' 都沒有讀到')
     return out
 
-SOURCES = dict(post=src_post, cht=src_cht, list=src_list, metro=src_metro, news=src_news, teacher=src_teacher, taisugar=src_taisugar, tabf=src_tabf, taipower=src_taipower, moea=src_moea)
+SOURCES = dict(post=src_post, cht=src_cht, list=src_list, metro=src_metro, news=src_news, teacher=src_teacher, toeic=src_toeic, watch=src_watch, taisugar=src_taisugar, tabf=src_tabf, taipower=src_taipower, moea=src_moea)
 
 # ---------- 合併 ----------
 def last_day(e):
@@ -388,7 +427,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--only', default=','.join(SOURCES)); ap.add_argument('--fix'); ap.add_argument('--report')
     a = ap.parse_args(); t = TODAY.isoformat()
     D = json.load(open(a.out, encoding='utf-8')) if os.path.exists(a.out) else dict(version=1, updated='', checked={}, exams=[], waiting=[], seen=[], past={})
-    before = json.dumps([D['exams'], D['waiting']], ensure_ascii=False, sort_keys=True); SEEN.update(D.get('seen', [])); PAST.update(D.get('past', {})); seen0 = set(SEEN); old = {e['id']: e for e in D['exams']}; log = []; bad = []
+    before = json.dumps([D['exams'], D['waiting']], ensure_ascii=False, sort_keys=True); SEEN.update(D.get('seen', [])); PAST.update(D.get('past', {})); SIG.update(D.get('watch', {})); sig0 = dict(SIG); seen0 = set(SEEN); old = {e['id']: e for e in D['exams']}; log = []; bad = []
     fixp = a.fix or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guoying_fix.json'); fix = json.load(open(fixp, encoding='utf-8')) if os.path.exists(fixp) else {}
     stale_check = False
     for s in a.only.split(','):
@@ -402,21 +441,25 @@ def main():
     for i, f in fix.get('exams', {}).items():                              # 人工核對過的
         o = old.setdefault(i, {}); o.update(f); o['id'] = i
         if f.get('signup') and f.get('exam'): o['auto'] = False
+    yp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yearly_exams.json')
+    if os.path.exists(yp):                                                 # 一年一次、人工對過的
+        for e in json.load(open(yp, encoding='utf-8'))['exams']: old[e['id']] = e
     for i in fix.get('hide', []): old.pop(i, None)
     keep = (TODAY - dt.timedelta(400)).isoformat()
     D['exams'] = sorted((e for e in old.values() if (last_day(e) >= keep if last_day(e) else e.get('found', t) >= (TODAY - dt.timedelta(60)).isoformat())), key=lambda e: ((e.get('signup') or {}).get('from') or '9', e['id'])); D['waiting'] = waiting(D['exams'], fix.get('hints', {}))
     changed = before != json.dumps([D['exams'], D['waiting']], ensure_ascii=False, sort_keys=True)
-    D['seen'] = sorted(SEEN); D['past'] = PAST
+    D['seen'] = sorted(SEEN); D['past'] = PAST; D['watch'] = SIG
     if changed: D['updated'] = t
-    if changed or stale_check or SEEN != seen0:
+    if changed or stale_check or SEEN != seen0 or SIG != sig0:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         with open(a.out, 'w', encoding='utf-8') as f: json.dump(D, f, ensure_ascii=False, indent=1); f.write('\n')
     log = [x for x in log if x[1]['id'] not in fix.get('exams', {}) and x[1]['id'] in old]
-    if a.report and log:
+    if a.report and (log or CHANGED):
         with open(a.report, 'w', encoding='utf-8') as f:
             f.write('行事曆已經自動更新，有空看一下日期對不對：\n\n')
             for kind, e, msg in log:
                 f.write(f'- **{e["y"]} 年 {e["name"]}** ' + (f'新招考，報名 {fmt(e["signup"])}，考試 {fmt(e["exam"])}' if kind == 'new' else msg) + f'　[官方公告]({e["source"]})\n')
+            for name, url in CHANGED: f.write(f'- **{name}**換新的了，請 Claude 看官網加上新年度的日期　[官網]({url})\n')
             f.write('\n日期不對的話，跟 Claude 說，會改在 `tools/guoying_fix.json`。\n')
     print('有變動' if changed else '沒有變動')
     old_src = [s for s in bad if not D['checked'].get(s) or (TODAY - dt.date.fromisoformat(D['checked'][s])).days > 14]

@@ -150,7 +150,7 @@
 | 從 → 到 | 怎麼接 |
 |---|---|
 | 考試行事曆 → 六法 | 六法直接讀 `calendar/exam-calendar-NNN.json`：選好類組就帶入考試日、報名期間提醒、官方改期自動跟著改。行事曆上的「帶到白紙六法」走 `#settings?examName=…&examDate=…` |
-| 考試行事曆的國營、公股銀行、捷運、教師 | 行事曆網站讀 `docs/guoying/exams.json`，手機訂閱用 `docs/guoying/ics/`。`update-guoying`（雲端，每天）和 `update-guoying-mac`（自己的 Mac，週一、四）跑 `tools/fetch_guoying.py`；日期不對改 `tools/guoying_fix.json`，會蓋過程式讀到的 |
+| 考試行事曆的國營、公股銀行、捷運、教師、升學、語文 | 行事曆網站讀 `docs/guoying/exams.json`，手機訂閱用 `docs/guoying/ics/`。`update-guoying`（雲端，每天）和 `update-guoying-mac`（自己的 Mac，週一、四）跑 `tools/fetch_guoying.py`；日期不對改 `tools/guoying_fix.json`，會蓋過程式讀到的。學測、分科、會考、統測、全民英檢每年對一次官方日程，寫在 `tools/yearly_exams.json` |
 | 白紙書房 → 六法 | `#exam?subject=科目&sf=<13 位時間>`：直接看到第一題（畫面是 `#today?subject=科目`），做完「帶回白紙書房」用 `postMessage` 或 `#lf=…` 帶回題數和錯題 |
 | 六法 → 白紙書房 | 設定頁「把考科帶到白紙書房」：`?from=liufa&subjects=甲\|乙&examName=…&examDate=…` |
 | 六法 → 白紙打字 | 法條頁「⌨ 練打字」：`baizhi-typing/#art?t=標題&s=內文` |
