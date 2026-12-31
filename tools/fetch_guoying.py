@@ -83,6 +83,7 @@ def get(url, tries=3):
 
 def text(h):
     h = re.sub(r'<(script|style)\b.*?</\1>|<!--.*?-->', ' ', h, flags=re.S | re.I)
+    h = re.sub(r'</?(?:span|b|strong|em|i|u|font|sup|sub)\b[^>]*>', '', h, flags=re.I)     # 有的網頁把「初(筆)試」「115年」拆成好幾段 <span>，不能當成空格
     t = html.unescape(re.sub(r'<[^>]+>', ' ', h)).translate(str.maketrans('０１２３４５６７８９（）：～', '0123456789():~'))
     return re.sub(r'\s+', ' ', t)
 
@@ -264,7 +265,9 @@ def notices(o, mark, want, fetch, yearly=False):
         if not n or len(out) > 12: continue
         try: full = text(fetch(u))
         except Exception: full = t
-        i = full.rfind(t[:14]); body = t + ' ' + full[max(0, i):i + 2500 if i >= 0 else 2500]
+        # 標題在頁首、內文、頁尾附件都會出現，從讀得到最多日期的那一個開始讀
+        at = [m2.start() for m2 in re.finditer(re.escape(t[:14]), full)][:12] or [0]; score = lambda i: sum(map(bool, (find_range(full[i:i + 2500], TODAY, '報名'), find_exam(full[i:i + 2500], TODAY))))
+        i = max(at, key=score); body = t + ' ' + full[i:i + 2500]
         d = re.search(r'20\d\d[-/]\d\d[-/]\d\d', t) or re.search(r'20\d\d[-/]\d\d[-/]\d\d', text(h[m.end():m.end() + 200])) or re.search(r'20\d\d[-/]\d\d[-/]\d\d', body); day = rocdate(d[0]) if d else TODAY
         if (TODAY - day).days > 300: continue
         yy = int(y[1]) if y else day.year - 1911; key = f'{o}-{yy}' if yearly else f'{o}-{n}'

@@ -42,6 +42,12 @@ TD = '台糖公司116年新進工員甄試簡章公告 2026-12-11 台糖公司11
 e = g.src_taisugar(lambda u, tries=3: TS if 'Index' in u else TD if '15268' in u else '台糖公司預定於116年3月至4月間辦理新進工員甄試'); eq(len(e), 1, '台糖：同一年的預告和簡章算一場'); e = e[0]
 eq((e['id'], g.fmt(e['signup']), g.fmt(e['exam']), e['stages'][0]['from'], e['note'], e['signup']['close']), ('gy-taisugar-116', '2027-01-12～2027-01-25', '2027-03-06', '2027-04-18', '錄取 33 名', 17), '台糖')
 
+# 真的網頁長這樣：文字拆成很多小段、標題在頁尾附件又出現一次
+MH = '''<h2><span>[ 甄試簡章公告新聞稿 ]</span></h2><time>2026-06-18</time><p>將於<span>115</span>年度統籌辦理</p><p><span>報名日期：<span>115</span>年<span>6</span>月<span>25</span>日至<span>115</span>年<span>7</span>月<span>13</span>日</span></p><p>初<span >(</span>筆<span >)</span>試日期：<span style="letter-spacing:-1.0pt;">115</span><span>年<span >10</span>月<span >18</span>日</span>，於臺北舉行 經濟部所屬事業機構新進職員甄試</p>'''
+e = g.src_moea(lambda u, tries=3: MH)[0]; eq((g.fmt(e['signup']), g.fmt(e['exam'])), ('2026-06-25～2026-07-13', '2026-10-18'), '國營聯招（真的網頁寫法）')
+TH = '<title>台糖公司116年新進工員甄試簡章公告</title><h1>台糖公司116年新進工員甄試簡章公告</h1><p>台糖公司116年新進工員甄試暫定錄取33人。</p><p>報名期間自116年1月12日（二）10:00起至<span style="x">1月</span><span>25日（一）17:00止</span></p><p>第一試（筆試）於116年3月6日（六）舉辦。</p><a href="x.pdf">台糖公司116年新進工員甄試簡章(.PDF)</a>'
+e = g.src_taisugar(lambda u, tries=3: TS if 'Index' in u else TH)[0]; eq((g.fmt(e['signup']), g.fmt(e['exam'])), ('2027-01-12～2027-01-25', '2027-03-06'), '台糖（真的網頁寫法）')
+
 # 不該讀出日期的
 eq(R('報名日期：116年3月18日至116年3月5日'), None, '截止早於開始'); eq(R('錄取人員自116年1月5日至18日報到'), None, '不是報名的日期')
 eq(R('報名期間自116年1月5日至117年1月18日止'), None, '長得不合理'); eq(R('報名日期：116年2月30日至116年3月5日'), None, '不存在的日期')
