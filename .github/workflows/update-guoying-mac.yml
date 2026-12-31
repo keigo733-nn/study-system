@@ -1,0 +1,44 @@
+name: 更新招考行事曆（台電、台糖、銀行，用自己的 Mac 抓）
+# 台電、國營聯招、台糖、研訓院會擋國外機房的連線，交給自己的 Mac 跑。每週一、四下午 2:53（台灣時間）。
+# Mac 睡著時會排隊，醒來就接著跑（最多等 24 小時）。
+on:
+  schedule:
+    - cron: '53 6 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: guoying
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 30
+    steps:
+      # 另外下載一小份到暫存資料夾，不動 Mac 上原本那份專案，免得影響郵局、國營題庫的排程
+      - name: 下載程式和現在的資料
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf "$RUNNER_TEMP/gy"
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/gy"
+          cd "$RUNNER_TEMP/gy" && git sparse-checkout set tools docs/guoying data
+      - name: 準備安全憑證（Mac 的 Python 預設沒有）
+        run: |
+          python3 -m pip install --user -q certifi 2>/dev/null || python3 -m pip install --user -q --break-system-packages certifi
+          echo "SSL_CERT_FILE=$(python3 -m certifi)" >> "$GITHUB_ENV"
+      - name: 等網路連上（Mac 剛睡醒時網路還沒好）
+        run: |
+          for i in $(seq 1 30); do
+            curl -s -m 10 -o /dev/null https://service.taipower.com.tw && echo "網路好了" && exit 0
+            echo "網路還沒好，10 秒後再試（$i/30）"; sleep 10
+          done
+          echo "::error::等了 5 分鐘還是連不上台電"; exit 1
+      - name: 到官網找新的招考
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd "$RUNNER_TEMP/gy" && bash tools/guoying_push.sh taipower,moea,taisugar,tabf
+      - name: 清掉暫存
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/gy"

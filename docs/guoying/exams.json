@@ -1,0 +1,662 @@
+{
+ "version": 1,
+ "updated": "2026-12-31",
+ "checked": {
+  "post": "2026-12-31",
+  "cht": "2026-12-31",
+  "list": "2026-12-31",
+  "metro": "2026-12-31",
+  "news": "2026-12-31",
+  "teacher": "2026-12-31",
+  "taipower": "2026-12-31",
+  "taisugar": "2026-12-31"
+ },
+ "exams": [
+  {
+   "org": "post",
+   "y": 116,
+   "name": "郵局 專業職（二）內勤甄試",
+   "group": "國營",
+   "signup": {
+    "from": "2026-12-03",
+    "to": "2026-12-16",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-01-17",
+    "to": "2027-01-17"
+   },
+   "stages": [
+    {
+     "label": "第二試（口試）",
+     "from": "2027-03-07",
+     "to": "2027-03-07"
+    }
+   ],
+   "tentative": false,
+   "note": "正取 22 名、備取 10 名（花蓮；臺南、新竹、南投、雲林限身心障礙）",
+   "source": "https://svc.tabf.org.tw/116post01/",
+   "keywords": [
+    "郵局",
+    "中華郵政",
+    "內勤",
+    "國營"
+   ],
+   "rank": 2,
+   "id": "gy-post-116-nei",
+   "auto": false
+  },
+  {
+   "id": "gy-tqa-115-2",
+   "org": "tqa",
+   "y": 115,
+   "name": "教師資格考試 第 2 次",
+   "group": "教師",
+   "signup": {
+    "from": "2026-12-04",
+    "to": "2026-12-08"
+   },
+   "exam": {
+    "from": "2027-01-27",
+    "to": "2027-01-27"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://tqa.rcpet.edu.tw/TEA_Exam/TEA01.aspx",
+   "keywords": [
+    "教檢",
+    "教師檢定",
+    "教資",
+    "教資考",
+    "教師甄試",
+    "教甄"
+   ],
+   "rank": 1,
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-taipower-116",
+   "org": "taipower",
+   "y": 116,
+   "name": "台電 新進僱用人員甄試",
+   "group": "國營",
+   "signup": {
+    "from": "2027-01-05",
+    "to": "2027-01-18"
+   },
+   "exam": {
+    "from": "2027-05-09",
+    "to": "2027-05-09"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://service.taipower.com.tw/recruit/Announce.aspx?DataYear=116",
+   "keywords": [
+    "台電",
+    "台灣電力",
+    "僱員",
+    "雇員",
+    "養成班",
+    "國營"
+   ],
+   "rank": 1,
+   "note": "16 類，共 584 名；高中職畢業就能報考",
+   "stages": [
+    {
+     "label": "初試成績公告",
+     "from": "2027-07-14",
+     "to": "2027-07-14"
+    },
+    {
+     "label": "複試",
+     "from": "2027-08-03",
+     "to": "2027-08-03"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-taisugar-116",
+   "org": "taisugar",
+   "y": 116,
+   "name": "台糖 新進工員甄試",
+   "group": "國營",
+   "signup": {
+    "from": "2027-01-12",
+    "to": "2027-01-25",
+    "close": 17
+   },
+   "exam": {
+    "from": "2027-03-06",
+    "to": "2027-03-06"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.taisugar.com.tw/chinese/News_detail.aspx?p=3&n=10080&s=15268",
+   "keywords": [
+    "台糖",
+    "台灣糖業",
+    "工員",
+    "國營"
+   ],
+   "rank": 1,
+   "note": "錄取 33 名",
+   "stages": [
+    {
+     "label": "第二試",
+     "from": "2027-04-18",
+     "to": "2027-04-18"
+    }
+   ],
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-post-116",
+   "org": "post",
+   "y": 116,
+   "name": "郵局 職階人員甄試",
+   "group": "國營",
+   "signup": {
+    "from": "2027-01-20",
+    "to": "2027-02-02"
+   },
+   "exam": {
+    "from": "2027-03-21",
+    "to": "2027-03-21"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest_news",
+   "keywords": [
+    "郵局",
+    "中華郵政",
+    "郵差",
+    "國營"
+   ],
+   "rank": 1,
+   "note": "正取 1,908 名、備取 924 名",
+   "found": "2026-12-31"
+  },
+  {
+   "id": "gy-tqa-116-1",
+   "org": "tqa",
+   "y": 116,
+   "name": "教師資格考試 第 1 次",
+   "group": "教師",
+   "signup": null,
+   "exam": {
+    "from": "2027-06-13",
+    "to": "2027-06-13"
+   },
+   "tentative": false,
+   "auto": true,
+   "source": "https://tqa.rcpet.edu.tw/TEA_Exam/TEA01.aspx",
+   "keywords": [
+    "教檢",
+    "教師檢定",
+    "教資",
+    "教資考",
+    "教師甄試",
+    "教甄"
+   ],
+   "rank": 1,
+   "found": "2026-12-31"
+  }
+ ],
+ "waiting": [
+  {
+   "org": "moea",
+   "name": "國營聯招（台電、中油、台水、台糖）新進職員甄試",
+   "source": "https://service.taipower.com.tw/Exam/",
+   "group": "國營",
+   "keywords": [
+    "國營聯招",
+    "經濟部",
+    "台電",
+    "中油",
+    "台水",
+    "自來水",
+    "台糖",
+    "職員",
+    "國營"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-06-25",
+     "2026-07-13"
+    ],
+    "exam": "2026-10-18"
+   }
+  },
+  {
+   "org": "cht",
+   "name": "中華電信 基層從業人員遴選",
+   "source": "https://www.cht.com.tw/zh-tw/home/cht/recruit-and-training/recruit/portal-careerjob",
+   "group": "國營",
+   "keywords": [
+    "中華電信",
+    "基層",
+    "國營"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-01-02",
+     "2026-02-02"
+    ],
+    "exam": "2026-03-14"
+   }
+  },
+  {
+   "org": "cpc",
+   "name": "中油 僱用人員甄試",
+   "source": "https://www.cpc.com.tw/",
+   "group": "國營",
+   "keywords": [
+    "中油",
+    "台灣中油",
+    "僱員",
+    "雇員",
+    "國營"
+   ],
+   "last": {
+    "y": 114,
+    "signup": [
+     "2025-10-13",
+     "2025-10-27"
+    ],
+    "exam": "2025-12-13"
+   }
+  },
+  {
+   "org": "water",
+   "name": "台水 評價職位人員甄試",
+   "source": "https://www.water.gov.tw/ch/Subject?nodeId=715",
+   "group": "國營",
+   "keywords": [
+    "台水",
+    "自來水",
+    "評價人員",
+    "國營"
+   ],
+   "last": {
+    "y": 115,
+    "signup": null,
+    "exam": "2026-05-23"
+   }
+  },
+  {
+   "org": "ttl",
+   "name": "台酒 從業職員、評價職位人員甄試",
+   "source": "https://www.ttl.com.tw/02news/news_list.aspx?sn=13",
+   "group": "國營",
+   "keywords": [
+    "台酒",
+    "台灣菸酒",
+    "臺灣菸酒",
+    "菸酒",
+    "評價人員",
+    "國營"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-10-27",
+     "2026-11-16"
+    ],
+    "exam": "2026-12-20"
+   }
+  },
+  {
+   "org": "rail",
+   "name": "台鐵 從業人員甄試",
+   "source": "https://www.trc.com.tw/tra-tip-web/adr/about-recruit-1",
+   "group": "國營",
+   "keywords": [
+    "台鐵",
+    "臺鐵",
+    "鐵路",
+    "國營"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-01-15",
+     "2026-02-05"
+    ],
+    "exam": "2026-03-22"
+   }
+  },
+  {
+   "org": "port",
+   "name": "港務公司 新進從業人員甄試",
+   "source": "https://www.twport.com.tw/recruiting/Articles?a=86",
+   "group": "國營",
+   "keywords": [
+    "港務",
+    "臺灣港務",
+    "國營"
+   ],
+   "last": null,
+   "hint": "116 年預計 3～4 月筆試、4～5 月口試（官方甄試計畫），簡章還沒出"
+  },
+  {
+   "org": "ia",
+   "name": "農田水利 新進事業人員甄試",
+   "source": "https://exam.isdi.org.tw/news",
+   "group": "國營",
+   "keywords": [
+    "農田水利會",
+    "農田水利署",
+    "水利會",
+    "農水署",
+    "灌溉"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-06-26",
+     "2026-07-15"
+    ],
+    "exam": "2026-08-29"
+   }
+  },
+  {
+   "org": "taitra",
+   "name": "外貿協會 新進人員甄試",
+   "source": "https://www.taitra.org.tw/recruit.htm",
+   "group": "國營",
+   "keywords": [
+    "貿協",
+    "外貿協會"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-03-13",
+     "2026-03-25"
+    ],
+    "exam": "2026-04-25"
+   }
+  },
+  {
+   "org": "bot",
+   "name": "臺灣銀行 新進人員甄試",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "台灣銀行",
+    "台銀",
+    "公股銀行"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-08-06",
+     "2026-08-26"
+    ],
+    "exam": "2026-09-12"
+   }
+  },
+  {
+   "org": "land",
+   "name": "土地銀行 新進人員甄試",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "土銀",
+    "公股銀行"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-06-25",
+     "2026-07-08"
+    ],
+    "exam": "2026-08-22"
+   }
+  },
+  {
+   "org": "tcb",
+   "name": "合作金庫 新進人員甄試",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "合庫",
+    "公股銀行"
+   ],
+   "last": {
+    "y": 116,
+    "signup": [
+     "2026-11-05",
+     "2026-11-18"
+    ],
+    "exam": "2026-12-05"
+   }
+  },
+  {
+   "org": "first",
+   "name": "第一銀行 新進人員甄選",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "一銀",
+    "公股銀行"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-10-01",
+     "2026-10-20"
+    ],
+    "exam": "2026-11-07"
+   }
+  },
+  {
+   "org": "hncb",
+   "name": "華南銀行 新進人員甄試",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "華銀",
+    "公股銀行"
+   ],
+   "last": {
+    "y": 116,
+    "signup": [
+     "2026-10-22",
+     "2026-11-25"
+    ],
+    "exam": null
+   }
+  },
+  {
+   "org": "chb",
+   "name": "彰化銀行 新進人員甄選",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "彰銀",
+    "公股銀行"
+   ],
+   "last": null
+  },
+  {
+   "org": "mega",
+   "name": "兆豐銀行 新進人員甄選",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "兆豐",
+    "公股銀行"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-10-08",
+     "2026-12-23"
+    ],
+    "exam": null
+   }
+  },
+  {
+   "org": "tbb",
+   "name": "臺灣企銀 新進人員甄試",
+   "source": "https://www.tabf.org.tw/Exam.aspx",
+   "group": "銀行",
+   "keywords": [
+    "台企銀",
+    "臺灣中小企業銀行",
+    "公股銀行"
+   ],
+   "last": null
+  },
+  {
+   "org": "trtc",
+   "name": "臺北捷運 新進人員甄試",
+   "source": "https://ssl.metro.taipei/workerdataV2/",
+   "group": "捷運",
+   "keywords": [
+    "北捷",
+    "台北捷運"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-03-10",
+     "2026-03-24"
+    ],
+    "exam": "2026-05-10"
+   }
+  },
+  {
+   "org": "ntmc",
+   "name": "新北捷運 公開招考",
+   "source": "https://www.ntmetro.com.tw/basic/?node=10002",
+   "group": "捷運",
+   "keywords": [
+    "新北捷"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-07-06",
+     "2026-07-19"
+    ],
+    "exam": "2026-07-25"
+   }
+  },
+  {
+   "org": "tymc",
+   "name": "桃園捷運 新進人員甄試",
+   "source": "https://www.tymetro.com.tw/tymetro-new/tw/_pages/news/21",
+   "group": "捷運",
+   "keywords": [
+    "桃捷",
+    "機場捷運"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2025-12-29",
+     "2026-01-12"
+    ],
+    "exam": "2026-01-31"
+   }
+  },
+  {
+   "org": "tmrt",
+   "name": "臺中捷運 新進人員甄試",
+   "source": "https://recruit.tmrt.com.tw/recruit",
+   "group": "捷運",
+   "keywords": [
+    "中捷",
+    "台中捷運"
+   ],
+   "last": {
+    "y": 115,
+    "signup": [
+     "2026-11-13",
+     "2026-11-26"
+    ],
+    "exam": null
+   }
+  },
+  {
+   "org": "tsn",
+   "name": "各縣市教師甄試（多在 4～7 月，各縣市自己辦）",
+   "source": "https://tsn.moe.edu.tw/",
+   "group": "教師",
+   "keywords": [
+    "教甄",
+    "教師甄選",
+    "國小教師",
+    "國中教師",
+    "高中教師",
+    "代理教師"
+   ],
+   "last": null
+  },
+  {
+   "org": "krtc",
+   "name": "高雄捷運 徵才（單一職缺，不定期）",
+   "source": "https://corp.krtc.com.tw/News/recruit",
+   "group": "捷運",
+   "keywords": [
+    "高捷",
+    "輕軌"
+   ],
+   "last": null
+  }
+ ],
+ "seen": [
+  "115firstbank04",
+  "115hncb05",
+  "115hncb06",
+  "115megabank04",
+  "115tcbbank04",
+  "116post01",
+  "port:111",
+  "port:112",
+  "port:113",
+  "port:114",
+  "port:115",
+  "ttl:24375",
+  "ttl:24385"
+ ],
+ "past": {
+  "post": {
+   "y": 115,
+   "signup": [
+    "2026-05-28",
+    "2026-06-10"
+   ],
+   "exam": "2026-07-19"
+  },
+  "tmrt": {
+   "y": 115,
+   "signup": [
+    "2026-11-13",
+    "2026-11-26"
+   ],
+   "exam": null
+  },
+  "ia": {
+   "y": 115,
+   "signup": [
+    "2026-06-26",
+    "2026-07-15"
+   ],
+   "exam": null
+  },
+  "taitra": {
+   "y": 115,
+   "signup": [
+    "2026-03-13",
+    "2026-03-25"
+   ],
+   "exam": "2026-04-25"
+  }
+ }
+}

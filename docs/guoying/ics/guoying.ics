@@ -1,0 +1,206 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//baizhi//exam calendar//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:白紙行事曆：國營招考
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:gy-post-116-nei-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:116 年 郵局 專業職（二）內勤甄試　開始報名
+DESCRIPTION:報名前請看官方公告：https://svc.tabf.org.tw/116post
+ 01/\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://svc.tabf.org.tw/116post01/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:郵局 專業職（二）內勤甄試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-post-116-nei-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:116 年 郵局 專業職（二）內勤甄試　報名截止（
+ 下午 5 點）
+DESCRIPTION:報名前請看官方公告：https://svc.tabf.org.tw/116post
+ 01/\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://svc.tabf.org.tw/116post01/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:郵局 專業職（二）內勤甄試 報名截止（下午 5
+  點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-post-116-nei-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:116 年 郵局 專業職（二）內勤甄試　筆試
+DESCRIPTION:報名前請看官方公告：https://svc.tabf.org.tw/116post
+ 01/\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://svc.tabf.org.tw/116post01/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-taipower-116-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:116 年 台電 新進僱用人員甄試　開始報名
+DESCRIPTION:報名前請看官方公告：https://service.taipower.com.tw
+ /recruit/Announce.aspx?DataYear=116\n白紙行事曆：https://keigo733-
+ nn.github.io/calendar/
+URL:https://service.taipower.com.tw/recruit/Announce.aspx?DataYear=116
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:台電 新進僱用人員甄試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-taipower-116-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:116 年 台電 新進僱用人員甄試　報名截止
+DESCRIPTION:報名前請看官方公告：https://service.taipower.com.tw
+ /recruit/Announce.aspx?DataYear=116\n白紙行事曆：https://keigo733-
+ nn.github.io/calendar/
+URL:https://service.taipower.com.tw/recruit/Announce.aspx?DataYear=116
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:台電 新進僱用人員甄試 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-taipower-116-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:116 年 台電 新進僱用人員甄試　筆試
+DESCRIPTION:報名前請看官方公告：https://service.taipower.com.tw
+ /recruit/Announce.aspx?DataYear=116\n白紙行事曆：https://keigo733-
+ nn.github.io/calendar/
+URL:https://service.taipower.com.tw/recruit/Announce.aspx?DataYear=116
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-taisugar-116-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:116 年 台糖 新進工員甄試　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.taisugar.com.tw/chi
+ nese/News_detail.aspx?p=3&n=10080&s=15268\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.taisugar.com.tw/chinese/News_detail.aspx?p=3&n=10080&s=15
+ 268
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:台糖 新進工員甄試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-taisugar-116-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:116 年 台糖 新進工員甄試　報名截止（下午 5 點
+ ）
+DESCRIPTION:報名前請看官方公告：https://www.taisugar.com.tw/chi
+ nese/News_detail.aspx?p=3&n=10080&s=15268\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.taisugar.com.tw/chinese/News_detail.aspx?p=3&n=10080&s=15
+ 268
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:台糖 新進工員甄試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-taisugar-116-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:116 年 台糖 新進工員甄試　筆試
+DESCRIPTION:報名前請看官方公告：https://www.taisugar.com.tw/chi
+ nese/News_detail.aspx?p=3&n=10080&s=15268\n白紙行事曆：https://kei
+ go733-nn.github.io/calendar/
+URL:https://www.taisugar.com.tw/chinese/News_detail.aspx?p=3&n=10080&s=15
+ 268
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-post-116-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:116 年 郵局 職階人員甄試　開始報名
+DESCRIPTION:報名前請看官方公告：https://www.post.gov.tw/post/in
+ ternet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_
+ cat=6&group_name=post&news_type=latest_news\n白紙行事曆：https://k
+ eigo733-nn.github.io/calendar/
+URL:https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&new
+ s_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest
+ _news
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:郵局 職階人員甄試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-post-116-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:116 年 郵局 職階人員甄試　報名截止
+DESCRIPTION:報名前請看官方公告：https://www.post.gov.tw/post/in
+ ternet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_
+ cat=6&group_name=post&news_type=latest_news\n白紙行事曆：https://k
+ eigo733-nn.github.io/calendar/
+URL:https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&new
+ s_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest
+ _news
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:郵局 職階人員甄試 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-post-116-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:116 年 郵局 職階人員甄試　筆試
+DESCRIPTION:報名前請看官方公告：https://www.post.gov.tw/post/in
+ ternet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_
+ cat=6&group_name=post&news_type=latest_news\n白紙行事曆：https://k
+ eigo733-nn.github.io/calendar/
+URL:https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&new
+ s_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest
+ _news
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

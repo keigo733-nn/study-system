@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//baizhi//exam calendar//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:白紙行事曆：教師考試
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:gy-tqa-115-2-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:115 年 教師資格考試 第 2 次　開始報名
+DESCRIPTION:報名前請看官方公告：https://tqa.rcpet.edu.tw/TEA_Ex
+ am/TEA01.aspx\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://tqa.rcpet.edu.tw/TEA_Exam/TEA01.aspx
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:教師資格考試 第 2 次 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-tqa-115-2-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:115 年 教師資格考試 第 2 次　報名截止
+DESCRIPTION:報名前請看官方公告：https://tqa.rcpet.edu.tw/TEA_Ex
+ am/TEA01.aspx\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://tqa.rcpet.edu.tw/TEA_Exam/TEA01.aspx
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:教師資格考試 第 2 次 報名截止
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-tqa-115-2-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:115 年 教師資格考試 第 2 次　考試
+DESCRIPTION:報名前請看官方公告：https://tqa.rcpet.edu.tw/TEA_Ex
+ am/TEA01.aspx\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://tqa.rcpet.edu.tw/TEA_Exam/TEA01.aspx
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gy-tqa-116-1-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:116 年 教師資格考試 第 1 次　考試
+DESCRIPTION:報名前請看官方公告：https://tqa.rcpet.edu.tw/TEA_Ex
+ am/TEA01.aspx\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://tqa.rcpet.edu.tw/TEA_Exam/TEA01.aspx
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

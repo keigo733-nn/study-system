@@ -1,0 +1,577 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//baizhi//exam calendar//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:白紙行事曆：國考（專技人員）
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:moex-116020-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261006
+DTEND;VALUE=DATE:20261007
+SUMMARY:116 年 第一次專技高考 醫師牙醫師中醫師藥師（
+ 分階段）、醫檢師、醫放師、物治師　開始報名
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116020\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116020
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第一次專技高考 醫師牙醫師中醫師藥師（分階
+ 段）、醫檢師、醫放師、物治師 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116020-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:116 年 第一次專技高考 醫師牙醫師中醫師藥師（
+ 分階段）、醫檢師、醫放師、物治師　報名截止（下午
+  5 點）
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116020\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116020
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第一次專技高考 醫師牙醫師中醫師藥師（分階
+ 段）、醫檢師、醫放師、物治師 報名截止（下午 5 點
+ ）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116020-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270119
+SUMMARY:116 年 第一次專技高考 醫師牙醫師中醫師藥師（
+ 分階段）、醫檢師、醫放師、物治師　考試
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116020\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116020
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116030-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:116 年 第一次專技高考 營養師、護理師、社工師
+ 　開始報名
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116030\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116030
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第一次專技高考 營養師、護理師、社工師 開
+ 始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116030-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+SUMMARY:116 年 第一次專技高考 營養師、護理師、社工師
+ 　報名截止（下午 5 點）
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116030\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116030
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第一次專技高考 營養師、護理師、社工師 報
+ 名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116030-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270222
+SUMMARY:116 年 第一次專技高考 營養師、護理師、社工師
+ 　考試
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116030\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116030
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116050-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:116 年 專技 驗船師、引水人、第一次食品技師、
+ 消防設備人員、地政士、專責報關人員、保險代理人經
+ 紀人公證人　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116050\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116050
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:專技 驗船師、引水人、第一次食品技師、消防
+ 設備人員、地政士、專責報關人員、保險代理人經紀人
+ 公證人 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116050-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:116 年 專技 驗船師、引水人、第一次食品技師、
+ 消防設備人員、地政士、專責報關人員、保險代理人經
+ 紀人公證人　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116050\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116050
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:專技 驗船師、引水人、第一次食品技師、消防
+ 設備人員、地政士、專責報關人員、保險代理人經紀人
+ 公證人 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116050-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270608
+SUMMARY:116 年 專技 驗船師、引水人、第一次食品技師、
+ 消防設備人員、地政士、專責報關人員、保險代理人經
+ 紀人公證人　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116050\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116050
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116070-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:116 年 第二次專技高考 醫師中醫師（第二階段）
+ 　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116070\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116070
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第二次專技高考 醫師中醫師（第二階段） 開
+ 始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116070-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:116 年 第二次專技高考 醫師中醫師（第二階段）
+ 　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116070\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116070
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第二次專技高考 醫師中醫師（第二階段） 報
+ 名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116070-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270621
+SUMMARY:116 年 第二次專技高考 醫師中醫師（第二階段）
+ 　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116070\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116070
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116090-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:116 年 第二次專技高考 醫師中醫師（第一階段）
+ 、牙醫師藥師、醫檢、醫放、物治、職治、呼治、獸醫
+ 師、助產師　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116090\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116090
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第二次專技高考 醫師中醫師（第一階段）、牙
+ 醫師藥師、醫檢、醫放、物治、職治、呼治、獸醫師、
+ 助產師 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116090-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:116 年 第二次專技高考 醫師中醫師（第一階段）
+ 、牙醫師藥師、醫檢、醫放、物治、職治、呼治、獸醫
+ 師、助產師　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116090\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116090
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第二次專技高考 醫師中醫師（第一階段）、牙
+ 醫師藥師、醫檢、醫放、物治、職治、呼治、獸醫師、
+ 助產師 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116090-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270727
+SUMMARY:116 年 第二次專技高考 醫師中醫師（第一階段）
+ 、牙醫師藥師、醫檢、醫放、物治、職治、呼治、獸醫
+ 師、助產師　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116090\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116090
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116100-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:116 年 第二次專技高考 營養師、護理師、社工師
+ 、心理師、法醫師、語言治療師、聽力師、牙體技術師
+ 、公衛師、驗光人員　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第二次專技高考 營養師、護理師、社工師、心
+ 理師、法醫師、語言治療師、聽力師、牙體技術師、公
+ 衛師、驗光人員 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116100-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:116 年 第二次專技高考 營養師、護理師、社工師
+ 、心理師、法醫師、語言治療師、聽力師、牙體技術師
+ 、公衛師、驗光人員　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第二次專技高考 營養師、護理師、社工師、心
+ 理師、法醫師、語言治療師、聽力師、牙體技術師、公
+ 衛師、驗光人員 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116100-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270804
+SUMMARY:116 年 第二次專技高考 營養師、護理師、社工師
+ 、心理師、法醫師、語言治療師、聽力師、牙體技術師
+ 、公衛師、驗光人員　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116110-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:116 年 司法官、律師 第一試　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第一試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116110-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:116 年 司法官、律師 第一試　報名截止（下午 5 
+ 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第一試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116110-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:116 年 司法官、律師 第一試　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116111-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:116 年 司法官、律師 第二試　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第二試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116111-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:116 年 司法官、律師 第二試　報名截止（下午 5 
+ 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第二試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116111-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271026
+SUMMARY:116 年 司法官、律師 第二試　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116130-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:116 年 專技高考 會計師、不動產估價師、專利師
+ 、植物診療師　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116130\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116130
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:專技高考 會計師、不動產估價師、專利師、植
+ 物診療師 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116130-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:116 年 專技高考 會計師、不動產估價師、專利師
+ 、植物診療師　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116130\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116130
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:專技高考 會計師、不動產估價師、專利師、植
+ 物診療師 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116130-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270824
+SUMMARY:116 年 專技高考 會計師、不動產估價師、專利師
+ 、植物診療師　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116130\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116130
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116170-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:116 年 第三次專技高考 護理師　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第三次專技高考 護理師 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116170-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:116 年 第三次專技高考 護理師　報名截止（下午 5
+  點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:第三次專技高考 護理師 報名截止（下午 5 點
+ ）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116170-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271108
+SUMMARY:116 年 第三次專技高考 護理師　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116180-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270804
+SUMMARY:116 年 專技高考 建築師、技師（含第二次食品技
+ 師）、不動產經紀人、記帳士　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116180\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116180
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:專技高考 建築師、技師（含第二次食品技師）
+ 、不動產經紀人、記帳士 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116180-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:116 年 專技高考 建築師、技師（含第二次食品技
+ 師）、不動產經紀人、記帳士　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116180\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116180
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:專技高考 建築師、技師（含第二次食品技師）
+ 、不動產經紀人、記帳士 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116180-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271123
+SUMMARY:116 年 專技高考 建築師、技師（含第二次食品技
+ 師）、不動產經紀人、記帳士　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116180\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116180
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,28 @@
+name: 更新招考行事曆（國營、銀行、捷運、教師）
+# 每天早上 9:37（台灣時間）到官網看有沒有新的招考，考試行事曆的「國營」「公股銀行」「捷運」「教師」讀這一份。
+# 這支只抓雲端連得上的；台電、國營聯招、台糖、銀行的報名日期會擋國外連線，由 update-guoying-mac 用自己的 Mac 抓。
+on:
+  schedule:
+    - cron: '37 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: guoying
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            docs/guoying
+            data
+      - name: 到官網找新的招考
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/guoying_push.sh post,cht,list,metro,news,teacher

@@ -1,0 +1,705 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//baizhi//exam calendar//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:白紙行事曆：國考（公務人員）
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:moex-116010-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261027
+DTEND;VALUE=DATE:20261028
+SUMMARY:116 年 初等考試　開始報名
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116010\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116010
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:初等考試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116010-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261106
+SUMMARY:116 年 初等考試　報名截止（下午 5 點）
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116010\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116010
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:初等考試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116010-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:116 年 初等考試　考試
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116010\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116010
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116040-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:116 年 關務特考、身心障礙特考、國軍上校以上軍
+ 官轉任　開始報名
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116040\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116040
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:關務特考、身心障礙特考、國軍上校以上軍官
+ 轉任 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116040-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:116 年 關務特考、身心障礙特考、國軍上校以上軍
+ 官轉任　報名截止（下午 5 點）
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116040\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116040
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:關務特考、身心障礙特考、國軍上校以上軍官
+ 轉任 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116040-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270419
+SUMMARY:116 年 關務特考、身心障礙特考、國軍上校以上軍
+ 官轉任　考試
+DESCRIPTION:報名前請看官方公告：https://wwwc.moex.gov.tw/main/e
+ xam/wFrmExamDetail.aspx?c=116040\n白紙行事曆：https://keigo733-nn.
+ github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116040
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:116 年 一般警察特考、警察特考　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般警察特考、警察特考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:116 年 一般警察特考、警察特考　報名截止（下午
+  5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般警察特考、警察特考 報名截止（下午 5 點
+ ）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270614
+SUMMARY:116 年 一般警察特考、警察特考　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060n-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:116 年 國安局特考、移民特考　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國安局特考、移民特考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060n-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:116 年 國安局特考、移民特考　報名截止（下午 5 
+ 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國安局特考、移民特考 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060n-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270614
+SUMMARY:116 年 國安局特考、移民特考　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060v-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:116 年 退除役軍人轉任考試　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:退除役軍人轉任考試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060v-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:116 年 退除役軍人轉任考試　報名截止（下午 5 點
+ ）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:退除役軍人轉任考試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116060v-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270614
+SUMMARY:116 年 退除役軍人轉任考試　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116080-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:116 年 高考三級暨普考　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:高考三級暨普考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116080-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:116 年 高考三級暨普考　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:高考三級暨普考 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116080-x0@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270704
+SUMMARY:116 年 高考三級暨普考　普考 考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116080-x1@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270707
+SUMMARY:116 年 高考三級暨普考　高考三級 考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116110-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:116 年 司法官、律師 第一試　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第一試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116110-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:116 年 司法官、律師 第一試　報名截止（下午 5 
+ 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第一試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116110-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:116 年 司法官、律師 第一試　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116111-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:116 年 司法官、律師 第二試　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第二試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116111-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:116 年 司法官、律師 第二試　報名截止（下午 5 
+ 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法官、律師 第二試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116111-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271026
+SUMMARY:116 年 司法官、律師 第二試　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116112-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20280212
+DTEND;VALUE=DATE:20280213
+SUMMARY:116 年 司法官 第三試（口試）　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116112\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116112
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116120-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:116 年 司法人員、調查人員、海巡人員特考、法官
+ 遴選資格考試　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116120\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116120
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法人員、調查人員、海巡人員特考、法官遴
+ 選資格考試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116120-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:116 年 司法人員、調查人員、海巡人員特考、法官
+ 遴選資格考試　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116120\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116120
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:司法人員、調查人員、海巡人員特考、法官遴
+ 選資格考試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116120-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270817
+SUMMARY:116 年 司法人員、調查人員、海巡人員特考、法官
+ 遴選資格考試　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116120\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116120
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116140-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:116 年 外交領事、國際經濟商務、民航、原住民族
+ 特考　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116140\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116140
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:外交領事、國際經濟商務、民航、原住民族特
+ 考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116140-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:116 年 外交領事、國際經濟商務、民航、原住民族
+ 特考　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116140\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116140
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:外交領事、國際經濟商務、民航、原住民族特
+ 考 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116140-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270913
+SUMMARY:116 年 外交領事、國際經濟商務、民航、原住民族
+ 特考　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116140\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116140
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116150-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:116 年 高考一級暨二級　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116150\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116150
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:高考一級暨二級 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116150-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:116 年 高考一級暨二級　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116150\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116150
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:高考一級暨二級 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116150-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271004
+SUMMARY:116 年 高考一級暨二級　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116150\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116150
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116160-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:116 年 公務人員升官等、關務升官等、鐵路升資、
+ 港務升資　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116160\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116160
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:公務人員升官等、關務升官等、鐵路升資、港
+ 務升資 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116160-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:116 年 公務人員升官等、關務升官等、鐵路升資、
+ 港務升資　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116160\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116160
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:公務人員升官等、關務升官等、鐵路升資、港
+ 務升資 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116160-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271109
+SUMMARY:116 年 公務人員升官等、關務升官等、鐵路升資、
+ 港務升資　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116160\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116160
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116190-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:116 年 地方特考、離島特考　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116190\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116190
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:地方特考、離島特考 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116190-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:116 年 地方特考、離島特考　報名截止（下午 5 點
+ ）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116190\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116190
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:地方特考、離島特考 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116190-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271207
+SUMMARY:116 年 地方特考、離島特考　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116190\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116190
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116200-s@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:116 年 國防法務官考試　開始報名
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116200\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116200
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國防法務官考試 開始報名
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116200-t@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:116 年 國防法務官考試　報名截止（下午 5 點）
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116200\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116200
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國防法務官考試 報名截止（下午 5 點）
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:moex-116200-x@baizhi-calendar
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271220
+SUMMARY:116 年 國防法務官考試　考試
+DESCRIPTION:（預定）日期還可能調整。報名前請看官方公
+ 告：https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116200\n
+ 白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116200
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
