@@ -576,7 +576,8 @@
    "group": "國營",
    "signup": {
     "from": "2027-01-20",
-    "to": "2027-02-02"
+    "to": "2027-02-02",
+    "close": 17
    },
    "exam": {
     "from": "2027-03-21",
@@ -584,14 +585,14 @@
    },
    "tentative": false,
    "auto": true,
-   "source": "https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest_news",
+   "source": "https://svc.tabf.org.tw/116post02/",
    "keywords": [
     "郵局",
     "中華郵政",
     "郵差",
     "國營"
    ],
-   "rank": 1,
+   "rank": 2,
    "note": "正取 1,908 名、備取 924 名",
    "found": "2026-12-31"
   },
@@ -2264,6 +2265,7 @@
   "115megabank04",
   "115tcbbank04",
   "116post01",
+  "116post02",
   "port:111",
   "port:112",
   "port:113",

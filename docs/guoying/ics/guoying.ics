@@ -154,13 +154,9 @@ DTSTAMP:20261231T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:116 年 郵局 職階人員甄試　開始報名
-DESCRIPTION:報名前請看官方公告：https://www.post.gov.tw/post/in
- ternet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_
- cat=6&group_name=post&news_type=latest_news\n白紙行事曆：https://k
- eigo733-nn.github.io/calendar/
-URL:https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&new
- s_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest
- _news
+DESCRIPTION:報名前請看官方公告：https://svc.tabf.org.tw/116post
+ 02/\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://svc.tabf.org.tw/116post02/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -173,18 +169,15 @@ UID:gy-post-116-t@baizhi-calendar
 DTSTAMP:20261231T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
-SUMMARY:116 年 郵局 職階人員甄試　報名截止
-DESCRIPTION:報名前請看官方公告：https://www.post.gov.tw/post/in
- ternet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_
- cat=6&group_name=post&news_type=latest_news\n白紙行事曆：https://k
- eigo733-nn.github.io/calendar/
-URL:https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&new
- s_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest
- _news
+SUMMARY:116 年 郵局 職階人員甄試　報名截止（下午 5 點
+ ）
+DESCRIPTION:報名前請看官方公告：https://svc.tabf.org.tw/116post
+ 02/\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://svc.tabf.org.tw/116post02/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:郵局 職階人員甄試 報名截止
+DESCRIPTION:郵局 職階人員甄試 報名截止（下午 5 點）
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
@@ -194,13 +187,9 @@ DTSTAMP:20261231T000000Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:116 年 郵局 職階人員甄試　筆試
-DESCRIPTION:報名前請看官方公告：https://www.post.gov.tw/post/in
- ternet/Message/index.jsp?ID=150101&news_no=75766&control_type=page&news_
- cat=6&group_name=post&news_type=latest_news\n白紙行事曆：https://k
- eigo733-nn.github.io/calendar/
-URL:https://www.post.gov.tw/post/internet/Message/index.jsp?ID=150101&new
- s_no=75766&control_type=page&news_cat=6&group_name=post&news_type=latest
- _news
+DESCRIPTION:報名前請看官方公告：https://svc.tabf.org.tw/116post
+ 02/\n白紙行事曆：https://keigo733-nn.github.io/calendar/
+URL:https://svc.tabf.org.tw/116post02/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
